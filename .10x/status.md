@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** 4 Implementation: M3 done, M4 next
+**Phase:** 4 Implementation: M4 done, M5 next
 **Updated:** 2026-12-11
 
 | Phase | State |
@@ -24,7 +24,7 @@
 | M1 Foundations | Done: layout, type, Button family on RAC, TextLink, Photo, IconTile, Mark; 31 tests; a11y sweep clean |
 | M2 Form inputs | Done: Field parts, TextField, TextArea, Select, Checkbox(+Group), RadioGroup, Switch; keyboard + axe tests |
 | M3 Dialogs and menus | Done: Popover, Tooltip, Dialog (+alertdialog), Drawer, DropdownMenu; focus, Escape, return tests |
-| M4 Navigation and feedback | Not started |
+| M4 Navigation and feedback | Done: Tabs, Breadcrumbs, Pagination, Alert, Toast (ADR-007, own region), Spinner, Skeleton, ProgressBar |
 | M5 Data display | Not started |
 | M6 Site sections | Not started |
 | M7 Release and first user | Not started |
