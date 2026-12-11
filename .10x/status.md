@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** 5 Verification complete; delivery next
+**Phase:** 6 Delivery complete: v1 signed off, first publish waits on the owner
 **Updated:** 2026-12-12
 
 | Phase | State |
@@ -11,11 +11,16 @@
 | 3 Planning (EM, Senior) | Done: M0–M7 task list in decisions/engineering-manager/ui-package.md |
 | 4 Implementation (M0–M7) | Done |
 | 5 Verification (QA, Security) | Done: QA pass (85 tests, 52 contrast pairs, 39×2 axe, tarball in Next 16.5, portfolio gate PASS); security pass with owner actions |
-| 6 Delivery (DevOps, SRE) | Not started |
+| 6 Delivery (DevOps, SRE) | Done: release flow, owner setup, rollback, targets and runbook |
 
 ## Blockers
-- First npm publish needs the owner's npm account or org `emilirgi` and an `NPM_TOKEN` secret.
-  Everything before that (build, tests, Storybook, `npm pack` install test) can go ahead.
+- The first npm publish needs the owner (decisions/devops/ui-package.md, "Owner setup"): npm org
+  `emilirgi` with 2FA, a granular token, the GitHub repository `emilirgi18/ui` with `NPM_TOKEN`, and a
+  push. Nothing has been pushed or published.
+
+## Sign-off (2026-12-12)
+- v1 (M0–M7) built and verified: QA pass, security pass with owner actions.
+- The portfolio builds on the package on its branch `feat/ui-package` (not merged, not pushed).
 
 ## Milestones
 | Milestone | State |

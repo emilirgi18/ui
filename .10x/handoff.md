@@ -1,8 +1,11 @@
 # Handoff
 
-**From:** QA and Security (Phase 5) · **To:** DevOps and SRE (Phase 6)
+**From:** DevOps and SRE (Phase 6) · **To:** the owner
 
-- Release readiness: ready for 0.1.0 (reviews/2026-12-12-qa-report.md).
-- Security: pass; before the first publish the owner sets up npm with a granular token and 2FA, then
-  moves to trusted publishing (reviews/2026-12-12-security-review.md, finding 4).
-- To document: the release flow, the owner's setup steps, rollback, and how the library is watched.
+- **Publish:** follow "Owner setup" in `decisions/devops/ui-package.md` (npm org and token, GitHub
+  repository and secret, push, merge "Version packages").
+- **Portfolio:** branch `feat/ui-package` in vercel-web-revamped; switch it from the vendored tarball
+  to `^0.1.0` once published, gate, merge.
+- **Runbook:** `decisions/sre/ui-package.md`. Release how-to: `decisions/devops/ui-package.md`.
+- **Next work, when wanted:** slot class props on the site sections (so kit-bound sites can use them
+  whole), Firefox/WebKit and screen-reader passes, install test in CI, Storybook hosting.

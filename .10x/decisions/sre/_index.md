@@ -1,0 +1,8 @@
+# SRE decisions
+
+A library has no uptime. "Reliable" means every published version installs, builds and behaves the
+same as the one tested, and problems found later get a fast, clear fix.
+
+| Feature | File | State |
+|---|---|---|
+| ui-package | [ui-package.md](ui-package.md) | Targets and runbook written 2026-12-12 |
