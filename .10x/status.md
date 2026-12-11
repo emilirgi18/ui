@@ -1,13 +1,13 @@
 # Status: @emilirgi/ui
 
-**Phase:** 1 Strategy complete; next: Design (ADRs)
+**Phase:** 2 Design complete; next: Planning
 **Updated:** 2026-12-11
 
 | Phase | State |
 |---|---|
 | 0 Brainstorming | Done: spec approved by the owner 2026-12-11 |
 | 1 Strategy (CTO, PM) | Done: build on React Aria, v1 scope and success criteria fixed |
-| 2 Design (Architect, Staff, ADRs) | Not started |
+| 2 Design (Architect, Staff, ADRs) | Done: ADR-001 to ADR-006 accepted |
 | 3 Planning (EM, Senior) | Not started |
 | 4 Implementation (M0–M7) | Not started |
 | 5 Verification (QA, Security) | Not started |

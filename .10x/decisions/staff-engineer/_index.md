@@ -1,0 +1,11 @@
+# Staff Engineer decisions
+
+Standards for all code here:
+- TypeScript strict, `noUncheckedIndexedAccess`, ESM with `.js` import extensions (ADR-002).
+- One component per file; its story and test beside it (`Button.tsx`, `Button.stories.tsx`,
+  `Button.test.tsx`).
+- `npm run check` must pass before any commit.
+
+| Feature | File |
+|---|---|
+| ui-package | [ui-package.md](ui-package.md) |
