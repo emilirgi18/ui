@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** 4 Implementation: M5 done, M6 next
+**Phase:** 4 Implementation: M6 done, M7 next
 **Updated:** 2026-12-11
 
 | Phase | State |
@@ -26,5 +26,5 @@
 | M3 Dialogs and menus | Done: Popover, Tooltip, Dialog (+alertdialog), Drawer, DropdownMenu; focus, Escape, return tests |
 | M4 Navigation and feedback | Done: Tabs, Breadcrumbs, Pagination, Alert, Toast (ADR-007, own region), Spinner, Skeleton, ProgressBar |
 | M5 Data display | Done: Badge (soft/solid/outline), Avatar (+Group), Card, LinkCard, Table (sorting, selection, row actions) |
-| M6 Site sections | Not started |
+| M6 Site sections | Done: Section (+Group, Fill), SectionHead, RuledList, TimelineList, SiteHeader, PhotoHero, MediaCard, Closing; page story at 390/820/1440 |
 | M7 Release and first user | Not started |

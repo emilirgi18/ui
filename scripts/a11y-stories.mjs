@@ -91,6 +91,15 @@ for (const story of stories) {
       timeout: 15000,
     })
     await page.evaluate(() => document.fonts.ready)
+    // let entrance animations end, so text is checked at its resting opacity (looping ones keep going)
+    await page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+          .map((a) => a.finished.catch(() => {})),
+      ),
+    )
     await page.addScriptTag({ content: axeSource })
     const violations = await page.evaluate(async () => {
       const result = await window.axe.run(document, {

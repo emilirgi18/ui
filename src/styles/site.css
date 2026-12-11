@@ -103,6 +103,13 @@
       grid-template-rows: 1fr 1fr;
     }
   }
+  /* wherever a section grows with its content, the fill block keeps its content's height too */
+  @media (max-width: 1279px) {
+    .section > .wrap > .section-fill,
+    .section-group > .section-fill {
+      flex: 1 0 auto;
+    }
+  }
   /* phone: the screen with its bars hidden (lvh); --hm when stacking makes the content taller */
   @media (max-width: 639px) {
     .section:not(.hero),

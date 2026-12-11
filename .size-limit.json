@@ -26,5 +26,19 @@
     "import": "*",
     "limit": "150 kB",
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "site sections (everything in /site)",
+    "path": "dist/site/index.js",
+    "import": "*",
+    "limit": "45 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Section + SectionHead + RuledList (server-safe)",
+    "path": "dist/site/index.js",
+    "import": "{ Section, SectionHead, RuledList }",
+    "limit": "10 kB",
+    "ignore": ["react", "react-dom"]
   }
 ]

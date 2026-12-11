@@ -8,7 +8,8 @@ const withTheme: Decorator = (Story, context) => {
   const theme = (context.globals.theme ?? 'light') as Theme
   const root = document.documentElement
   root.classList.toggle('dark', theme === 'dark')
-  if (theme !== 'side' || context.viewMode === 'docs') return <Story />
+  if (theme !== 'side' || context.viewMode === 'docs' || context.parameters.sideBySide === false)
+    return <Story />
   return (
     <div className="grid min-h-screen grid-cols-1 md:grid-cols-2">
       <div className="bg-bg p-6 text-ink">

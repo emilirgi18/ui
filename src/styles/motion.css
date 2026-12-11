@@ -213,6 +213,16 @@
       & [data-slot='progress-fill'][data-indeterminate] {
         animation: ui-indeterminate 1.4s var(--ease-ui) infinite;
       }
+      & :is([data-slot='nav-link'], [data-slot='footer-link']) {
+        transition: color var(--ui-fast) var(--ease-ui);
+      }
+      & [data-slot='nav-link']::after {
+        transition: scale var(--ui-fast) var(--ease-ui);
+      }
+      /* the hero's words rise in once, on load */
+      & [data-slot='hero'] [data-slot='hero-text'] {
+        animation: ui-rise-in 700ms var(--ease-enter) both;
+      }
       & :is([data-slot='tab'], [data-slot='pagination-item'], [data-slot='breadcrumb-link']) {
         transition-property: color, background-color, border-color;
         transition-duration: var(--ui-fast);
