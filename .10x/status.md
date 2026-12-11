@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** 2 Design complete; next: Planning
+**Phase:** 3 Planning complete; next: Implementation (M0)
 **Updated:** 2026-12-11
 
 | Phase | State |
@@ -8,7 +8,7 @@
 | 0 Brainstorming | Done: spec approved by the owner 2026-12-11 |
 | 1 Strategy (CTO, PM) | Done: build on React Aria, v1 scope and success criteria fixed |
 | 2 Design (Architect, Staff, ADRs) | Done: ADR-001 to ADR-006 accepted |
-| 3 Planning (EM, Senior) | Not started |
+| 3 Planning (EM, Senior) | Done: M0–M7 task list in decisions/engineering-manager/ui-package.md |
 | 4 Implementation (M0–M7) | Not started |
 | 5 Verification (QA, Security) | Not started |
 | 6 Delivery (DevOps, SRE) | Not started |
@@ -16,3 +16,15 @@
 ## Blockers
 - First npm publish needs the owner's npm account or org `emilirgi` and an `NPM_TOKEN` secret.
   Everything before that (build, tests, Storybook, `npm pack` install test) can go ahead.
+
+## Milestones
+| Milestone | State |
+|---|---|
+| M0 Toolchain, tokens, docs shell, CI | Not started |
+| M1 Foundations | Not started |
+| M2 Form inputs | Not started |
+| M3 Dialogs and menus | Not started |
+| M4 Navigation and feedback | Not started |
+| M5 Data display | Not started |
+| M6 Site sections | Not started |
+| M7 Release and first user | Not started |
