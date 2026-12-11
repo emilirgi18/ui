@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** 4 Implementation complete (M0–M7); verification next
+**Phase:** 5 Verification complete; delivery next
 **Updated:** 2026-12-12
 
 | Phase | State |
@@ -10,7 +10,7 @@
 | 2 Design (Architect, Staff, ADRs) | Done: ADR-001 to ADR-006 accepted |
 | 3 Planning (EM, Senior) | Done: M0–M7 task list in decisions/engineering-manager/ui-package.md |
 | 4 Implementation (M0–M7) | Done |
-| 5 Verification (QA, Security) | Not started |
+| 5 Verification (QA, Security) | Done: QA pass (85 tests, 52 contrast pairs, 39×2 axe, tarball in Next 16.5, portfolio gate PASS); security pass with owner actions |
 | 6 Delivery (DevOps, SRE) | Not started |
 
 ## Blockers

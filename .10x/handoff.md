@@ -1,10 +1,8 @@
 # Handoff
 
-**From:** SDE (Phase 4) · **To:** QA and Security (Phase 5)
+**From:** QA and Security (Phase 5) · **To:** DevOps and SRE (Phase 6)
 
-- Built: everything in `decisions/sde/ui-package.md` (M0–M7), deviations and tech debt listed there.
-- To test: `npm run check:full` (typecheck, lint, format, 85 tests, contrast, build, check-dist,
-  publint, attw, size, Storybook build, axe sweep of 39 stories in light and dark), the tarball install
-  test (Next 16.5 app), the portfolio branch `feat/ui-package` with the tasteskill gate.
-- To review: what ships in the tarball, the release workflow and its credentials, link and
-  `style`-attribute behaviour (CSP), the toast's live regions.
+- Release readiness: ready for 0.1.0 (reviews/2026-12-12-qa-report.md).
+- Security: pass; before the first publish the owner sets up npm with a granular token and 2FA, then
+  moves to trusted publishing (reviews/2026-12-12-security-review.md, finding 4).
+- To document: the release flow, the owner's setup steps, rollback, and how the library is watched.
