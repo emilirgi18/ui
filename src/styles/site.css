@@ -55,13 +55,13 @@
     display: flex;
     flex-direction: column;
   }
-  /* .fill: the block that takes what the screen leaves under the heading */
-  .section > .wrap > .fill,
-  .group > .fill {
+  /* .section-fill: the block that takes what the screen leaves under the heading */
+  .section > .wrap > .section-fill,
+  .section-group > .section-fill {
     flex: 1 1 0;
     min-height: 0;
   }
-  .group {
+  .section-group {
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -80,7 +80,7 @@
     min-height: 0;
     align-self: start;
   }
-  .section.g2 > .wrap > .group {
+  .section.g2 > .wrap > .section-group {
     align-self: stretch;
   }
 
