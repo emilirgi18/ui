@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** 4 Implementation: M6 done, M7 next
+**Phase:** 4 Implementation complete (M0–M7); verification next
 **Updated:** 2026-12-11
 
 | Phase | State |
@@ -9,7 +9,7 @@
 | 1 Strategy (CTO, PM) | Done: build on React Aria, v1 scope and success criteria fixed |
 | 2 Design (Architect, Staff, ADRs) | Done: ADR-001 to ADR-006 accepted |
 | 3 Planning (EM, Senior) | Done: M0–M7 task list in decisions/engineering-manager/ui-package.md |
-| 4 Implementation (M0–M7) | In progress |
+| 4 Implementation (M0–M7) | Done |
 | 5 Verification (QA, Security) | Not started |
 | 6 Delivery (DevOps, SRE) | Not started |
 
@@ -27,4 +27,4 @@
 | M4 Navigation and feedback | Done: Tabs, Breadcrumbs, Pagination, Alert, Toast (ADR-007, own region), Spinner, Skeleton, ProgressBar |
 | M5 Data display | Done: Badge (soft/solid/outline), Avatar (+Group), Card, LinkCard, Table (sorting, selection, row actions) |
 | M6 Site sections | Done: Section (+Group, Fill), SectionHead, RuledList, TimelineList, SiteHeader, PhotoHero, MediaCard, Closing; page story at 390/820/1440 |
-| M7 Release and first user | Not started |
+| M7 Release and first user | Done: README, changeset 0.1.0, tarball install test in Next 16.5 (build, RSC, dialog form, toast), portfolio on the package (branch feat/ui-package, gate PASS) |

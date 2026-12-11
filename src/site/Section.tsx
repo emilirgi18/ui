@@ -24,7 +24,8 @@ export type SectionProps = Omit<ComponentProps<'section'>, 'children'> & {
 /**
  * A page section (needs site.css): one or two screens tall, its heading at the same height on every
  * screen, one `.wrap` inside so every block shares the same two edges. Label it with
- * `aria-labelledby` pointing at its SectionHead's id.
+ * `aria-labelledby` pointing at its SectionHead's id. The `.wrap` is a flex column, so its children
+ * stretch to its width: put a lone button or link in a ButtonRow (or give it `self-start`).
  */
 export function Section({
   screens = 1,
