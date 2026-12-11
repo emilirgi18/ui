@@ -10,7 +10,7 @@
 | 2 Design (Architect, Staff, ADRs) | Done: ADR-001 to ADR-006 accepted |
 | 3 Planning (EM, Senior) | Done: M0–M7 task list in decisions/engineering-manager/ui-package.md |
 | 4 Implementation (M0–M7) | Done |
-| 5 Verification (QA, Security) | Done: QA pass (85 tests, 52 contrast pairs, 39×2 axe, tarball in Next 16.5, portfolio gate PASS); security pass with owner actions |
+| 5 Verification (QA, Security) | Done: QA pass (85 tests, 52 contrast pairs, 39×2 axe, tarball in Next 16.5, portfolio trial gate PASS); security pass with owner actions |
 | 6 Delivery (DevOps, SRE) | Done: release flow, owner setup, rollback, targets and runbook |
 
 ## Blockers
@@ -20,7 +20,8 @@
 
 ## Sign-off (2026-12-12)
 - v1 (M0–M7) built and verified: QA pass, security pass with owner actions.
-- The portfolio builds on the package on its branch `feat/ui-package` (not merged, not pushed).
+- The homepage stays standalone (ADR-008, owner's decision 2026-12-12): the portfolio trial passed its
+  gate, then its branch was deleted. The two repositories share nothing.
 
 ## Milestones
 | Milestone | State |
@@ -32,4 +33,4 @@
 | M4 Navigation and feedback | Done: Tabs, Breadcrumbs, Pagination, Alert, Toast (ADR-007, own region), Spinner, Skeleton, ProgressBar |
 | M5 Data display | Done: Badge (soft/solid/outline), Avatar (+Group), Card, LinkCard, Table (sorting, selection, row actions) |
 | M6 Site sections | Done: Section (+Group, Fill), SectionHead, RuledList, TimelineList, SiteHeader, PhotoHero, MediaCard, Closing; page story at 390/820/1440 |
-| M7 Release and first user | Done: README, changeset 0.1.0, tarball install test in Next 16.5 (build, RSC, dialog form, toast), portfolio on the package (branch feat/ui-package, gate PASS) |
+| M7 Release and first user | Done: README, changeset 0.1.0, tarball install test in Next 16.5 (build, RSC, dialog form, toast), portfolio trial on the package (gate PASS; branch deleted, ADR-008) |

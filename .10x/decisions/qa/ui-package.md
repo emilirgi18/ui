@@ -16,7 +16,8 @@
    390, 820 and 1440.
 6. **As a consumer**: the packed tarball in a fresh Next 16.5 app (build, Server Component imports,
    dialog form, toast, types under NodeNext and bundler); the portfolio on the package with the
-   tasteskill gate.
+   tasteskill gate (a trial; its branch was deleted when the owner kept the homepage standalone,
+   ADR-008).
 
 ## Coverage
 85 tests in 13 files; 52 contrast pairs; 39 stories × 2 themes; one consumer app; one production site.

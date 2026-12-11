@@ -24,7 +24,7 @@
 - **M6.** Site sections take the portfolio patterns' structure with props for every string and
   image; `site.css` carries the section geometry and keeps the class hooks the tasteskill
   checker reads (`wrap`, `section`, `g2`, `g2m`, `group`, `fill`, `hero`).
-- **M7.** Portfolio switches imports to the package (packed tarball via `file:`), keeps its kit
+- **M7.** (Trial only; the homepage stays standalone, ADR-008.) Portfolio switches imports to the package (packed tarball via `file:`), keeps its kit
   for motion (imports `tokens.css` + `base.css` + `site.css`, not `motion.css`) and passes kit hook
   classes through `className`.
 

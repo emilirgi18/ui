@@ -7,4 +7,4 @@ Principles:
 
 | Feature | File | State |
 |---|---|---|
-| ui-package | [ui-package.md](ui-package.md) | Decided 2026-12-11 |
+| ui-package | [ui-package.md](ui-package.md) | Decided 2026-12-11; real-use and 1.0 criteria changed 2026-12-12 (ADR-008) |

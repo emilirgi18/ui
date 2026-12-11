@@ -34,11 +34,9 @@ npm versions cannot be replaced. For a bad release:
 Unpublish only within 72 hours and only if nothing depends on it.
 Consumers on `^0.1.0` take patches automatically.
 
-## The portfolio (first consumer)
-- Branch `feat/ui-package` in vercel-web-revamped, not pushed. It installs
-  `vendor/emilirgi-ui-0.0.0.tgz`, which Vercel can build from the branch as it is.
-- After 0.1.0 is on npm: `npm install @emilirgi/ui@^0.1.0`, `git rm -r vendor`, `npm run build`,
-  run the tasteskill gate, then merge into main.
+## The homepage
+The homepage (vercel-web-revamped) stays standalone and has no dependency on the package
+(ADR-008). It deploys on its own; nothing here touches it.
 
 ## Not set up
 - Storybook hosting (GitHub Pages or Vercel): the owner's choice; `npm run build-storybook` outputs

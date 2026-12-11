@@ -12,7 +12,7 @@
 | M4 | Tabs, Breadcrumbs, Pagination, Alert, Toast (queue + region, ADR-007), Spinner, Skeleton, ProgressBar |
 | M5 | Badge, Avatar (+Group), Card, LinkCard, Table (sorting, selection, row actions) |
 | M6 | `@emilirgi/ui/site`: Section, SectionGroup, SectionFill, SectionHead, RuledList, TimelineList, SiteHeader, PhotoHero, MediaCard, Closing; `site.css` |
-| M7 | README, changeset (minor → 0.1.0), packed-tarball install test, portfolio migration (its branch `feat/ui-package`) |
+| M7 | README, changeset (minor → 0.1.0), packed-tarball install test, portfolio migration as a trial (branch deleted by the owner's choice, ADR-008) |
 
 Totals: 22 client modules, 35 server-safe; 85 tests; 39 stories; tarball 103 kB, 181 files.
 
@@ -27,7 +27,8 @@ Totals: 22 client modules, 35 server-safe; 85 tests; 39 stories; tarball 103 kB,
    with content; otherwise stacked cards overran the next section on phones.
 5. **Source maps** carry their sources (`inlineSources`); no declaration maps, since `src` is not
    shipped.
-6. **Portfolio migration is partial by design.** Tokens, base, site geometry, Wrap, Grid/Col,
+6. **Portfolio migration was a trial, then dropped** (ADR-008: the homepage stays standalone; its
+   branch, last commit f8645c2, is deleted). It was partial by design: Tokens, base, site geometry, Wrap, Grid/Col,
    typography, Section/Group, SectionHead and RuledList come from the package. Buttons, links, arrow,
    mark, photo, icon tiles, header, hero, media cards and footer stay local: the tasteskill runtime
    and gate read kit classes on their inner elements (`btn`, `m-link`, `m-arrow`, `hero__bg`,
@@ -43,4 +44,4 @@ Totals: 22 client modules, 35 server-safe; 85 tests; 39 stories; tarball 103 kB,
 - Toast has no F6 landmark cycling (React Aria's would). Revisit when its toast is stable.
 - SiteHeader's menu sheet is a disclosure, not a focus trap (Escape closes it and returns focus).
 - `cn` (tailwind-merge) puts about 8 kB under the smallest server-safe import.
-- The portfolio installs the package from `vendor/emilirgi-ui-0.0.0.tgz` until it is on npm.
+- The homepage keeps its own copies of about ten primitives (ADR-008); they can drift from the package.

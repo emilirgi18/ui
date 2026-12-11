@@ -31,8 +31,8 @@
 | Accessible | 0 axe violations in every component test, light and dark; keyboard test per interactive component. |
 | Brandable | A brand is ≤ 6 CSS variables; `ui-contrast` passes or names the failing pair. |
 | Light | The app entry with a Button, TextField and Dialog imported stays under a size-limit budget set at M0 and reported on every PR. |
-| Real use | The portfolio runs on the package with no visible change and its tasteskill gate still passes. |
+| Real use | A real site builds on the package and keeps its quality gate. Met 2026-12-12 by the portfolio trial (gate PASS, same JS and geometry); the homepage itself stays standalone (ADR-008). |
 
 ## Release
-- v0.x while M0–M7 are built (breaking changes allowed in minors); 1.0.0 once the portfolio runs
-  on it and the owner has published under the `emilirgi` npm scope.
+- v0.x while M0–M7 are built (breaking changes allowed in minors); 1.0.0 once the first project in
+  production runs on it and the owner has published under the `emilirgi` npm scope (ADR-008).

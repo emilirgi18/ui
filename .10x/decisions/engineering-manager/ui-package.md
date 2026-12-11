@@ -39,7 +39,7 @@
 | **M7** | **Release and first user** | M0–M6 | |
 | 7.1 | README (install, theming, motion opt-out), changeset for 0.1.0 | | S |
 | 7.2 | `npm pack` install test in a scratch Next 16 app (form + dialog, Server Component import) | | M |
-| 7.3 | Portfolio migration on a branch, tasteskill gate passes | 7.2 | L (split by section) |
+| 7.3 | Portfolio migration on a branch, tasteskill gate passes (done as a trial; dropped by the owner, ADR-008) | 7.2 | L (split by section) |
 
 Order: M0 → M1 → M3.1 (Popover, needed by Select) → M2 → rest of M3 → M4 → M5 → M6 → M7.
 
