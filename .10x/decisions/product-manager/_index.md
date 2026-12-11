@@ -1,0 +1,10 @@
+# Product Manager decisions
+
+Principles:
+- The first user is Emil; the second is a client project at Komune Studio. Public npm users are
+  welcome but not designed for first.
+- A component earns its place in v1 when a recent project needed it.
+
+| Feature | File | State |
+|---|---|---|
+| ui-package | [ui-package.md](ui-package.md) | Decided 2026-12-11 |

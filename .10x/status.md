@@ -1,12 +1,12 @@
 # Status: @emilirgi/ui
 
-**Phase:** 0 Brainstorming: spec written, waiting for the owner's review
+**Phase:** 1 Strategy complete; next: Design (ADRs)
 **Updated:** 2026-12-11
 
 | Phase | State |
 |---|---|
-| 0 Brainstorming | Design approved in chat; spec `.10x/specs/2026-12-11-ui-package-design.md` written and self-reviewed |
-| 1 Strategy (CTO, PM) | Not started: waits for spec review |
+| 0 Brainstorming | Done: spec approved by the owner 2026-12-11 |
+| 1 Strategy (CTO, PM) | Done: build on React Aria, v1 scope and success criteria fixed |
 | 2 Design (Architect, Staff, ADRs) | Not started |
 | 3 Planning (EM, Senior) | Not started |
 | 4 Implementation (M0–M7) | Not started |

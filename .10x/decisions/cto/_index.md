@@ -1,0 +1,11 @@
+# CTO decisions
+
+Principles for everything in this repo:
+- Buy behaviour, build the look. Accessibility, focus and keyboard handling come from React Aria;
+  our code is tokens, styling and composition.
+- One package, versioned and published, not code copied between projects.
+- Public and MIT. Nothing goes in that we may not redistribute.
+
+| Feature | File | State |
+|---|---|---|
+| ui-package | [ui-package.md](ui-package.md) | Decided 2026-12-11 |
