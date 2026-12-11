@@ -1,0 +1,10 @@
+/*
+  @emilirgi/ui: the default stylesheet. In your CSS, after Tailwind:
+    @import "tailwindcss";
+    @import "@emilirgi/ui/styles.css";
+    @source "../node_modules/@emilirgi/ui/dist";
+  Page sections (@emilirgi/ui/site) also need: @import "@emilirgi/ui/site.css";
+*/
+@import './tokens.css';
+@import './base.css';
+@import './motion.css';

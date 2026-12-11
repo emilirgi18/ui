@@ -1,0 +1,121 @@
+/*
+  The real-browser accessibility sweep (ADR-005): serves a built Storybook, opens every story in light
+  and in dark in headless Chromium and runs the full axe rule set, colour contrast included.
+
+    node scripts/a11y-stories.mjs storybook-static [--only <story-id-substring>]
+
+  Chromium: $CHROME_PATH, else Playwright's own (npx playwright install chromium), else a system Chrome.
+*/
+import { createServer } from 'node:http'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { homedir } from 'node:os'
+import { extname, join, normalize, resolve } from 'node:path'
+import { chromium } from 'playwright-core'
+
+const root = resolve(process.argv[2] ?? 'storybook-static')
+const onlyAt = process.argv.indexOf('--only')
+const only = onlyAt > 0 ? process.argv[onlyAt + 1] : undefined
+if (!existsSync(join(root, 'index.json'))) {
+  console.error(`a11y: no Storybook build at ${root} (run npm run build-storybook)`)
+  process.exit(2)
+}
+
+const TYPES = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+}
+const server = createServer((req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(
+    /^(\.\.[/\\])+/,
+    '',
+  )
+  let file = join(root, path)
+  if (!file.startsWith(root)) return res.writeHead(403).end()
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
+  if (!existsSync(file)) return res.writeHead(404).end()
+  res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
+  res.end(readFileSync(file))
+})
+await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
+const base = `http://127.0.0.1:${server.address().port}`
+
+function findChromium() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH
+  const cache = join(homedir(), '.cache/ms-playwright')
+  if (existsSync(cache)) {
+    for (const dir of readdirSync(cache)
+      .filter((d) => /^chromium-\d+$/.test(d))
+      .sort()
+      .reverse()) {
+      for (const bin of [
+        'chrome-linux64/chrome',
+        'chrome-linux/chrome',
+        'chrome-mac/Chromium.app/Contents/MacOS/Chromium',
+      ]) {
+        if (existsSync(join(cache, dir, bin))) return join(cache, dir, bin)
+      }
+    }
+  }
+  for (const p of ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'])
+    if (existsSync(p)) return p
+  return undefined
+}
+const executablePath = findChromium()
+if (!executablePath) {
+  console.error('a11y: no Chromium found; set CHROME_PATH or run npx playwright install chromium')
+  process.exit(2)
+}
+
+const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')
+const index = JSON.parse(readFileSync(join(root, 'index.json'), 'utf8'))
+const stories = Object.values(index.entries).filter(
+  (e) => e.type === 'story' && !(e.tags ?? []).includes('no-a11y') && (!only || e.id.includes(only)),
+)
+
+const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] })
+const page = await browser.newPage({ viewport: { width: 1024, height: 768 } })
+let failures = 0
+for (const story of stories) {
+  for (const theme of ['light', 'dark']) {
+    await page.goto(`${base}/iframe.html?id=${story.id}&viewMode=story&globals=theme:${theme}`)
+    await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount, null, {
+      timeout: 15000,
+    })
+    await page.evaluate(() => document.fonts.ready)
+    await page.addScriptTag({ content: axeSource })
+    const violations = await page.evaluate(async () => {
+      // eslint-disable-next-line no-undef
+      const result = await window.axe.run(document, {
+        rules: {
+          region: { enabled: false },
+          'landmark-one-main': { enabled: false },
+          'page-has-heading-one': { enabled: false },
+        },
+      })
+      return result.violations.map((v) => ({
+        id: v.id,
+        help: v.help,
+        nodes: v.nodes.map((n) => n.target.join(' ')),
+      }))
+    })
+    if (violations.length) {
+      failures += violations.length
+      console.log(`FAIL ${story.id} (${theme})`)
+      for (const v of violations)
+        console.log(`  ${v.id}: ${v.help}\n    ${v.nodes.slice(0, 3).join('\n    ')}`)
+    }
+  }
+}
+await browser.close()
+server.close()
+console.log(`a11y: ${stories.length} stories × 2 themes, ${failures} violation(s)`)
+process.exit(failures ? 1 : 0)

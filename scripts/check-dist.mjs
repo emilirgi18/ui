@@ -1,0 +1,44 @@
+/*
+  After the build (ADR-002): every module that uses React Aria, a hook or context starts with
+  "use client"; no other module and no entry barrel does; every export path exists.
+*/
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+const problems = []
+
+const walk = (dir) =>
+  readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f)
+    return statSync(p).isDirectory() ? walk(p) : [p]
+  })
+
+const CLIENT =
+  /from ['"]react-aria-components['"]|\buse(State|Effect|LayoutEffect|Context|Ref|Reducer|Id|Callback|Memo|SyncExternalStore|Transition|Optimistic|ActionState|ImperativeHandle)\b|\bcreateContext\b/
+const DIRECTIVE = /^(['"])use client\1;?/
+
+let client = 0
+let server = 0
+for (const file of walk('dist').filter((f) => f.endsWith('.js'))) {
+  const src = readFileSync(file, 'utf8')
+  const has = DIRECTIVE.test(src)
+  const isBarrel = /(^|\/)index\.js$/.test(file)
+  const needs = !isBarrel && CLIENT.test(src)
+  if (needs && !has) problems.push(`${file}: uses React Aria or hooks but has no "use client" at the top`)
+  if (!needs && has) problems.push(`${file}: has "use client" but needs none`)
+  if (/\.(test|stories)\.js$/.test(file)) problems.push(`${file}: tests and stories must not ship`)
+  if (needs) client++
+  else server++
+}
+
+for (const [path, target] of Object.entries(pkg.exports)) {
+  const targets = typeof target === 'string' ? [target] : Object.values(target)
+  for (const t of targets) if (!existsSync(t)) problems.push(`exports["${path}"] → ${t} is missing`)
+}
+
+if (problems.length) {
+  console.error(problems.map((p) => `check-dist: ${p}`).join('\n'))
+  process.exit(1)
+}
+console.log(`check-dist: ${client} client modules, ${server} server-safe modules, exports complete`)

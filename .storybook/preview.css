@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+@import '../src/styles/styles.css';
+@import '../src/styles/site.css';
+@source '../src';
+@source '../docs';
+
+/* Storybook's own canvas: the story sits on the page ground */
+.sb-show-main {
+  background: var(--color-bg);
+}

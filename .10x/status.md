@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** 3 Planning complete; next: Implementation (M0)
+**Phase:** 4 Implementation: M0 done, M1 next
 **Updated:** 2026-12-11
 
 | Phase | State |
@@ -9,7 +9,7 @@
 | 1 Strategy (CTO, PM) | Done: build on React Aria, v1 scope and success criteria fixed |
 | 2 Design (Architect, Staff, ADRs) | Done: ADR-001 to ADR-006 accepted |
 | 3 Planning (EM, Senior) | Done: M0–M7 task list in decisions/engineering-manager/ui-package.md |
-| 4 Implementation (M0–M7) | Not started |
+| 4 Implementation (M0–M7) | In progress |
 | 5 Verification (QA, Security) | Not started |
 | 6 Delivery (DevOps, SRE) | Not started |
 
@@ -20,7 +20,7 @@
 ## Milestones
 | Milestone | State |
 |---|---|
-| M0 Toolchain, tokens, docs shell, CI | Not started |
+| M0 Toolchain, tokens, docs shell, CI | Done: check green, contrast passes light+dark, a11y sweep 0 violations |
 | M1 Foundations | Not started |
 | M2 Form inputs | Not started |
 | M3 Dialogs and menus | Not started |

@@ -1,0 +1,196 @@
+/*
+  @emilirgi/ui motion (ADR-004). All movement in the package lives here, keyed on data-slot and React
+  Aria's state attributes. Leave it out (import tokens.css and base.css instead of styles.css) or set
+  <html data-motion="off"> to turn it off. Under prefers-reduced-motion everything rests.
+*/
+
+:root {
+  --ui-fast: 120ms;
+  --ui-mid: 180ms;
+  --ui-slow: 260ms;
+}
+
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ui-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@keyframes ui-pop-out {
+  to {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@keyframes ui-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes ui-slide-in-right {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes ui-slide-out-right {
+  to {
+    translate: 100% 0;
+  }
+}
+@keyframes ui-slide-in-left {
+  from {
+    translate: -100% 0;
+  }
+}
+@keyframes ui-slide-out-left {
+  to {
+    translate: -100% 0;
+  }
+}
+@keyframes ui-slide-in-bottom {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes ui-slide-out-bottom {
+  to {
+    translate: 0 100%;
+  }
+}
+@keyframes ui-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes ui-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='off']) {
+      /* colour changes ease rather than snap */
+      & :is([data-slot='button'], [data-slot='icon-button'], [data-slot='menu-item'], [data-slot='tab']),
+      &
+        :is(
+          [data-slot='checkbox-box'],
+          [data-slot='radio-dot'],
+          [data-slot='switch-track'],
+          [data-slot='switch-thumb']
+        ),
+      & :is([data-slot='input'], [data-slot='select-trigger'], [data-slot='pagination-item']) {
+        transition-property: color, background-color, border-color, box-shadow, translate, scale, opacity;
+        transition-duration: var(--ui-fast);
+        transition-timing-function: var(--ease-ui);
+      }
+
+      /* buttons step up under a fine pointer and press on any */
+      @media (hover: hover) and (pointer: fine) {
+        & [data-slot='button'][data-hovered]:not([data-pressed], [data-disabled]) {
+          translate: 0 -1px;
+        }
+        & [data-slot='card'][data-hovered],
+        & a[data-slot='card']:hover {
+          translate: 0 -2px;
+          box-shadow: var(--shadow-raised);
+        }
+        & :is(a, [data-hovered]):hover [data-slot='photo'] > img,
+        & [data-slot='photo'][data-zoom]:hover > img {
+          scale: 1.03;
+        }
+      }
+      & :is([data-slot='button'], [data-slot='icon-button'])[data-pressed] {
+        scale: 0.97;
+      }
+      & [data-slot='card'] {
+        transition:
+          translate var(--ui-mid) var(--ease-ui),
+          box-shadow var(--ui-mid) var(--ease-ui);
+      }
+      & [data-slot='photo'] > img {
+        transition: scale 600ms var(--ease-enter);
+      }
+      & .link-underline {
+        transition: background-size var(--ui-slow) var(--ease-ui);
+      }
+      & [data-slot='arrow'] {
+        transition: translate var(--ui-mid) var(--ease-ui);
+      }
+      & :is(a, button, [data-hovered]):hover > [data-slot='arrow'] {
+        translate: 3px 0;
+      }
+
+      /* the switch thumb slides */
+      & [data-slot='switch-thumb'] {
+        transition-property: translate, background-color;
+      }
+
+      /* overlays enter and leave (React Aria waits for the exit animation) */
+      & [data-slot='popover'][data-entering],
+      & [data-slot='tooltip'][data-entering] {
+        animation: ui-pop-in var(--ui-mid) var(--ease-enter);
+      }
+      & [data-slot='popover'][data-exiting],
+      & [data-slot='tooltip'][data-exiting] {
+        animation: ui-pop-out var(--ui-fast) var(--ease-ui);
+      }
+      & [data-slot='modal-overlay'][data-entering] {
+        animation: ui-fade-in var(--ui-mid) var(--ease-ui);
+      }
+      & [data-slot='modal-overlay'][data-exiting] {
+        animation: ui-fade-out var(--ui-mid) var(--ease-ui);
+      }
+      & [data-slot='modal'][data-entering] {
+        animation: ui-rise-in var(--ui-slow) var(--ease-enter);
+      }
+      & [data-slot='drawer'][data-side='right'][data-entering] {
+        animation: ui-slide-in-right var(--ui-slow) var(--ease-enter);
+      }
+      & [data-slot='drawer'][data-side='right'][data-exiting] {
+        animation: ui-slide-out-right var(--ui-mid) var(--ease-ui);
+      }
+      & [data-slot='drawer'][data-side='left'][data-entering] {
+        animation: ui-slide-in-left var(--ui-slow) var(--ease-enter);
+      }
+      & [data-slot='drawer'][data-side='left'][data-exiting] {
+        animation: ui-slide-out-left var(--ui-mid) var(--ease-ui);
+      }
+      & [data-slot='drawer'][data-side='bottom'][data-entering] {
+        animation: ui-slide-in-bottom var(--ui-slow) var(--ease-enter);
+      }
+      & [data-slot='drawer'][data-side='bottom'][data-exiting] {
+        animation: ui-slide-out-bottom var(--ui-mid) var(--ease-ui);
+      }
+      & [data-slot='toast'][data-entering] {
+        animation: ui-rise-in var(--ui-slow) var(--ease-enter);
+      }
+      & [data-slot='toast'][data-exiting] {
+        animation: ui-fade-out var(--ui-mid) var(--ease-ui);
+      }
+
+      /* loading */
+      & [data-slot='spinner'] > svg {
+        animation: ui-spin 0.8s linear infinite;
+      }
+      & [data-slot='skeleton'] {
+        animation: ui-pulse 1.8s ease-in-out infinite;
+      }
+      & [data-slot='progress-fill'] {
+        transition: width var(--ui-slow) var(--ease-ui);
+      }
+    }
+  }
+}

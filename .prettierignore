@@ -1,0 +1,7 @@
+dist
+storybook-static
+coverage
+node_modules
+package-lock.json
+.10x
+CHANGELOG.md

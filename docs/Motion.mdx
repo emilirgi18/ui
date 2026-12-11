@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Docs/Motion" />
+
+# Motion
+
+All movement lives in one stylesheet, `motion.css`, part of `styles.css`:
+
+- buttons step up 1px under a mouse and press to 97% on any pointer;
+- a linked card lifts 2px; a photo inside a link zooms to 103% in its frame;
+- a text link's underline draws from the left;
+- menus, popovers and tooltips fade and scale in; dialogs rise; drawers slide from their side;
+- spinners turn, skeletons pulse, progress bars ease to their value.
+
+Everything rests under the system's **reduce motion** setting. To turn motion off yourself:
+
+- for one page or the whole app: `<html data-motion="off">`;
+- for good, or because your site has its own motion layer: import the parts without it.
+
+```css
+@import 'tailwindcss';
+@import '@emilirgi/ui/tokens.css';
+@import '@emilirgi/ui/base.css';
+@source '../node_modules/@emilirgi/ui/dist';
+```
+
+Motion hooks are `data-slot` attributes (`[data-slot='button']`), which you can also use for your own CSS.

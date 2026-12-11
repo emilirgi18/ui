@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Docs/Theming" />
+
+# Theming
+
+Components only use **role colours**: `bg`, `surface`, `ink`, `muted`, `line`, `action` and so on, never
+a palette colour. A brand re-points a few of them in your own CSS, after the package's stylesheet:
+
+```css
+:root {
+  --color-action: var(--color-sky-700);
+  --color-action-ink: #ffffff;
+}
+.dark {
+  --color-action: var(--color-sky-400);
+  --color-action-ink: #0f172a;
+}
+```
+
+Set both modes: a value on `:root` alone also applies in dark.
+
+You may also change the grounds (`--color-bg`, `--color-surface`), the lines, the logo tile and the
+radii (`--radius-control`, `--radius-box`, `--radius-panel`). The status colours (`danger`, `success`,
+`warning`, `info`) stay the package's, so an error looks like an error in every product.
+
+Fonts: set `--font-sans` (and `--font-display` for headings if it differs).
+
+## Check it
+
+```bash
+npx ui-contrast app/theme.css
+```
+
+It layers your file on the package's tokens and checks every pair the components draw, in light and
+dark: text on the grounds 7:1, secondary and action text 4.5:1, control borders and the focus ring
+3:1. It exits with 1 and names the pair when one fails.

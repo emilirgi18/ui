@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Docs/Install" />
+
+# Install
+
+`@emilirgi/ui` is React components on [React Aria](https://react-spectrum.adobe.com/react-aria/),
+styled with Tailwind CSS v4. It needs React 19 and Tailwind 4.1 or newer.
+
+```bash
+npm install @emilirgi/ui
+```
+
+## 1. Add three lines to your CSS
+
+In the stylesheet where you import Tailwind (in Next.js, `app/globals.css`):
+
+```css
+@import 'tailwindcss';
+@import '@emilirgi/ui/styles.css';
+@source '../node_modules/@emilirgi/ui/dist';
+```
+
+The `@source` line matters: Tailwind does not look inside `node_modules` by itself, and without it the
+components render unstyled. The path is relative to this CSS file.
+
+For the page sections in `@emilirgi/ui/site`, add one more line after the others:
+
+```css
+@import '@emilirgi/ui/site.css';
+```
+
+## 2. Use the components
+
+```tsx
+import { Button, TextField, Dialog } from '@emilirgi/ui'
+import { PhotoHero, SectionHead } from '@emilirgi/ui/site'
+```
+
+Interactive components are client components (they carry `"use client"`), so in a Next.js app you can
+import them straight into a Server Component page.
+
+## 3. Dark mode
+
+Put `class="dark"` (or `data-theme="dark"`) on `<html>`. Everything inside switches. How and when to set
+it (a toggle, the system setting, a cookie) is up to your app.

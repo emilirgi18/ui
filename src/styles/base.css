@@ -1,0 +1,103 @@
+/*
+  @emilirgi/ui base: the page ground and text, the focus ring, the content column and the 12-column
+  grid. Import after tokens.css.
+*/
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --container: 1280px; /* the widest the content column gets */
+    --gut: 16px; /* the column's side margin */
+    --gutter: 12px; /* the grid's column gap */
+    --card-gap: 12px; /* the grid's row gap */
+  }
+  @media (min-width: 640px) {
+    :root {
+      --gut: 32px;
+      --gutter: 24px;
+      --card-gap: 16px;
+    }
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --gut: 48px;
+      --card-gap: 24px;
+    }
+  }
+  .dark,
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  ::selection {
+    background-color: var(--color-action);
+    color: var(--color-action-ink);
+  }
+  /* the focus ring: 2px in the focus colour, 2px off the control. Components that track keyboard
+     focus themselves (React Aria's data-focus-visible) draw the same ring. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* the content column: every block on the page starts and ends on the same two lines */
+  .wrap {
+    width: min(100% - 2 * var(--gut), var(--container));
+    margin-inline: auto;
+  }
+  /* 12 columns; a child is full width until it is given a span */
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--card-gap);
+  }
+  .grid-12 > * {
+    min-width: 0;
+    grid-column: 1 / -1;
+  }
+}
+
+/* a link's underline: a quiet line at rest that the hover draws over in the text colour
+   (motion.css animates the draw; without it the line simply appears) */
+@utility link-underline {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(var(--color-line-strong), var(--color-line-strong));
+  background-size:
+    0% 1px,
+    100% 1px;
+  background-position:
+    0 100%,
+    0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  &:hover,
+  &[data-hovered] {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+}

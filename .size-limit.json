@@ -1,0 +1,16 @@
+[
+  {
+    "name": "everything (app set)",
+    "path": "dist/index.js",
+    "import": "*",
+    "limit": "80 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "helpers only (cn)",
+    "path": "dist/index.js",
+    "import": "{ cn }",
+    "limit": "12 kB",
+    "ignore": ["react", "react-dom"]
+  }
+]

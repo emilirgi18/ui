@@ -1,0 +1,155 @@
+/*
+  @emilirgi/ui site.css: the page geometry the site sections (@emilirgi/ui/site) stand on. Every
+  Section is one or two screens tall, its heading at the same height on every screen; one .wrap gives
+  every block the same left and right edge; the hero is the first screen alone.
+  Import after styles.css (or base.css): it widens the side margin for pages.
+*/
+
+@layer base {
+  :root {
+    --nav: 72px; /* the fixed header */
+    --padt: 120px; /* a section's top padding: its heading sits here */
+    --padb: 72px; /* a section's bottom padding */
+    --hgap: 48px; /* the header to the hero's words */
+    --hpadb: 64px; /* the hero's bottom padding */
+    --bar: 0px; /* a fixed bottom bar on phones, if the page has one */
+    --head-gap: 48px; /* a section heading to its content */
+    --gut: 80px;
+    --gutter: 24px;
+    --card-gap: 24px;
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    :root {
+      --gut: 48px;
+      --card-gap: 16px;
+    }
+  }
+  @media (max-width: 639px) {
+    :root {
+      --nav: 56px;
+      --padt: 96px;
+      --padb: 48px;
+      --hgap: 40px;
+      --hpadb: 24px;
+      --gut: 24px;
+      --gutter: 12px;
+      --card-gap: 12px;
+      --head-gap: 32px;
+    }
+  }
+}
+
+@layer components {
+  /* ------------------------------------------------------------ sections: one or two screens */
+  .section,
+  .closing {
+    position: relative;
+    height: calc(var(--h, 1) * 100svh);
+    padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+  }
+  .section > .wrap,
+  .closing > .wrap {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  /* .fill: the block that takes what the screen leaves under the heading */
+  .section > .wrap > .fill,
+  .group > .fill {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  /* two screens as two groups: row 1 the heading and the first group, row 2 the rest */
+  .section.g2 {
+    --h: 2;
+  }
+  .section.g2 > .wrap,
+  .closing > .wrap.rows-2 {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: calc(var(--padt) + var(--padb) + var(--bar));
+  }
+  .section.g2 > .wrap > * {
+    min-height: 0;
+    align-self: start;
+  }
+  .section.g2 > .wrap > .group {
+    align-self: stretch;
+  }
+
+  /* tablet: a section keeps at least its screens and grows rather than overlap the next */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    .section:not(.hero),
+    .closing {
+      height: auto;
+      min-height: calc(var(--h, 1) * 100svh);
+      display: flex;
+      flex-direction: column;
+    }
+    .section:not(.hero) > .wrap,
+    .closing > .wrap {
+      flex: 1 0 auto;
+      height: auto;
+      min-height: 0;
+    }
+    .section.g2 > .wrap {
+      grid-template-rows: 1fr 1fr;
+    }
+  }
+  /* phone: the screen with its bars hidden (lvh); --hm when stacking makes the content taller */
+  @media (max-width: 639px) {
+    .section:not(.hero),
+    .closing {
+      height: auto;
+      min-height: calc(var(--hm, var(--h, 1)) * 100lvh);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr;
+    }
+    .section:not(.hero) > .wrap,
+    .closing > .wrap {
+      height: auto;
+    }
+    .section.g2:not(.g2m) > .wrap {
+      display: flex;
+      row-gap: 32px;
+    }
+    .section.g2:not(.g2m) > .wrap > :last-child {
+      margin-block: auto;
+    }
+    .section.g2 > .wrap > * {
+      align-self: stretch;
+    }
+    .section.g2m {
+      --hm: 2;
+    }
+    .section.g2m > .wrap {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      row-gap: calc(var(--padt) + var(--padb) + var(--bar));
+    }
+  }
+
+  /* ------------------------------------------------------------ the hero: exactly the first screen */
+  .section.hero {
+    height: 100svh;
+    min-height: 0;
+    padding: calc(var(--nav) + var(--photo, 0px) + var(--hgap)) 0 calc(var(--hpadb) + var(--bar));
+  }
+  @media (max-width: 639px) {
+    .section.hero {
+      height: auto;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr;
+    }
+  }
+}
