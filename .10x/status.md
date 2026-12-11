@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** 4 Implementation: M0 done, M1 next
+**Phase:** 4 Implementation: M1 done, M2 + M3 next
 **Updated:** 2026-12-11
 
 | Phase | State |
@@ -21,7 +21,7 @@
 | Milestone | State |
 |---|---|
 | M0 Toolchain, tokens, docs shell, CI | Done: check green, contrast passes light+dark, a11y sweep 0 violations |
-| M1 Foundations | Not started |
+| M1 Foundations | Done: layout, type, Button family on RAC, TextLink, Photo, IconTile, Mark; 31 tests; a11y sweep clean |
 | M2 Form inputs | Not started |
 | M3 Dialogs and menus | Not started |
 | M4 Navigation and feedback | Not started |

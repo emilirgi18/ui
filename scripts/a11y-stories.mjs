@@ -93,7 +93,6 @@ for (const story of stories) {
     await page.evaluate(() => document.fonts.ready)
     await page.addScriptTag({ content: axeSource })
     const violations = await page.evaluate(async () => {
-      // eslint-disable-next-line no-undef
       const result = await window.axe.run(document, {
         rules: {
           region: { enabled: false },

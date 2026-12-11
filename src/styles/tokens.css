@@ -1,5 +1,5 @@
 /*
-  @emilirgi/ui tokens (ADR-003).
+  @emilirgi/ui tokens (ADR-003), and the custom variants the components compile with.
 
   Every value is a Tailwind v4 theme variable, so each is both a CSS variable (--color-ink) and a
   utility (text-ink, bg-surface, text-h2, rounded-control). `static` keeps every variable in the
@@ -15,6 +15,45 @@
 */
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  State variants the components use. Each matches React Aria's state attribute, and the native state
+  on a plain element (one without data-rac), so buttonProps() styles a framework <Link> the same way.
+*/
+@custom-variant hovered {
+  &[data-hovered] {
+    @slot;
+  }
+  @media (hover: hover) {
+    &:not([data-rac]):hover {
+      @slot;
+    }
+  }
+}
+@custom-variant pressed {
+  &[data-pressed] {
+    @slot;
+  }
+  &:not([data-rac]):active {
+    @slot;
+  }
+}
+@custom-variant focus-ring {
+  &[data-focus-visible] {
+    @slot;
+  }
+  &:not([data-rac]):focus-visible {
+    @slot;
+  }
+}
+@custom-variant is-disabled {
+  &[data-disabled] {
+    @slot;
+  }
+  &:not([data-rac]):is(:disabled, [aria-disabled='true']) {
+    @slot;
+  }
+}
 
 @theme static {
   /* ------------------------------------------------------------ role colours, light */

@@ -95,7 +95,8 @@
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   &:hover,
-  &[data-hovered] {
+  &[data-hovered],
+  :where([data-hovered], a:hover) > & {
     background-size:
       100% 1px,
       100% 1px;

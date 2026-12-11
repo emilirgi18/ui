@@ -28,6 +28,9 @@ for (const file of walk('dist').filter((f) => f.endsWith('.js'))) {
   if (needs && !has) problems.push(`${file}: uses React Aria or hooks but has no "use client" at the top`)
   if (!needs && has) problems.push(`${file}: has "use client" but needs none`)
   if (/\.(test|stories)\.js$/.test(file)) problems.push(`${file}: tests and stories must not ship`)
+  // a module without the directive is evaluated on the server: it must not import React Aria ("client-only")
+  if (!has && /from ['"]react-aria-components['"]/.test(src))
+    problems.push(`${file}: imports React Aria without "use client"`)
   if (needs) client++
   else server++
 }

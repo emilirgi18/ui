@@ -99,7 +99,14 @@
 
       /* buttons step up under a fine pointer and press on any */
       @media (hover: hover) and (pointer: fine) {
-        & [data-slot='button'][data-hovered]:not([data-pressed], [data-disabled]) {
+        &
+          [data-slot='button']:is([data-hovered], :not([data-rac]):hover):not(
+            [data-pressed],
+            [data-disabled],
+            :disabled,
+            [aria-disabled='true'],
+            :active
+          ) {
           translate: 0 -1px;
         }
         & [data-slot='card'][data-hovered],
@@ -112,7 +119,11 @@
           scale: 1.03;
         }
       }
-      & :is([data-slot='button'], [data-slot='icon-button'])[data-pressed] {
+      &
+        :is([data-slot='button'], [data-slot='icon-button']):is([data-pressed], :not([data-rac]):active):not(
+          [data-disabled],
+          :disabled
+        ) {
         scale: 0.97;
       }
       & [data-slot='card'] {

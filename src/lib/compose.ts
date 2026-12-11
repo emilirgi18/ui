@@ -20,6 +20,9 @@ export function composeClass<T>(
     )
 }
 
-/** The one focus ring, for React Aria components (they report keyboard focus as data-focus-visible). */
+/**
+ * The one focus ring: React Aria's data-focus-visible, or :focus-visible on a plain element
+ * (the `focus-ring:` variant in tokens.css covers both).
+ */
 export const focusRing =
-  'outline-none data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus'
+  'outline-none focus-ring:outline-2 focus-ring:outline-offset-2 focus-ring:outline-focus'
