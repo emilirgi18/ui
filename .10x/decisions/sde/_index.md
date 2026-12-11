@@ -1,0 +1,9 @@
+# SDE decisions
+
+Conventions every module follows: a `data-slot` on every root; `"use client"` only on modules that
+use React Aria or hooks (`scripts/check-dist.mjs` enforces it on `dist`); `composeClass` for React
+Aria's function className; colours only through role tokens; no motion outside `motion.css`.
+
+| Feature | File | State |
+|---|---|---|
+| ui-package | [ui-package.md](ui-package.md) | v1 built (M0–M7), 2026-12-12 |

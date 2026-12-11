@@ -1,8 +1,10 @@
 # Handoff
 
-**From:** EM and Senior Engineer (Phase 3) · **To:** SDE (Phase 4)
+**From:** SDE (Phase 4) · **To:** QA and Security (Phase 5)
 
-- Do the tasks in `decisions/engineering-manager/ui-package.md` in its stated order
-  (M0 → M1 → Popover → M2 → M3 → M4 → M5 → M6 → M7).
-- Approach and tricky parts: `decisions/senior-engineer/ui-package.md`.
-- Each milestone: `npm run check` green, status updated, commit `feat(<group>): …`.
+- Built: everything in `decisions/sde/ui-package.md` (M0–M7), deviations and tech debt listed there.
+- To test: `npm run check:full` (typecheck, lint, format, 85 tests, contrast, build, check-dist,
+  publint, attw, size, Storybook build, axe sweep of 39 stories in light and dark), the tarball install
+  test (Next 16.5 app), the portfolio branch `feat/ui-package` with the tasteskill gate.
+- To review: what ships in the tarball, the release workflow and its credentials, link and
+  `style`-attribute behaviour (CSP), the toast's live regions.
