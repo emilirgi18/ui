@@ -161,6 +161,12 @@ toast({ title: 'Saved', description: 'Your changes are live.', tone: 'success' }
 - A toast leaves after 5 seconds, and its timer pauses while the pointer or focus is on it.
 - An error toast, or one with an action button, stays until someone closes it.
 
+## Content security policy
+
+A few components set CSS variables in a `style` attribute: `Section` its height, `Photo` its crop,
+`ProgressBar` its fill. In server-rendered HTML a policy needs `style-src 'unsafe-inline'` for those
+to apply. The package loads nothing from the network and runs no inline scripts.
+
 ## Develop
 
 ```bash

@@ -1,0 +1,16 @@
+# Keeps the pinned actions and the dependencies current, as reviewable PRs.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      react-aria:
+        patterns: ['react-aria-components', '@react-aria/*', '@react-stately/*']
+      dev:
+        dependency-type: development
