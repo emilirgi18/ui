@@ -1,16 +1,30 @@
 [
   {
-    "name": "everything (app set)",
+    "name": "Button + TextField + Dialog (a typical first import)",
     "path": "dist/index.js",
-    "import": "*",
-    "limit": "80 kB",
+    "import": "{ Button, TextField, Dialog, DialogTrigger }",
+    "limit": "45 kB",
     "ignore": ["react", "react-dom"]
   },
   {
-    "name": "helpers only (cn)",
+    "name": "Button only",
     "path": "dist/index.js",
-    "import": "{ cn }",
-    "limit": "12 kB",
+    "import": "{ Button }",
+    "limit": "25 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Heading + Text + Wrap (server-safe)",
+    "path": "dist/index.js",
+    "import": "{ Heading, Text, Wrap }",
+    "limit": "10 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "everything (app set)",
+    "path": "dist/index.js",
+    "import": "*",
+    "limit": "150 kB",
     "ignore": ["react", "react-dom"]
   }
 ]

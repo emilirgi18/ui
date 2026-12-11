@@ -26,7 +26,7 @@ import {
   inputStyles,
   type FieldParts,
 } from './Field.js'
-import { CheckIcon, ChevronDownIcon } from './icons.js'
+import { CheckIcon, ChevronDownIcon } from '../lib/icons.js'
 
 export type SelectProps<T extends object> = Omit<RACSelectProps<T>, 'children'> &
   FieldParts & {

@@ -8,7 +8,7 @@ import {
 } from 'react-aria-components'
 import { composeClass } from '../lib/compose.js'
 import { FieldDescription, FieldError, FieldLabel, type FieldParts } from './Field.js'
-import { CheckIcon, MinusIcon } from './icons.js'
+import { CheckIcon, MinusIcon } from '../lib/icons.js'
 
 /** A choice row: the control and its label, the whole row pressable. */
 export const choiceRowStyles =
