@@ -1,8 +1,11 @@
 # Handoff
 
-**From:** DevOps and SRE (wave 2 delivery notes) · **To:** the owner
+**From:** DevOps (0.2.0 released) · **To:** the owner, and whoever starts the next wave
 
-- Wave 2 is built, verified and documented on `wave-2`; nothing is merged, pushed or published.
-- Next, on the owner's word: merge `wave-2` into `main` (fast-forward or pull request), push, merge
-  the "Version packages" PR → 0.2.0 through trusted publishing (`decisions/devops/wave-2.md`).
-- Runbook: `decisions/sre/wave-2.md`. Open owner action: delete `NPM_TOKEN` after 0.2.0 ships.
+- **0.2.0 is on npm** as `latest`, published by the Release workflow through trusted publishing with
+  provenance; `main` is at `v0.2.0` plus this state commit.
+- **Releasing from now on:** add a changeset with the change, merge to `main`, merge the "Version
+  packages" PR. No token or passkey is involved.
+- **Open owner action:** delete the `NPM_TOKEN` repository secret and its npm token; nothing uses
+  them.
+- **Runbooks:** `decisions/sre/` (`wave-2.md` has the newest entries).

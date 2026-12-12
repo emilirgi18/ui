@@ -1,10 +1,10 @@
 # Status: @emilirgi/ui
 
-**Phase:** 6 Delivery complete: v1 signed off, first publish waits on the owner
+**Phase:** Released: 0.2.0 on npm (latest), published from Actions through trusted publishing
 **Updated:** 2026-12-12
 
 ## Wave 2 (ships in 0.2.0): phone bars, page blocks, form inputs, app tools
-**Phase:** 6 Delivery complete on branch `wave-2`; merge, push and 0.2.0 wait on the owner.
+**Phase:** Released. Merged to `main` and published to npm as **0.2.0** on 2026-12-12 by the Release workflow through trusted publishing, with provenance (run 48977525293, tag `v0.2.0`).
 
 | Phase | State |
 |---|---|
@@ -60,10 +60,9 @@
 | 6 Delivery (DevOps, SRE) | Done: release flow, owner setup, rollback, targets and runbook |
 
 ## Open items
-- Trusted publishing (ADR-011): the owner set the trusted publisher on npm, and the trust check
-  passed (2026-12-12, run 48930585335: npm granted a publish token, HTTP 201). The first real
-  publish from Actions is 0.2.0; if it fails, publish by hand with the passkey.
-- Delete the `NPM_TOKEN` secret and its npm token once trusted publishing works.
+- Trusted publishing (ADR-011) works: 0.2.0 was published from Actions with no token and with
+  SLSA provenance (2026-12-12, run 48977525293). Releases need no passkey from now on.
+- Delete the `NPM_TOKEN` secret and its npm token: nothing uses them any more (the owner's call).
 
 ## Sign-off (2026-12-12)
 - Wave 1 (13 items) built and verified on `wave-1`: QA pass, security pass after one fix. Not merged,

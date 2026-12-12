@@ -19,3 +19,13 @@ the three new size lines join `npm run size`. The sweep now names a story that r
 Before publishing: don't merge; `main` stays at 0.1.0. After: `npm deprecate @emilirgi/ui@0.2.0`
 with a reason and fix forward with a patch changeset; wave 2 renames and removes nothing, so going
 back to 0.1.0 needs no migration (only the focus-ring fix is lost).
+
+## How 0.2.0 shipped (2026-12-12)
+- `wave-2` fast-forwarded into `main` and pushed with the owner's go-ahead (`802a400..c9df1b2`);
+  CI and Release green. Release opened "Version packages" (#5): version and changelog only.
+- The owner approved the publish; #5 was squash-merged (`633b0fa`). The Release run (48977525293)
+  ran `npm run check`, then published **0.2.0** through trusted publishing: no token, provenance
+  attached (`https://slsa.dev/provenance/v1`), tag `v0.2.0` and a GitHub release created.
+- The registry showed 0.2.0 about two minutes after the run said it was published; `npm view`
+  before then still answers 0.1.0. Wait before calling a release missing.
+
