@@ -1,5 +1,26 @@
 # @emilirgi/ui
 
+## 0.2.0
+
+### Minor Changes
+
+- a195b47: Wave 2: tools, inputs, a command palette, phone bars and page blocks. In `@emilirgi/ui`: `Kbd`,
+  `ToggleButton`, `Toolbar` (with `ToolbarGroup`, `ToolbarSeparator`), `ComboBox`, `NumberField`,
+  `Slider`, `RangeSlider`, `SegmentedControl`, `CommandPalette` with `CommandPaletteTrigger` (⌘K or
+  Ctrl K), `BottomNav` and AppShell's `bottomNav` slot, `Stat`, `Meter`, `TagGroup` with `Tag`, and
+  `TableFooter` for a totals row. In `@emilirgi/ui/site`: `ActionBar`, and blocks that go inside a
+  `Section`: `FeatureGrid`, `LogoRow`, `Steps`, `Pricing`, `ComparisonTable`, `Quote`, `PeopleRow`,
+  `PhotoPair`, `PhotoBand`, `AppFrame`, `Hours` (open now, in the venue's time zone) and `FAQ`.
+  Closing's button gains `data-slot="closing-action"`; the README's content security policy section
+  now lists every inline style, v1's hidden checkbox, radio and switch inputs included. Nothing is
+  renamed or removed.
+
+### Patch Changes
+
+- e524992: Focus rings draw again. Under Tailwind v4, `outline-none` sets the outline style to `none` and
+  `outline-2` keeps it, so the keyboard focus ring and the focused input's outline were invisible on
+  every control. `focusRing` and `inputStyles` now set `outline-solid` with the ring.
+
 ## 0.1.0
 
 ### Minor Changes
