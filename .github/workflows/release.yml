@@ -3,6 +3,8 @@ name: Release
 on:
   push:
     branches: [main]
+  # by hand (Actions → Release → Run workflow): runs only the trust check below, publishes nothing
+  workflow_dispatch:
 
 concurrency: release-${{ github.ref }}
 
@@ -13,6 +15,7 @@ permissions:
 
 jobs:
   release:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,3 +38,29 @@ jobs:
           publish-script: npm run release
           pr-title: 'Version packages'
           commit-message: 'chore(release): version packages'
+
+  trust-check:
+    # Asks npm for a publish token the way `npm publish` does under trusted publishing and reports
+    # whether npm grants it. The tokens are masked, never printed and never used.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Ask npm whether it trusts this workflow
+        run: |
+          id_token=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=npm:registry.npmjs.org" | jq -r .value)
+          echo "::add-mask::$id_token"
+          status=$(curl -sS -o "$RUNNER_TEMP/npm-trust.json" -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $id_token" \
+            https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/@emilirgi%2fui)
+          npm_token=$(jq -r '.token // empty' "$RUNNER_TEMP/npm-trust.json" 2>/dev/null || true)
+          if [ -n "$npm_token" ]; then echo "::add-mask::$npm_token"; fi
+          if [ "$status" -ge 200 ] && [ "$status" -lt 300 ] && [ -n "$npm_token" ]; then
+            echo "npm trusts this workflow for @emilirgi/ui (HTTP $status)"
+          else
+            echo "::error::npm refused trusted publishing (HTTP $status): $(jq -c 'del(.token)' "$RUNNER_TEMP/npm-trust.json" 2>/dev/null || cat "$RUNNER_TEMP/npm-trust.json")"
+            exit 1
+          fi

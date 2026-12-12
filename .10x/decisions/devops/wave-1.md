@@ -42,6 +42,10 @@ on 0.1.0 never needs a migration to go back to a v1-only build.
   `release.yml`, no environment (set by the owner, 2026-12-12; `npx npm@11 trust list @emilirgi/ui`
   shows it after a passkey approval). The next release (0.1.1) proves it; then delete the `NPM_TOKEN`
   secret and its token on npm. Until it works, a release is a manual, passkey-approved publish.
+- **Trust check without a release:** Actions → Release → Run workflow runs only the `trust-check`
+  job (pushes still run only `release`). It swaps the run's OIDC identity for an npm publish token
+  the way `npm publish` does and reports whether npm granted it; the token is masked and never used.
+  It must live in `release.yml`, the workflow npm trusts. Run it after changing the npm setting.
 - **Dependabot PRs (reviewed 2026-12-12):** #1 `actions/checkout` 7.0.1 and #3 `actions/setup-node`
   7.2.0 merged (CI green; Node 24 runtime, no change we rely on). #2 `changesets/action` 2.1.2 was
   replaced by our own commit: v2 renames `publish`/`title`/`commit` to
