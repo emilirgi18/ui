@@ -1,9 +1,7 @@
 # Handoff
 
-**From:** Architect and Staff Engineer (wave 1, Phase 2) · **To:** Engineering Manager and Senior Engineer
+**From:** Engineering Manager and Senior Engineer (wave 1, Phase 3) · **To:** SDE
 
-- **ADRs:** 009 (Disclosure in foundations; `navigation → overlays/Drawer`; shell context in
-  navigation), 010 (detail rows on public API; spike first, `RowDetail` fallback).
-- **Plan:** half-day tasks; the spike is first; every task ends with `npm run check` green.
-- **Notes:** `decisions/architect/wave-1.md` (tree, data flow, failure modes),
-  `decisions/staff-engineer/wave-1.md` (slot names, server-safe list, tests).
+- **Tasks in order:** W0 spike → W1 → W2 → W3 → W4 → W5 (`decisions/engineering-manager/wave-1.md`).
+- **Approach per task:** `decisions/senior-engineer/wave-1.md`.
+- **First:** the detail-row spike; write its result in `decisions/sde/wave-1.md` before table code.

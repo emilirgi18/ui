@@ -4,14 +4,24 @@
 **Updated:** 2026-12-12
 
 ## Wave 1 (0.2.0): app navigation, collapsible content, table rows
-**Phase:** 2 Design complete (ADR-009, ADR-010). Branch `wave-1`.
+**Phase:** 3 Planning complete; implementation starts with the spike. Branch `wave-1`.
 
 | Phase | State |
 |---|---|
 | 0 Brainstorming | Done: owner chose wave 1 (13 items); spec approved 2026-12-12 |
 | 1 Strategy (CTO, PM) | Done: build on React Aria, no new dependencies; detail rows on public API only |
 | 2 Design (Architect, Staff, ADRs) | Done: ADR-009 boundaries, ADR-010 table detail rows |
-| 3–6 | Not started |
+| 3 Planning (EM, Senior) | Done: W0–W5 in decisions/engineering-manager/wave-1.md |
+| 4–6 | Not started |
+
+| Task group | State |
+|---|---|
+| W0 Spike (detail rows) | Next |
+| W1 Disclosure, SkipLink, SearchField | |
+| W2 NavMenu, SideNav, AppHeader, AppShell | |
+| W3 Table detail rows, TruncatedCell, DescriptionList, EmptyState | |
+| W4 SiteHeader variants and menus, SiteFooter, Closing | |
+| W5 Stories, motion, README, size-limit, changeset | |
 
 | Phase | State |
 |---|---|
