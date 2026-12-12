@@ -134,7 +134,7 @@ export const Dashboard: Story = {
             title="No returns this month"
             action={<Button variant="secondary">See last month</Button>}
           >
-            Returns your clients start appear here.
+            When a client sends something back, the return shows here.
           </EmptyState>
         </div>
       </div>

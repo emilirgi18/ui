@@ -6,3 +6,4 @@ build and the real-browser axe sweep, light and dark). A release runs `check` be
 | Feature | File | State |
 |---|---|---|
 | ui-package | [ui-package.md](ui-package.md) | v1 verified 2026-12-12 |
+| wave-1 | [wave-1.md](wave-1.md) | Verified 2026-12-12 |

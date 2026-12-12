@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Cell, Column, Row, Table, TableBody, TableHeader } from '../data/Table.js'
 import { Button } from '../foundations/Button.js'
 import { expectNoAxeViolations } from '../test/axe.js'
 import { AppHeader } from './AppHeader.js'
@@ -250,5 +251,30 @@ describe('AppShell and AppHeader', () => {
     expect(screen.getByRole('link', { name: 'Komune' })).toHaveAttribute('href', '/app')
     expect(screen.getByRole('banner')).toBeInTheDocument()
     await expectNoAxeViolations(container)
+  })
+})
+
+describe('SideNav and Table rows with a javascript: href', () => {
+  it('never put the raw URL where React Aria opens it', () => {
+    const { container } = render(
+      <>
+        <SideNav items={[{ id: 'x', label: 'X', href: 'javascript:alert(1)' }]} />
+        <Table aria-label="t">
+          <TableHeader>
+            <Column isRowHeader>A</Column>
+          </TableHeader>
+          <TableBody>
+            <Row id="r" href="javascript:alert(1)">
+              <Cell>a</Cell>
+            </Row>
+          </TableBody>
+        </Table>
+      </>,
+    )
+    const urls = [...container.querySelectorAll('[href], [data-href]')].map(
+      (e) => e.getAttribute('href') ?? e.getAttribute('data-href'),
+    )
+    expect(urls.length).toBeGreaterThanOrEqual(3)
+    for (const url of urls) expect(url).not.toMatch(/alert/)
   })
 })

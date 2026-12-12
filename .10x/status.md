@@ -3,8 +3,8 @@
 **Phase:** 6 Delivery complete: v1 signed off, first publish waits on the owner
 **Updated:** 2026-12-12
 
-## Wave 1 (0.2.0): app navigation, collapsible content, table rows
-**Phase:** 4 Implementation complete; verification next. Branch `wave-1`.
+## Wave 1 (ships in 0.1.0): app navigation, collapsible content, table rows
+**Phase:** 5 Verification complete; delivery next. Branch `wave-1`.
 
 | Phase | State |
 |---|---|
@@ -13,7 +13,8 @@
 | 2 Design (Architect, Staff, ADRs) | Done: ADR-009 boundaries, ADR-010 table detail rows |
 | 3 Planning (EM, Senior) | Done: W0–W5 in decisions/engineering-manager/wave-1.md |
 | 4 Implementation | Done: W0–W5 |
-| 5–6 | Not started |
+| 5 Verification (QA, Security) | Done: QA pass (125 tests, 54×2 axe, 0 geometry differences against main, hover and drawer in Chromium); security pass after one fix (`safeHref` on React Aria row links) |
+| 6 Delivery | Not started |
 
 | Task group | State |
 |---|---|

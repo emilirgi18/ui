@@ -11,6 +11,7 @@ import {
   type Key,
 } from 'react-aria-components'
 import { cn } from '../lib/cn.js'
+import { safeHref } from '../lib/safe-href.js'
 import { focusRing } from '../lib/compose.js'
 import { ChevronRightIcon } from '../lib/icons.js'
 import { AppShellContext } from './AppShell.js'
@@ -143,7 +144,7 @@ function SideNavTreeItem({
   onNavigate: (href: string) => void
   renderItems: (list: readonly SideNavItem[]) => ReactNode
 }) {
-  const { href } = item
+  const href = safeHref(item.href)
   const textValue = item.textValue ?? (typeof item.label === 'string' ? item.label : item.id)
   const inner = (
     <>
@@ -162,13 +163,13 @@ function SideNavTreeItem({
   return (
     <NavigationTreeItem
       id={item.id}
-      href={item.href}
+      href={href}
       textValue={textValue}
       data-slot="side-nav-item"
       className={cn(
         'rounded-control outline-none',
-        !item.href && focusRing,
-        !item.href && 'focus-ring:-outline-offset-2',
+        !href && focusRing,
+        !href && 'focus-ring:-outline-offset-2',
       )}
     >
       <NavigationTreeItemContent>

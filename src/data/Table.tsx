@@ -31,6 +31,7 @@ import {
   type TableProps as RACTableProps,
 } from 'react-aria-components'
 import { cn } from '../lib/cn.js'
+import { safeHref } from '../lib/safe-href.js'
 import { composeClass, focusRing } from '../lib/compose.js'
 import { ChevronRightIcon } from '../lib/icons.js'
 
@@ -239,6 +240,7 @@ export function Row<T extends object>({ className, detail, ...props }: TableRowP
   const row = (
     <RACRow
       {...props}
+      href={safeHref(props.href)}
       {...(hasDetail ? { children: withRowKey(props.children as RowProps<object>['children'], key) } : {})}
       className={composeClass(
         className,
@@ -331,6 +333,8 @@ export function Cell({ align = 'start', className, ...props }: TableCellProps) {
         className,
         cn(
           'px-4 py-3 align-middle text-ink outline-none',
+          // a row toggle stays on the line of its label; a narrow table scrolls in its frame instead
+          'has-[[data-slot=row-toggle]]:whitespace-nowrap',
           align === 'end' && 'text-right tabular-nums',
           focusRing,
           'focus-ring:-outline-offset-2',

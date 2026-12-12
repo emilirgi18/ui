@@ -192,8 +192,15 @@ toast({ title: 'Saved', description: 'Your changes are live.', tone: 'success' }
 ## Content security policy
 
 A few components set CSS variables in a `style` attribute: `Section` its height, `Photo` its crop,
-`ProgressBar` its fill, and React Aria a `SideNav` item's indent. In server-rendered HTML a policy needs `style-src 'unsafe-inline'` for those
-to apply. The package loads nothing from the network and runs no inline scripts.
+`ProgressBar` its fill, and React Aria a `SideNav` item's indent and a table row's level. In
+server-rendered HTML a policy needs `style-src 'unsafe-inline'` for those to apply. The package
+loads nothing from the network and runs no inline scripts.
+
+## Links from data
+
+React replaces a `javascript:` URL in a link's `href` with one that does nothing. React Aria's rows
+(`SideNav` items, `Table` rows with `href`) open their link themselves, so the package does the same
+for them. Other schemes pass through: check links that come from your users before you render them.
 
 ## Develop
 
