@@ -68,7 +68,14 @@ export function Closing({
             ) : null}
           </div>
           {action ? (
-            <ButtonLink href={action.href} external={action.external} arrow size="lg" className="mt-4">
+            <ButtonLink
+              href={action.href}
+              external={action.external}
+              arrow
+              size="lg"
+              data-slot="closing-action"
+              className="mt-4"
+            >
               {action.label}
             </ButtonLink>
           ) : null}

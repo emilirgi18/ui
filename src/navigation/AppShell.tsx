@@ -23,6 +23,8 @@ export type AppShellProps = {
   nav: ReactNode
   /** The page. It may be a Server Component. */
   children: ReactNode
+  /** The tab bar along the bottom of a phone screen (under 768px), usually a `BottomNav`. */
+  bottomNav?: ReactNode
   /** The drawer's title (and the menu button's name in AppHeader). */
   navLabel?: string
   /** The skip link's text. */
@@ -34,12 +36,14 @@ export type AppShellProps = {
 /**
  * The frame of an app: the header across the top, the sidebar on the left (sticky, scrolling on its
  * own), the page beside it. Under 1024px the sidebar opens in a drawer from the left, from the
- * header's menu button. The skip link comes first; the page is `<main id="main">`.
+ * header's menu button. The skip link comes first; the page is `<main id="main">`. A `bottomNav`
+ * shows under 768px, and the page keeps clear of it.
  */
 export function AppShell({
   header,
   nav,
   children,
+  bottomNav,
   navLabel = 'Menu',
   skipLabel = 'Skip to content',
   className,
@@ -83,11 +87,16 @@ export function AppShell({
           id="main"
           tabIndex={-1}
           data-slot="app-main"
-          className={cn('min-w-0 outline-none', mainClassName)}
+          className={cn(
+            'min-w-0 outline-none',
+            bottomNav ? 'max-md:pb-[calc(4rem+env(safe-area-inset-bottom))]' : undefined,
+            mainClassName,
+          )}
         >
           {children}
         </main>
       </div>
+      {bottomNav}
       <Drawer side="left" title={navLabel} isOpen={navOpen} onOpenChange={setNavOpen} className="max-w-xs">
         {nav}
       </Drawer>

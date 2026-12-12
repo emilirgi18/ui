@@ -211,6 +211,10 @@
       & [data-slot='skeleton'] {
         animation: ui-pulse 1.8s ease-in-out infinite;
       }
+      & [data-slot='action-bar'] {
+        transition: translate var(--ui-mid) var(--ease-ui);
+      }
+
       & :is([data-slot='progress-fill'], [data-slot='meter-fill']) {
         transition:
           width var(--ui-slow) var(--ease-ui),

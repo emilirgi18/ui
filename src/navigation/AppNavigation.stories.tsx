@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
+import { RouterProvider } from 'react-aria-components'
 import { Badge } from '../data/Badge.js'
 import { DescriptionList } from '../data/DescriptionList.js'
 import { Cell, Column, Row, RowToggle, Table, TableBody, TableHeader } from '../data/Table.js'
@@ -10,6 +12,7 @@ import { SearchField } from '../forms/SearchField.js'
 import { DropdownMenu, MenuItem, MenuSeparator, MenuTrigger } from '../overlays/DropdownMenu.js'
 import { AppHeader } from './AppHeader.js'
 import { AppShell } from './AppShell.js'
+import { BottomNav } from './BottomNav.js'
 import { NavMenu, NavMenuGroup } from './NavMenu.js'
 import { SideNav, type SideNavSection } from './SideNav.js'
 
@@ -81,6 +84,29 @@ const orders = [
   { id: 'b', number: '1043', client: 'Northlight Studio', total: '€340.00' },
 ]
 
+/** The phone tab bar; a router that only moves the mark, so the demo stays on its page. */
+function PhoneNav() {
+  const [current, setCurrent] = useState('/orders')
+  return (
+    <RouterProvider navigate={setCurrent}>
+      <BottomNav
+        currentHref={current}
+        more="Menu"
+        items={[
+          { id: 'home', label: 'Home', href: '/', icon: glyph('M3 9.5 10 4l7 5.5V16H3z') },
+          { id: 'orders', label: 'Orders', href: '/orders', icon: glyph('M4 4h12v12H4zM4 8h12'), badge: 3 },
+          {
+            id: 'clients',
+            label: 'Clients',
+            href: '/clients',
+            icon: glyph('M7 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 17c0-3 2-5 5-5s5 2 5 5'),
+          },
+        ]}
+      />
+    </RouterProvider>
+  )
+}
+
 export const Dashboard: Story = {
   parameters: { layout: 'fullscreen', sideBySide: false },
   args: { header: null, nav: null, children: null },
@@ -94,6 +120,7 @@ export const Dashboard: Story = {
         />
       }
       nav={<SideNav sections={sections} currentHref="#orders" />}
+      bottomNav={<PhoneNav />}
     >
       <div className="flex flex-col gap-8 px-4 py-8 lg:px-8">
         <Heading level={1} size="h2">

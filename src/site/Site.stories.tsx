@@ -4,6 +4,7 @@ import { ButtonRow } from '../foundations/ButtonRow.js'
 import { Col, Grid } from '../foundations/Grid.js'
 import { Mark } from '../foundations/Mark.js'
 import { Text } from '../foundations/Typography.js'
+import { ActionBar } from './ActionBar.js'
 import { Closing } from './Closing.js'
 import { MediaCard } from './MediaCard.js'
 import { PhotoHero } from './PhotoHero.js'
@@ -43,7 +44,7 @@ export const Page: Story = {
           photo={{ ...hills, alt: 'Low hills under an evening sun', position: '70% 50%' }}
           calm="left"
           actions={
-            <ButtonRow>
+            <ButtonRow id="hero-actions">
               <ButtonLink href="#work" arrow>
                 See the work
               </ButtonLink>
@@ -122,6 +123,12 @@ export const Page: Story = {
         ]}
         copyright="© 2026 Northlight"
       />
+      <ActionBar watch="#hero-actions, [data-slot='closing-action']">
+        <ButtonLink href="#contact">Book a call</ButtonLink>
+        <ButtonLink href="#work" variant="secondary">
+          See the work
+        </ButtonLink>
+      </ActionBar>
     </>
   ),
 }
