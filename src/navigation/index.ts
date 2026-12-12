@@ -1,3 +1,7 @@
 export { Tabs, TabList, Tab, TabPanel } from './Tabs.js'
 export { Breadcrumbs, Breadcrumb, type BreadcrumbsProps, type BreadcrumbProps } from './Breadcrumbs.js'
 export { Pagination, pageRange, type PaginationProps } from './Pagination.js'
+export { NavMenu, NavMenuGroup, type NavMenuProps, type NavMenuGroupProps } from './NavMenu.js'
+export { SideNav, type SideNavProps, type SideNavItem, type SideNavSection } from './SideNav.js'
+export { AppHeader, type AppHeaderProps } from './AppHeader.js'
+export { AppShell, AppShellContext, type AppShellProps, type AppShellContextValue } from './AppShell.js'
