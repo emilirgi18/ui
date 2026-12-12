@@ -35,11 +35,7 @@ function SliderBase<T extends number | number[]>({
   ...props
 }: RACSliderProps<T> & Base & { thumbLabels?: string[] }) {
   return (
-    <RACSlider
-      data-slot="slider"
-      {...props}
-      className={composeClass(className, 'group flex flex-col gap-2 data-disabled:opacity-50')}
-    >
+    <RACSlider data-slot="slider" {...props} className={composeClass(className, 'group flex flex-col gap-2')}>
       {label || !hideValue ? (
         <div className="flex items-baseline justify-between gap-4">
           {label ? <Label className="text-small font-medium text-ink">{label}</Label> : <span />}
@@ -50,7 +46,8 @@ function SliderBase<T extends number | number[]>({
           )}
         </div>
       ) : null}
-      <SliderTrack data-slot="slider-track" className="relative h-11 w-full">
+      {/* disabled: the track fades; the label and value stay readable */}
+      <SliderTrack data-slot="slider-track" className="relative h-11 w-full group-data-disabled:opacity-50">
         {({ state }) => {
           const first = state.values.length > 1 ? state.getThumbPercent(0) : 0
           const last = state.getThumbPercent(state.values.length - 1)

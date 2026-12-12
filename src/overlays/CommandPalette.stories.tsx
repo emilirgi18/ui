@@ -87,5 +87,9 @@ export const Header: Story = { args: { sections: [] }, render: () => <InHeader /
 
 export const Open: Story = {
   args: { sections: [] },
-  render: () => <CommandPalette sections={sectionsFor(() => {})} defaultOpen shortcut={null} />,
+  render: () => (
+    <CommandPalette sections={sectionsFor(() => {})} defaultOpen shortcut={null}>
+      <CommandPaletteTrigger />
+    </CommandPalette>
+  ),
 }

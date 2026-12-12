@@ -87,9 +87,15 @@ let failures = 0
 for (const story of stories) {
   for (const theme of ['light', 'dark']) {
     await page.goto(`${base}/iframe.html?id=${story.id}&viewMode=story&globals=theme:${theme}`)
-    await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount, null, {
-      timeout: 15000,
-    })
+    await page
+      .waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount, null, {
+        timeout: 15000,
+      })
+      .catch((error) => {
+        throw new Error(`a11y: ${story.id} (${theme}) rendered nothing into #storybook-root`, {
+          cause: error,
+        })
+      })
     await page.evaluate(() => document.fonts.ready)
     // let entrance animations end, so text is checked at its resting opacity (looping ones keep going)
     await page.evaluate(() =>
