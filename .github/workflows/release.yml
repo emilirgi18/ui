@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # no registry-url: it would write a placeholder token into npm's config; trusted publishing
-      # signs in with this run's OIDC identity instead
+      # no registry-url: it would write a token line into npm's config; trusted publishing signs
+      # in with this run's OIDC identity instead
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -27,12 +27,11 @@ jobs:
       # npm signs in through trusted publishing (OIDC) from 11.5.1; Node 22 ships npm 10
       - run: npm install -g npm@^11.5.1 && npm --version
       - name: Open the version PR, or publish when it is merged
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        # v2 pushes the version commit and tags through the GitHub API with this run's token, and
+        # leaves npm sign-in to trusted publishing: npm trusts this workflow (package settings on
+        # npmjs.com → Trusted publishing: emilirgi18/ui, release.yml) and adds provenance by itself
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          publish: npm run release
-          title: 'Version packages'
-          commit: 'chore(release): version packages'
-        # no NPM_TOKEN: npm trusts this workflow (package settings on npmjs.com → Trusted publishing:
-        # emilirgi18/ui, release.yml) and adds provenance by itself
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          publish-script: npm run release
+          pr-title: 'Version packages'
+          commit-message: 'chore(release): version packages'

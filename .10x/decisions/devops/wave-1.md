@@ -41,6 +41,10 @@ on 0.1.0 never needs a migration to go back to a v1-only build.
   settings → Trusted publishing → GitHub Actions, user `emilirgi18`, repository `ui`, workflow
   `release.yml`, no environment. The next release (0.1.1) proves it; then delete the `NPM_TOKEN`
   secret and its token on npm. Until it works, a release is a manual, passkey-approved publish.
-- **Open Dependabot PRs** (#1–#4: checkout, setup-node, changesets/action to new majors, dev group)
-  are unreviewed; their CI failed only because of the billing lock. Review with the trusted
-  publishing change.
+- **Dependabot PRs (reviewed 2026-12-12):** #1 `actions/checkout` 7.0.1 and #3 `actions/setup-node`
+  7.2.0 merged (CI green; Node 24 runtime, no change we rely on). #2 `changesets/action` 2.1.2 was
+  replaced by our own commit: v2 renames `publish`/`title`/`commit` to
+  `publish-script`/`pr-title`/`commit-message` (merged unchanged, releases would silently stop),
+  ignores the `GITHUB_TOKEN` env (uses its `github-token` input, default the run's token) and drops
+  `.npmrc` handling (trusted publishing only). #4 closed: TypeScript 7 is outside typescript-eslint's
+  range (< 6.1), `@types/node` stays on Node 22's major; `dependabot.yml` now skips majors of both.

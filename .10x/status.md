@@ -39,7 +39,6 @@
 - Trusted publishing (ADR-011): the workflow is ready; the owner adds the trusted publisher on npm.
   The next release proves it; until then each release is a manual, passkey-approved publish.
 - Delete the `NPM_TOKEN` secret and its npm token once trusted publishing works.
-- Review Dependabot PRs #1–#4.
 
 ## Sign-off (2026-12-12)
 - Wave 1 (13 items) built and verified on `wave-1`: QA pass, security pass after one fix. Not merged,

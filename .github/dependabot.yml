@@ -9,6 +9,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # typescript-eslint supports TypeScript below 6.1 only: move TypeScript on purpose, not by bot
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Node's types follow the Node version CI runs (22), not the newest release
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       react-aria:
         patterns: ['react-aria-components', '@react-aria/*', '@react-stately/*']
