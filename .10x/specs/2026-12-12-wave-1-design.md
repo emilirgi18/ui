@@ -1,6 +1,6 @@
 # Wave 1: app navigation, collapsible content and table rows — design spec
 
-**Date:** 2026-12-12 · **Status:** Draft, awaiting the owner's review
+**Date:** 2026-12-12 · **Status:** Approved by the owner 2026-12-12
 **Feature slug:** `wave-1` · **Follows:** `2026-12-11-ui-package-design.md` (v1) · **Release:** 0.2.0
 
 ## 1. Purpose

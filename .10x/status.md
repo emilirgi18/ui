@@ -4,13 +4,13 @@
 **Updated:** 2026-12-12
 
 ## Wave 1 (0.2.0): app navigation, collapsible content, table rows
-**Phase:** 0 Brainstorming: spec written (`specs/2026-12-12-wave-1-design.md`), awaiting the owner's
-review. Branch `wave-1`. No code until the spec is approved.
+**Phase:** 1 Strategy complete. Spec approved by the owner 2026-12-12. Branch `wave-1`.
 
 | Phase | State |
 |---|---|
-| 0 Brainstorming | Expansion list proposed; owner chose wave 1 (13 items); spec drafted and self-reviewed |
-| 1–6 | Not started |
+| 0 Brainstorming | Done: owner chose wave 1 (13 items); spec approved 2026-12-12 |
+| 1 Strategy (CTO, PM) | Done: build on React Aria, no new dependencies; detail rows on public API only |
+| 2–6 | Not started |
 
 | Phase | State |
 |---|---|

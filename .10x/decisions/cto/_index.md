@@ -9,3 +9,4 @@ Principles for everything in this repo:
 | Feature | File | State |
 |---|---|---|
 | ui-package | [ui-package.md](ui-package.md) | Decided 2026-12-11 |
+| wave-1 | [wave-1.md](wave-1.md) | Decided 2026-12-12 |

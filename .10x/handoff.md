@@ -1,10 +1,10 @@
 # Handoff
 
-**From:** DevOps and SRE (Phase 6) · **To:** the owner
+**From:** CTO and PM (wave 1, Phase 1) · **To:** Architect and Staff Engineer
 
-- **Publish:** follow "Owner setup" in `decisions/devops/ui-package.md` (npm org and token, GitHub
-  repository and secret, push, merge "Version packages").
-- **Homepage:** stays standalone (ADR-008); nothing to do there for the package.
-- **Runbook:** `decisions/sre/ui-package.md`. Release how-to: `decisions/devops/ui-package.md`.
-- **Next work, when wanted:** slot class props on the site sections (so kit-bound sites can use them
-  whole), Firefox/WebKit and screen-reader passes, install test in CI, Storybook hosting.
+- **Spec:** `specs/2026-12-12-wave-1-design.md` (approved 2026-12-12). Branch `wave-1`.
+- **Write:** ADR-009 for the `navigation → overlays/Drawer` edge (AppShell), with the detail-row
+  approach and Disclosure's place in foundations.
+- **Keep:** no new dependencies; React Aria `~1.23`; every v1 prop unchanged.
+- **v1 owner items still open:** the first npm publish (`decisions/devops/ui-package.md`, "Owner
+  setup").

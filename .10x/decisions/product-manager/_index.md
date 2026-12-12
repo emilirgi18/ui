@@ -8,3 +8,4 @@ Principles:
 | Feature | File | State |
 |---|---|---|
 | ui-package | [ui-package.md](ui-package.md) | Decided 2026-12-11; real-use and 1.0 criteria changed 2026-12-12 (ADR-008) |
+| wave-1 | [wave-1.md](wave-1.md) | Decided 2026-12-12 |
