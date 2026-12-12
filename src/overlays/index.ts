@@ -13,3 +13,11 @@ export {
   type MenuSectionProps,
 } from './DropdownMenu.js'
 export { surfaceStyles, listItemStyles } from './styles.js'
+export {
+  CommandPalette,
+  CommandPaletteTrigger,
+  type CommandPaletteProps,
+  type CommandPaletteTriggerProps,
+  type CommandItem,
+  type CommandSection,
+} from './CommandPalette.js'
