@@ -4,7 +4,7 @@
 **Updated:** 2026-12-12
 
 ## Wave 1 (ships in 0.1.0): app navigation, collapsible content, table rows
-**Phase:** 5 Verification complete; delivery next. Branch `wave-1`.
+**Phase:** 6 Delivery complete: ready to merge and publish as 0.1.0, on the owner's word. Branch `wave-1`, not pushed.
 
 | Phase | State |
 |---|---|
@@ -14,7 +14,7 @@
 | 3 Planning (EM, Senior) | Done: W0–W5 in decisions/engineering-manager/wave-1.md |
 | 4 Implementation | Done: W0–W5 |
 | 5 Verification (QA, Security) | Done: QA pass (125 tests, 54×2 axe, 0 geometry differences against main, hover and drawer in Chromium); security pass after one fix (`safeHref` on React Aria row links) |
-| 6 Delivery | Not started |
+| 6 Delivery (DevOps, SRE) | Done: no pipeline change; one 0.1.0 bump with both changesets; merge by pull request (or fast-forward) on the owner's go-ahead; two new budgets; runbook entries for NavigationTree, detail rows, row links |
 
 | Task group | State |
 |---|---|
@@ -41,6 +41,8 @@
   push. Nothing has been pushed or published.
 
 ## Sign-off (2026-12-12)
+- Wave 1 (13 items) built and verified on `wave-1`: QA pass, security pass after one fix. Not merged,
+  pushed or published; that waits on the owner.
 - v1 (M0–M7) built and verified: QA pass, security pass with owner actions.
 - The homepage stays standalone (ADR-008, owner's decision 2026-12-12): the portfolio trial passed its
   gate, then its branch was deleted. The two repositories share nothing.
