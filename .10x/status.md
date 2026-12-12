@@ -4,7 +4,7 @@
 **Updated:** 2026-12-12
 
 ## Wave 2 (ships in 0.2.0): phone bars, page blocks, form inputs, app tools
-**Phase:** 4 Implementation complete, on branch `wave-2`; verification next.
+**Phase:** 5 Verification complete, on branch `wave-2`; delivery notes next.
 
 | Phase | State |
 |---|---|
@@ -13,6 +13,7 @@
 | 2 Design (Architect, Staff, ADR) | Done: ADR-012 (homes, blocks inside Section, palette shortcut, Hours clock; import rule becomes lint) |
 | 3 Planning (EM, Senior) | Done: W0–W7, 24 tasks (decisions/engineering-manager/wave-2.md) |
 | 4 Implementation | Done: W0–W7; `check:full` green (181 tests, 74 stories × 2 themes, 0 axe violations) |
+| 5 Verification (QA, Security) | Done: QA pass (12 bugs found and fixed, 2 of them in v1: invisible focus rings, the CSP list); security pass after one fix (Quote `cite`) |
 
 | Task | State |
 |---|---|

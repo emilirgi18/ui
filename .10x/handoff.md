@@ -1,14 +1,13 @@
 # Handoff
 
-**From:** SDE (wave 2 built) · **To:** QA and Security
+**From:** QA and Security (wave 2 verified) · **To:** DevOps and SRE
 
-- **Wave 2:** 27 parts on branch `wave-2`, W0–W7 done; what was built and every deviation:
-  `decisions/sde/wave-2.md`. ADR-012 governs homes and rules.
-- **State:** `npm run check:full` green: 181 tests, 74 stories × 2 themes with 0 axe violations,
-  check-dist 41 client / 55 server-safe modules, every size budget met. No dependency added.
-- **Test:** the palette (shortcut, filtering, actions, focus return, phone), BottomNav and ActionBar
-  at 390/820/1440, the 12 blocks at 390 and 1440, Hours across midnight and zones, the focus ring
-  fix across v1 parts, and the Site Page and app frame geometry.
-- **Review:** URLs from data (Tag `data-href`, Quote `cite`, block links), the palette's document
-  listener, ActionBar's observer and `inert`, Hours' timer, inline styles for a CSP.
-- **Not verifiable here:** a phone's on-screen keyboard over a field under a fixed bar.
+- **Release readiness:** ready. QA pass (`reviews/2026-12-12-wave-2-qa-report.md`), security pass
+  after one fix (`reviews/2026-12-12-wave-2-security-review.md`). `check:full` green.
+- **Release shape:** two changesets, `focus-ring-visible.md` (patch) and `wave-2.md` (minor):
+  one bump to 0.2.0. `wave-2` is a fast-forward of `main`.
+- **First release through trusted publishing:** `release.yml` has no token; npm trusts it (trust
+  check passed). If the publish step fails, publish by hand with the passkey.
+- **Unpushed on main:** `a15ba74` (trust check recorded) and `fb84a10` (wave 2 spec) go up with the
+  merge.
+- **Runbook material:** palette shortcut, ActionBar visibility, Hours' status line, CSP hidden inputs.
