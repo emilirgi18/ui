@@ -1,13 +1,29 @@
 'use client'
-import type { ReactNode } from 'react'
 import {
+  Children,
+  cloneElement,
+  createContext,
+  isValidElement,
+  useCallback,
+  useContext,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
+import {
+  Button as RACButton,
   Cell as RACCell,
   Column as RACColumn,
   Row as RACRow,
   Table as RACTable,
   TableBody as RACTableBody,
   TableHeader as RACTableHeader,
+  TableStateContext,
   type CellProps,
+  type Key,
   type ColumnProps as RACColumnProps,
   type RowProps,
   type TableBodyProps,
@@ -16,25 +32,112 @@ import {
 } from 'react-aria-components'
 import { cn } from '../lib/cn.js'
 import { composeClass, focusRing } from '../lib/compose.js'
+import { ChevronRightIcon } from '../lib/icons.js'
+
+/* ------------------------------------------------------------ detail rows (ADR-010) */
+
+type ExpandContextValue = {
+  expandedKeys: ReadonlySet<Key>
+  toggle: (key: Key) => void
+  /** The table's column count, which a spanning cell must match; 0 until a column reports it. */
+  columnCount: number
+  setColumnCount: (count: number) => void
+  /** The DOM id of a row's detail content, for `aria-controls`. */
+  detailId: (key: Key) => string
+}
+
+const TableExpandContext = createContext<ExpandContextValue | null>(null)
+/** The key of the row a cell belongs to, for RowToggle. */
+const RowKeyContext = createContext<Key | null>(null)
+
+const detailKey = (key: Key) => `${String(key)}:detail`
+const isDetailKey = (key: Key) => typeof key === 'string' && key.endsWith(':detail')
+
+/** Header content and toggles render inside the table, where its state knows the column count. */
+function ColumnCountReporter() {
+  const expand = useContext(TableExpandContext)
+  const state = useContext(TableStateContext)
+  const count = state?.collection.columnCount ?? 0
+  useLayoutEffect(() => {
+    if (expand && count && count !== expand.columnCount) expand.setColumnCount(count)
+  }, [expand, count])
+  return null
+}
 
 export type TableProps = RACTableProps & {
   /** Classes for the scrolling frame around the table. */
   frameClassName?: string
+  /** The rows whose detail is open (controlled). */
+  expandedKeys?: Iterable<Key>
+  /** The rows whose detail is open at first. */
+  defaultExpandedKeys?: Iterable<Key>
+  onExpandedChange?: (keys: Set<Key>) => void
 }
 
 /**
  * A table of records. Columns can sort (`allowsSorting` on a Column, `sortDescriptor` on the Table);
- * rows can be selected or act on Enter. Arrow keys move between cells.
+ * rows can be selected or act on Enter. Arrow keys move between cells. A Row with `detail` opens a
+ * row under it (a `RowToggle` in one of its cells), controlled here with `expandedKeys`.
  */
-export function Table({ frameClassName, className, ...props }: TableProps) {
+export function Table({
+  frameClassName,
+  className,
+  expandedKeys: expandedProp,
+  defaultExpandedKeys,
+  onExpandedChange,
+  disabledKeys,
+  disabledBehavior,
+  onRowAction,
+  ...props
+}: TableProps) {
+  const [ownKeys, setOwnKeys] = useState<Set<Key>>(() => new Set(defaultExpandedKeys ?? []))
+  const expandedKeys = useMemo(
+    () => (expandedProp ? new Set(expandedProp) : ownKeys),
+    [expandedProp, ownKeys],
+  )
+  const [columnCount, setColumnCount] = useState(0)
+  const idBase = useId()
+  const toggle = useCallback(
+    (key: Key) => {
+      const next = new Set(expandedKeys)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      if (!expandedProp) setOwnKeys(next)
+      onExpandedChange?.(next)
+    },
+    [expandedKeys, expandedProp, onExpandedChange],
+  )
+  const expand = useMemo<ExpandContextValue>(
+    () => ({
+      expandedKeys,
+      toggle,
+      columnCount,
+      setColumnCount,
+      detailId: (key) => `${idBase}-${String(key).replace(/\s+/g, '_')}-detail`,
+    }),
+    [expandedKeys, toggle, columnCount, idBase],
+  )
+
+  // a detail row is content, not a record: it can't be selected or acted on
+  const selectable = props.selectionMode === 'single' || props.selectionMode === 'multiple'
+  const details = [...expandedKeys].map(detailKey)
+  const disabled = selectable && details.length ? [...(disabledKeys ?? []), ...details] : disabledKeys
+  const behaviour =
+    selectable && details.length && !disabledKeys ? (disabledBehavior ?? 'selection') : disabledBehavior
+
   return (
-    <div className={cn('w-full overflow-x-auto rounded-box border border-line bg-surface', frameClassName)}>
-      <RACTable
-        data-slot="table"
-        {...props}
-        className={composeClass(className, 'w-full border-collapse text-left text-body')}
-      />
-    </div>
+    <TableExpandContext.Provider value={expand}>
+      <div className={cn('w-full overflow-x-auto rounded-box border border-line bg-surface', frameClassName)}>
+        <RACTable
+          data-slot="table"
+          {...props}
+          disabledKeys={disabled}
+          disabledBehavior={behaviour}
+          onRowAction={onRowAction ? (key) => (isDetailKey(key) ? undefined : onRowAction(key)) : undefined}
+          className={composeClass(className, 'w-full border-collapse text-left text-body')}
+        />
+      </div>
+    </TableExpandContext.Provider>
   )
 }
 
@@ -67,6 +170,7 @@ export function Column({ align = 'start', className, children, ...props }: Colum
     >
       {({ allowsSorting, sortDirection }) => (
         <span className={cn('inline-flex items-center gap-1.5', align === 'end' && 'flex-row-reverse')}>
+          <ColumnCountReporter />
           {children}
           {allowsSorting ? (
             <svg
@@ -100,10 +204,42 @@ export function TableBody<T extends object>({ className, ...props }: TableBodyPr
   return <RACTableBody {...props} className={composeClass(className, 'empty:text-center')} />
 }
 
-export function Row<T extends object>({ className, ...props }: RowProps<T>) {
-  return (
+export type TableRowProps<T> = RowProps<T> & {
+  /**
+   * What opens under the row: one cell spanning every column. Needs the row's `id` and a
+   * `RowToggle` in one of its cells.
+   */
+  detail?: ReactNode
+}
+
+/** Gives each cell's content the row's key, so a RowToggle inside knows its row. */
+function withRowKey(children: RowProps<object>['children'], key: Key): RowProps<object>['children'] {
+  if (typeof children === 'function') return children
+  return Children.map(children as ReactNode, (child) => {
+    if (!isValidElement(child)) return child
+    const cell = child as ReactElement<CellProps>
+    const content = cell.props.children
+    return cloneElement(cell, {
+      children:
+        typeof content === 'function' ? (
+          (values: Parameters<typeof content>[0]) => (
+            <RowKeyContext.Provider value={key}>{content(values)}</RowKeyContext.Provider>
+          )
+        ) : (
+          <RowKeyContext.Provider value={key}>{content}</RowKeyContext.Provider>
+        ),
+    })
+  })
+}
+
+export function Row<T extends object>({ className, detail, ...props }: TableRowProps<T>) {
+  const expand = useContext(TableExpandContext)
+  const key = props.id
+  const hasDetail = detail !== undefined && detail !== null && key != null && expand !== null
+  const row = (
     <RACRow
       {...props}
+      {...(hasDetail ? { children: withRowKey(props.children as RowProps<object>['children'], key) } : {})}
       className={composeClass(
         className,
         cn(
@@ -115,6 +251,70 @@ export function Row<T extends object>({ className, ...props }: RowProps<T>) {
         ),
       )}
     />
+  )
+  if (!hasDetail || !expand.expandedKeys.has(key) || !expand.columnCount) return row
+  return (
+    <>
+      {row}
+      <RACRow
+        id={detailKey(key)}
+        textValue=""
+        data-slot="detail-row"
+        className={cn(
+          'border-b border-line bg-surface-2 outline-none last:border-b-0',
+          focusRing,
+          'focus-ring:-outline-offset-2',
+        )}
+      >
+        <RACCell
+          colSpan={expand.columnCount}
+          className={cn(
+            'px-4 py-4 text-left font-normal text-ink outline-none',
+            focusRing,
+            'focus-ring:-outline-offset-2',
+          )}
+        >
+          <div id={expand.detailId(key)}>{detail}</div>
+        </RACCell>
+      </RACRow>
+    </>
+  )
+}
+
+export type RowToggleProps = {
+  /** The row's key. Found by itself inside a Row with `detail`; give it when cells come from `columns`. */
+  id?: Key
+  /** The button's name; it says its state with `aria-expanded`. */
+  label?: string
+  className?: string
+}
+
+/** The button that opens its row's detail. Put it in one of the row's cells, usually the first. */
+export function RowToggle({ id, label = 'Show details', className }: RowToggleProps) {
+  const expand = useContext(TableExpandContext)
+  const rowKey = useContext(RowKeyContext)
+  const key = id ?? rowKey
+  if (!expand || key == null) return null
+  const open = expand.expandedKeys.has(key)
+  return (
+    <>
+      <ColumnCountReporter />
+      <RACButton
+        data-slot="row-toggle"
+        aria-label={label}
+        aria-expanded={open}
+        aria-controls={open ? expand.detailId(key) : undefined}
+        onPress={() => expand.toggle(key)}
+        className={cn(
+          '-my-1 mr-2 -ml-1.5 inline-grid size-7 shrink-0 cursor-pointer place-items-center rounded-control align-middle text-muted',
+          'pointer-coarse:size-11 hovered:bg-surface-2 hovered:text-ink',
+          focusRing,
+          className,
+        )}
+      >
+        <ChevronRightIcon className={cn('size-4', open && 'rotate-90')} />
+      </RACButton>
+    </>
   )
 }
 

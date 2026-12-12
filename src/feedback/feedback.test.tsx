@@ -3,6 +3,7 @@ import { userEvent } from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
 import { Alert } from './Alert.js'
+import { EmptyState } from './EmptyState.js'
 import { ProgressBar } from './ProgressBar.js'
 import { Skeleton, SkeletonText } from './Skeleton.js'
 import { Spinner } from './Spinner.js'
@@ -124,5 +125,23 @@ describe('Spinner, Skeleton, ProgressBar', () => {
   it('an indeterminate ProgressBar has no value', () => {
     render(<ProgressBar label="Preparing" isIndeterminate />)
     expect(screen.getByRole('progressbar')).not.toHaveAttribute('aria-valuenow')
+  })
+})
+
+describe('EmptyState', () => {
+  it('names what is missing with a heading and offers one action', async () => {
+    const { container } = render(
+      <EmptyState
+        title="No invoices yet"
+        headingLevel={3}
+        action={<button type="button">Create an invoice</button>}
+      >
+        Invoices you send appear here.
+      </EmptyState>,
+    )
+    expect(screen.getByRole('heading', { level: 3, name: 'No invoices yet' })).toBeInTheDocument()
+    expect(screen.getByText('Invoices you send appear here.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Create an invoice' })).toBeInTheDocument()
+    await expectNoAxeViolations(container)
   })
 })

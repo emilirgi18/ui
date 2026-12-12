@@ -13,3 +13,4 @@ export {
   type ToastRegionProps,
 } from './Toast.js'
 export type { Tone } from './tone.js'
+export { EmptyState, type EmptyStateProps } from './EmptyState.js'

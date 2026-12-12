@@ -8,7 +8,13 @@ export {
   TableBody,
   Column,
   Row,
+  RowToggle,
   Cell,
   type TableProps,
+  type TableRowProps,
+  type RowToggleProps,
+  type TableCellProps,
   type ColumnProps,
 } from './Table.js'
+export { TruncatedCell, type TruncatedCellProps } from './TruncatedCell.js'
+export { DescriptionList, type DescriptionListProps, type DescriptionListItem } from './DescriptionList.js'

@@ -20,7 +20,7 @@
 | W0 Spike (detail rows) | Done: the preferred `Row detail` form works (sde/wave-1.md) |
 | W1 Disclosure, SkipLink, SearchField | Done: keyboard + axe tests; check green |
 | W2 NavMenu, SideNav, AppHeader, AppShell | Done: 11 tests (keyboard, hover timers, drawer focus); check green |
-| W3 Table detail rows, TruncatedCell, DescriptionList, EmptyState | |
+| W3 Table detail rows, TruncatedCell, DescriptionList, EmptyState | Done: 9 tests (toggle, sort, keyboard, selection, overflow); check green |
 | W4 SiteHeader variants and menus, SiteFooter, Closing | |
 | W5 Stories, motion, README, size-limit, changeset | |
 
