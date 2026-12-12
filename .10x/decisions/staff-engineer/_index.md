@@ -10,3 +10,4 @@ Standards for all code here:
 |---|---|
 | ui-package | [ui-package.md](ui-package.md) |
 | wave-1 | [wave-1.md](wave-1.md) |
+| wave-2 | [wave-2.md](wave-2.md) | Decided 2026-12-12 (ADR-012) |

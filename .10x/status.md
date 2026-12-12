@@ -4,12 +4,13 @@
 **Updated:** 2026-12-12
 
 ## Wave 2 (ships in 0.2.0): phone bars, page blocks, form inputs, app tools
-**Phase:** 1 Strategy complete, on branch `wave-2`.
+**Phase:** 2 Design complete, on branch `wave-2`.
 
 | Phase | State |
 |---|---|
 | 0 Brainstorming | Done: owner chose all 27 parts (the 14 proposed, BottomNav, 12 page blocks from wave 3); spec approved 2026-12-12 |
 | 1 Strategy (CTO, PM) | Done: build on React Aria 1.23, no new dependencies; owner chose to build ahead of a project (risk accepted) |
+| 2 Design (Architect, Staff, ADR) | Done: ADR-012 (homes, blocks inside Section, palette shortcut, Hours clock; import rule becomes lint) |
 
 ## Wave 1 (ships in 0.1.0): app navigation, collapsible content, table rows
 **Phase:** Released. Merged to `main` and published to npm as **0.1.0** on 2026-12-12 (manual publish approved with the owner's passkey; no provenance on this version).
