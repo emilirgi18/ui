@@ -247,6 +247,15 @@
       & :is([data-slot='nav-menu-toggle'], [data-slot='row-toggle'], [data-slot='side-nav-chevron']) svg {
         transition: rotate var(--ui-mid) var(--ease-ui);
       }
+      /* a segmented control's pill slides to the chosen option (React Aria sets the start, this eases it) */
+      & [data-slot='segment-indicator'] {
+        transition: translate var(--ui-mid) var(--ease-ui);
+      }
+      & :is([data-slot='segment'], [data-slot='slider-thumb']) {
+        transition:
+          color var(--ui-fast) var(--ease-ui),
+          scale var(--ui-fast) var(--ease-ui);
+      }
       & :is([data-slot='side-nav-link'], [data-slot='nav-menu-link'], [data-slot='truncate-toggle']) {
         transition:
           color var(--ui-fast) var(--ease-ui),

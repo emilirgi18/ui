@@ -1,0 +1,91 @@
+'use client'
+import {
+  Button as RACButton,
+  Group,
+  Input,
+  NumberField as RACNumberField,
+  type NumberFieldProps as RACNumberFieldProps,
+} from 'react-aria-components'
+import { cn } from '../lib/cn.js'
+import { composeClass, focusRing } from '../lib/compose.js'
+import { MinusIcon, PlusIcon } from '../lib/icons.js'
+import {
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  fieldStyles,
+  inputStyles,
+  type FieldParts,
+} from './Field.js'
+
+export type NumberFieldProps = Omit<RACNumberFieldProps, 'children'> &
+  FieldParts & {
+    placeholder?: string
+    /** Classes for the <input>. */
+    inputClassName?: string
+  }
+
+const stepStyles = cn(
+  'grid w-11 shrink-0 cursor-pointer place-items-center text-ink',
+  'hovered:bg-surface-2 is-disabled:cursor-not-allowed is-disabled:opacity-50',
+  focusRing,
+  'focus-ring:-outline-offset-2',
+)
+
+/**
+ * A number input between − and + buttons. `formatOptions` formats it (currency, percent, units);
+ * `minValue`, `maxValue` and `step` bound it. Arrow keys step; the scroll wheel does not change it.
+ * The buttons' names come from React Aria, in the page's language.
+ */
+export function NumberField({
+  label,
+  description,
+  errorMessage,
+  placeholder,
+  inputClassName,
+  className,
+  ...props
+}: NumberFieldProps) {
+  return (
+    <RACNumberField
+      data-slot="number-field"
+      isWheelDisabled
+      {...props}
+      className={composeClass(className, fieldStyles)}
+    >
+      {label ? <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel> : null}
+      <Group
+        className={cn(
+          inputStyles,
+          'flex items-stretch overflow-hidden p-0',
+          'data-focus-within:outline-2 data-focus-within:outline-offset-2 data-focus-within:outline-focus',
+        )}
+      >
+        <RACButton
+          slot="decrement"
+          data-slot="number-step"
+          className={cn(stepStyles, 'border-r border-line')}
+        >
+          <MinusIcon className="size-4" />
+        </RACButton>
+        <Input
+          data-slot="input"
+          placeholder={placeholder}
+          className={cn(
+            'min-w-0 flex-1 bg-transparent px-3 text-center text-body text-ink tabular-nums outline-none',
+            inputClassName,
+          )}
+        />
+        <RACButton
+          slot="increment"
+          data-slot="number-step"
+          className={cn(stepStyles, 'border-l border-line')}
+        >
+          <PlusIcon className="size-4" />
+        </RACButton>
+      </Group>
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      <FieldError>{errorMessage}</FieldError>
+    </RACNumberField>
+  )
+}

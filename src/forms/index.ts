@@ -13,3 +13,7 @@ export { Checkbox, CheckboxGroup, type CheckboxProps, type CheckboxGroupProps } 
 export { RadioGroup, Radio, type RadioGroupProps, type RadioProps } from './Radio.js'
 export { Switch, type SwitchProps } from './Switch.js'
 export { SearchField, type SearchFieldProps } from './SearchField.js'
+export { ComboBox, ComboBoxItem, ComboBoxSection, type ComboBoxProps } from './ComboBox.js'
+export { NumberField, type NumberFieldProps } from './NumberField.js'
+export { Slider, RangeSlider, type SliderProps, type RangeSliderProps } from './Slider.js'
+export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl.js'
