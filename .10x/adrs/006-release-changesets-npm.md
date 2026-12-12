@@ -1,6 +1,6 @@
 # ADR-006: Release with Changesets and a GitHub Action, npm with provenance
 
-**Status:** Accepted (version rule amended by ADR-008)
+**Status:** Accepted (version rule amended by ADR-008; "Secrets" superseded by ADR-011)
 **Date:** 2026-12-11
 **Feature:** ui-package
 **Author:** 10x-Team (Architect + Staff Engineer)

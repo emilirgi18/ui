@@ -36,8 +36,8 @@
 | 6 Delivery (DevOps, SRE) | Done: release flow, owner setup, rollback, targets and runbook |
 
 ## Open items
-- Trusted publishing for releases from Actions (decisions/devops/wave-1.md, "How 0.1.0 actually
-  shipped"); until then each release is a manual, passkey-approved publish.
+- Trusted publishing (ADR-011): the workflow is ready; the owner adds the trusted publisher on npm.
+  The next release proves it; until then each release is a manual, passkey-approved publish.
 - Delete the `NPM_TOKEN` secret and its npm token once trusted publishing works.
 - Review Dependabot PRs #1–#4.
 

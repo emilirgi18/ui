@@ -29,3 +29,5 @@ strict CSP have to allow.
   `--table-row-level`, `display`), pinned by `server-render.test.tsx` and named in the README.
   Disclosure's height is set from script, which CSP allows.
 - **Dependencies:** wave 1 adds none; `npm audit --omit=dev`: 0 vulnerabilities.
+- **Publishing credentials (ADR-011):** trusted publishing replaces `NPM_TOKEN`; once one release has
+  gone out that way the secret and its npm token are deleted. This closes v1 finding 4.

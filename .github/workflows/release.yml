@@ -9,27 +9,30 @@ concurrency: release-${{ github.ref }}
 permissions:
   contents: write
   pull-requests: write
-  id-token: write # npm provenance
+  id-token: write # trusted publishing and provenance
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # no registry-url: it would write a placeholder token into npm's config; trusted publishing
+      # signs in with this run's OIDC identity instead
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
-          registry-url: https://registry.npmjs.org
       - run: npm ci
       - run: npm run check
+      # npm signs in through trusted publishing (OIDC) from 11.5.1; Node 22 ships npm 10
+      - run: npm install -g npm@^11.5.1 && npm --version
       - name: Open the version PR, or publish when it is merged
         uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
           publish: npm run release
           title: 'Version packages'
           commit: 'chore(release): version packages'
+        # no NPM_TOKEN: npm trusts this workflow (package settings on npmjs.com → Trusted publishing:
+        # emilirgi18/ui, release.yml) and adds provenance by itself
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

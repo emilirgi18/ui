@@ -36,10 +36,11 @@ on 0.1.0 never needs a migration to go back to a v1-only build.
   anyway, so a token in CI is not a lasting route.
 - **0.1.0 was published from the owner's machine** (`npm publish --provenance=false`, approved with
   the passkey on the phone): version commit `0125dc8`, no provenance on this one version.
-- **Next (owner and devops):** trusted publishing. On npm: package settings → Trusted publishing →
-  GitHub Actions, `emilirgi18/ui`, `release.yml`. In the workflow: npm 11.5.1 or later, drop
-  `NPM_TOKEN`/`NODE_AUTH_TOKEN`, keep `id-token: write`. Then delete the `NPM_TOKEN` secret and the
-  token on npm. Until then every release is a manual publish approved with the passkey.
+- **Trusted publishing (ADR-011):** `release.yml` is ready for it (no token, no `registry-url`,
+  npm `^11.5.1` before the publish step). The owner adds the trusted publisher on npm: package
+  settings → Trusted publishing → GitHub Actions, user `emilirgi18`, repository `ui`, workflow
+  `release.yml`, no environment. The next release (0.1.1) proves it; then delete the `NPM_TOKEN`
+  secret and its token on npm. Until it works, a release is a manual, passkey-approved publish.
 - **Open Dependabot PRs** (#1–#4: checkout, setup-node, changesets/action to new majors, dev group)
   are unreviewed; their CI failed only because of the billing lock. Review with the trusted
   publishing change.
