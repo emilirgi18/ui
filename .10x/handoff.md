@@ -1,11 +1,9 @@
 # Handoff
 
-**From:** Architect and Staff Engineer (wave 2 design) · **To:** Engineering Manager and Senior Engineer
+**From:** Engineering Manager and Senior Engineer (wave 2 plan) · **To:** SDE
 
-- **Wave 2:** 27 parts, spec `specs/2026-12-12-wave-2-design.md` (approved), branch `wave-2`.
-- **Design:** ADR-012; `decisions/architect/wave-2.md` (file map, data flow, failure modes);
-  `decisions/staff-engineer/wave-2.md` (slots, tests, cross-cutting rules).
-- **For Planning:** the lint rule for imports goes first; then the spike (TableFooter with detail
-  rows, inline styles from Slider/Meter/SelectionIndicator, Autocomplete in our modal and its
-  filter signature, ActionBar's observer); then the batches of spec §8.
-- **Released so far:** `@emilirgi/ui@0.1.0`; 0.2.0 is the first release through trusted publishing.
+- **Wave 2:** 27 parts, branch `wave-2`. Plan: `decisions/engineering-manager/wave-2.md` (W0–W7,
+  24 tasks); approach: `decisions/senior-engineer/wave-2.md`. ADR-012 governs homes and rules.
+- **Start with:** T0.1 (import rule as lint), then the T0.2 spike; write its answers to
+  `decisions/sde/wave-2.md` before W1.
+- **Every batch:** `npm run check` green, then commit; stories with each part.
