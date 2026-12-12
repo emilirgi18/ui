@@ -12,3 +12,4 @@ export { Select, SelectItem, SelectSection, type SelectProps, type SelectSection
 export { Checkbox, CheckboxGroup, type CheckboxProps, type CheckboxGroupProps } from './Checkbox.js'
 export { RadioGroup, Radio, type RadioGroupProps, type RadioProps } from './Radio.js'
 export { Switch, type SwitchProps } from './Switch.js'
+export { SearchField, type SearchFieldProps } from './SearchField.js'

@@ -7,3 +7,4 @@ Aria's function className; colours only through role tokens; no motion outside `
 | Feature | File | State |
 |---|---|---|
 | ui-package | [ui-package.md](ui-package.md) | v1 built (M0–M7), 2026-12-12 |
+| wave-1 | [wave-1.md](wave-1.md) | In progress, 2026-12-12 |

@@ -8,6 +8,7 @@ import { Checkbox, CheckboxGroup } from './Checkbox.js'
 import { Radio, RadioGroup } from './Radio.js'
 import { Select, SelectItem } from './Select.js'
 import { Switch } from './Switch.js'
+import { SearchField } from './SearchField.js'
 import { TextArea, TextField } from './TextField.js'
 
 describe('TextField', () => {
@@ -160,5 +161,29 @@ describe('Switch', () => {
     await user.keyboard(' ')
     expect(sw).toBeChecked()
     await expectNoAxeViolations(container)
+  })
+})
+
+describe('SearchField', () => {
+  it('is a searchbox that Escape clears and Enter submits', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+    const { container } = render(<SearchField label="Search orders" onSubmit={onSubmit} />)
+    const box = screen.getByRole('searchbox', { name: 'Search orders' })
+    await user.click(box)
+    await user.keyboard('invoice{Enter}')
+    expect(onSubmit).toHaveBeenCalledWith('invoice')
+    expect(screen.getByRole('button', { name: 'Clear search' })).toBeInTheDocument()
+    await expectNoAxeViolations(container)
+    await user.keyboard('{Escape}')
+    expect(box).toHaveValue('')
+  })
+
+  it('takes an aria-label when there is no visible label, and a clear label', async () => {
+    const user = userEvent.setup()
+    render(<SearchField aria-label="Search" clearLabel="Empty the search" defaultValue="x" />)
+    expect(screen.getByRole('searchbox', { name: 'Search' })).toHaveValue('x')
+    await user.click(screen.getByRole('button', { name: 'Empty the search' }))
+    expect(screen.getByRole('searchbox')).toHaveValue('')
   })
 })

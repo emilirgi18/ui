@@ -1,0 +1,73 @@
+'use client'
+import {
+  Button as RACButton,
+  Input,
+  SearchField as RACSearchField,
+  type SearchFieldProps as RACSearchFieldProps,
+} from 'react-aria-components'
+import { cn } from '../lib/cn.js'
+import { composeClass, focusRing } from '../lib/compose.js'
+import { CloseIcon, SearchIcon } from '../lib/icons.js'
+import {
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  fieldStyles,
+  inputStyles,
+  type FieldParts,
+} from './Field.js'
+
+export type SearchFieldProps = Omit<RACSearchFieldProps, 'children'> &
+  FieldParts & {
+    placeholder?: string
+    /** The clear button's name; React Aria's own ("Clear search", translated) if left out. */
+    clearLabel?: string
+    /** Classes for the <input>. */
+    inputClassName?: string
+  }
+
+/**
+ * A search input: a search icon, and a clear button once there is text. Escape clears it, Enter
+ * submits (`onSubmit`). Without a visible `label`, give it an `aria-label`.
+ */
+export function SearchField({
+  label,
+  description,
+  errorMessage,
+  placeholder,
+  clearLabel,
+  inputClassName,
+  className,
+  ...props
+}: SearchFieldProps) {
+  return (
+    <RACSearchField data-slot="search-field" {...props} className={composeClass(className, fieldStyles)}>
+      {label ? <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel> : null}
+      <div className="relative">
+        <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+        <Input
+          data-slot="input"
+          placeholder={placeholder}
+          className={cn(
+            inputStyles,
+            'pr-11 pl-9 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden',
+            inputClassName,
+          )}
+        />
+        <RACButton
+          data-slot="search-clear"
+          {...(clearLabel ? { 'aria-label': clearLabel } : {})}
+          className={cn(
+            'absolute top-1/2 right-1 grid size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-control text-muted',
+            'hovered:bg-surface-2 hovered:text-ink group-data-empty:hidden',
+            focusRing,
+          )}
+        >
+          <CloseIcon className="size-4" />
+        </RACButton>
+      </div>
+      {description ? <FieldDescription>{description}</FieldDescription> : null}
+      <FieldError>{errorMessage}</FieldError>
+    </RACSearchField>
+  )
+}
