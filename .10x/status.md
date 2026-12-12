@@ -20,10 +20,10 @@
 | W1 Kbd, ToggleButton, Toolbar | Done |
 | W2 ComboBox, NumberField, Slider, RangeSlider, SegmentedControl | Done |
 | W3 Stat, Meter, TagGroup, TableFooter | Done; plus a fix: focus rings were invisible package-wide (Tailwind v4 `outline-none`) |
-| W4 CommandPalette | Not started |
-| W5 BottomNav, ActionBar | Not started |
-| W6 The 12 page blocks | Not started |
-| W7 Release prep | Not started |
+| W4 CommandPalette | Done |
+| W5 BottomNav, ActionBar | Done |
+| W6 The 12 page blocks | Done; `npm run check` green (175 tests; check-dist 41 client / 55 server-safe) |
+| W7 Release prep | In progress |
 
 ## Wave 1 (ships in 0.1.0): app navigation, collapsible content, table rows
 **Phase:** Released. Merged to `main` and published to npm as **0.1.0** on 2026-12-12 (manual publish approved with the owner's passkey; no provenance on this version).

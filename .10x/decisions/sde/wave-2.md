@@ -40,3 +40,32 @@
 - **Bug found and fixed (pre-existing, v1):** focus rings never drew. Tailwind v4's `outline-none`
   sets `--tw-outline-style: none`, which `outline-2` reads. `focusRing` and `inputStyles` now add
   `outline-solid`; a unit test pins it; a patch changeset says so.
+
+## W4–W6 (built)
+- **W4:** `CommandPalette` and `CommandPaletteTrigger` on Autocomplete + SearchField + Menu inside
+  Dialog's modal parts. Key hints sit in React Aria's `Keyboard` slot, which describes an item
+  (`aria-describedby`) without joining its name. The trigger reads the shortcut through a context
+  and shows ⌘ or Ctrl after mount (`useSyncExternalStore`, Ctrl on the server).
+  - **Deviation:** the palette uses React Aria's `SearchField` with its own look (not ours from
+    `forms`), so the layer rule holds; Escape clears, then closes, as the spike showed.
+- **W5:** `BottomNav` (`currentItemId` is pure and exported from the module for tests) and AppShell's
+  `bottomNav` slot (`main` padded under 768px). `ActionBar` reads its watch through
+  `useSyncExternalStore` over one IntersectionObserver: the hooks linter rejects a synchronous
+  setState in an effect, and the store keeps server and first render the same (hidden when there
+  is something to watch). Closing's button gained `data-slot="closing-action"` so it can be watched.
+  - The current tab's colour is chosen in code: `hovered:text-ink` beat `aria-[current]:text-action`.
+- **W6:** the 11 server-safe blocks and `Hours`.
+  - **Deviation:** PhotoBand bleeds with `100vw` and `margin-inline: calc(50% - 50vw)`; site.css
+    gives its Section `overflow-x: clip`, so a classic scrollbar can't cause sideways scroll (checked
+    at 1440 with a 15px scrollbar: the band is clipped 7.5px each side, no scroll).
+  - **Deviation:** PhotoBand is 16:9 from 640px (the spec named only 21:9 and 4:5; 4:5 at tablet
+    width is taller than a screen).
+  - **Deviation:** ComparisonTable takes `caption: string` (the frame's name) and a `hideCaption`
+    flag; a group's title is `scope="rowgroup"`. The frame is `relative`: without it the
+    visually hidden "Included" texts (absolutely positioned) widened the page to 589px at 390.
+  - Hours: special days show after load too (the window depends on today); times use two-digit
+    hours when the locale's clock is 24-hour ("08:00"), else the locale's own ("8:00 AM").
+- **Checked in Chromium (Storybook):** every new story at 1440 and 390 for sideways overflow (none
+  after the table fix), bars at 390 and 820, palette at 375 in dark, light and dark looks.
+  - The browser pane ran hidden, which throttles animations and observers; timings seen there
+    (a slow close, a late observer) were re-checked with motion off or a longer wait.
