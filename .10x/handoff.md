@@ -1,7 +1,10 @@
 # Handoff
 
-**From:** Engineering Manager and Senior Engineer (wave 1, Phase 3) · **To:** SDE
+**From:** SDE (wave 1, Phase 4) · **To:** QA and Security
 
-- **Tasks in order:** W0 spike → W1 → W2 → W3 → W4 → W5 (`decisions/engineering-manager/wave-1.md`).
-- **Approach per task:** `decisions/senior-engineer/wave-1.md`.
-- **First:** the detail-row spike; write its result in `decisions/sde/wave-1.md` before table code.
+- **Built:** the 13 wave 1 items; see `decisions/sde/wave-1.md` (files, deviations, limits).
+- **Test:** `npm run check:full` is green (119 tests; 54 stories × 2 themes, 0 axe violations).
+- **QA, please also:** compare the site page geometry on `main` and `wave-1` at 390, 820 and 1440
+  (the header's centring changed); try hover intent and the drawer in a real browser.
+- **Security, please look at:** the new document listeners (cleanup), link targets from data
+  (`SideNav`, menus, footer), and the CSP note (React Aria's `--tree-item-level` style).
