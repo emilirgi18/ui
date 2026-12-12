@@ -3,6 +3,15 @@
 **Phase:** 6 Delivery complete: v1 signed off, first publish waits on the owner
 **Updated:** 2026-12-12
 
+## Wave 1 (0.2.0): app navigation, collapsible content, table rows
+**Phase:** 0 Brainstorming: spec written (`specs/2026-12-12-wave-1-design.md`), awaiting the owner's
+review. Branch `wave-1`. No code until the spec is approved.
+
+| Phase | State |
+|---|---|
+| 0 Brainstorming | Expansion list proposed; owner chose wave 1 (13 items); spec drafted and self-reviewed |
+| 1–6 | Not started |
+
 | Phase | State |
 |---|---|
 | 0 Brainstorming | Done: spec approved by the owner 2026-12-11 |
