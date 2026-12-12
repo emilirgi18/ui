@@ -12,11 +12,11 @@
 | 1 Strategy (CTO, PM) | Done: build on React Aria 1.23, no new dependencies; owner chose to build ahead of a project (risk accepted) |
 | 2 Design (Architect, Staff, ADR) | Done: ADR-012 (homes, blocks inside Section, palette shortcut, Hours clock; import rule becomes lint) |
 | 3 Planning (EM, Senior) | Done: W0–W7, 24 tasks (decisions/engineering-manager/wave-2.md) |
-| 4 Implementation | Not started |
+| 4 Implementation | In progress |
 
 | Task | State |
 |---|---|
-| W0 Lint rule, spike | Not started |
+| W0 Lint rule, spike | Done: lint enforces the layer rule; spike answers in sde/wave-2.md |
 | W1 Kbd, ToggleButton, Toolbar | Not started |
 | W2 ComboBox, NumberField, Slider, RangeSlider, SegmentedControl | Not started |
 | W3 Stat, Meter, TagGroup, TableFooter | Not started |
