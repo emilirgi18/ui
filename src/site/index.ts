@@ -9,3 +9,21 @@ export { MediaCard, type MediaCardProps } from './MediaCard.js'
 export { Closing, type ClosingProps, type FooterColumn, type FooterLink } from './Closing.js'
 export { SiteFooter, type SiteFooterProps, type FooterVisit } from './SiteFooter.js'
 export { ActionBar, type ActionBarProps } from './ActionBar.js'
+export { FeatureGrid, type FeatureGridProps, type FeatureItem } from './FeatureGrid.js'
+export { LogoRow, type LogoRowProps, type LogoRowItem } from './LogoRow.js'
+export { Steps, type StepsProps, type StepItem } from './Steps.js'
+export { Pricing, type PricingProps, type PricingPlan } from './Pricing.js'
+export {
+  ComparisonTable,
+  type ComparisonTableProps,
+  type ComparisonGroup,
+  type ComparisonRow,
+} from './ComparisonTable.js'
+export { Quote, type QuoteProps } from './Quote.js'
+export { PeopleRow, type PeopleRowProps, type Person } from './PeopleRow.js'
+export { PhotoPair, type PhotoPairProps } from './PhotoPair.js'
+export { PhotoBand, type PhotoBandProps } from './PhotoBand.js'
+export { AppFrame, type AppFrameProps } from './AppFrame.js'
+export { Hours, type HoursProps, type HoursLabels } from './Hours.js'
+export { type Week, type DayKey, type DayHours, type TimeRange, type SpecialDay } from './hours.js'
+export { FAQ, type FAQProps, type FAQItem } from './FAQ.js'

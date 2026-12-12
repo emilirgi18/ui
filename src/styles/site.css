@@ -55,6 +55,10 @@
     display: flex;
     flex-direction: column;
   }
+  /* a PhotoBand runs edge to edge (100vw): clip the scrollbar's width so the page never scrolls sideways */
+  .section:has(> .wrap > [data-slot='photo-band']) {
+    overflow-x: clip;
+  }
   /* .section-fill: the block that takes what the screen leaves under the heading */
   .section > .wrap > .section-fill,
   .section-group > .section-fill {
