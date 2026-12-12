@@ -22,7 +22,8 @@ scripts/            copy-css.mjs · contrast.mjs (bin ui-contrast) · check-dist
 - `site/` may import from every app folder; no app folder imports from `site/`.
 - `forms`, `overlays`, `navigation`, `feedback`, `data` import from `foundations` and `lib` only,
   never from each other, except overlays used inside them (Select uses Popover; DropdownMenu uses
-  Popover). That edge is allowed: `forms|navigation → overlays/Popover`.
+  Popover). That edge is allowed: `forms|navigation → overlays/Popover`. Wave 1 adds
+  `navigation → overlays/Drawer` for AppShell (ADR-009).
 - No component imports content or copy. Every visible string is a prop; screen-reader-only
   strings have English defaults that a prop overrides (`closeLabel = 'Close'`).
 

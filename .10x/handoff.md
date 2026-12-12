@@ -1,10 +1,9 @@
 # Handoff
 
-**From:** CTO and PM (wave 1, Phase 1) · **To:** Architect and Staff Engineer
+**From:** Architect and Staff Engineer (wave 1, Phase 2) · **To:** Engineering Manager and Senior Engineer
 
-- **Spec:** `specs/2026-12-12-wave-1-design.md` (approved 2026-12-12). Branch `wave-1`.
-- **Write:** ADR-009 for the `navigation → overlays/Drawer` edge (AppShell), with the detail-row
-  approach and Disclosure's place in foundations.
-- **Keep:** no new dependencies; React Aria `~1.23`; every v1 prop unchanged.
-- **v1 owner items still open:** the first npm publish (`decisions/devops/ui-package.md`, "Owner
-  setup").
+- **ADRs:** 009 (Disclosure in foundations; `navigation → overlays/Drawer`; shell context in
+  navigation), 010 (detail rows on public API; spike first, `RowDetail` fallback).
+- **Plan:** half-day tasks; the spike is first; every task ends with `npm run check` green.
+- **Notes:** `decisions/architect/wave-1.md` (tree, data flow, failure modes),
+  `decisions/staff-engineer/wave-1.md` (slot names, server-safe list, tests).

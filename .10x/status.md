@@ -4,13 +4,14 @@
 **Updated:** 2026-12-12
 
 ## Wave 1 (0.2.0): app navigation, collapsible content, table rows
-**Phase:** 1 Strategy complete. Spec approved by the owner 2026-12-12. Branch `wave-1`.
+**Phase:** 2 Design complete (ADR-009, ADR-010). Branch `wave-1`.
 
 | Phase | State |
 |---|---|
 | 0 Brainstorming | Done: owner chose wave 1 (13 items); spec approved 2026-12-12 |
 | 1 Strategy (CTO, PM) | Done: build on React Aria, no new dependencies; detail rows on public API only |
-| 2–6 | Not started |
+| 2 Design (Architect, Staff, ADRs) | Done: ADR-009 boundaries, ADR-010 table detail rows |
+| 3–6 | Not started |
 
 | Phase | State |
 |---|---|
