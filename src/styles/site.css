@@ -24,6 +24,12 @@
       --card-gap: 16px;
     }
   }
+  /* an ActionBar on a phone: every section's foot clears it */
+  @media (max-width: 767px) {
+    :root:has([data-slot='action-bar']) {
+      --bar: calc(4.25rem + 1px + env(safe-area-inset-bottom));
+    }
+  }
   @media (max-width: 639px) {
     :root {
       --nav: 56px;

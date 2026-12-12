@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Photo, type PhotoProps } from '../foundations/Photo.js'
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
+import { safeHref } from '../lib/safe-href.js'
 
 export type QuoteProps = {
   /** What they said, without quotation marks: the block adds them. */
@@ -24,9 +25,11 @@ export type QuoteProps = {
  * real one. No rotation, star ratings or walls of quotes. Server-safe.
  */
 export function Quote({ text, name, role, photo, figure, cite, className }: QuoteProps) {
+  // React guards a link's href but not `cite`: a javascript: source is dropped from both
+  const source = cite !== undefined && safeHref(cite) === cite ? cite : undefined
   return (
     <figure data-slot="quote" className={cn('grid gap-8 lg:grid-cols-12 lg:gap-x-(--gutter)', className)}>
-      <blockquote cite={cite} className="lg:col-span-8">
+      <blockquote cite={source} className="lg:col-span-8">
         <p className="text-h3 tracking-display text-ink text-balance">
           <span aria-hidden="true">“</span>
           {text}
@@ -44,8 +47,8 @@ export function Quote({ text, name, role, photo, figure, cite, className }: Quot
       <figcaption className="flex items-center gap-4 lg:col-span-8">
         {photo ? <Photo {...photo} frameClassName="size-14 shrink-0 rounded-box" /> : null}
         <span className="flex flex-col">
-          {cite ? (
-            <a href={cite} className={cn('link-underline w-fit font-medium text-ink', focusRing)}>
+          {source ? (
+            <a href={source} className={cn('link-underline w-fit font-medium text-ink', focusRing)}>
               {name}
             </a>
           ) : (

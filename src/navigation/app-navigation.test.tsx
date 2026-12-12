@@ -2,6 +2,9 @@ import { act, render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Cell, Column, Row, Table, TableBody, TableHeader } from '../data/Table.js'
+import { Tag, TagGroup } from '../data/TagGroup.js'
+import { ComboBox, ComboBoxItem } from '../forms/ComboBox.js'
+import { CommandPalette } from '../overlays/CommandPalette.js'
 import { Button } from '../foundations/Button.js'
 import { expectNoAxeViolations } from '../test/axe.js'
 import { AppHeader } from './AppHeader.js'
@@ -276,5 +279,43 @@ describe('SideNav and Table rows with a javascript: href', () => {
     )
     expect(urls.length).toBeGreaterThanOrEqual(3)
     for (const url of urls) expect(url).not.toMatch(/alert/)
+  })
+})
+
+describe('Tags, palette items and ComboBox rows with a javascript: href', () => {
+  it('never put the raw URL where it could run', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <TagGroup label="Tags">
+          <Tag id="t" href="javascript:alert(1)">
+            T
+          </Tag>
+        </TagGroup>
+        <ComboBox label="Town">
+          <ComboBoxItem id="c" href="javascript:alert(1)">
+            C
+          </ComboBoxItem>
+        </ComboBox>
+        <CommandPalette
+          sections={[{ id: 's', items: [{ id: 'p', label: 'P', href: 'javascript:alert(1)' }] }]}
+          defaultOpen
+        />
+      </>,
+    )
+    await screen.findByRole('dialog')
+    const urls = () =>
+      [...document.querySelectorAll('[href], [data-href]')].map(
+        (e) => e.getAttribute('href') ?? e.getAttribute('data-href'),
+      )
+    expect(urls().length).toBeGreaterThanOrEqual(2)
+    for (const url of urls()) expect(url).not.toMatch(/alert/)
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await user.click(screen.getByRole('button', { name: /Town|Show suggestions/ }))
+    const option = await screen.findByRole('option', { name: 'C' })
+    const link = option.closest('[href], [data-href]') ?? option.querySelector('[href], [data-href]')
+    expect(link).not.toBeNull()
+    for (const url of urls()) expect(url).not.toMatch(/alert/)
   })
 })

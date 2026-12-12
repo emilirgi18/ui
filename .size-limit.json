@@ -35,6 +35,20 @@
     "ignore": ["react", "react-dom"]
   },
   {
+    "name": "ComboBox + NumberField + Slider",
+    "path": "dist/index.js",
+    "import": "{ ComboBox, ComboBoxItem, NumberField, Slider }",
+    "limit": "80 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "CommandPalette with its trigger",
+    "path": "dist/index.js",
+    "import": "{ CommandPalette, CommandPaletteTrigger }",
+    "limit": "60 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
     "name": "site sections (everything in /site)",
     "path": "dist/site/index.js",
     "import": "*",
@@ -53,6 +67,13 @@
     "path": "dist/site/index.js",
     "import": "{ SiteHeader }",
     "limit": "30 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "page blocks (server-safe)",
+    "path": "dist/site/index.js",
+    "import": "{ FeatureGrid, LogoRow, Steps, Pricing, ComparisonTable, Quote, PeopleRow, PhotoPair, PhotoBand, AppFrame, FAQ }",
+    "limit": "26 kB",
     "ignore": ["react", "react-dom"]
   }
 ]

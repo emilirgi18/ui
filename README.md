@@ -53,15 +53,15 @@ export default function Page() {
 
 ## What is in it
 
-| Group        | Components                                                                                                                                                                                                                         |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`, `Disclosure`, `DisclosureGroup`, `SkipLink` |
-| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`                                                                                      |
-| Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger`                                         |
-| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`                                                                                     |
-| Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`, `EmptyState`                                                                                                                          |
-| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `LinkCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`                                                                |
-| Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`                                                                                                                                               |
+| Group        | Components                                                                                                                                                                                                                                                                                               |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`, `Disclosure`, `DisclosureGroup`, `SkipLink`, `Kbd`, `ToggleButton`, `Toolbar`, `ToolbarGroup`, `ToolbarSeparator` |
+| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`, `ComboBox`, `ComboBoxItem`, `ComboBoxSection`, `NumberField`, `Slider`, `RangeSlider`, `SegmentedControl`                                                 |
+| Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger`, `CommandPalette`, `CommandPaletteTrigger`                                                                    |
+| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`, `BottomNav`                                                                                                                                              |
+| Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`, `EmptyState`, `Meter`                                                                                                                                                                                       |
+| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `LinkCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`, `Stat`, `TagGroup`, `Tag`, `TableFooter`                                                                                            |
+| Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`                                                                                                                                                                                                                     |
 
 ### Page sections: `@emilirgi/ui/site`
 
@@ -74,6 +74,24 @@ them share the same left and right edges. They need one more stylesheet, after t
 @import '@emilirgi/ui/site.css';
 ```
 
+Blocks go inside a `Section`, under its `SectionHead`; they bring no `<section>` and no h2, so their
+own headings start at h3: `FeatureGrid` (`grid` or `bento`), `LogoRow`, `Steps`, `Pricing`,
+`ComparisonTable`, `Quote`, `PeopleRow`, `PhotoPair`, `PhotoBand` (edge to edge), `AppFrame`, `FAQ`
+(every answer showing) and `Hours`. All render in a Server Component except `Hours`, which works
+out "Open now" in the venue's time zone once the page runs, so a cached page is never wrong.
+
+`ActionBar` keeps the page's main action at the bottom of a phone screen while its own buttons are
+scrolled away. Place it last on the page:
+
+```tsx
+<ActionBar watch="#hero-actions, [data-slot='closing-action']">
+  <ButtonLink href="/book">Book a table</ButtonLink>
+  <ButtonLink href="/visit" variant="secondary">
+    Get directions
+  </ButtonLink>
+</ActionBar>
+```
+
 ## An app's frame
 
 ```tsx
@@ -84,13 +102,29 @@ import { AppHeader, AppShell, SearchField, SideNav } from '@emilirgi/ui'
     <AppHeader brand={{ name: 'Acme' }} search={<SearchField aria-label="Search" />} actions={<UserMenu />} />
   }
   nav={<SideNav currentHref={pathname} sections={sections} />}
+  bottomNav={<BottomNav currentHref={pathname} items={tabs} more="Menu" />}
 >
   {children}
 </AppShell>
 ```
 
-The sidebar stands beside the page from 1024px and opens in a drawer under it. The skip link and
-`<main id="main">` come with the shell. A table row opens a detail row under it:
+The sidebar stands beside the page from 1024px and opens in a drawer under it. Under 768px
+`bottomNav` puts three to five pages along the bottom of the screen; its `more` slot opens the
+drawer. The skip link and `<main id="main">` come with the shell.
+
+For search across pages and actions, put a `CommandPalette` in the header's `search` slot. It opens
+with ⌘K on Apple devices and Ctrl K elsewhere:
+
+````tsx
+<AppHeader
+  brand={{ name: 'Acme' }}
+  search={
+    <CommandPalette sections={[{ id: 'pages', title: 'Pages', items: pages }]}>
+      <CommandPaletteTrigger label="Search or jump to" />
+    </CommandPalette>
+  }
+/>
+``` A table row opens a detail row under it:
 
 ```tsx
 <Row id={order.id} detail={<OrderLines order={order} />}>
@@ -99,7 +133,7 @@ The sidebar stands beside the page from 1024px and opens in a drawer under it. T
     {order.number}
   </Cell>
 </Row>
-```
+````
 
 ## Dark mode
 
@@ -191,16 +225,25 @@ toast({ title: 'Saved', description: 'Your changes are live.', tone: 'success' }
 
 ## Content security policy
 
-A few components set CSS variables in a `style` attribute: `Section` its height, `Photo` its crop,
-`ProgressBar` its fill, and React Aria a `SideNav` item's indent and a table row's level. In
-server-rendered HTML a policy needs `style-src 'unsafe-inline'` for those to apply. The package
-loads nothing from the network and runs no inline scripts.
+Some components write a `style` attribute:
+
+- CSS variables: `Section` its height, `Photo` its crop, and React Aria a `SideNav` item's indent
+  and a table row's level.
+- Positions: `ProgressBar` and `Meter` their fill's width; `Slider` and `RangeSlider` their fill and
+  thumbs (`left`, `width`, `transform`, `touch-action`).
+- React Aria's native inputs inside `Checkbox`, `Radio`, `Switch`, `Slider` and `RangeSlider`,
+  hidden from sight with `position`, `clip`, `width` and the like; `display` in a few collections.
+
+In server-rendered HTML a policy needs `style-src-attr 'unsafe-inline'` (or `style-src
+'unsafe-inline'`) for those to apply; without it the hidden inputs show beside their controls.
+Styles set after the page runs go through the DOM, which a policy doesn't block. The package loads
+nothing from the network and runs no inline scripts.
 
 ## Links from data
 
 React replaces a `javascript:` URL in a link's `href` with one that does nothing. React Aria's rows
-(`SideNav` items, `Table` rows with `href`) open their link themselves, so the package does the same
-for them. Other schemes pass through: check links that come from your users before you render them.
+(`SideNav` items, and `Table` rows and `Tag`s with `href`) open their link themselves, so the package
+does the same for them, and `Quote` drops such a `cite`. Other schemes pass through: check links that come from your users before you render them.
 
 ## Develop
 

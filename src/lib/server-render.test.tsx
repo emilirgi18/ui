@@ -14,6 +14,35 @@ import { NavMenu } from '../navigation/NavMenu.js'
 import { SideNav } from '../navigation/SideNav.js'
 import { SiteFooter } from '../site/SiteFooter.js'
 import { SiteHeader } from '../site/SiteHeader.js'
+import { Kbd } from '../foundations/Kbd.js'
+import { ToggleButton } from '../foundations/ToggleButton.js'
+import { Toolbar, ToolbarGroup, ToolbarSeparator } from '../foundations/Toolbar.js'
+import { Checkbox } from '../forms/Checkbox.js'
+import { ComboBox, ComboBoxItem } from '../forms/ComboBox.js'
+import { NumberField } from '../forms/NumberField.js'
+import { Radio, RadioGroup } from '../forms/Radio.js'
+import { SegmentedControl } from '../forms/SegmentedControl.js'
+import { RangeSlider, Slider } from '../forms/Slider.js'
+import { Switch } from '../forms/Switch.js'
+import { Stat } from '../data/Stat.js'
+import { TableFooter } from '../data/Table.js'
+import { Tag, TagGroup } from '../data/TagGroup.js'
+import { Meter } from '../feedback/Meter.js'
+import { BottomNav } from '../navigation/BottomNav.js'
+import { CommandPalette, CommandPaletteTrigger } from '../overlays/CommandPalette.js'
+import { ActionBar } from '../site/ActionBar.js'
+import { AppFrame } from '../site/AppFrame.js'
+import { ComparisonTable } from '../site/ComparisonTable.js'
+import { FAQ } from '../site/FAQ.js'
+import { FeatureGrid } from '../site/FeatureGrid.js'
+import { Hours } from '../site/Hours.js'
+import { LogoRow } from '../site/LogoRow.js'
+import { PeopleRow } from '../site/PeopleRow.js'
+import { PhotoBand } from '../site/PhotoBand.js'
+import { PhotoPair } from '../site/PhotoPair.js'
+import { Pricing } from '../site/Pricing.js'
+import { Quote } from '../site/Quote.js'
+import { Steps } from '../site/Steps.js'
 
 const evil = 'javascript:alert(1)'
 const html = {
@@ -115,3 +144,212 @@ describe('wave 1 on the server', () => {
     for (const [name, out] of Object.entries(html)) expect(out, name).not.toMatch(/javascript:alert/)
   })
 })
+
+const photo = { src: '/p.jpg', alt: 'p', width: 800, height: 600 }
+const wave2 = {
+  tools: renderToString(
+    <Toolbar aria-label="Format">
+      <ToolbarGroup aria-label="Style">
+        <ToggleButton label="Bold" icon={<b>B</b>} />
+      </ToolbarGroup>
+      <ToolbarSeparator />
+      <Kbd>K</Kbd>
+    </Toolbar>,
+  ),
+  combo: renderToString(
+    <ComboBox label="Town">
+      <ComboBoxItem id="a" href={evil}>
+        A
+      </ComboBoxItem>
+    </ComboBox>,
+  ),
+  number: renderToString(<NumberField label="Seats" defaultValue={2} />),
+  slider: renderToString(<Slider label="Volume" defaultValue={40} />),
+  range: renderToString(<RangeSlider label="Price" defaultValue={[10, 60]} />),
+  segmented: renderToString(
+    <SegmentedControl
+      aria-label="View"
+      items={[
+        { id: 'list', label: 'List' },
+        { id: 'board', label: 'Board' },
+      ]}
+    />,
+  ),
+  checks: renderToString(
+    <>
+      <Checkbox>Agree</Checkbox>
+      <RadioGroup label="Size">
+        <Radio value="s">S</Radio>
+      </RadioGroup>
+      <Switch>Wi-Fi</Switch>
+    </>,
+  ),
+  stat: renderToString(
+    <Stat label="Revenue" value="€1" change={{ value: '+1%', direction: 'up', tone: 'good' }} />,
+  ),
+  meter: renderToString(<Meter label="Storage" value={40} />),
+  tags: renderToString(
+    <TagGroup label="Filters" onRemove={() => {}}>
+      <Tag id="a" href={evil}>
+        A
+      </Tag>
+    </TagGroup>,
+  ),
+  footerRow: renderToString(
+    <Table aria-label="t">
+      <TableHeader>
+        <Column isRowHeader>A</Column>
+      </TableHeader>
+      <TableBody>
+        <Row id="a">
+          <Cell>a</Cell>
+        </Row>
+      </TableBody>
+      <TableFooter>
+        <Row id="t">
+          <Cell>total</Cell>
+        </Row>
+      </TableFooter>
+    </Table>,
+  ),
+  palette: renderToString(
+    <CommandPalette sections={[{ id: 's', items: [{ id: 'a', label: 'A', href: evil }] }]} defaultOpen>
+      <CommandPaletteTrigger />
+    </CommandPalette>,
+  ),
+  shellWithBar: renderToString(
+    <AppShell
+      header={<AppHeader brand={{ name: 'Acme' }} />}
+      nav={<SideNav items={[{ id: 'a', label: 'A', href: '#a' }]} />}
+      bottomNav={<BottomNav items={[{ id: 'a', label: 'A', href: evil, icon: <b /> }]} more="Menu" />}
+    >
+      x
+    </AppShell>,
+  ),
+  actionBar: renderToString(
+    <ActionBar watch="#hero">
+      <a href="#book">Book</a>
+    </ActionBar>,
+  ),
+  blocks: renderToString(
+    <>
+      <FeatureGrid items={[{ id: 'a', title: 'A', href: evil }]} layout="bento" />
+      <LogoRow logos={[{ name: 'N', logo: '/n.svg', href: evil }]} />
+      <Steps items={[{ id: '1', title: 'One' }]} />
+      <Pricing
+        plans={[{ id: 'p', name: 'P', price: '€1', features: ['f'], action: { label: 'Go', href: evil } }]}
+      />
+      <ComparisonTable
+        caption="C"
+        plans={['A']}
+        groups={[{ id: 'g', rows: [{ feature: 'f', values: [true] }] }]}
+      />
+      <Quote text="q" name="n" cite={evil} photo={photo} />
+      <PeopleRow people={[{ id: 'a', name: 'A', photo, href: evil }]} />
+      <PhotoPair photos={[photo, photo]} />
+      <PhotoBand photo={{ ...photo, position: '50% 30%' }} />
+      <AppFrame url="app.example">x</AppFrame>
+      <FAQ items={[{ id: 'q', question: 'Q', answer: 'A' }]} />
+    </>,
+  ),
+  hours: renderToString(<Hours timeZone="Europe/Tallinn" week={{ mon: [['08:00', '18:00']] }} />),
+}
+
+describe('wave 2 on the server', () => {
+  it('renders every new part to HTML without throwing', () => {
+    for (const [name, out] of Object.entries(wave2)) expect(out.length, name).toBeGreaterThan(20)
+  })
+
+  it('writes only the inline styles the README names for a CSP', () => {
+    const byPart = Object.fromEntries(
+      Object.entries(wave2)
+        .map(([name, out]) => [name, styleProperties(out)] as const)
+        .filter(([, p]) => p.length),
+    )
+    expect(byPart).toMatchInlineSnapshot(`
+      {
+        "blocks": [
+          "--pos",
+        ],
+        "checks": [
+          "border",
+          "clip",
+          "clip-path",
+          "height",
+          "margin",
+          "overflow",
+          "padding",
+          "position",
+          "white-space",
+          "width",
+        ],
+        "footerRow": [
+          "--table-row-level",
+        ],
+        "meter": [
+          "width",
+        ],
+        "range": [
+          "border",
+          "clip",
+          "clip-path",
+          "height",
+          "left",
+          "margin",
+          "overflow",
+          "padding",
+          "position",
+          "touch-action",
+          "transform",
+          "white-space",
+          "width",
+        ],
+        "shellWithBar": [
+          "--tree-item-level",
+          "display",
+        ],
+        "slider": [
+          "border",
+          "clip",
+          "clip-path",
+          "height",
+          "left",
+          "margin",
+          "overflow",
+          "padding",
+          "position",
+          "touch-action",
+          "transform",
+          "white-space",
+          "width",
+        ],
+        "tags": [
+          "display",
+        ],
+      }
+    `)
+  })
+
+  it('never writes a javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave2)) expect(out, name).not.toMatch(/javascript:alert/)
+  })
+
+  it('keeps the clock and the open palette out of the server HTML', () => {
+    expect(wave2.hours).not.toMatch(/Open now|Closed ·|aria-current/)
+    expect(wave2.palette).not.toContain('role="dialog"')
+    expect(wave2.actionBar).toContain('inert=""')
+  })
+})
+
+function styleProperties(out: string): string[] {
+  return [
+    ...new Set(
+      [...out.matchAll(/style="([^"]*)"/g)].flatMap(([, style = '']) =>
+        style
+          .split(';')
+          .filter(Boolean)
+          .map((d) => d.slice(0, d.indexOf(':')).trim()),
+      ),
+    ),
+  ].sort()
+}
