@@ -31,7 +31,10 @@ export type SiteFooterProps = {
    */
   variant?: 'columns' | 'dark' | 'visit'
   visit?: FooterVisit
-  /** Inside `Closing`: no frame of its own (Closing gives the ground, the column and the padding). */
+  /**
+   * Inside `Closing`: no frame of its own (Closing gives the ground, the column and the padding), and
+   * the column titles are h3 under Closing's h2. Standing alone they are h2.
+   */
   embedded?: boolean
   className?: string
 }
@@ -88,7 +91,7 @@ export function SiteFooter({
         </Col>
         {columns.map((col, i) => (
           <Col key={i} span={{ base: 6, lg: span }} className="flex flex-col gap-3">
-            <Heading level={3} size="card" className="text-label text-muted">
+            <Heading level={embedded ? 3 : 2} size="card" className="text-label text-muted">
               {col.title}
             </Heading>
             <ul className="flex flex-col">

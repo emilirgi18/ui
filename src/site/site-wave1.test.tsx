@@ -79,7 +79,7 @@ describe('SiteFooter', () => {
     const { container } = render(<SiteFooter {...directory} legal="Privacy" />)
     const footer = screen.getByRole('contentinfo')
     expect(footer).toHaveAttribute('data-variant', 'columns')
-    expect(within(footer).getByRole('heading', { level: 3, name: 'Studio' })).toBeInTheDocument()
+    expect(within(footer).getByRole('heading', { level: 2, name: 'Studio' })).toBeInTheDocument()
     expect(within(footer).getByText('© 2026 Acme')).toBeInTheDocument()
     await expectNoAxeViolations(container)
   })

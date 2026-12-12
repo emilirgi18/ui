@@ -28,6 +28,13 @@
     "ignore": ["react", "react-dom"]
   },
   {
+    "name": "AppShell + AppHeader + SideNav (the app frame)",
+    "path": "dist/index.js",
+    "import": "{ AppShell, AppHeader, SideNav }",
+    "limit": "65 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
     "name": "site sections (everything in /site)",
     "path": "dist/site/index.js",
     "import": "*",
@@ -39,6 +46,13 @@
     "path": "dist/site/index.js",
     "import": "{ Section, SectionHead, RuledList }",
     "limit": "10 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "SiteHeader with a menu panel",
+    "path": "dist/site/index.js",
+    "import": "{ SiteHeader }",
+    "limit": "30 kB",
     "ignore": ["react", "react-dom"]
   }
 ]

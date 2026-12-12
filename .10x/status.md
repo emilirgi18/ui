@@ -4,7 +4,7 @@
 **Updated:** 2026-12-12
 
 ## Wave 1 (0.2.0): app navigation, collapsible content, table rows
-**Phase:** 4 Implementation in progress. Branch `wave-1`.
+**Phase:** 4 Implementation complete; verification next. Branch `wave-1`.
 
 | Phase | State |
 |---|---|
@@ -12,7 +12,7 @@
 | 1 Strategy (CTO, PM) | Done: build on React Aria, no new dependencies; detail rows on public API only |
 | 2 Design (Architect, Staff, ADRs) | Done: ADR-009 boundaries, ADR-010 table detail rows |
 | 3 Planning (EM, Senior) | Done: W0–W5 in decisions/engineering-manager/wave-1.md |
-| 4 Implementation | In progress |
+| 4 Implementation | Done: W0–W5 |
 | 5–6 | Not started |
 
 | Task group | State |
@@ -22,7 +22,7 @@
 | W2 NavMenu, SideNav, AppHeader, AppShell | Done: 11 tests (keyboard, hover timers, drawer focus); check green |
 | W3 Table detail rows, TruncatedCell, DescriptionList, EmptyState | Done: 9 tests (toggle, sort, keyboard, selection, overflow); check green |
 | W4 SiteHeader variants and menus, SiteFooter, Closing | Done: v1 site tests unchanged and passing; 8 new tests; check green |
-| W5 Stories, motion, README, size-limit, changeset | |
+| W5 Stories, motion, README, size-limit, changeset | Done: 6 story files; `check:full` green (119 tests, 54 stories × 2 themes, 0 violations) |
 
 | Phase | State |
 |---|---|

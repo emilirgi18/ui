@@ -102,13 +102,24 @@ for (const story of stories) {
     )
     await page.addScriptTag({ content: axeSource })
     const violations = await page.evaluate(async () => {
-      const result = await window.axe.run(document, {
+      const options = {
         rules: {
           region: { enabled: false },
           'landmark-one-main': { enabled: false },
           'page-has-heading-one': { enabled: false },
         },
-      })
+      }
+      // Storybook's a11y addon may still be running its own axe pass on the story: wait for it
+      let result
+      for (let tries = 0; ; tries++) {
+        try {
+          result = await window.axe.run(document, options)
+          break
+        } catch (error) {
+          if (tries >= 20 || !/already running/i.test(String(error))) throw error
+          await new Promise((wait) => setTimeout(wait, 250))
+        }
+      }
       return result.violations.map((v) => ({
         id: v.id,
         help: v.help,

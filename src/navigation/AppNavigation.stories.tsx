@@ -1,0 +1,193 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Badge } from '../data/Badge.js'
+import { DescriptionList } from '../data/DescriptionList.js'
+import { Cell, Column, Row, RowToggle, Table, TableBody, TableHeader } from '../data/Table.js'
+import { EmptyState } from '../feedback/EmptyState.js'
+import { Button, IconButton } from '../foundations/Button.js'
+import { Mark } from '../foundations/Mark.js'
+import { Heading } from '../foundations/Typography.js'
+import { SearchField } from '../forms/SearchField.js'
+import { DropdownMenu, MenuItem, MenuSeparator, MenuTrigger } from '../overlays/DropdownMenu.js'
+import { AppHeader } from './AppHeader.js'
+import { AppShell } from './AppShell.js'
+import { NavMenu, NavMenuGroup } from './NavMenu.js'
+import { SideNav, type SideNavSection } from './SideNav.js'
+
+const meta = { title: 'Navigation/App frame', component: AppShell } satisfies Meta<typeof AppShell>
+export default meta
+type Story = StoryObj<typeof meta>
+
+const glyph = (d: string) => (
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+)
+const sections: SideNavSection[] = [
+  {
+    id: 'work',
+    items: [
+      { id: 'home', label: 'Home', href: '#home', icon: glyph('M3 9.5 10 4l7 5.5V16H3z') },
+      {
+        id: 'orders',
+        label: 'Orders',
+        textValue: 'Orders',
+        href: '#orders',
+        icon: glyph('M4 4h12v12H4zM4 8h12'),
+        badge: <Badge size="sm">3</Badge>,
+      },
+      {
+        id: 'clients',
+        label: 'Clients',
+        href: '#clients',
+        icon: glyph('M7 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 17c0-3 2-5 5-5s5 2 5 5'),
+      },
+    ],
+  },
+  {
+    id: 'billing',
+    title: 'Billing',
+    items: [
+      { id: 'invoices', label: 'Invoices', href: '#invoices' },
+      {
+        id: 'plans',
+        label: 'Plans',
+        children: [
+          { id: 'team', label: 'Team', href: '#plans-team' },
+          { id: 'solo', label: 'Solo', href: '#plans-solo' },
+        ],
+      },
+    ],
+  },
+]
+
+function UserMenu() {
+  return (
+    <MenuTrigger>
+      <IconButton label="Account">
+        {glyph('M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 17c.5-3.2 3-5 6.5-5s6 1.8 6.5 5')}
+      </IconButton>
+      <DropdownMenu placement="bottom end">
+        <MenuItem>Profile</MenuItem>
+        <MenuItem>Settings</MenuItem>
+        <MenuSeparator />
+        <MenuItem>Sign out</MenuItem>
+      </DropdownMenu>
+    </MenuTrigger>
+  )
+}
+
+const orders = [
+  { id: 'a', number: '1042', client: 'Harbour Bakery', total: '€1,280.00' },
+  { id: 'b', number: '1043', client: 'Northlight Studio', total: '€340.00' },
+]
+
+export const Dashboard: Story = {
+  parameters: { layout: 'fullscreen', sideBySide: false },
+  args: { header: null, nav: null, children: null },
+  render: () => (
+    <AppShell
+      header={
+        <AppHeader
+          brand={{ name: 'Komune', mark: <Mark>K</Mark>, href: '#home' }}
+          search={<SearchField aria-label="Search orders" placeholder="Search orders" />}
+          actions={<UserMenu />}
+        />
+      }
+      nav={<SideNav sections={sections} currentHref="#orders" />}
+    >
+      <div className="flex flex-col gap-8 px-4 py-8 lg:px-8">
+        <Heading level={1} size="h2">
+          Orders
+        </Heading>
+        <Table aria-label="Orders" defaultExpandedKeys={['a']}>
+          <TableHeader>
+            <Column isRowHeader>Order</Column>
+            <Column>Client</Column>
+            <Column align="end">Total</Column>
+          </TableHeader>
+          <TableBody items={orders}>
+            {(o) => (
+              <Row
+                id={o.id}
+                detail={
+                  <DescriptionList
+                    className="max-w-md"
+                    items={[
+                      { term: 'Placed', details: '12 March' },
+                      { term: 'Ships to', details: 'Rua das Flores, Chiado' },
+                    ]}
+                  />
+                }
+              >
+                <Cell>
+                  <RowToggle />
+                  {o.number}
+                </Cell>
+                <Cell>{o.client}</Cell>
+                <Cell align="end">{o.total}</Cell>
+              </Row>
+            )}
+          </TableBody>
+        </Table>
+        <div className="rounded-box border border-line bg-surface">
+          <EmptyState
+            title="No returns this month"
+            action={<Button variant="secondary">See last month</Button>}
+          >
+            Returns your clients start appear here.
+          </EmptyState>
+        </div>
+      </div>
+    </AppShell>
+  ),
+}
+
+export const SideNavStory: Story = {
+  name: 'SideNav',
+  args: { header: null, nav: null, children: null },
+  render: () => (
+    <div className="w-64">
+      <SideNav sections={sections} currentHref="#plans-team" />
+    </div>
+  ),
+}
+
+export const NavMenus: Story = {
+  name: 'NavMenu',
+  args: { header: null, nav: null, children: null },
+  render: () => (
+    <nav aria-label="Main" className="relative flex h-72 items-start gap-8">
+      <NavMenuGroup>
+        <NavMenu
+          id="products"
+          label="Products"
+          href="#products"
+          defaultExpanded
+          panelClassName="absolute top-10 left-0 w-80 rounded-box border border-line bg-surface p-4"
+        >
+          <ul className="flex flex-col">
+            {['Oak boards', 'Knives', 'Board oil'].map((name) => (
+              <li key={name}>
+                <a
+                  href={`#${name}`}
+                  className="inline-flex min-h-11 items-center text-body text-muted hover:text-ink"
+                >
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </NavMenu>
+        <NavMenu
+          id="company"
+          label="Company"
+          panelClassName="absolute top-10 left-40 w-64 rounded-box border border-line bg-surface p-4"
+        >
+          <a href="#about" className="inline-flex min-h-11 items-center text-body text-muted hover:text-ink">
+            About the workshop
+          </a>
+        </NavMenu>
+      </NavMenuGroup>
+    </nav>
+  ),
+}

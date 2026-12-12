@@ -227,6 +227,27 @@
         transition-property: color, background-color, border-color;
         transition-duration: var(--ui-fast);
       }
+
+      /* things that open in place: a disclosure grows to its height (React Aria measures it), a nav
+         panel and a table's detail row fade in, chevrons turn */
+      & [data-slot='disclosure-panel'] {
+        overflow: clip;
+        height: var(--disclosure-panel-height);
+        transition: height var(--ui-mid) var(--ease-ui);
+      }
+      & [data-slot='nav-menu-panel']:not([hidden]),
+      & [data-slot='detail-row'] {
+        animation: ui-fade-in var(--ui-mid) var(--ease-ui);
+      }
+      & [data-slot='disclosure-chevron'],
+      & :is([data-slot='nav-menu-toggle'], [data-slot='row-toggle'], [data-slot='side-nav-chevron']) svg {
+        transition: rotate var(--ui-mid) var(--ease-ui);
+      }
+      & :is([data-slot='side-nav-link'], [data-slot='nav-menu-link'], [data-slot='truncate-toggle']) {
+        transition:
+          color var(--ui-fast) var(--ease-ui),
+          background-color var(--ui-fast) var(--ease-ui);
+      }
     }
   }
 }

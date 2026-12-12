@@ -53,24 +53,52 @@ export default function Page() {
 
 ## What is in it
 
-| Group        | Components                                                                                                                                                                                 |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`      |
-| Forms        | `TextField`, `TextArea`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`                                                             |
-| Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger` |
-| Navigation   | `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`                                                                                                            |
-| Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`                                                                                                |
-| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `LinkCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `Cell`                                                                         |
-| Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`                                                                                                       |
+| Group        | Components                                                                                                                                                                                                                         |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`, `Disclosure`, `DisclosureGroup`, `SkipLink` |
+| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`                                                                                      |
+| Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger`                                         |
+| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`                                                                                     |
+| Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`, `EmptyState`                                                                                                                          |
+| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `LinkCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`                                                                |
+| Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`                                                                                                                                               |
 
 ### Page sections: `@emilirgi/ui/site`
 
 `Section`, `SectionGroup`, `SectionFill`, `SectionHead`, `RuledList`, `RuledRow`, `TimelineList`,
-`SiteHeader`, `PhotoHero`, `MediaCard`, `Closing`. Each section is one or two screens tall, and all of
+`SiteHeader` (`centre` or `split`; a word with a `menu` opens a panel of links), `PhotoHero`,
+`MediaCard`, `SiteFooter` (`columns`, `dark` or `visit`), `Closing` (the close above a `SiteFooter`). Each section is one or two screens tall, and all of
 them share the same left and right edges. They need one more stylesheet, after the others:
 
 ```css
 @import '@emilirgi/ui/site.css';
+```
+
+## An app's frame
+
+```tsx
+import { AppHeader, AppShell, SearchField, SideNav } from '@emilirgi/ui'
+
+;<AppShell
+  header={
+    <AppHeader brand={{ name: 'Acme' }} search={<SearchField aria-label="Search" />} actions={<UserMenu />} />
+  }
+  nav={<SideNav currentHref={pathname} sections={sections} />}
+>
+  {children}
+</AppShell>
+```
+
+The sidebar stands beside the page from 1024px and opens in a drawer under it. The skip link and
+`<main id="main">` come with the shell. A table row opens a detail row under it:
+
+```tsx
+<Row id={order.id} detail={<OrderLines order={order} />}>
+  <Cell>
+    <RowToggle />
+    {order.number}
+  </Cell>
+</Row>
 ```
 
 ## Dark mode
@@ -164,7 +192,7 @@ toast({ title: 'Saved', description: 'Your changes are live.', tone: 'success' }
 ## Content security policy
 
 A few components set CSS variables in a `style` attribute: `Section` its height, `Photo` its crop,
-`ProgressBar` its fill. In server-rendered HTML a policy needs `style-src 'unsafe-inline'` for those
+`ProgressBar` its fill, and React Aria a `SideNav` item's indent. In server-rendered HTML a policy needs `style-src 'unsafe-inline'` for those
 to apply. The package loads nothing from the network and runs no inline scripts.
 
 ## Develop
