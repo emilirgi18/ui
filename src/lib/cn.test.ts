@@ -29,3 +29,14 @@ describe('composeClass', () => {
     }
   })
 })
+
+describe('focus styles', () => {
+  // Tailwind v4's outline-none sets the outline style to none, and outline-2 alone keeps it, so a
+  // ring needs outline-solid in the same variant or it never draws (it didn't, until 0.2.0)
+  it('set the outline style together with its width', async () => {
+    const { focusRing } = await import('./compose.js')
+    const { inputStyles } = await import('../forms/Field.js')
+    expect(focusRing).toContain('focus-ring:outline-solid')
+    expect(inputStyles).toContain('data-focused:outline-solid')
+  })
+})

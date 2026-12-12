@@ -25,4 +25,4 @@ export function composeClass<T>(
  * (the `focus-ring:` variant in tokens.css covers both).
  */
 export const focusRing =
-  'outline-none focus-ring:outline-2 focus-ring:outline-offset-2 focus-ring:outline-focus'
+  'outline-none focus-ring:outline-solid focus-ring:outline-2 focus-ring:outline-offset-2 focus-ring:outline-focus'
