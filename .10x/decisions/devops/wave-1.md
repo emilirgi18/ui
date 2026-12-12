@@ -25,3 +25,21 @@ sweep's retry (W5) lives in `scripts/a11y-stories.mjs`, which CI runs.
 Before publishing: do not merge `wave-1`; `main` stays at v1. After: as in `devops/ui-package.md`
 (deprecate, fix forward with a patch changeset). Wave 1 renames and removes nothing, so a consumer
 on 0.1.0 never needs a migration to go back to a v1-only build.
+
+## How 0.1.0 actually shipped (2026-12-12)
+- **GitHub Actions** were blocked: the account was locked over an unpaid April invoice. The owner
+  added a card; Actions run again (CI on main green, including the axe sweep).
+- **npm no longer accepts authenticator-app (TOTP) 2FA**; new 2FA is a security key or passkey only.
+  The owner set up a passkey.
+- **The Release workflow could not publish:** with no 2FA on the account npm answered 403; once 2FA
+  was on, the token without "bypass 2FA" got EOTP. npm is restricting bypass tokens for publishing
+  anyway, so a token in CI is not a lasting route.
+- **0.1.0 was published from the owner's machine** (`npm publish --provenance=false`, approved with
+  the passkey on the phone): version commit `0125dc8`, no provenance on this one version.
+- **Next (owner and devops):** trusted publishing. On npm: package settings → Trusted publishing →
+  GitHub Actions, `emilirgi18/ui`, `release.yml`. In the workflow: npm 11.5.1 or later, drop
+  `NPM_TOKEN`/`NODE_AUTH_TOKEN`, keep `id-token: write`. Then delete the `NPM_TOKEN` secret and the
+  token on npm. Until then every release is a manual publish approved with the passkey.
+- **Open Dependabot PRs** (#1–#4: checkout, setup-node, changesets/action to new majors, dev group)
+  are unreviewed; their CI failed only because of the billing lock. Review with the trusted
+  publishing change.

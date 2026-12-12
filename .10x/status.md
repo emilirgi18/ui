@@ -4,7 +4,7 @@
 **Updated:** 2026-12-12
 
 ## Wave 1 (ships in 0.1.0): app navigation, collapsible content, table rows
-**Phase:** 6 Delivery complete: ready to merge and publish as 0.1.0, on the owner's word. Branch `wave-1`, not pushed.
+**Phase:** Released. Merged to `main` and published to npm as **0.1.0** on 2026-12-12 (manual publish approved with the owner's passkey; no provenance on this version).
 
 | Phase | State |
 |---|---|
@@ -35,10 +35,11 @@
 | 5 Verification (QA, Security) | Done: QA pass (85 tests, 52 contrast pairs, 39×2 axe, tarball in Next 16.5, portfolio trial gate PASS); security pass with owner actions |
 | 6 Delivery (DevOps, SRE) | Done: release flow, owner setup, rollback, targets and runbook |
 
-## Blockers
-- The first npm publish needs the owner (decisions/devops/ui-package.md, "Owner setup"): npm org
-  `emilirgi` with 2FA, a granular token, the GitHub repository `emilirgi18/ui` with `NPM_TOKEN`, and a
-  push. Nothing has been pushed or published.
+## Open items
+- Trusted publishing for releases from Actions (decisions/devops/wave-1.md, "How 0.1.0 actually
+  shipped"); until then each release is a manual, passkey-approved publish.
+- Delete the `NPM_TOKEN` secret and its npm token once trusted publishing works.
+- Review Dependabot PRs #1–#4.
 
 ## Sign-off (2026-12-12)
 - Wave 1 (13 items) built and verified on `wave-1`: QA pass, security pass after one fix. Not merged,
