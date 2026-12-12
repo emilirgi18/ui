@@ -3,6 +3,37 @@ import tseslint from 'typescript-eslint'
 import reactHooks from 'eslint-plugin-react-hooks'
 import globals from 'globals'
 
+// The layer rule (ADR-009, enforced since ADR-012): a component folder imports foundations and
+// lib only, plus the allowed edges into overlays. site may import every app folder; nothing
+// imports site. Stories and tests compose freely.
+const FOLDERS = ['foundations', 'forms', 'overlays', 'navigation', 'feedback', 'data', 'site']
+const EDGES = {
+  forms: ['../overlays/Popover.js', '../overlays/styles.js'],
+  navigation: ['../overlays/Popover.js', '../overlays/styles.js', '../overlays/Dialog.js'],
+}
+const layerRule = (folder, below) => ({
+  files: [`src/${folder}/**/*.{ts,tsx}`],
+  ignores: ['**/*.test.{ts,tsx}', '**/*.stories.tsx'],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        patterns: [
+          {
+            group: [
+              ...FOLDERS.filter((f) => f !== folder && !below.includes(f)).map((f) => `../${f}/*`),
+              ...(EDGES[folder] ?? []).map((edge) => `!${edge}`),
+            ],
+            message:
+              'Layer rule (ADR-009, ADR-012): import foundations and lib only, plus the allowed edges into overlays.',
+          },
+        ],
+      },
+    ],
+  },
+})
+const APP = ['forms', 'overlays', 'navigation', 'feedback', 'data']
+
 export default tseslint.config(
   { ignores: ['dist', 'storybook-static', 'coverage', 'node_modules', '!.storybook'] },
   js.configs.recommended,
@@ -17,6 +48,9 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
+  layerRule('lib', []),
+  layerRule('foundations', []),
+  ...APP.map((folder) => layerRule(folder, ['foundations'])),
   {
     files: ['**/*.test.{ts,tsx}', '**/*.stories.tsx'],
     rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
