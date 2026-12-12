@@ -17,9 +17,9 @@
 | Task | State |
 |---|---|
 | W0 Lint rule, spike | Done: lint enforces the layer rule; spike answers in sde/wave-2.md |
-| W1 Kbd, ToggleButton, Toolbar | Not started |
-| W2 ComboBox, NumberField, Slider, RangeSlider, SegmentedControl | Not started |
-| W3 Stat, Meter, TagGroup, TableFooter | Not started |
+| W1 Kbd, ToggleButton, Toolbar | Done |
+| W2 ComboBox, NumberField, Slider, RangeSlider, SegmentedControl | Done |
+| W3 Stat, Meter, TagGroup, TableFooter | Done; plus a fix: focus rings were invisible package-wide (Tailwind v4 `outline-none`) |
 | W4 CommandPalette | Not started |
 | W5 BottomNav, ActionBar | Not started |
 | W6 The 12 page blocks | Not started |

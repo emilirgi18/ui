@@ -18,3 +18,25 @@
 - **Found in passing (pre-existing):** React Aria's visually hidden inputs carry inline styles in
   server HTML, so the README's CSP list likely misses v1's Checkbox, Radio and Switch too. To check
   and fix in T7.1.
+
+## W1–W3 (built)
+- **W1:** `Kbd` (server-safe), `ToggleButton` (chosen = the ink-on-ground pair, the strongest
+  checked contrast), `Toolbar` with `ToolbarGroup` and `ToolbarSeparator`. React Aria's toolbar does
+  not pass its direction to a separator, so our `Toolbar` provides it through a small context.
+  `lib/platform.ts` (`isApple`), icons `PlusIcon`, `ArrowUpIcon`, `ArrowDownIcon`.
+- **W2:** `ComboBox` (Select's popover and rows; `ComboBoxItem` and `ComboBoxSection` are Select's),
+  `NumberField` (step buttons out of the Tab order, React Aria's), `Slider` and `RangeSlider` on one
+  internal base, `SegmentedControl` (`ToggleButtonGroup` → `radiogroup`; the pill slides by its CSS
+  transition on `translate`, which React Aria's shared-element code relies on).
+  - **Deviation:** React Aria's group takes focus like a toolbar: the first Tab lands on the first
+    option, not the chosen one. Kept (ADR-001: focus is React Aria's).
+  - The test setup stubs `Element.getAnimations` (jsdom has no Web Animations).
+- **W3:** `Stat` (server-safe), `Meter`, `TagGroup` and `Tag`, `TableFooter` (rows in it drop
+  hover, selection look, `href` and `detail` through a footer context).
+  - **Deviation:** the Meter's normal fill is `muted`, not `action`: with an orange action colour,
+    normal and warning looked the same.
+  - **Deviation:** only Tag needs `safeHref`. React Aria writes `data-href` only for Tag, GridList
+    and Table rows; ListBox and Menu items render real `<a>`, which React guards.
+- **Bug found and fixed (pre-existing, v1):** focus rings never drew. Tailwind v4's `outline-none`
+  sets `--tw-outline-style: none`, which `outline-2` reads. `focusRing` and `inputStyles` now add
+  `outline-solid`; a unit test pins it; a patch changeset says so.
