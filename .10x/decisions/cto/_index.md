@@ -10,3 +10,4 @@ Principles for everything in this repo:
 |---|---|---|
 | ui-package | [ui-package.md](ui-package.md) | Decided 2026-12-11 |
 | wave-1 | [wave-1.md](wave-1.md) | Decided 2026-12-12 |
+| wave-2 | [wave-2.md](wave-2.md) | Decided 2026-12-12 |

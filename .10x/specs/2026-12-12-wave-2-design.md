@@ -1,6 +1,6 @@
 # Wave 2: phone bars, page blocks, form inputs and app tools — design spec
 
-**Date:** 2026-12-12 · **Status:** Draft, for the owner's review
+**Date:** 2026-12-12 · **Status:** Approved by the owner 2026-12-12
 **Feature slug:** `wave-2` · **Follows:** `2026-12-12-wave-1-design.md` · **Release:** 0.2.0
 
 ## 1. Purpose
