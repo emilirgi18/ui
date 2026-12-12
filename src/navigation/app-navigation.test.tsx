@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Button } from '../foundations/Button.js'
 import { expectNoAxeViolations } from '../test/axe.js'
 import { AppHeader } from './AppHeader.js'
 import { AppShell } from './AppShell.js'
@@ -62,6 +63,20 @@ describe('NavMenu', () => {
 
     await user.click(toggle)
     await user.click(screen.getByRole('link', { name: 'Boards' }))
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('closes when a React Aria button outside it is pressed', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <Products />
+        <Button>Elsewhere</Button>
+      </>,
+    )
+    const toggle = screen.getByRole('button', { name: 'More in Products' })
+    await user.click(toggle)
+    await user.click(screen.getByRole('button', { name: 'Elsewhere' }))
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
   })
 

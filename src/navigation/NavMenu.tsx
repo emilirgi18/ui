@@ -24,6 +24,8 @@ export type NavMenuProps = Omit<RACDisclosureProps, 'children'> & {
   label: ReactNode
   /** Where the word itself goes. Without it the word is the button that opens the panel. */
   href?: string
+  /** The word's link is the current page (`aria-current="page"`). */
+  current?: boolean
   /** The toggle's name when the word is a link. Defaults to "More in {label}" for a string label. */
   toggleLabel?: string
   /** The panel: links, columns, a picture card. */
@@ -50,6 +52,7 @@ export type NavMenuProps = Omit<RACDisclosureProps, 'children'> & {
 export function NavMenu({
   label,
   href,
+  current,
   toggleLabel,
   children,
   openOnHover = true,
@@ -64,6 +67,7 @@ export function NavMenu({
       <NavMenuInner
         label={label}
         href={href}
+        current={current}
         toggleLabel={toggleLabel ?? (typeof label === 'string' ? `More in ${label}` : undefined)}
         openOnHover={openOnHover}
         triggerClassName={triggerClassName}
@@ -80,6 +84,7 @@ type InnerProps = Pick<
   NavMenuProps,
   | 'label'
   | 'href'
+  | 'current'
   | 'toggleLabel'
   | 'children'
   | 'openOnHover'
@@ -91,6 +96,7 @@ type InnerProps = Pick<
 function NavMenuInner({
   label,
   href,
+  current,
   toggleLabel,
   children,
   openOnHover,
@@ -119,8 +125,9 @@ function NavMenuInner({
     const onDown = (e: PointerEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) state.collapse()
     }
-    document.addEventListener('pointerdown', onDown)
-    return () => document.removeEventListener('pointerdown', onDown)
+    // capture: React Aria's press handling stops the event before it bubbles to the document
+    document.addEventListener('pointerdown', onDown, true)
+    return () => document.removeEventListener('pointerdown', onDown, true)
   }, [isExpanded, state])
 
   if (!state) return null
@@ -192,6 +199,7 @@ function NavMenuInner({
             <RACLink
               href={href}
               data-slot="nav-link"
+              aria-current={current ? 'page' : undefined}
               onPress={close}
               className={cn('text-[15px] font-medium whitespace-nowrap text-ink', focusRing, linkClassName)}
             >
@@ -230,7 +238,7 @@ function NavMenuInner({
         )}
       </div>
       {/* a link in the panel closes it (the page is changing) */}
-      <div onClick={onPanelClick} className="contents">
+      <div onClickCapture={onPanelClick} className="contents">
         <RACDisclosurePanel data-slot="nav-menu-panel" className={cn('z-30', panelClassName)}>
           {children}
         </RACDisclosurePanel>

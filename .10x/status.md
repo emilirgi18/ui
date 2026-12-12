@@ -21,7 +21,7 @@
 | W1 Disclosure, SkipLink, SearchField | Done: keyboard + axe tests; check green |
 | W2 NavMenu, SideNav, AppHeader, AppShell | Done: 11 tests (keyboard, hover timers, drawer focus); check green |
 | W3 Table detail rows, TruncatedCell, DescriptionList, EmptyState | Done: 9 tests (toggle, sort, keyboard, selection, overflow); check green |
-| W4 SiteHeader variants and menus, SiteFooter, Closing | |
+| W4 SiteHeader variants and menus, SiteFooter, Closing | Done: v1 site tests unchanged and passing; 8 new tests; check green |
 | W5 Stories, motion, README, size-limit, changeset | |
 
 | Phase | State |
