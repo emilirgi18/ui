@@ -20,6 +20,7 @@ import {
   Row as RACRow,
   Table as RACTable,
   TableBody as RACTableBody,
+  TableFooter as RACTableFooter,
   TableHeader as RACTableHeader,
   TableStateContext,
   type CellProps,
@@ -27,6 +28,7 @@ import {
   type ColumnProps as RACColumnProps,
   type RowProps,
   type TableBodyProps,
+  type TableFooterProps as RACTableFooterProps,
   type TableHeaderProps,
   type TableProps as RACTableProps,
 } from 'react-aria-components'
@@ -205,6 +207,27 @@ export function TableBody<T extends object>({ className, ...props }: TableBodyPr
   return <RACTableBody {...props} className={composeClass(className, 'empty:text-center')} />
 }
 
+/** Rows inside a TableFooter: totals, not data, so they neither highlight nor open a detail. */
+const InFooterContext = createContext(false)
+
+export type TableFooterProps<T> = RACTableFooterProps<T>
+
+/**
+ * Rows under the body, usually one with the totals: a line above, medium weight, even digits. They
+ * stay at the bottom when the body is sorted, and can't be selected or opened.
+ */
+export function TableFooter<T extends object>({ className, ...props }: TableFooterProps<T>) {
+  return (
+    <InFooterContext.Provider value={true}>
+      <RACTableFooter
+        data-slot="table-footer"
+        {...props}
+        className={cn('border-t border-line-strong font-medium tabular-nums', className)}
+      />
+    </InFooterContext.Provider>
+  )
+}
+
 export type TableRowProps<T> = RowProps<T> & {
   /**
    * What opens under the row: one cell spanning every column. Needs the row's `id` and a
@@ -235,7 +258,20 @@ function withRowKey(children: RowProps<object>['children'], key: Key): RowProps<
 
 export function Row<T extends object>({ className, detail, ...props }: TableRowProps<T>) {
   const expand = useContext(TableExpandContext)
+  const inFooter = useContext(InFooterContext)
   const key = props.id
+  if (inFooter) {
+    return (
+      <RACRow
+        {...props}
+        href={undefined}
+        className={composeClass(
+          className,
+          cn('border-b border-line last:border-b-0 outline-none', focusRing, 'focus-ring:-outline-offset-2'),
+        )}
+      />
+    )
+  }
   const hasDetail = detail !== undefined && detail !== null && key != null && expand !== null
   const row = (
     <RACRow

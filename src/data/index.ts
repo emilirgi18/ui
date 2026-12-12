@@ -6,11 +6,13 @@ export {
   Table,
   TableHeader,
   TableBody,
+  TableFooter,
   Column,
   Row,
   RowToggle,
   Cell,
   type TableProps,
+  type TableFooterProps,
   type TableRowProps,
   type RowToggleProps,
   type TableCellProps,
@@ -18,3 +20,5 @@ export {
 } from './Table.js'
 export { TruncatedCell, type TruncatedCellProps } from './TruncatedCell.js'
 export { DescriptionList, type DescriptionListProps, type DescriptionListItem } from './DescriptionList.js'
+export { Stat, type StatProps, type StatChange } from './Stat.js'
+export { TagGroup, Tag, type TagGroupProps, type TagProps } from './TagGroup.js'

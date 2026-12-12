@@ -63,8 +63,8 @@ export function SegmentedControl({
       className={composeClass(
         className,
         cn(
-          'inline-flex gap-0.5 rounded-control border border-line-strong bg-surface-2 p-0.5',
-          stretch && 'flex w-full',
+          'gap-0.5 rounded-control border border-line-strong bg-surface-2 p-0.5',
+          stretch ? 'flex w-full' : 'inline-flex w-fit max-w-full',
         ),
       )}
     >

@@ -58,7 +58,7 @@ export function NumberField({
         className={cn(
           inputStyles,
           'flex items-stretch overflow-hidden p-0',
-          'data-focus-within:outline-2 data-focus-within:outline-offset-2 data-focus-within:outline-focus',
+          'data-focus-within:outline-solid data-focus-within:outline-2 data-focus-within:outline-offset-2 data-focus-within:outline-focus',
         )}
       >
         <RACButton
