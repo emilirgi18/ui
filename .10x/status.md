@@ -4,7 +4,7 @@
 **Updated:** 2026-12-12
 
 ## Wave 2 (ships in 0.2.0): phone bars, page blocks, form inputs, app tools
-**Phase:** 5 Verification complete, on branch `wave-2`; delivery notes next.
+**Phase:** 6 Delivery complete on branch `wave-2`; merge, push and 0.2.0 wait on the owner.
 
 | Phase | State |
 |---|---|
@@ -14,6 +14,7 @@
 | 3 Planning (EM, Senior) | Done: W0–W7, 24 tasks (decisions/engineering-manager/wave-2.md) |
 | 4 Implementation | Done: W0–W7; `check:full` green (181 tests, 74 stories × 2 themes, 0 axe violations) |
 | 5 Verification (QA, Security) | Done: QA pass (12 bugs found and fixed, 2 of them in v1: invisible focus rings, the CSP list); security pass after one fix (Quote `cite`) |
+| 6 Delivery (DevOps, SRE) | Done: no pipeline change; one 0.2.0 bump; first release through trusted publishing; three new budgets; runbook entries |
 
 | Task | State |
 |---|---|
@@ -61,7 +62,7 @@
 ## Open items
 - Trusted publishing (ADR-011): the owner set the trusted publisher on npm, and the trust check
   passed (2026-12-12, run 48930585335: npm granted a publish token, HTTP 201). The first real
-  publish from Actions is 0.1.1; if it fails, publish by hand with the passkey.
+  publish from Actions is 0.2.0; if it fails, publish by hand with the passkey.
 - Delete the `NPM_TOKEN` secret and its npm token once trusted publishing works.
 
 ## Sign-off (2026-12-12)
