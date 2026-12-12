@@ -149,7 +149,11 @@ export function CommandPalette({
     const s = parseShortcut(shortcutKey)
     const apple = isApple()
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key.toLowerCase() !== s.key) return
+      const key = event.key.toLowerCase()
+      // a non-Latin layout (Cyrillic, Greek) types another letter: fall back to the physical key
+      const typed =
+        /^[a-z]$/.test(key) || !/^[a-z]$/.test(s.key) ? key : event.code.replace(/^Key/, '').toLowerCase()
+      if (typed !== s.key) return
       if (s.mod !== (apple ? event.metaKey : event.ctrlKey)) return
       if (s.shift !== event.shiftKey || s.alt !== event.altKey) return
       // inside another open dialog or drawer, the shortcut is not ours to take

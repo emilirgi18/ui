@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
@@ -109,6 +109,12 @@ describe('CommandPalette', () => {
     await screen.findByRole('dialog', { name: 'Edit client' })
     await user.keyboard('{Control>}k{/Control}')
     expect(screen.queryByRole('dialog', { name: 'Command palette' })).toBeNull()
+  })
+
+  it('takes the physical K on a layout that types another letter there', async () => {
+    render(<CommandPalette sections={sections()} />)
+    fireEvent.keyDown(document, { key: 'л', code: 'KeyK', ctrlKey: true })
+    expect(await screen.findByRole('dialog', { name: 'Command palette' })).toBeInTheDocument()
   })
 
   it('has no shortcut with shortcut={null}', async () => {
