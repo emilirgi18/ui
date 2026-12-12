@@ -69,3 +69,35 @@
   after the table fix), bars at 390 and 820, palette at 375 in dark, light and dark looks.
   - The browser pane ran hidden, which throttles animations and observers; timings seen there
     (a slow close, a late observer) were re-checked with motion off or a longer wait.
+
+## W7 (release prep, built)
+- **T7.1 server render:** `server-render.test.tsx` renders every wave 2 part (plus v1's Checkbox,
+  Radio and Switch) with evil hrefs where a part takes one. It pins, part by part, the inline style
+  properties each writes, checks no runnable `javascript:` URL, and that Hours' status line, the open
+  palette and a shown ActionBar stay out of server HTML (the bar renders `inert`).
+  - **Confirmed v1 gap:** React Aria's hidden inputs in Checkbox, Radio, Switch, Slider and
+    RangeSlider write `position`, `clip`, `width` and the like inline. Without `'unsafe-inline'` for
+    style attributes they show beside their controls. The README's CSP section now lists every
+    inline style and names `style-src-attr`.
+  - **Found:** `Quote` passed a `javascript:` `cite` straight into `<blockquote cite>` (React guards
+    `href`, not `cite`). Quote now drops such a source from both the attribute and the name's link.
+  - The jsdom link test now covers Tag (`data-href`, through `safeHref`), palette items and ComboBox
+    rows (real `<a>`, React's guard).
+- **T7.2:** README (component table, blocks and ActionBar, `bottomNav`, CommandPalette in the
+  header, CSP, links from data), three size lines (form trio 70.6/80 kB, palette 52.1/60 kB,
+  server-safe blocks 22.5/26 kB), minor changeset `wave-2.md` beside the patch `focus-ring-visible.md`.
+  - **Deviation (reverted):** a `--bar` rule so phone sections clear the ActionBar pushed the hero
+    to 1.05 screens at 390 and added 69px under every section. ActionBar's own spacer already keeps
+    the footer clear, so the rule was dropped (`be97408`).
+- **T7.3 `check:full`:** green. Fixes it needed: a disabled Slider faded its label and value to 50%
+  (axe contrast), now only the track fades; the palette's Open story rendered nothing into the story
+  root (its dialog portals out), so the sweep timed out without naming it; the story now renders its
+  trigger and the sweep names a story that renders nothing.
+- **Found in review:** the palette's Ctrl K did nothing on a Cyrillic or Greek layout (`event.key`
+  is another letter). It now compares the physical key when the typed key is not a Latin letter and
+  the shortcut's is (`e00d772`); Latin layouts, Dvorak included, still match the letter typed.
+
+## Totals
+181 tests (125 before wave 2), 74 stories (54 before) × 2 themes with 0 axe violations, check-dist
+41 client / 55 server-safe modules with every export present, every size budget met. No dependency
+added. Tech debt: none new; the phone keyboard over a field under a fixed bar is unverified (QA).

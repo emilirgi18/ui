@@ -4,7 +4,7 @@
 **Updated:** 2026-12-12
 
 ## Wave 2 (ships in 0.2.0): phone bars, page blocks, form inputs, app tools
-**Phase:** 3 Planning complete, on branch `wave-2`; implementation next.
+**Phase:** 4 Implementation complete, on branch `wave-2`; verification next.
 
 | Phase | State |
 |---|---|
@@ -12,7 +12,7 @@
 | 1 Strategy (CTO, PM) | Done: build on React Aria 1.23, no new dependencies; owner chose to build ahead of a project (risk accepted) |
 | 2 Design (Architect, Staff, ADR) | Done: ADR-012 (homes, blocks inside Section, palette shortcut, Hours clock; import rule becomes lint) |
 | 3 Planning (EM, Senior) | Done: W0–W7, 24 tasks (decisions/engineering-manager/wave-2.md) |
-| 4 Implementation | In progress |
+| 4 Implementation | Done: W0–W7; `check:full` green (181 tests, 74 stories × 2 themes, 0 axe violations) |
 
 | Task | State |
 |---|---|
@@ -23,7 +23,7 @@
 | W4 CommandPalette | Done |
 | W5 BottomNav, ActionBar | Done |
 | W6 The 12 page blocks | Done; `npm run check` green (175 tests; check-dist 41 client / 55 server-safe) |
-| W7 Release prep | In progress |
+| W7 Release prep | Done: server render of every new part (confirmed v1's CSP gap, fixed Quote's `cite`), README, three size lines, minor changeset; check:full fixes (disabled Slider contrast, palette story); palette shortcut on non-Latin layouts |
 
 ## Wave 1 (ships in 0.1.0): app navigation, collapsible content, table rows
 **Phase:** Released. Merged to `main` and published to npm as **0.1.0** on 2026-12-12 (manual publish approved with the owner's passkey; no provenance on this version).

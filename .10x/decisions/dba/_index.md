@@ -4,3 +4,4 @@
 |---|---|---|
 | ui-package | [ui-package.md](ui-package.md) | Not applicable |
 | wave-1 | [wave-1.md](wave-1.md) | Not applicable |
+| wave-2 | [wave-2.md](wave-2.md) | Not applicable |
