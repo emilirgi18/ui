@@ -144,3 +144,41 @@ describe('Table', () => {
     expect(onAction).toHaveBeenCalledWith('b')
   })
 })
+
+describe('Table density', () => {
+  it('marks a compact table and gives its header and cells the shorter rows', () => {
+    const { container } = render(
+      <Table aria-label="Orders" density="compact">
+        <TableHeader>
+          <Column isRowHeader>Order</Column>
+          <Column align="end">Total</Column>
+        </TableHeader>
+        <TableBody>
+          <Row id="1">
+            <Cell>1042</Cell>
+            <Cell align="end">€240</Cell>
+          </Row>
+        </TableBody>
+      </Table>,
+    )
+    expect(container.querySelector('[data-slot="table"]')).toHaveAttribute('data-density', 'compact')
+    expect(screen.getAllByRole('columnheader')[0]).toHaveClass('group-data-[density=compact]/table:h-9')
+    expect(screen.getByRole('rowheader')).toHaveClass('group-data-[density=compact]/table:py-2')
+  })
+
+  it('is comfortable by default', () => {
+    const { container } = render(
+      <Table aria-label="Orders">
+        <TableHeader>
+          <Column isRowHeader>Order</Column>
+        </TableHeader>
+        <TableBody>
+          <Row id="1">
+            <Cell>1042</Cell>
+          </Row>
+        </TableBody>
+      </Table>,
+    )
+    expect(container.querySelector('[data-slot="table"]')).toHaveAttribute('data-density', 'comfortable')
+  })
+})

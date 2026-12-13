@@ -74,3 +74,42 @@ describe('Pagination', () => {
     expect(onPageChange.mock.calls).toEqual([[5], [3]])
   })
 })
+
+describe('Tabs pills', () => {
+  it('draws the chosen tab on a pill and keeps the keyboard behaviour', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <Tabs variant="pills" aria-label="Orders">
+        <TabList aria-label="Order views">
+          <Tab id="open">Open</Tab>
+          <Tab id="paid">Paid</Tab>
+        </TabList>
+        <TabPanel id="open">Open orders</TabPanel>
+        <TabPanel id="paid">Paid orders</TabPanel>
+      </Tabs>,
+    )
+    expect(container.querySelector('[data-slot="tabs"]')).toHaveAttribute('data-variant', 'pills')
+    expect(screen.getByRole('tablist')).not.toHaveClass('border-b')
+    const open = screen.getByRole('tab', { name: 'Open' })
+    expect(open).toHaveClass('rounded-control', 'data-selected:bg-surface-2')
+    expect(open.className).not.toContain('after:')
+    await user.click(open)
+    await user.keyboard('{ArrowRight}')
+    expect(screen.getByRole('tab', { name: 'Paid' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Paid orders')
+    await expectNoAxeViolations(container)
+  })
+
+  it('keeps the underline look by default', () => {
+    render(
+      <Tabs>
+        <TabList aria-label="Views">
+          <Tab id="a">A</Tab>
+        </TabList>
+        <TabPanel id="a">a</TabPanel>
+      </Tabs>,
+    )
+    expect(screen.getByRole('tablist')).toHaveClass('border-b')
+    expect(screen.getByRole('tab').className).toContain('data-selected:after:bg-action')
+  })
+})

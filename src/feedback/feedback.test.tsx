@@ -145,3 +145,32 @@ describe('EmptyState', () => {
     await expectNoAxeViolations(container)
   })
 })
+
+describe('EmptyState sizes', () => {
+  it('marks its size and scales the heading for a page', async () => {
+    const { container } = render(
+      <>
+        <EmptyState size="compact" title="No reminders" icon={<svg />} headingLevel={3}>
+          Nothing due this week.
+        </EmptyState>
+        <EmptyState size="page" title="No clients yet" icon={<svg />}>
+          Add your first client to send them invoices.
+        </EmptyState>
+      </>,
+    )
+    const [compact, page] = [...container.querySelectorAll('[data-slot="empty-state"]')]
+    expect(compact).toHaveAttribute('data-size', 'compact')
+    expect(compact).toHaveClass('py-6')
+    expect(compact!.querySelector('p')).toHaveClass('text-small')
+    expect(page).toHaveAttribute('data-size', 'page')
+    expect(screen.getByRole('heading', { level: 2, name: 'No clients yet' })).toHaveClass('text-h3')
+    expect(screen.getByRole('heading', { level: 3, name: 'No reminders' })).toHaveClass('text-lead')
+    await expectNoAxeViolations(container)
+  })
+
+  it('keeps the default size unchanged', () => {
+    const { container } = render(<EmptyState title="No invoices yet" />)
+    expect(container.firstElementChild).toHaveAttribute('data-size', 'default')
+    expect(container.firstElementChild).toHaveClass('gap-3', 'px-6', 'py-12')
+  })
+})

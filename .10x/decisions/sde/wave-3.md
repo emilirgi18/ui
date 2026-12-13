@@ -30,3 +30,11 @@
     `surface-2` is 4.32:1 in dark (the contrast checker failed it). `variant="filled"` with
     `tone="danger"` renders as `outline`.
   - **Added:** the four ready-made cards take `padding`, as Card does.
+
+## W2 (built)
+- `Tabs variant="pills"`: a context from `Tabs` gives `TabList` and `Tab` the look; pills drop the
+  list's line and the bar, and the chosen tab sits on `surface-2` (36px, 44px on touch).
+- `Table density="compact"`: the table carries `data-density`; header 36px, cells 8px (checked in
+  Chromium: header 36px and rows 43px, against 44px and 51px at the default).
+- `EmptyState size`: `compact` (in a card or table: small icon, small text), `default` (today's),
+  `page` (fills most of the main area, the heading at h3 size).

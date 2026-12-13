@@ -98,7 +98,7 @@ const invoices = [
 ]
 const STATUS_TONE = { Paid: 'success', Overdue: 'danger', Draft: 'neutral' } as const
 
-function InvoicesTable() {
+function InvoicesTable({ density }: { density?: 'comfortable' | 'compact' }) {
   const [sort, setSort] = useState<SortDescriptor>({ column: 'id', direction: 'ascending' })
   const [selected, setSelected] = useState<Selection>(new Set(['INV-1043']))
   const rows = useMemo(() => {
@@ -109,6 +109,7 @@ function InvoicesTable() {
   return (
     <Table
       aria-label="Invoices"
+      density={density}
       sortDescriptor={sort}
       onSortChange={setSort}
       selectionMode="single"
@@ -147,3 +148,8 @@ function InvoicesTable() {
 }
 
 export const TableStory: Story = { name: 'Table', render: () => <InvoicesTable /> }
+
+export const TableCompact: Story = {
+  name: 'Table, compact',
+  render: () => <InvoicesTable density="compact" />,
+}

@@ -75,6 +75,8 @@ export type TableProps = RACTableProps & {
   /** The rows whose detail is open at first. */
   defaultExpandedKeys?: Iterable<Key>
   onExpandedChange?: (keys: Set<Key>) => void
+  /** `comfortable` (today's rows) or `compact` (shorter rows for long lists). */
+  density?: 'comfortable' | 'compact'
 }
 
 /**
@@ -91,6 +93,7 @@ export function Table({
   disabledKeys,
   disabledBehavior,
   onRowAction,
+  density = 'comfortable',
   ...props
 }: TableProps) {
   const [ownKeys, setOwnKeys] = useState<Set<Key>>(() => new Set(defaultExpandedKeys ?? []))
@@ -133,11 +136,12 @@ export function Table({
       <div className={cn('w-full overflow-x-auto rounded-box border border-line bg-surface', frameClassName)}>
         <RACTable
           data-slot="table"
+          data-density={density}
           {...props}
           disabledKeys={disabled}
           disabledBehavior={behaviour}
           onRowAction={onRowAction ? (key) => (isDetailKey(key) ? undefined : onRowAction(key)) : undefined}
-          className={composeClass(className, 'w-full border-collapse text-left text-body')}
+          className={composeClass(className, 'group/table w-full border-collapse text-left text-body')}
         />
       </div>
     </TableExpandContext.Provider>
@@ -163,7 +167,7 @@ export function Column({ align = 'start', className, children, ...props }: Colum
       className={composeClass(
         className,
         cn(
-          'h-11 px-4 text-small font-medium whitespace-nowrap text-muted outline-none',
+          'h-11 px-4 text-small font-medium whitespace-nowrap text-muted outline-none group-data-[density=compact]/table:h-9',
           align === 'end' && 'text-right',
           'data-[allows-sorting]:cursor-pointer data-[allows-sorting]:hovered:text-ink',
           focusRing,
@@ -307,7 +311,7 @@ export function Row<T extends object>({ className, detail, ...props }: TableRowP
         <RACCell
           colSpan={expand.columnCount}
           className={cn(
-            'px-4 py-4 text-left font-normal text-ink outline-none',
+            'px-4 py-4 text-left font-normal text-ink outline-none group-data-[density=compact]/table:py-3',
             focusRing,
             'focus-ring:-outline-offset-2',
           )}
@@ -368,7 +372,7 @@ export function Cell({ align = 'start', className, ...props }: TableCellProps) {
       className={composeClass(
         className,
         cn(
-          'px-4 py-3 align-middle text-ink outline-none',
+          'px-4 py-3 align-middle text-ink outline-none group-data-[density=compact]/table:py-2',
           // a row toggle stays on the line of its label; a narrow table scrolls in its frame instead
           'has-[[data-slot=row-toggle]]:whitespace-nowrap',
           align === 'end' && 'text-right tabular-nums',

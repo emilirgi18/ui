@@ -31,3 +31,31 @@ export const Quiet: Story = {
     </EmptyState>
   ),
 }
+
+export const Sizes: Story = {
+  args: { title: 'No clients yet' },
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <div className="max-w-sm rounded-box border border-line bg-surface">
+        <EmptyState size="compact" icon={<Inbox />} title="No reminders" headingLevel={3}>
+          Nothing is due this week.
+        </EmptyState>
+      </div>
+      <div className="rounded-box border border-line bg-surface">
+        <EmptyState icon={<Inbox />} title="No invoices yet" action={<Button>Create an invoice</Button>}>
+          Invoices you send to clients appear here, newest first.
+        </EmptyState>
+      </div>
+      <div className="rounded-box border border-line bg-surface">
+        <EmptyState
+          size="page"
+          icon={<Inbox />}
+          title="No clients yet"
+          action={<Button>Add a client</Button>}
+        >
+          Add your first client to send them orders and invoices.
+        </EmptyState>
+      </div>
+    </div>
+  ),
+}

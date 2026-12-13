@@ -29,6 +29,25 @@ export const TabsStory: Story = {
   ),
 }
 
+export const TabsPills: Story = {
+  name: 'Tabs, pills',
+  render: () => (
+    <Tabs variant="pills" className="max-w-xl">
+      <TabList aria-label="Orders">
+        <Tab id="all">All</Tab>
+        <Tab id="open">Open</Tab>
+        <Tab id="paid">Paid</Tab>
+        <Tab id="archived" isDisabled>
+          Archived
+        </Tab>
+      </TabList>
+      <TabPanel id="all">Every order, newest first.</TabPanel>
+      <TabPanel id="open">Orders waiting for payment.</TabPanel>
+      <TabPanel id="paid">Orders paid in full.</TabPanel>
+    </Tabs>
+  ),
+}
+
 export const BreadcrumbsStory: Story = {
   name: 'Breadcrumbs',
   render: () => (
