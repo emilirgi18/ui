@@ -17,7 +17,7 @@
 | Task | State |
 |---|---|
 | W0 Lint edge, spike | Done: one anchored tooltip for the strip (React Aria 1.23's standalone Tooltip needs its state context) |
-| W1 Cards | Pending |
+| W1 Cards | Done: looks, CardHeader, CardFooter, StatCard, ProfileCard, SettingsCard, ListCard |
 | W2 Tabs, Table, EmptyState looks | Pending |
 | W3 Side menu | Pending |
 | W4 PageHeader, SettingsSection, SaveBar | Pending |

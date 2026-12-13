@@ -1,17 +1,41 @@
-import type { ComponentProps, ElementType } from 'react'
+import type { ComponentProps, ElementType, ReactNode } from 'react'
+import { Heading, Text } from '../foundations/Typography.js'
 import { cn } from '../lib/cn.js'
 
-const PADDING = { none: '', sm: 'p-4', md: 'p-6', lg: 'p-8' } as const
+/** Padding as a variable, so CardHeader, CardFooter and edge-to-edge rows line up with it. */
+export const CARD_PADDING = {
+  none: '[--card-pad:0px]',
+  sm: '[--card-pad:1rem]',
+  md: '[--card-pad:1.5rem]',
+  lg: '[--card-pad:2rem]',
+} as const
+
+/** The three looks. Every look keeps a 1px border, transparent where it isn't drawn. */
+export const CARD_LOOK = {
+  outline: 'border-line bg-surface',
+  filled: 'border-transparent bg-surface-2',
+  // a shadow barely shows on a dark ground: keep a faint line there
+  raised: 'border-transparent bg-surface shadow-raised dark:border-line',
+} as const
+
+export type CardVariant = keyof typeof CARD_LOOK
+export type CardPadding = keyof typeof CARD_PADDING
+
+export const cardClasses = (variant: CardVariant, padding: CardPadding) =>
+  cn('rounded-box border p-(--card-pad) text-ink', CARD_LOOK[variant], CARD_PADDING[padding])
 
 export type CardProps<T extends ElementType = 'div'> = {
   as?: T
-  padding?: keyof typeof PADDING
+  padding?: CardPadding
+  /** `outline` (a line), `filled` (a tinted ground) or `raised` (a shadow). */
+  variant?: CardVariant
 } & Omit<ComponentProps<T>, 'as'>
 
-/** A raised box on the surface colour. For a whole card that links somewhere, use LinkCard. */
+/** A box on the surface colour. For a whole card that links somewhere, use LinkCard. */
 export function Card<T extends ElementType = 'div'>({
   as,
   padding = 'md',
+  variant = 'outline',
   className,
   ...props
 }: CardProps<T>) {
@@ -19,7 +43,70 @@ export function Card<T extends ElementType = 'div'>({
   return (
     <Tag
       data-slot="card"
-      className={cn('rounded-box border border-line bg-surface text-ink', PADDING[padding], className)}
+      data-variant={variant}
+      className={cn(cardClasses(variant, padding), className)}
+      {...props}
+    />
+  )
+}
+
+export type CardHeaderProps = Omit<ComponentProps<'div'>, 'title'> & {
+  title: ReactNode
+  description?: ReactNode
+  /** A button or link on the right; it wraps under the title on a narrow card. */
+  action?: ReactNode
+  /** The title's outline level. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6
+}
+
+/** A card's title, an optional description and an action on the right. */
+export function CardHeader({
+  title,
+  description,
+  action,
+  headingLevel = 3,
+  className,
+  ...props
+}: CardHeaderProps) {
+  return (
+    <div
+      data-slot="card-header"
+      className={cn('mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3 last:mb-0', className)}
+      {...props}
+    >
+      <div className="flex min-w-0 flex-[1_1_12rem] flex-col gap-1">
+        <Heading level={headingLevel} size="card">
+          {title}
+        </Heading>
+        {description ? (
+          <Text size="small" tone="muted">
+            {description}
+          </Text>
+        ) : null}
+      </div>
+      {action ? <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div> : null}
+    </div>
+  )
+}
+
+const ALIGN = { start: 'justify-start', end: 'justify-end', between: 'justify-between' } as const
+
+export type CardFooterProps = ComponentProps<'div'> & {
+  /** Where the items sit in the row. */
+  align?: keyof typeof ALIGN
+}
+
+/** A card's foot: a line above it that runs edge to edge, then its links or buttons in a row. */
+export function CardFooter({ align = 'end', className, ...props }: CardFooterProps) {
+  return (
+    <div
+      data-slot="card-footer"
+      className={cn(
+        '-mx-(--card-pad) mt-(--card-pad) -mb-(--card-pad) flex flex-wrap items-center gap-3 border-t border-line',
+        'px-(--card-pad) py-[min(1rem,var(--card-pad))]',
+        ALIGN[align],
+        className,
+      )}
       {...props}
     />
   )

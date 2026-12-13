@@ -16,3 +16,17 @@
 - **Decision from the spike:** the strip uses one `AnchoredTooltip` (hover after 300ms, keyboard
   focus at once, Escape and leaving close it) instead of a trigger per item. The fallback in the
   spec (a trigger around the icon only) is not needed.
+
+## W1 (built)
+- `Card` and `LinkCard` take `variant` (`outline` default, `filled`, `raised`); `padding` now sets
+  `--card-pad` by a class and pads with it, so `CardHeader`, `CardFooter` and ListCard's rows line
+  up at every size (checked in Chromium: the footer runs to the border at sm, md and lg).
+- `StatCard`, `ProfileCard` (`stacked`, `row`), `SettingsCard`, `ListCard`; ListCard's row link is
+  a client module (`ListCardRow.tsx`) so `ListCard.tsx` stays server-safe.
+  - **Deviation:** a linked card's hover keeps today's lift and shadow in every look; `filled`
+    shows a stronger line on hover instead of a darker ground (no token sits between `surface-2`
+    and `line` for text).
+  - **Deviation:** a danger `SettingsCard` always sits on the surface ground: danger text on
+    `surface-2` is 4.32:1 in dark (the contrast checker failed it). `variant="filled"` with
+    `tone="danger"` renders as `outline`.
+  - **Added:** the four ready-made cards take `padding`, as Card does.

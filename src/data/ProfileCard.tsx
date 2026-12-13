@@ -1,0 +1,95 @@
+import type { ComponentProps, ReactNode } from 'react'
+import { TextLink } from '../foundations/TextLink.js'
+import { Heading, Text } from '../foundations/Typography.js'
+import { cn } from '../lib/cn.js'
+import { Avatar } from './Avatar.js'
+import { Card, type CardPadding, type CardVariant } from './Card.js'
+
+export type ProfileCardProps = Omit<ComponentProps<'div'>, 'children'> & {
+  name: string
+  role?: ReactNode
+  avatar?: { src?: string }
+  /** Short lines under the role: a place, an address, a team. */
+  meta?: readonly ReactNode[]
+  actions?: ReactNode
+  /** Links the name to the person's page. */
+  href?: string
+  /** `stacked` (centred, for a grid of people) or `row` (avatar beside the text, for a list). */
+  layout?: 'stacked' | 'row'
+  headingLevel?: 2 | 3 | 4 | 5 | 6
+  variant?: CardVariant
+  padding?: CardPadding
+}
+
+/** A person: picture, name, role, a few lines and actions. Server-safe. */
+export function ProfileCard({
+  name,
+  role,
+  avatar,
+  meta,
+  actions,
+  href,
+  layout = 'stacked',
+  headingLevel = 3,
+  variant = 'outline',
+  padding = 'md',
+  className,
+  ...props
+}: ProfileCardProps) {
+  const stacked = layout === 'stacked'
+  const text = (
+    <div className={cn('flex min-w-0 flex-col gap-1', stacked ? 'items-center' : 'flex-1')}>
+      <Heading level={headingLevel} size="card" className="min-w-0 truncate">
+        {href ? (
+          <TextLink href={href} tone="ink">
+            {name}
+          </TextLink>
+        ) : (
+          name
+        )}
+      </Heading>
+      {role ? (
+        <Text size="small" tone="muted">
+          {role}
+        </Text>
+      ) : null}
+      {meta?.length ? (
+        <ul
+          className={cn(
+            'mt-1 flex flex-col gap-0.5 text-small text-muted',
+            !stacked && 'sm:flex-row sm:flex-wrap sm:gap-x-3',
+          )}
+        >
+          {meta.map((line, i) => (
+            <li key={i} className="min-w-0 truncate">
+              {line}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  )
+  return (
+    <Card
+      variant={variant}
+      padding={padding}
+      data-slot="profile-card"
+      data-layout={layout}
+      className={cn(
+        stacked ? 'flex flex-col items-center gap-4 text-center' : 'flex flex-wrap items-center gap-4',
+        className,
+      )}
+      {...props}
+    >
+      <Avatar name={name} src={avatar?.src} size={stacked ? 'lg' : 'md'} decorative />
+      {text}
+      {actions ? (
+        <div
+          className={cn('flex flex-wrap gap-2', stacked ? 'justify-center' : 'max-sm:basis-full sm:shrink-0')}
+        >
+          {actions}
+        </div>
+      ) : null}
+    </Card>
+  )
+}

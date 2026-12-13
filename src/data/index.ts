@@ -1,6 +1,15 @@
 export { Badge, badgeVariants, type BadgeProps } from './Badge.js'
 export { Avatar, AvatarGroup, initials, type AvatarProps } from './Avatar.js'
-export { Card, type CardProps } from './Card.js'
+export {
+  Card,
+  CardHeader,
+  CardFooter,
+  type CardProps,
+  type CardHeaderProps,
+  type CardFooterProps,
+  type CardVariant,
+  type CardPadding,
+} from './Card.js'
 export { LinkCard, type LinkCardProps } from './LinkCard.js'
 export {
   Table,
@@ -22,3 +31,7 @@ export { TruncatedCell, type TruncatedCellProps } from './TruncatedCell.js'
 export { DescriptionList, type DescriptionListProps, type DescriptionListItem } from './DescriptionList.js'
 export { Stat, type StatProps, type StatChange } from './Stat.js'
 export { TagGroup, Tag, type TagGroupProps, type TagProps } from './TagGroup.js'
+export { StatCard, type StatCardProps } from './StatCard.js'
+export { ProfileCard, type ProfileCardProps } from './ProfileCard.js'
+export { SettingsCard, type SettingsCardProps } from './SettingsCard.js'
+export { ListCard, type ListCardProps, type ListCardItem } from './ListCard.js'
