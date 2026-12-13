@@ -26,10 +26,11 @@ describe('Card looks', () => {
     const [outline, filled, raised, link] = [...container.querySelectorAll('[data-slot="card"]')]
     expect(outline).toHaveAttribute('data-variant', 'outline')
     expect(outline).toHaveClass('border-line', 'bg-surface', 'p-(--card-pad)', '[--card-pad:1.5rem]')
-    expect(filled).toHaveClass('bg-surface-2', 'border-transparent')
+    // a fixed base under the tint keeps text contrast wherever the card sits
+    expect(filled).toHaveClass('border-transparent', 'bg-surface', 'dark:bg-bg')
     expect(raised).toHaveClass('shadow-raised', '[--card-pad:1rem]')
     expect(link).toHaveAttribute('data-variant', 'filled')
-    expect(link).toHaveClass('bg-surface-2')
+    expect(link).toHaveClass('dark:bg-bg')
   })
 
   it('gives a card a header with its action and a footer at the card’s edges', async () => {
@@ -118,9 +119,8 @@ describe('ready-made cards', () => {
     )
     const danger = container.querySelectorAll('[data-slot="settings-card"]')[1]!
     expect(danger).toHaveAttribute('data-tone', 'danger')
-    expect(danger).toHaveClass('border-danger', 'bg-surface')
-    // danger text on the filled ground fails contrast in dark: a danger card stays on the surface
-    expect(danger).toHaveAttribute('data-variant', 'outline')
+    expect(danger).toHaveClass('border-danger')
+    expect(danger).toHaveAttribute('data-variant', 'filled')
     expect(within(danger as HTMLElement).getByRole('heading')).toHaveClass('text-danger')
     await expectNoAxeViolations(container)
   })

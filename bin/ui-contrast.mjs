@@ -60,7 +60,7 @@ if (!noBase) {
 const user = args.map((file) => readProperties(readFileSync(resolve(file), 'utf8')))
 
 const modes = resolveModes(base, user)
-const results = Object.fromEntries(Object.entries(modes).map(([mode, vars]) => [mode, checkMode(vars)]))
+const results = Object.fromEntries(Object.entries(modes).map(([mode, vars]) => [mode, checkMode(vars, mode)]))
 const failed = Object.values(results)
   .flat()
   .filter((r) => !r.ok)

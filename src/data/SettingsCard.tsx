@@ -8,10 +8,7 @@ export type SettingsCardProps = Omit<ComponentProps<'div'>, 'title'> & {
   description?: ReactNode
   /** A switch, a button or a select on the right. It needs its own label. */
   control?: ReactNode
-  /**
-   * `danger` draws the line and the title in the danger colour: deleting, leaving, resetting. A
-   * danger card always sits on the surface ground (danger text on the filled ground is too faint).
-   */
+  /** `danger` draws the line and the title in the danger colour: deleting, leaving, resetting. */
   tone?: 'default' | 'danger'
   headingLevel?: 2 | 3 | 4 | 5 | 6
   variant?: CardVariant
@@ -33,7 +30,7 @@ export function SettingsCard({
 }: SettingsCardProps) {
   return (
     <Card
-      variant={tone === 'danger' && variant === 'filled' ? 'outline' : variant}
+      variant={variant}
       padding={padding}
       data-slot="settings-card"
       data-tone={tone}

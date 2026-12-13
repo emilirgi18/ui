@@ -49,6 +49,20 @@
     "ignore": ["react", "react-dom"]
   },
   {
+    "name": "Ready-made cards (StatCard, ProfileCard, SettingsCard, ListCard)",
+    "path": "dist/index.js",
+    "import": "{ StatCard, ProfileCard, SettingsCard, ListCard }",
+    "limit": "24 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "PageHeader + SettingsSection + SaveBar",
+    "path": "dist/index.js",
+    "import": "{ PageHeader, SettingsSection, SaveBar }",
+    "limit": "26 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
     "name": "site sections (everything in /site)",
     "path": "dist/site/index.js",
     "import": "*",

@@ -13,7 +13,10 @@ export const CARD_PADDING = {
 /** The three looks. Every look keeps a 1px border, transparent where it isn't drawn. */
 export const CARD_LOOK = {
   outline: 'border-line bg-surface',
-  filled: 'border-transparent bg-surface-2',
+  // the translucent tint on a fixed base, so text on it keeps its contrast wherever the card sits
+  // (surface in light, bg in dark: the contrast checker's "filled card" pairs)
+  filled:
+    'border-transparent bg-surface [background-image:linear-gradient(var(--color-surface-2),var(--color-surface-2))] dark:bg-bg',
   // a shadow barely shows on a dark ground: keep a faint line there
   raised: 'border-transparent bg-surface shadow-raised dark:border-line',
 } as const

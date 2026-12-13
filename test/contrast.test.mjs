@@ -14,7 +14,7 @@ const failures = (rows) =>
 describe('the package tokens', () => {
   const modes = resolveModes([tailwind, tokens])
   it.each(['light', 'dark'])('pass every pair in %s', (mode) => {
-    expect(failures(checkMode(modes[mode]))).toEqual([])
+    expect(failures(checkMode(modes[mode], mode))).toEqual([])
   })
 })
 
@@ -24,12 +24,12 @@ describe('a brand on top', () => {
       :root { --color-action: var(--color-sky-700); --color-action-ink: #fff; }
       .dark { --color-action: var(--color-sky-400); --color-action-ink: #0f172a; }`)
     const modes = resolveModes([tailwind, tokens], [brand])
-    expect(failures(checkMode(modes.light))).toEqual([])
-    expect(failures(checkMode(modes.dark))).toEqual([])
+    expect(failures(checkMode(modes.light, 'light'))).toEqual([])
+    expect(failures(checkMode(modes.dark, 'dark'))).toEqual([])
   })
   it('flags a light-only brand that is too dark on the dark ground', () => {
     const brand = readProperties(':root { --color-action: #1d4ed8; --color-action-ink: #fff; }')
-    const dark = checkMode(resolveModes([tailwind, tokens], [brand]).dark)
+    const dark = checkMode(resolveModes([tailwind, tokens], [brand]).dark, 'dark')
     expect(dark.find((r) => r.fg === 'action' && r.ground === 'bg')?.ok).toBe(false)
   })
 })

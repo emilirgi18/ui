@@ -44,6 +44,16 @@ import { Pricing } from '../site/Pricing.js'
 import { Quote } from '../site/Quote.js'
 import { Steps } from '../site/Steps.js'
 
+import { Card, CardFooter, CardHeader } from '../data/Card.js'
+import { LinkCard } from '../data/LinkCard.js'
+import { ListCard } from '../data/ListCard.js'
+import { ProfileCard } from '../data/ProfileCard.js'
+import { SettingsCard } from '../data/SettingsCard.js'
+import { StatCard } from '../data/StatCard.js'
+import { SaveBar } from '../forms/SaveBar.js'
+import { SettingsSection } from '../forms/SettingsSection.js'
+import { PageHeader } from '../navigation/PageHeader.js'
+import { Tab, TabList, TabPanel, Tabs } from '../navigation/Tabs.js'
 const evil = 'javascript:alert(1)'
 const html = {
   disclosure: renderToString(
@@ -353,3 +363,128 @@ function styleProperties(out: string): string[] {
     ),
   ].sort()
 }
+
+const wave3 = {
+  cards: renderToString(
+    <>
+      <Card variant="raised" padding="sm">
+        <CardHeader title="T" description="d" action={<a href={evil}>a</a>} />
+        <CardFooter>
+          <a href="#f">f</a>
+        </CardFooter>
+      </Card>
+      <LinkCard href={evil} variant="filled">
+        x
+      </LinkCard>
+      <StatCard label="Revenue" value="€1" href={evil} icon={<b />} />
+      <ProfileCard name="Dana Reyes" role="r" href={evil} meta={['m']} />
+      <SettingsCard tone="danger" variant="filled" title="Delete" control={<b />} />
+      <ListCard
+        title="Orders"
+        items={[
+          { id: 'a', title: 'A', href: evil },
+          { id: 'b', title: 'B' },
+        ]}
+        seeAll={{ label: 'All', href: evil }}
+      />
+      <ListCard title="Empty" items={[]} />
+    </>,
+  ),
+  looks: renderToString(
+    <>
+      <Tabs variant="pills">
+        <TabList aria-label="t">
+          <Tab id="a">A</Tab>
+        </TabList>
+        <TabPanel id="a">a</TabPanel>
+      </Tabs>
+      <Table aria-label="t" density="compact">
+        <TableHeader>
+          <Column isRowHeader>A</Column>
+        </TableHeader>
+        <TableBody>
+          <Row id="a">
+            <Cell>a</Cell>
+          </Row>
+        </TableBody>
+      </Table>
+      <EmptyState size="page" title="Nothing" />
+    </>,
+  ),
+  collapsed: renderToString(
+    <AppShell
+      collapsible
+      collapsed
+      navVariant="inset"
+      header={<AppHeader brand={{ name: 'Acme' }} />}
+      nav={
+        <SideNav
+          currentHref="#b"
+          header={<b>full</b>}
+          headerCompact={<b>K</b>}
+          items={[
+            { id: 'a', label: 'A', href: evil, badge: '3' },
+            { id: 'g', label: 'G', children: [{ id: 'b', label: 'B', href: '#b' }] },
+          ]}
+        />
+      }
+      bottomNav={<BottomNav items={[{ id: 'a', label: 'A', href: '#a', icon: <b /> }]} more="Menu" />}
+    >
+      x
+    </AppShell>,
+  ),
+  pageHeader: renderToString(
+    <PageHeader
+      title="Orders"
+      actions={<b />}
+      tabs={[
+        { id: 'a', label: 'A', href: evil },
+        { id: 'b', label: 'B', href: '/b', count: 2 },
+      ]}
+      currentHref="/b"
+    />,
+  ),
+  settings: renderToString(
+    <>
+      <SettingsSection id="profile" title="Profile">
+        x
+      </SettingsSection>
+      <SaveBar dirty={false} onDiscard={() => {}} formId="f" />
+    </>,
+  ),
+}
+
+describe('wave 3 on the server', () => {
+  it('renders every new part to HTML without throwing', () => {
+    for (const [name, out] of Object.entries(wave3)) expect(out.length, name).toBeGreaterThan(20)
+  })
+
+  it('adds no inline style', () => {
+    const byPart = Object.fromEntries(
+      Object.entries(wave3)
+        .map(([name, out]) => [name, styleProperties(out)] as const)
+        .filter(([, p]) => p.length),
+    )
+    // the tree and table levels are wave 1's; the new parts add none (ADR-013)
+    expect(byPart).toEqual({ collapsed: ['--tree-item-level', 'display'], looks: ['--table-row-level'] })
+  })
+
+  it('never writes a javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave3)) expect(out, name).not.toMatch(/javascript:alert/)
+  })
+
+  it('draws a folded menu right in the first HTML, with no tooltip yet', () => {
+    expect(wave3.collapsed).toMatch(/data-slot="app-sidebar"[^>]*data-collapsed="true"/)
+    expect(wave3.collapsed).toContain('aria-expanded="false"')
+    expect(wave3.collapsed).toContain('Expand menu')
+    expect(wave3.collapsed).not.toContain('role="tooltip"')
+    // the phone's tab bar height, for SaveBar
+    expect(wave3.collapsed).toContain('max-md:[--bottom-nav:calc(4rem+env(safe-area-inset-bottom))]')
+  })
+
+  it('keeps a clean SaveBar out of the page and its status empty', () => {
+    expect(wave3.settings).toMatch(/data-slot="save-bar"[^>]*hidden=""/)
+    expect(wave3.settings).toMatch(/role="status"[^>]*><\/div>/)
+    expect(wave3.pageHeader).toContain('aria-current="page"')
+  })
+})

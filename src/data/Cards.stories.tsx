@@ -224,6 +224,17 @@ export const Settings: Story = {
           </Button>
         }
       />
+      <SettingsCard
+        tone="danger"
+        variant="filled"
+        title="Leave the team"
+        description="You lose access to its orders straight away."
+        control={
+          <Button size="sm" variant="secondary">
+            Leave the team
+          </Button>
+        }
+      />
     </div>
   ),
 }

@@ -26,9 +26,8 @@
   - **Deviation:** a linked card's hover keeps today's lift and shadow in every look; `filled`
     shows a stronger line on hover instead of a darker ground (no token sits between `surface-2`
     and `line` for text).
-  - **Deviation:** a danger `SettingsCard` always sits on the surface ground: danger text on
-    `surface-2` is 4.32:1 in dark (the contrast checker failed it). `variant="filled"` with
-    `tone="danger"` renders as `outline`.
+  - ~~A danger `SettingsCard` always sits on the surface ground~~: superseded in W5, where the
+    filled look got a fixed base and the danger card takes every look again.
   - **Added:** the four ready-made cards take `padding`, as Card does.
 
 ## W2 (built)
@@ -85,3 +84,38 @@
 - Checked in Chromium at 375: the tab row scrolls with the current tab in view and nothing
   overflows the page; the bar appears with "Unsaved changes" announced, `ui-rise-in` running, and
   it sits 16px above the BottomNav once the rise ends.
+
+## W5 (release prep)
+- **Server render:** a wave 3 block in `lib/server-render.test.tsx`: every new part renders, adds
+  no inline style (only wave 1's tree and table levels appear), writes no runnable `javascript:`
+  URL (every new link prop fed one), a folded menu is right in the first HTML (`data-collapsed`,
+  "Expand menu", no tooltip), a clean SaveBar is `hidden` with an empty status.
+- **The a11y sweep caught one failure:** a `filled` StatCard's green change text, 4.34:1 in light.
+  `surface-2` is a translucent tint, so the ground depended on what lay under the card: on the page
+  in light, success, warning and action text fell under 4.5:1; on a surface panel in dark, danger
+  and action did.
+  - **Fix:** the `filled` look paints its tint on a fixed base, `surface` in light and `bg` in
+    dark. The contrast checker gained pairs for one mode only (`checkMode(vars, mode)`; the CLI
+    and tests pass the mode) and checks ink, muted, action and the four status colours in a filled
+    card in each mode: all pass (lowest 4.54:1). The danger `SettingsCard` exception from W1 is
+    gone.
+  - In light the filled card is a little lighter than before; it still reads as tinted against
+    the page (checked in Chromium). Dark is unchanged on the page.
+- **README:** the new parts in the component table; "A menu that folds to icons" (with the cookie
+  advice), "A page's header and a settings page", a "Looks" table; motion lists the menu and
+  SaveBar. Fixed a broken code fence in the app frame section (the CommandPalette example ran into
+  the next paragraph).
+- **Budgets:** ready-made cards 20.84 kB (limit 24 kB), PageHeader + SettingsSection + SaveBar
+  22.56 kB (limit 26 kB). **Changeset:** minor (0.3.0).
+- **Geometry against `main`:** both Storybooks built and served side by side; all 74 existing
+  stories at 390, 820 and 1440. One real change found: SideNav's box filled the sidebar column in
+  every app (the `min-h-full` meant for the footer). Now it fills the column only with a footer;
+  test added.
+- **Ring sweep:** every new control in 11 stories draws its ring.
+- The strip tooltip's hover timer is cleared on unmount.
+
+## Tech debt
+- The app frame budget has 2.19 kB left (62.81 of 65 kB).
+- `AnchoredTooltip` works around React Aria 1.23's standalone Tooltip by providing its trigger
+  state; recheck when React Aria is upgraded (a test pins it).
+- A group pressed in the tablet strip opens the drawer without opening that group in it.

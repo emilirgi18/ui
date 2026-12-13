@@ -56,11 +56,11 @@ export default function Page() {
 | Group        | Components                                                                                                                                                                                                                                                                                               |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`, `Disclosure`, `DisclosureGroup`, `SkipLink`, `Kbd`, `ToggleButton`, `Toolbar`, `ToolbarGroup`, `ToolbarSeparator` |
-| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`, `ComboBox`, `ComboBoxItem`, `ComboBoxSection`, `NumberField`, `Slider`, `RangeSlider`, `SegmentedControl`                                                 |
+| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`, `ComboBox`, `ComboBoxItem`, `ComboBoxSection`, `NumberField`, `Slider`, `RangeSlider`, `SegmentedControl`, `SettingsSection`, `SaveBar`                   |
 | Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger`, `CommandPalette`, `CommandPaletteTrigger`                                                                    |
-| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`, `BottomNav`                                                                                                                                              |
+| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`, `BottomNav`, `PageHeader`                                                                                                                                |
 | Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`, `EmptyState`, `Meter`                                                                                                                                                                                       |
-| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `LinkCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`, `Stat`, `TagGroup`, `Tag`, `TableFooter`                                                                                            |
+| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `CardHeader`, `CardFooter`, `LinkCard`, `StatCard`, `ProfileCard`, `SettingsCard`, `ListCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`, `Stat`, `TagGroup`, `Tag`, `TableFooter`         |
 | Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`                                                                                                                                                                                                                     |
 
 ### Page sections: `@emilirgi/ui/site`
@@ -115,7 +115,7 @@ drawer. The skip link and `<main id="main">` come with the shell.
 For search across pages and actions, put a `CommandPalette` in the header's `search` slot. It opens
 with ⌘K on Apple devices and Ctrl K elsewhere:
 
-````tsx
+```tsx
 <AppHeader
   brand={{ name: 'Acme' }}
   search={
@@ -124,7 +124,9 @@ with ⌘K on Apple devices and Ctrl K elsewhere:
     </CommandPalette>
   }
 />
-``` A table row opens a detail row under it:
+```
+
+A table row opens a detail row under it:
 
 ```tsx
 <Row id={order.id} detail={<OrderLines order={order} />}>
@@ -133,7 +135,92 @@ with ⌘K on Apple devices and Ctrl K elsewhere:
     {order.number}
   </Cell>
 </Row>
-````
+```
+
+### A menu that folds to icons
+
+```tsx
+<AppShell
+  collapsible
+  collapsed={collapsed}
+  onCollapsedChange={(next) => {
+    setCollapsed(next)
+    document.cookie = `menu=${next ? 'folded' : 'full'}; path=/; max-age=31536000; samesite=lax`
+  }}
+  navVariant="inset"
+  header={…}
+  nav={
+    <SideNav
+      currentHref={pathname}
+      sections={sections}
+      header={<WorkspaceSwitcher />}
+      headerCompact={<WorkspaceMark />}
+      footer={<AccountMenu />}
+      footerCompact={<AccountAvatar />}
+    />
+  }
+>
+```
+
+With `collapsible`, a button at the foot of the menu folds it to a 64px strip of icons from 1024px;
+from 768 to 1023px the menu is always the strip, and the header's menu button opens it in full. In
+the strip each name shows in a tooltip, a badge becomes a dot (its words stay in the name), and a
+group opens the full menu. `header` and `footer` sit above and below the items; their `Compact`
+forms take their place in the strip, and without one the slot hides there.
+
+The package stores nothing. To remember the choice, keep it in a cookie and read it on the server
+(`collapsed={cookies().get('menu')?.value === 'folded'}`), so the first HTML is already right; from
+`localStorage` the menu would jump once the page runs. `defaultCollapsed` works without storing.
+`navVariant="inset"` draws the menu as a rounded panel 8px from the edges. Your own slots can style
+themselves for the strip with the `nav-strip:` variant (it comes with `tokens.css`).
+
+### A page's header and a settings page
+
+```tsx
+<PageHeader
+  title="Orders"
+  description="Everything sold this year."
+  breadcrumbs={<Breadcrumbs>…</Breadcrumbs>}
+  actions={<Button>New order</Button>}
+  tabs={[
+    { id: 'all', label: 'All', href: '/orders' },
+    { id: 'open', label: 'Open', href: '/orders/open', count: 4 },
+  ]}
+  currentHref={pathname}
+/>
+
+<form id="settings" onSubmit={save}>
+  <SettingsSection id="profile" title="Profile" description="How others see you.">
+    <TextField label="Name" />
+  </SettingsSection>
+  <SettingsSection id="notices" title="Notices">
+    <SettingsCard title="Weekly summary" control={<Switch aria-label="Weekly summary" />} />
+  </SettingsSection>
+</form>
+<SaveBar dirty={isDirty} formId="settings" isSaving={saving} onDiscard={reset} />
+```
+
+`PageHeader`'s tabs are links to sub-pages, each with its own address; for views inside one page use
+`Tabs`. `SaveBar` goes last in the page: it shows while the form has changes, says "Unsaved
+changes" once, and sticks to the bottom of the screen above a `BottomNav`.
+
+## Looks
+
+A look is a prop, with today's look as the default; the root carries it as a data attribute, so
+your CSS can target it too.
+
+| Component                              | Prop                       | Looks                         |
+| -------------------------------------- | -------------------------- | ----------------------------- |
+| `Card`, `LinkCard` and the ready cards | `variant` (`data-variant`) | `outline`, `filled`, `raised` |
+| `Tabs`                                 | `variant` (`data-variant`) | `underline`, `pills`          |
+| `Table`                                | `density` (`data-density`) | `comfortable`, `compact`      |
+| `EmptyState`                           | `size` (`data-size`)       | `compact`, `default`, `page`  |
+| `AppShell`                             | `navVariant`               | `plain`, `inset`              |
+
+The ready-made cards put parts together: `StatCard` (a `Stat` with an icon and a link at its foot),
+`ProfileCard` (`stacked` or `row`), `SettingsCard` (a setting and its control; `tone="danger"`) and
+`ListCard` (a few rows and "See all"). `CardHeader` and `CardFooter` line up with the card's
+`padding`.
 
 ## Dark mode
 
@@ -176,7 +263,8 @@ If a pair fails, it names the pair and exits with 1, so it can run in CI.
 
 ## Motion
 
-Hover steps, presses, overlays and toasts animate from `motion.css`, which `styles.css` includes.
+Hover steps, presses, overlays and toasts animate from `motion.css`, which `styles.css` includes,
+and so do the folding menu's width and the `SaveBar` rising into view.
 
 - Reduced motion: when the visitor's system asks for it, nothing moves.
 - One page or the whole app: `<html data-motion="off">`.

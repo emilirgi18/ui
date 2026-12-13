@@ -224,6 +224,10 @@ describe('SideNav in the strip', () => {
     expect(within(header as HTMLElement).getByText('K').parentElement).toHaveClass('hidden', 'nav-strip:flex')
     // no compact footer: the footer hides in the strip
     expect(sidebar.querySelector('[data-slot="side-nav-footer"]')).toHaveClass('nav-strip:hidden')
+    // the menu fills the column only to put the footer at its foot
+    expect(sidebar.querySelector('[data-slot="side-nav"]')).toHaveClass('min-h-full')
+    const { container: plain } = render(<SideNav items={[{ id: 'a', label: 'A', href: '/a' }]} />)
+    expect(plain.querySelector('[data-slot="side-nav"]')).not.toHaveClass('min-h-full')
   })
 })
 

@@ -156,8 +156,13 @@ export function ratio(a, b) {
 
 const GROUNDS = ['bg', 'surface']
 const STATUS = ['danger', 'success', 'warning', 'info']
+/** What a filled card's tint (`Card variant="filled"`) is painted on, per mode. */
+const FILLED_BASE = { light: 'surface', dark: 'bg' }
 
-/** Every pair the components draw: [foreground, ground (or a stack, top first), minimum, what it is]. */
+/**
+ * Every pair the components draw: [foreground, ground (or a stack, top first), minimum, what it is,
+ * and the modes it is drawn in when not both].
+ */
 export const PAIRS = [
   ...GROUNDS.flatMap((g) => [
     ['ink', [g], 7, 'text'],
@@ -172,12 +177,25 @@ export const PAIRS = [
   ['action-ink', ['action'], 4.5, 'text on the main button'],
   ['tile-ink', ['tile'], 4.5, 'text on a logo tile'],
   ...STATUS.map((s) => [`${s}-ink`, [s], 4.5, `text on a filled ${s} badge`]),
+  ...Object.entries(FILLED_BASE).flatMap(([mode, base]) =>
+    ['ink', 'muted', 'action', ...STATUS].map((fg) => [
+      fg,
+      ['surface-2', base],
+      fg === 'ink' ? 7 : 4.5,
+      `${fg} in a filled card`,
+      [mode],
+    ]),
+  ),
 ]
 
-/** Checks every pair in one mode. Returns rows: { fg, ground, ratio, min, ok, what } or { error }. */
-export function checkMode(vars) {
+/**
+ * Checks every pair drawn in one mode (`light` or `dark`). Returns rows: { fg, ground, ratio, min,
+ * ok, what } or { error }.
+ */
+export function checkMode(vars, mode) {
   const colour = (role) => parseColour(substitute(`var(--color-${role})`, vars))
-  return PAIRS.map(([fg, stack, min, what]) => {
+  const drawn = PAIRS.filter(([, , , , modes]) => !modes || modes.includes(mode))
+  return drawn.map(([fg, stack, min, what]) => {
     const ground = stack.join(' on ')
     try {
       // paint the stack from the bottom up on an opaque page (white under the lowest layer)

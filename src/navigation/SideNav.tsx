@@ -2,6 +2,7 @@
 import {
   useCallback,
   useContext,
+  useEffect,
   useRef,
   useState,
   type FocusEvent,
@@ -170,6 +171,11 @@ export function SideNav({
   const names = new Map(allItems.map((item) => [String(item.id), textOf(item)]))
   const anchor = useRef<Element | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  // a hover that started just before the menu went away leaves no timer behind
+  useEffect(() => {
+    const pending = timer
+    return () => clearTimeout(pending.current)
+  }, [])
   const pointerDown = useRef(false)
   const [tip, setTip] = useState<{ id: string; name: string } | null>(null)
   const hide = useCallback(() => {
@@ -220,7 +226,12 @@ export function SideNav({
     <nav
       data-slot="side-nav"
       aria-label={label}
-      className={cn('flex min-h-full flex-col text-body', className)}
+      className={cn(
+        'flex flex-col text-body',
+        // fill the column only to put a footer at its foot: without one the box is as before
+        (footer || footerCompact) && 'min-h-full',
+        className,
+      )}
       {...tipHandlers}
     >
       <Slot slot="side-nav-header" full={header} compact={headerCompact} className="mb-4 nav-strip:mb-3" />
