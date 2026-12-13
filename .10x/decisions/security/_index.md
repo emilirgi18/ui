@@ -9,3 +9,4 @@ repo or the package.
 | ui-package | [ui-package.md](ui-package.md) | Reviewed 2026-12-12, pass with owner actions |
 | wave-1 | [wave-1.md](wave-1.md) | Reviewed 2026-12-12, pass after one fix (row links) |
 | wave-2 | [wave-2.md](wave-2.md) | Reviewed 2026-12-12, pass after one fix (Quote `cite`) |
+| wave-3 | [wave-3.md](wave-3.md) | Reviewed 2026-12-13, pass |
