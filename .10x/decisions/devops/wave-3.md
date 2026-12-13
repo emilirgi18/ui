@@ -23,3 +23,13 @@ Before publishing: don't merge the Version PR; npm stays at 0.2.0. After: `npm d
 removes nothing; going back to 0.2.0 needs no migration in an app that doesn't use the new props
 or parts. Two changes reach every app on upgrade, both checked: a `filled` card did not exist
 before, and a SideNav row with a badge now reads "Orders 3" instead of "Orders3".
+
+## How 0.3.0 shipped (2026-12-13)
+- With the owner's word, `main` was fast-forwarded to `wave-3` and pushed (`f46a10d..07a9005`, 13
+  commits with the four planning commits); CI and Release green. Release opened "Version packages"
+  (#6): version and changelog only.
+- The owner approved the publish; #6 was squash-merged (`26303f7`). Release run 49136747653 ran
+  `npm run check`, then published **0.3.0** through trusted publishing (no token), created tag
+  `v0.3.0` and its GitHub release. CI on `26303f7` green.
+- The registry listed 0.3.0 as `latest` about 160 seconds after the run ended, with provenance
+  attached (`https://slsa.dev/provenance/v1`).

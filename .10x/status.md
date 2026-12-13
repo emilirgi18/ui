@@ -1,10 +1,10 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.2.0 on npm (latest), published from Actions through trusted publishing
-**Updated:** 2026-12-12
+**Phase:** Released: 0.3.0 on npm (latest), published from Actions through trusted publishing
+**Updated:** 2026-12-13
 
 ## Wave 3 (ships in 0.3.0): app-side variants (cards, side menu, page header, settings)
-**Phase:** 6 Delivery notes written, on branch `wave-3`; release 0.3.0 waits on the owner's word.
+**Phase:** Released in 0.3.0 (2026-12-13).
 
 | Phase | State |
 |---|---|
@@ -14,7 +14,7 @@
 | 3 Planning (EM, Senior) | Done: W0–W5, 17 tasks (decisions/engineering-manager/wave-3.md) |
 | 4 Implementation | Done: W0–W5 on `wave-3` (36 new tests, 217 in all) |
 | 5 Verification (QA, Security) | Done: pass; 8 bugs found and fixed; security pass, no findings |
-| 6 Delivery (DevOps, SRE) | Done: release path and rollback (devops/wave-3.md), budgets and runbook (sre/wave-3.md); not pushed |
+| 6 Delivery (DevOps, SRE) | Done: shipped in 0.3.0 (#6, run 49136747653, tag `v0.3.0`), provenance attached; budgets and runbook in sre/wave-3.md |
 
 | Task | State |
 |---|---|
