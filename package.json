@@ -1,6 +1,6 @@
 {
   "name": "@emilirgi/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Accessible React components on React Aria, styled with Tailwind v4 tokens: forms, overlays, navigation, feedback, data display and page sections. Any brand, light and dark.",
   "license": "MIT",
   "author": "Emil Irgi",
