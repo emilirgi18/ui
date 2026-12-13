@@ -201,6 +201,9 @@
       & [data-slot='drawer'][data-side='bottom'][data-exiting] {
         animation: ui-slide-out-bottom var(--ui-mid) var(--ease-ui);
       }
+      & [data-slot='save-bar']:not([hidden]) {
+        animation: ui-rise-in 200ms var(--ease-enter);
+      }
       & [data-slot='toast'] {
         animation: ui-rise-in var(--ui-slow) var(--ease-enter);
       }

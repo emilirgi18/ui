@@ -64,3 +64,24 @@
 - **Fixed in passing:** a row's name ran its label and badge together ("Orders3"); a space between
   them now gives "Orders 3" (flex layout ignores it).
 - **Size:** the app frame is 62.85 kB of its 65 kB budget (Tooltip's code, as ADR-013 expected).
+
+## W4 (built)
+- `PageHeader` (navigation, client): breadcrumbs, title (h1 by default, at h2 size), description,
+  actions that wrap under the title on a phone, and `tabs` as RAC links in a `<nav>` named
+  "Sections of this page". The current tab comes from `currentItemId` (longest path match) with
+  `aria-current="page"`; a count shows as a pill and is read ", 4 items". On mount the row scrolls
+  itself (only the row, never the page) to bring the current tab into view.
+  - **Changed:** the default count words say "1 item" for one (the spec's "{count} items" read
+    "1 items" in Chromium).
+- `SettingsSection` (forms, server-safe): a `<section>` with a required `id` (its heading gets
+  `${id}-title` and names the region; a server-safe part can't call `useId`). Title in the left
+  third from 1024px; a line between sections.
+- `SaveBar` (forms, server-safe by check-dist's rule: it only renders Button): hidden with the
+  `hidden` attribute while clean (out of the page and the tab order, so `inert` is implied); a
+  `role="status"` region outside it says the message once as `dirty` turns true. Save submits
+  `formId` or calls `onSave`; `isSaving` shows Save pending and disables Discard. Sticky at
+  `--bottom-nav` + 16px; AppShell sets `--bottom-nav` under 768px when it has a `bottomNav`. It
+  rises in over 200ms (motion.css).
+- Checked in Chromium at 375: the tab row scrolls with the current tab in view and nothing
+  overflows the page; the bar appears with "Unsaved changes" announced, `ui-rise-in` running, and
+  it sits 16px above the BottomNav once the rise ends.

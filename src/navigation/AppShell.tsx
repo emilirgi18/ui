@@ -192,6 +192,8 @@ export function AppShell({
         className={cn(
           'min-h-svh bg-bg text-ink',
           collapsible ? GRID_COLLAPSIBLE[navVariant] : GRID[navVariant],
+          // SaveBar and other sticky bars keep clear of the phone's tab bar
+          bottomNav && 'max-md:[--bottom-nav:calc(4rem+env(safe-area-inset-bottom))]',
           className,
         )}
       >

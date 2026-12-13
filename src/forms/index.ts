@@ -17,3 +17,5 @@ export { ComboBox, ComboBoxItem, ComboBoxSection, type ComboBoxProps } from './C
 export { NumberField, type NumberFieldProps } from './NumberField.js'
 export { Slider, RangeSlider, type SliderProps, type RangeSliderProps } from './Slider.js'
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl.js'
+export { SettingsSection, type SettingsSectionProps } from './SettingsSection.js'
+export { SaveBar, type SaveBarProps } from './SaveBar.js'

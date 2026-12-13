@@ -6,3 +6,4 @@ export { SideNav, type SideNavProps, type SideNavItem, type SideNavSection } fro
 export { AppHeader, type AppHeaderProps } from './AppHeader.js'
 export { AppShell, AppShellContext, type AppShellProps, type AppShellContextValue } from './AppShell.js'
 export { BottomNav, type BottomNavProps, type BottomNavItem } from './BottomNav.js'
+export { PageHeader, type PageHeaderProps, type PageHeaderTab } from './PageHeader.js'

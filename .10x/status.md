@@ -20,7 +20,7 @@
 | W1 Cards | Done: looks, CardHeader, CardFooter, StatCard, ProfileCard, SettingsCard, ListCard |
 | W2 Tabs, Table, EmptyState looks | Done: Tabs pills, Table compact, EmptyState sizes |
 | W3 Side menu | Done: AppShell collapsible and inset, SideNav strip, slots, one anchored tooltip; 12 tests |
-| W4 PageHeader, SettingsSection, SaveBar | Pending |
+| W4 PageHeader, SettingsSection, SaveBar | Done: 7 tests; SaveBar above BottomNav checked at 375 |
 | W5 Release prep | Pending |
 
 ## Wave 2 (ships in 0.2.0): phone bars, page blocks, form inputs, app tools
