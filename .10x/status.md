@@ -3,6 +3,14 @@
 **Phase:** Released: 0.2.0 on npm (latest), published from Actions through trusted publishing
 **Updated:** 2026-12-12
 
+## Wave 3 (ships in 0.3.0): app-side variants (cards, side menu, page header, settings)
+**Phase:** 1 Strategy complete; design next.
+
+| Phase | State |
+|---|---|
+| 0 Brainstorming | Done: owner chose variants over charts, the app side first, all four groups, a button to collapse the menu; spec approved 2026-12-13 |
+| 1 Strategy (CTO, PM) | Done: variants of our own parts, no new dependencies; every new behaviour behind a prop |
+
 ## Wave 2 (ships in 0.2.0): phone bars, page blocks, form inputs, app tools
 **Phase:** Released. Merged to `main` and published to npm as **0.2.0** on 2026-12-12 by the Release workflow through trusted publishing, with provenance (run 48977525293, tag `v0.2.0`).
 

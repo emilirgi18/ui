@@ -1,11 +1,10 @@
 # Handoff
 
-**From:** DevOps (0.2.0 released) · **To:** the owner, and whoever starts the next wave
+**From:** CTO and Product Manager (wave 3 strategy) · **To:** Architect and Staff Engineer
 
-- **0.2.0 is on npm** as `latest`, published by the Release workflow through trusted publishing with
-  provenance; `main` is at `v0.2.0` plus this state commit.
-- **Releasing from now on:** add a changeset with the change, merge to `main`, merge the "Version
-  packages" PR. No token or passkey is involved.
-- **Open owner action:** delete the `NPM_TOKEN` repository secret and its npm token; nothing uses
-  them.
-- **Runbooks:** `decisions/sre/` (`wave-2.md` has the newest entries).
+- **Wave 3:** app-side variants, 14 items, release 0.3.0. Spec (approved):
+  `specs/2026-12-13-wave-3-design.md`.
+- **Decide in design:** ADR-013: "looks are props, layouts are parts"; the new edge
+  `navigation → overlays/Tooltip.js`; how AppShell's collapsed state reaches SideNav (only the
+  sidebar's copy, never the drawer's); the strip as CSS so server HTML is right at every width.
+- **Hold to:** every default is today's look; no new dependency; no new colour.

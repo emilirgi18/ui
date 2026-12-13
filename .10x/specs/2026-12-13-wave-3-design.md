@@ -1,6 +1,6 @@
 # Wave 3: app-side variants (cards, side menu, page header, settings) — design spec
 
-**Date:** 2026-12-13 · **Status:** Written for the owner's review
+**Date:** 2026-12-13 · **Status:** Approved by the owner 2026-12-13
 **Feature slug:** `wave-3` · **Follows:** `2026-12-12-wave-2-design.md` · **Release:** 0.3.0
 
 ## 1. Purpose
