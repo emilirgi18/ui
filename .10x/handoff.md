@@ -1,14 +1,14 @@
 # Handoff
 
-**From:** QA and Security (wave 3 verification) · **To:** DevOps and SRE
+**From:** DevOps and SRE (wave 3 delivery) · **To:** the owner
 
-- **Wave 3 is built and verified** on branch `wave-3`: W0–W5 committed, `check:full` green (217
-  tests; axe 89 stories × 2 themes, 0 violations), geometry against `main` unchanged for all 74
-  existing stories at 390, 820 and 1440. Reports: `reviews/2026-12-13-wave-3-qa-report.md`,
-  `reviews/2026-12-13-wave-3-security-review.md`.
-- **Release:** a minor changeset (`.changeset/wave-3-variants.md`) gives 0.3.0 through the same
-  Version PR and trusted publishing as 0.2.0. Nothing is pushed: merging `wave-3` into `main`,
-  pushing, and merging the Version PR wait for the owner's word. `main` also carries four local
-  state commits (spec and phases 1–3) that go up with the merge.
-- **Watch:** the app frame budget has 2.19 kB left (62.81 of 65 kB); `AnchoredTooltip`'s React Aria
-  workaround to recheck on the next React Aria upgrade.
+- **Wave 3 is ready to release as 0.3.0** from branch `wave-3`: `check:full` green (217 tests; axe
+  89 stories × 2 themes, 0 violations), geometry against `main` unchanged, QA and security pass.
+- **Release (owner's word needed at each step):** fast-forward `main` to `wave-3` and push (this
+  also pushes four local state commits on `main`) → the Release workflow opens "Version packages"
+  (0.3.0) → merging it publishes through trusted publishing. Path and rollback:
+  `decisions/devops/wave-3.md`.
+- **Runbook:** `decisions/sre/wave-3.md` (folding menu, strip tooltips, SaveBar offset, filled
+  look). Watch the app frame budget (2.19 kB left).
+- **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
+- **Next waves (spec §6):** site-side variants, then dates and more forms.
