@@ -152,3 +152,21 @@ export function ArrowDownIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+/** A window with a side panel: the side menu's collapse button. */
+export function PanelIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="2" y="2.75" width="12" height="10.5" rx="2" />
+      <path d="M6.25 2.75v10.5" />
+    </svg>
+  )
+}

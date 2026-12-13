@@ -38,3 +38,29 @@
   Chromium: header 36px and rows 43px, against 44px and 51px at the default).
 - `EmptyState size`: `compact` (in a card or table: small icon, small text), `default` (today's),
   `page` (fills most of the main area, the heading at h3 size).
+
+## W3 (built)
+- `AppShell` takes `collapsible`, `defaultCollapsed`, `collapsed`, `onCollapsedChange`,
+  `navVariant` (`plain`, `inset`), `collapseLabel`, `expandLabel`. The root and the sidebar carry
+  `data-collapsible` and `data-collapsed`; the column's width is a variable (`--side-w`), moving
+  in 200ms (motion.css, off under reduced motion and `data-motion="off"`). Without `collapsible`
+  the classes are today's.
+- The `nav-strip` variant (tokens.css) matches inside a collapsible sidebar at 768–1023px or a
+  collapsed one from 1024px. `AppSidebarContext` (the placement context of ADR-013) wraps only the
+  sidebar column and tells SideNav whether the strip shows, read from `matchMedia` in the browser.
+- `SideNav`: `header`, `headerCompact`, `footer`, `footerCompact` (`side-nav-header`,
+  `side-nav-footer`); the footer sits at the foot (`mt-auto`). In the strip: labels visually
+  hidden, a letter tile for items without an icon, the badge as a dot (its words stay in the
+  name), section titles as lines, nested items gone (the tree gets no expanded keys there), a
+  parent of the current page marked. A group pressed in the strip asks for the full menu with the
+  group open (unfolds from 1024px, opens the drawer at 768–1023px).
+- One `AnchoredTooltip` (overlays, not exported from the package) names the row under the pointer
+  (after 300ms) or the keyboard focus (at once), to the right; Escape, leaving or a press hides it.
+  Escape is caught in the capture phase: the tree stops it from bubbling.
+- Checked in Chromium: 1280 full and folded (the column ends at 64px; transition set to
+  `grid-template-columns 0.2s`); tooltip after the wait, 13px right of the row, centred; 900 inset
+  strip (64px panel 8px from the edges, no fold button, the header's menu button shown); 375 as
+  before (no sidebar, main full width, no sideways scroll).
+- **Fixed in passing:** a row's name ran its label and badge together ("Orders3"); a space between
+  them now gives "Orders 3" (flex layout ignores it).
+- **Size:** the app frame is 62.85 kB of its 65 kB budget (Tooltip's code, as ADR-013 expected).

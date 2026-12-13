@@ -55,6 +55,24 @@
   }
 }
 
+/*
+  The side menu's icon strip (ADR-013): inside a collapsible AppShell sidebar from 768 to 1023px, or
+  a collapsed one from 1024px. The drawer's copy of the menu is outside the sidebar, so it never
+  matches. Apps can style their own slots for the strip with it.
+*/
+@custom-variant nav-strip {
+  @media (min-width: 48rem) and (max-width: 63.999rem) {
+    &:where([data-slot='app-sidebar'][data-collapsible] *) {
+      @slot;
+    }
+  }
+  @media (min-width: 64rem) {
+    &:where([data-slot='app-sidebar'][data-collapsed] *) {
+      @slot;
+    }
+  }
+}
+
 @theme static {
   /* ------------------------------------------------------------ role colours, light */
   --color-bg: #f8fafc; /* the page ground */

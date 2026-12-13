@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { RouterProvider } from 'react-aria-components'
+import { Avatar } from '../data/Avatar.js'
 import { Badge } from '../data/Badge.js'
 import { DescriptionList } from '../data/DescriptionList.js'
 import { Cell, Column, Row, RowToggle, Table, TableBody, TableHeader } from '../data/Table.js'
@@ -167,6 +168,82 @@ export const Dashboard: Story = {
       </div>
     </AppShell>
   ),
+}
+
+function Workspace() {
+  return (
+    <div className="flex items-center gap-3 px-3">
+      <Mark>K</Mark>
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate font-medium">Komune</span>
+        <span className="truncate text-small text-muted">Tallinn workshop</span>
+      </span>
+    </div>
+  )
+}
+function Account() {
+  return (
+    <div className="flex items-center gap-3 rounded-control px-3 py-2">
+      <Avatar name="Dana Reyes" size="sm" decorative />
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate text-small font-medium">Dana Reyes</span>
+        <span className="truncate text-small text-muted">Owner</span>
+      </span>
+    </div>
+  )
+}
+
+function CollapsibleFrame({ navVariant }: { navVariant?: 'plain' | 'inset' }) {
+  const [collapsed, setCollapsed] = useState(false)
+  return (
+    <AppShell
+      collapsible
+      collapsed={collapsed}
+      onCollapsedChange={setCollapsed}
+      navVariant={navVariant}
+      header={
+        <AppHeader
+          brand={{ name: 'Komune', mark: <Mark>K</Mark>, href: '#home' }}
+          search={<SearchField aria-label="Search orders" placeholder="Search orders" />}
+          actions={<UserMenu />}
+        />
+      }
+      nav={
+        <SideNav
+          sections={sections}
+          currentHref="#plans-team"
+          header={<Workspace />}
+          headerCompact={<Mark>K</Mark>}
+          footer={<Account />}
+          footerCompact={<Avatar name="Dana Reyes" size="sm" decorative />}
+        />
+      }
+      bottomNav={<PhoneNav />}
+    >
+      <div className="flex flex-col gap-4 px-4 py-8 lg:px-8">
+        <Heading level={1} size="h2">
+          Team plan
+        </Heading>
+        <p className="max-w-prose text-muted">
+          The fold button sits at the foot of the menu from 1024px. Between 768 and 1023px the menu is always
+          the strip, and the header's menu button opens it in full.
+        </p>
+      </div>
+    </AppShell>
+  )
+}
+
+export const Collapsible: Story = {
+  parameters: { layout: 'fullscreen', sideBySide: false },
+  args: { header: null, nav: null, children: null },
+  render: () => <CollapsibleFrame />,
+}
+
+export const CollapsibleInset: Story = {
+  name: 'Collapsible, inset',
+  parameters: { layout: 'fullscreen', sideBySide: false },
+  args: { header: null, nav: null, children: null },
+  render: () => <CollapsibleFrame navVariant="inset" />,
 }
 
 export const SideNavStory: Story = {

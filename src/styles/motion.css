@@ -138,6 +138,10 @@
         ):not([data-disabled], :disabled) {
         scale: 0.97;
       }
+      /* a collapsible side menu's column moves between full and strip */
+      & [data-slot='app-shell'][data-collapsible] {
+        transition: grid-template-columns 200ms var(--ease-ui);
+      }
       & [data-slot='card'] {
         transition:
           translate var(--ui-mid) var(--ease-ui),
