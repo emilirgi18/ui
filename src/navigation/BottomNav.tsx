@@ -5,6 +5,9 @@ import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
 import { MenuIcon } from '../lib/icons.js'
 import { AppShellContext } from './AppShell.js'
+import { currentItemId } from './current.js'
+
+export { currentItemId }
 
 export type BottomNavItem = {
   id: string
@@ -30,33 +33,6 @@ export type BottomNavProps = {
     badge?: (count: number) => string
   }
   className?: string
-}
-
-function segments(href: string): string[] {
-  const path = href.split(/[?#]/)[0] ?? ''
-  const pathname = /^[a-z][a-z\d+.-]*:/i.test(path) ? new URL(path).pathname : path
-  return pathname.split('/').filter(Boolean)
-}
-
-/**
- * The item whose href covers the most path segments of `currentHref`: `/orders/123` marks Orders,
- * and `/` marks Home only when nothing longer matches.
- */
-export function currentItemId(items: Pick<BottomNavItem, 'id' | 'href'>[], currentHref: string | undefined) {
-  if (currentHref === undefined) return undefined
-  const current = segments(currentHref)
-  let best: { id: string; length: number } | undefined
-  for (const item of items) {
-    let own: string[]
-    try {
-      own = segments(item.href)
-    } catch {
-      continue
-    }
-    const covers = own.length <= current.length && own.every((part, i) => part === current[i])
-    if (covers && (best === undefined || own.length > best.length)) best = { id: item.id, length: own.length }
-  }
-  return best?.id
 }
 
 const slot = cn(

@@ -3,13 +3,18 @@ import tseslint from 'typescript-eslint'
 import reactHooks from 'eslint-plugin-react-hooks'
 import globals from 'globals'
 
-// The layer rule (ADR-009, enforced since ADR-012): a component folder imports foundations and
+// The layer rule (ADR-009, enforced since ADR-012, Tooltip edge ADR-013): a component folder imports foundations and
 // lib only, plus the allowed edges into overlays. site may import every app folder; nothing
 // imports site. Stories and tests compose freely.
 const FOLDERS = ['foundations', 'forms', 'overlays', 'navigation', 'feedback', 'data', 'site']
 const EDGES = {
   forms: ['../overlays/Popover.js', '../overlays/styles.js'],
-  navigation: ['../overlays/Popover.js', '../overlays/styles.js', '../overlays/Dialog.js'],
+  navigation: [
+    '../overlays/Popover.js',
+    '../overlays/styles.js',
+    '../overlays/Dialog.js',
+    '../overlays/Tooltip.js',
+  ],
 }
 const layerRule = (folder, below) => ({
   files: [`src/${folder}/**/*.{ts,tsx}`],
@@ -25,7 +30,7 @@ const layerRule = (folder, below) => ({
               ...(EDGES[folder] ?? []).map((edge) => `!${edge}`),
             ],
             message:
-              'Layer rule (ADR-009, ADR-012): import foundations and lib only, plus the allowed edges into overlays.',
+              'Layer rule (ADR-009, ADR-012, ADR-013): import foundations and lib only, plus the allowed edges into overlays.',
           },
         ],
       },
