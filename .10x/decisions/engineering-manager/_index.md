@@ -8,3 +8,4 @@
 | ui-package | [ui-package.md](ui-package.md) |
 | wave-1 | [wave-1.md](wave-1.md) |
 | wave-2 | [wave-2.md](wave-2.md) | Planned 2026-12-12 |
+| wave-3 | [wave-3.md](wave-3.md) | Planned 2026-12-13 (W0–W5, 17 tasks) |

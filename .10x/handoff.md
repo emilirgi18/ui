@@ -1,10 +1,10 @@
 # Handoff
 
-**From:** Architect and Staff Engineer (wave 3 design) · **To:** Engineering Manager and Senior Engineer
+**From:** Engineering Manager and Senior Engineer (wave 3 plan) · **To:** SDE
 
-- **ADR-013:** looks as props, layouts as parts; the strip in CSS (`nav-strip` variant, sidebar
-  attributes); only the sidebar's copy folds; state in AppShell; the edge `navigation → Tooltip`.
-- **Notes:** `decisions/architect/wave-3.md` (homes, data flow, failure modes),
-  `decisions/staff-engineer/wave-3.md` (slots, attributes, tests, cross-cutting).
-- **Plan around:** a spike first (Tooltip in a tree item, the column transition, the card padding
-  variable); every batch green on `npm run check`.
+- **Wave 3:** 14 items, branch `wave-3`. Plan: `decisions/engineering-manager/wave-3.md` (W0–W5,
+  17 tasks); approach: `decisions/senior-engineer/wave-3.md`. ADR-013 governs looks, layouts and
+  the strip.
+- **Start with:** T0.1 (lint edge, `currentItemId` move), then the T0.2 spike; answers to
+  `decisions/sde/wave-3.md` before W1.
+- **Every batch:** `npm run check` green, then commit; stories with each part.
