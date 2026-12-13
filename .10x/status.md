@@ -4,7 +4,7 @@
 **Updated:** 2026-12-12
 
 ## Wave 3 (ships in 0.3.0): app-side variants (cards, side menu, page header, settings)
-**Phase:** 3 Planning complete, on branch `wave-3`; implementation next.
+**Phase:** 5 Verification complete, on branch `wave-3`; delivery next.
 
 | Phase | State |
 |---|---|
@@ -12,7 +12,8 @@
 | 1 Strategy (CTO, PM) | Done: variants of our own parts, no new dependencies; every new behaviour behind a prop |
 | 2 Design (Architect, Staff, ADR) | Done: ADR-013 (looks as props, layouts as parts; the strip in CSS; edge navigation → Tooltip) |
 | 3 Planning (EM, Senior) | Done: W0–W5, 17 tasks (decisions/engineering-manager/wave-3.md) |
-| 4 Implementation | In progress |
+| 4 Implementation | Done: W0–W5 on `wave-3` (36 new tests, 217 in all) |
+| 5 Verification (QA, Security) | Done: pass; 8 bugs found and fixed; security pass, no findings |
 
 | Task | State |
 |---|---|
@@ -21,7 +22,7 @@
 | W2 Tabs, Table, EmptyState looks | Done: Tabs pills, Table compact, EmptyState sizes |
 | W3 Side menu | Done: AppShell collapsible and inset, SideNav strip, slots, one anchored tooltip; 12 tests |
 | W4 PageHeader, SettingsSection, SaveBar | Done: 7 tests; SaveBar above BottomNav checked at 375 |
-| W5 Release prep | Pending |
+| W5 Release prep | Done: server render, README, budgets, changeset; `check:full` green; geometry against `main` unchanged |
 
 ## Wave 2 (ships in 0.2.0): phone bars, page blocks, form inputs, app tools
 **Phase:** Released. Merged to `main` and published to npm as **0.2.0** on 2026-12-12 by the Release workflow through trusted publishing, with provenance (run 48977525293, tag `v0.2.0`).
