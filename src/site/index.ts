@@ -24,7 +24,7 @@ export { FeatureRows, type FeatureRow, type FeatureRowsProps } from './FeatureRo
 export { FigureBand, type FigureBandProps, type FigureItem } from './FigureBand.js'
 export { LogoRow, type LogoRowProps, type LogoRowItem } from './LogoRow.js'
 export { Steps, type StepsProps, type StepItem } from './Steps.js'
-export { Pricing, type PricingProps, type PricingPlan } from './Pricing.js'
+export { Pricing, type PricingProps, type PricingPlan, type PricingBilling } from './Pricing.js'
 export {
   ComparisonTable,
   type ComparisonTableProps,

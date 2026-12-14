@@ -20,8 +20,8 @@ checks, released once as 0.4.0 after wave 6.
 
 | Batch | State |
 |---|---|
-| W0 Spike | Pending |
-| W1 Pricing and FAQ | Pending |
+| W0 Spike | Done: the switch survives hydration; React Aria restores focus to the last shown tile through a function |
+| W1 Pricing and FAQ | Done: the switch, one plan, FAQ columns and aside; 8 tests |
 | W2 Contact and 404 | Pending |
 | W3 Logos, people and gallery | Pending |
 | W4 Release prep | Pending |

@@ -239,6 +239,15 @@
   }
 }
 
+/* Pricing's monthly and yearly switch: two radio buttons, no script. The checked one hides the other
+   period's prices and buttons, and takes them out of the accessibility tree. Outside the layers, so
+   no display utility on the price (flex) brings it back; without :has() both show, each with its
+   period. */
+[data-slot='pricing']:has([data-billing='yearly']:checked) [data-period='monthly'],
+[data-slot='pricing']:has([data-billing='monthly']:checked) [data-period='yearly'] {
+  display: none;
+}
+
 /* see-through to solid: the ground and hairline fade in; the words' colours switch halfway (custom
    properties animate in one step) */
 @keyframes ui-header-solid {
