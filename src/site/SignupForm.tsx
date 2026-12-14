@@ -1,0 +1,94 @@
+'use client'
+import type { ReactNode } from 'react'
+import { useFormStatus } from 'react-dom'
+import { Input, TextField as RACTextField } from 'react-aria-components'
+import { FieldDescription, FieldError, FieldLabel, inputStyles } from '../forms/Field.js'
+import { Button } from '../foundations/Button.js'
+import { cn } from '../lib/cn.js'
+
+export type SignupFormProps = {
+  /**
+   * Where the address goes: a URL (a plain form post, which works before the page's script runs) or a
+   * React action, a function that receives the form's `FormData`. The package sends and stores nothing.
+   */
+  action: string | ((formData: FormData) => void | Promise<void>)
+  /** For a URL action. */
+  method?: 'post' | 'get'
+  /** The field's name in the form data. */
+  name?: string
+  /** The field's label, shown above it unless `labelHidden`. */
+  label?: string
+  /** Keeps the label for screen readers only, where the button already says what the field is for. */
+  labelHidden?: boolean
+  buttonLabel?: ReactNode
+  /** A small line under the row: how often you write, how to leave. */
+  note?: ReactNode
+  /** Your answer after a send, shown under the row and announced. */
+  message?: ReactNode
+  /** `danger` also marks the field invalid and links the message to it. */
+  tone?: 'success' | 'danger'
+  className?: string
+}
+
+/**
+ * An email field and its button in one row (stacked under 640px), for a hero's actions, a Closing's
+ * aside or a band. While a function action runs, the button shows that it is working. Client part.
+ */
+export function SignupForm({
+  action,
+  method = 'post',
+  name = 'email',
+  label = 'Email address',
+  labelHidden = false,
+  buttonLabel = 'Sign up',
+  note,
+  message,
+  tone = 'success',
+  className,
+}: SignupFormProps) {
+  const invalid = tone === 'danger' && message != null && message !== ''
+  return (
+    <form
+      data-slot="signup-form"
+      action={action}
+      method={typeof action === 'string' ? method : undefined}
+      className={cn('flex w-full max-w-[34rem] flex-col gap-3', className)}
+    >
+      <RACTextField
+        name={name}
+        type="email"
+        autoComplete="email"
+        isRequired
+        isInvalid={invalid || undefined}
+        aria-label={labelHidden ? label : undefined}
+        className="group flex flex-col gap-1.5"
+      >
+        {labelHidden ? null : <FieldLabel>{label}</FieldLabel>}
+        <div className="flex gap-3 max-sm:flex-col">
+          <Input data-slot="input" className={cn(inputStyles, 'flex-1')} />
+          <SendButton>{buttonLabel}</SendButton>
+        </div>
+        {note ? <FieldDescription>{note}</FieldDescription> : null}
+        <FieldError>{invalid ? message : undefined}</FieldError>
+      </RACTextField>
+      {/* the answer, announced; a danger answer is shown by the field's error under it */}
+      <p
+        role="status"
+        data-slot="signup-message"
+        className={cn('text-small font-medium text-success empty:sr-only', invalid && 'sr-only')}
+      >
+        {message}
+      </p>
+    </form>
+  )
+}
+
+/** The submit button reads its form's status: pending while a function action runs. */
+function SendButton({ children }: { children: ReactNode }) {
+  const { pending } = useFormStatus()
+  return (
+    <Button type="submit" isPending={pending} className="shrink-0 max-sm:w-full">
+      {children}
+    </Button>
+  )
+}

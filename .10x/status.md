@@ -21,7 +21,7 @@ checks, released once as 0.4.0 after wave 6.
 | Batch | State |
 |---|---|
 | W0 Setup and spike | Done: tokens, brand scope, contrast pairs; the header's switch works in CSS (fade moved onto the header) |
-| W1 SignupForm, VideoFrame | Pending |
+| W1 SignupForm, VideoFrame | Done: 7 tests; checked in Chromium |
 | W2 Heroes | Pending |
 | W3 Header | Pending |
 | W4 Features and quotes | Pending |

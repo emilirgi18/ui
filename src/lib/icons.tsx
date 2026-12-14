@@ -170,3 +170,18 @@ export function PanelIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+export function PlayIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M6.5 4.4v11.2a.6.6 0 0 0 .9.5l9-5.6a.6.6 0 0 0 0-1L7.4 3.9a.6.6 0 0 0-.9.5Z" />
+    </svg>
+  )
+}
+export function PauseIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true" className={className} fill="currentColor">
+      <rect x="5" y="4" width="3.5" height="12" rx="1" />
+      <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+    </svg>
+  )
+}

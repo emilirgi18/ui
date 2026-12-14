@@ -236,6 +236,16 @@
       & [data-slot='nav-link']::after {
         transition: scale var(--ui-fast) var(--ease-ui);
       }
+      /* a video's play button grows a little under the pointer and presses in */
+      & [data-slot='video-play'] {
+        transition: scale var(--ui-fast) var(--ease-ui);
+      }
+      & [data-slot='video-play'][data-hovered]:not([data-pressed]) {
+        scale: 1.05;
+      }
+      & [data-slot='video-play'][data-pressed] {
+        scale: 0.96;
+      }
       /* the hero's words rise in once, on load */
       & [data-slot='hero'] [data-slot='hero-text'] {
         animation: ui-rise-in 700ms var(--ease-enter) both;
