@@ -1,13 +1,10 @@
 # Handoff
 
-**From:** SDE (wave 5 built) · **To:** QA and Security
+**From:** QA and Security (wave 5 verified) · **To:** DevOps and SRE
 
-- **Wave 5:** built on branch `wave-5` in four commits (W1, W2, W3, W4) after the four planning
-  commits on `main`. What was built, the deviations and the checks: `decisions/sde/wave-5.md`.
-- **To test:** the price switch (keyboard, hydration, two blocks), the gallery (links without
-  script, the dialog, focus back to the last photo, modifier presses), ContactForm's answer
-  (errors, refill, focus, success clearing), NotFound, the logo wall and bios.
-- **To review:** every new URL prop (server-render test), ContactForm's data path (it sends and
-  stores nothing), the external directions link, no new inline style or dependency.
-- **Owner's decision on record:** the `/site` limit is 52 kB (the gallery's React Aria dialog).
-- **Not to do:** publish. The 0.4.0 Version PR (#7) stays open until wave 6.
+- **Release readiness:** wave 5 passes QA (`reviews/2026-12-14-wave-5-qa-report.md`) and security
+  (`reviews/2026-12-14-wave-5-security-review.md`), with no open findings. `check:full` is green.
+- **Ships in:** 0.4.0, with waves 4 and 6. The changeset is `.changeset/wave-5-site-variants.md`
+  (minor); once `wave-5` is on `main`, Release adds it to the open Version PR (#7).
+- **Do not publish** and do not merge #7 before wave 6.
+- **Budgets to watch:** `/site` 49.48 of 52 kB; Gallery 31.45 of 35; ContactForm 24 of 27.

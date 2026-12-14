@@ -8,7 +8,7 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 5: pricing and FAQ, contact and 404, logos, people and gallery
-**Phase:** 4 Implementation complete on branch `wave-5`; verification next.
+**Phase:** 5 Verification complete on branch `wave-5`; delivery notes next.
 
 | Phase | State |
 |---|---|
@@ -17,7 +17,8 @@ checks, released once as 0.4.0 after wave 6.
 | 2 Design (Architect, Staff, ADR) | Done: ADR-015 (the price switch in CSS, the link-first gallery, ContactForm's answer contract) |
 | 3 Planning (EM, Senior) | Done: W0–W4, 14 tasks (decisions/engineering-manager/wave-5.md) |
 | 4 Implementation | Done: W0–W4 (decisions/sde/wave-5.md); 274 tests; `/site` 49.48 of 52 kB |
-| 5 Verification (QA, Security) | In progress |
+| 5 Verification (QA, Security) | Done: QA pass (7 bugs fixed in the batches), security pass, no findings (reviews/2026-12-14-wave-5-*) |
+| 6 Delivery (DevOps, SRE) | In progress |
 
 | Batch | State |
 |---|---|
