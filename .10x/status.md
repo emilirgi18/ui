@@ -7,8 +7,15 @@
 Owner's choice 2026-12-14: twelve site groups in three waves, each with its own spec, build and
 checks, released once as 0.4.0 after wave 6.
 
+### Wave 6: blog and articles, legal and help, portfolio and cases, events and jobs
+**Phase:** 0 Brainstorming: spec written (`specs/2026-12-14-wave-6-design.md`), for the owner's review.
+
+| Phase | State |
+|---|---|
+| 0 Brainstorming | Owner's answers 2026-12-14: a `Prose` wrapper; "On this page" marks where you are; the cookie bar with Accept and Reject; the tag filter as links to filtered pages. Design approved; spec written |
+
 ### Wave 5: pricing and FAQ, contact and 404, logos, people and gallery
-**Phase:** Built and verified on branch `wave-5` (2026-12-14); waits for the owner's word to merge into `main` and push. Ships in 0.4.0 after wave 6.
+**Phase:** Built, verified, merged into `main` and pushed (2026-12-14, `6117220`; CI and Release green, Version PR #7 holds it). Ships in 0.4.0 after wave 6.
 
 | Phase | State |
 |---|---|
