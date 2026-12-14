@@ -3,6 +3,18 @@
 **Phase:** Released: 0.3.0 on npm (latest), published from Actions through trusted publishing
 **Updated:** 2026-12-13
 
+## Waves 4–6 (ship together in 0.4.0): site-side variants
+Owner's choice 2026-12-14: twelve site groups in three waves, each with its own spec, build and
+checks, released once as 0.4.0 after wave 6.
+
+### Wave 4: heroes, header, feature sections, quotes, closing and footer
+**Phase:** 0 Brainstorming: spec written (`specs/2026-12-14-wave-4-design.md`), waiting on the
+owner's review.
+
+| Phase | State |
+|---|---|
+| 0 Brainstorming | Spec written: 21 items; the header over the photo turns solid by scroll-driven CSS; a brand colour scope |
+
 ## Wave 3 (ships in 0.3.0): app-side variants (cards, side menu, page header, settings)
 **Phase:** Released in 0.3.0 (2026-12-13).
 
