@@ -49,3 +49,5 @@ export { Gallery, type GalleryProps, type GalleryPhoto, type GalleryLabels } fro
 export { PostList, type PostListProps, type Post } from './PostList.js'
 export { ArticleHeader, type ArticleHeaderProps, type ArticleAuthor } from './ArticleHeader.js'
 export { Prose, type ProseProps } from './Prose.js'
+export { OnThisPage, type OnThisPageProps, type OnThisPageItem } from './OnThisPage.js'
+export { CookieBar, type CookieBarProps } from './CookieBar.js'

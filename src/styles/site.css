@@ -265,8 +265,9 @@
   :where([data-slot='prose']) :where(h2, h3, h4) {
     color: var(--color-ink);
     text-wrap: balance;
-    /* an anchor's jump leaves room for the header */
-    scroll-margin-top: calc(var(--nav) + var(--announce, 0px) + 1.5rem);
+    /* an anchor's jump leaves room for the header; an AnnouncementBar's height comes from the root's
+       scroll-padding-top, so it is not counted twice */
+    scroll-margin-top: calc(var(--nav) + 1.5rem);
   }
   :where([data-slot='prose']) :where(h2) {
     margin-top: 2em;

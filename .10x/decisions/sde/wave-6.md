@@ -96,3 +96,24 @@ the timings are wrong (recorded below).
   columns are 835px and the Prose's 68ch measure 622px, so the lines are shorter than the column.
   The worst-case story: the code block scrolls inside itself at every size, the 9-column table
   from 390, and the muted paragraph shows a site class winning.
+
+## W2: legal and help (T2.1, T2.2)
+- **`OnThisPage` and `CookieBar`** as the spike left them, exported from `/site`. 8 tests: the two
+  navs (the fold's named by `aria-label`, the column's by its visible label), level 3 indented,
+  `label`; the marking under fake frames and timers (nothing above the first heading, the line,
+  the page's end, a press held through a moving jump, kept after a 12px move once landed, let go
+  after a long one); the bar's region, its policy link, its two submit buttons with one class
+  string, a URL action posting without script, a function action receiving `consent`, `method`,
+  its own labels, and focus left on the page.
+- **The stories** use `Prose` for the text (the spike's headings had a `text-h4` the tokens lack).
+  "With announcement" checks the column under an AnnouncementBar: it sticks at 136px (the bar's 40,
+  the header's 72 and 24) and its label reads "Contents".
+- **Fix, Prose's heading offset:** jumps landed at 176px under an announcement bar: the bar's height
+  came from both the root's `scroll-padding-top` (ADR-014) and the heading's `scroll-margin-top`.
+  The margin is now `--nav` + 1.5rem, and the jumps land 24px under the header: 96px without the bar,
+  136px with it. FAQ (wave 5) counts the bar twice the same way (40px more room under the
+  header, nothing hidden); it is left as it is, so existing pages do not move.
+- **A page shorter than the screen:** the sticky bar sits under the page's last content, not at the
+  screen's bottom. Every page in the site system starts with a full-screen hero, so it does not
+  arise there; the README says so.
+- **Size:** `/site` 51.48 of 52 kB after W2 (OnThisPage and CookieBar together 0.91 kB).

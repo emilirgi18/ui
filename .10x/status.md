@@ -22,7 +22,7 @@ checks, released once as 0.4.0 after wave 6.
 |---|---|
 | W0 Spike | Done: a scroll listener marks; a press holds until its jump lands; two renders for the fold; the bar 77–149px, room 6rem/10rem |
 | W1 Blog and articles | Done: dates helper, PostList, ArticleHeader, Prose; 17 tests |
-| W2 Legal and help | Pending |
+| W2 Legal and help | Done: OnThisPage, CookieBar exported; 8 tests; `/site` 51.48 of 52 kB |
 | W3 Portfolio and cases | Pending |
 | W4 Events and jobs | Pending |
 | W5 Release prep | Pending |

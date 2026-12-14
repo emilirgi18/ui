@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Fragment } from 'react'
 import { Col, Grid } from '../foundations/Grid.js'
 import { ButtonLink } from '../foundations/Button.js'
 import { Mark } from '../foundations/Mark.js'
 import { ActionBar } from './ActionBar.js'
+import { AnnouncementBar } from './AnnouncementBar.js'
 import { CookieBar } from './CookieBar.js'
 import { OnThisPage, type OnThisPageItem } from './OnThisPage.js'
+import { Prose } from './Prose.js'
 import { SiteHeader } from './SiteHeader.js'
 
 const meta = {
@@ -93,43 +96,31 @@ const header = (
   />
 )
 
-/** A privacy page: the text on eight columns, "On this page" beside it, the cookie bar last. */
-export const PrivacyPage: Story = {
-  args: { items },
-  render: (args) => (
+function PrivacyBody({ args }: { args: Story['args'] }) {
+  return (
     <>
-      {header}
-      <main id="main" className="pt-[calc(var(--nav)+var(--announce,0px)+3rem)] pb-24">
+      <main id="main" className="pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))] pb-24">
         <div className="wrap">
-          <h1 className="max-w-[18ch] text-h1 tracking-display text-balance text-ink">Privacy</h1>
+          <h1 className="text-h1 tracking-display-xl text-balance text-ink">Privacy</h1>
           <p className="mt-4 text-body text-muted">Updated 1 December 2026</p>
           <Grid className="mt-12">
             <Col span={{ base: 12, lg: 3 }} start={{ lg: 10 }} className="lg:row-start-1">
-              <OnThisPage {...args} />
+              <OnThisPage {...args} items={args?.items ?? items} />
             </Col>
-            <Col span={{ base: 12, lg: 8 }} className="lg:row-start-1">
-              {sections.map(({ level, ...section }) => {
-                const Heading = level === 3 ? 'h3' : 'h2'
-                return (
-                  <div key={section.id}>
-                    <Heading
-                      id={section.id}
-                      className={
-                        level === 3
-                          ? 'mt-8 scroll-mt-[calc(var(--nav)+var(--announce,0px)+1.5rem)] text-h4 text-ink'
-                          : 'mt-12 scroll-mt-[calc(var(--nav)+var(--announce,0px)+1.5rem)] text-h3 text-ink'
-                      }
-                    >
-                      {section.label}
-                    </Heading>
-                    {section.text.map((p, i) => (
-                      <p key={i} className="mt-4 max-w-[68ch] text-body text-ink">
-                        {p}
-                      </p>
-                    ))}
-                  </div>
-                )
-              })}
+            <Col span={{ base: 12, lg: 8 }} className="max-lg:mt-8 lg:row-start-1">
+              <Prose>
+                {sections.map(({ id, label, level, text }) => {
+                  const Heading = level === 3 ? 'h3' : 'h2'
+                  return (
+                    <Fragment key={id}>
+                      <Heading id={id}>{label}</Heading>
+                      {text.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </Fragment>
+                  )
+                })}
+              </Prose>
             </Col>
           </Grid>
         </div>
@@ -140,6 +131,34 @@ export const PrivacyPage: Story = {
       <CookieBar action={stay} policy={{ label: 'Cookie policy', href: '#cookies' }}>
         We use one cookie to count visits, if you accept. Nothing else, and never to show you ads.
       </CookieBar>
+    </>
+  )
+}
+
+/**
+ * A privacy page: the text on eight columns, "On this page" beside it from 1024px (folded above the
+ * text below that), the cookie bar last. The phone's action bar waits while the cookie bar shows.
+ */
+export const PrivacyPage: Story = {
+  args: { items },
+  render: (args) => (
+    <>
+      {header}
+      <PrivacyBody args={args} />
+    </>
+  ),
+}
+
+/** Under an announcement bar: the column sticks below it, and a jump lands below it. */
+export const WithAnnouncement: Story = {
+  args: { items, label: 'Contents' },
+  render: (args) => (
+    <>
+      {header}
+      <AnnouncementBar link={{ label: 'See the new terms', href: '#changes' }}>
+        Our terms change on 1 January.
+      </AnnouncementBar>
+      <PrivacyBody args={args} />
     </>
   ),
 }
