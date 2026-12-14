@@ -98,6 +98,7 @@ function WorkPage({ current, list, featured }: { current?: string; list: Project
             className="mt-10"
             projects={list}
             featured={featured}
+            titleLevel={2}
             empty="No projects with this tag yet."
           />
         </div>

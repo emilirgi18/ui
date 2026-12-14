@@ -32,8 +32,8 @@ export type EventListProps = {
   timeZone: string
   /** For the dates and times. */
   locale?: string
-  /** The titles' outline level: 3 under the section's h2, 4 under a group's h3. */
-  titleLevel?: 3 | 4
+  /** The titles' outline level: 2 right under the page's h1 (an index page), 3 under a section's h2, 4 under a group's h3. */
+  titleLevel?: 2 | 3 | 4
   /** Shown in place of the list when there are no events. Nothing shows without it. */
   empty?: ReactNode
   className?: string

@@ -191,6 +191,60 @@ A newsletter band is an `ActionBand` with a `SignupForm` in its `actions`. `NotF
 screen under the header for a missing page: the code, an h1, a way home, your search and a few
 links.
 
+### Posts, work, events and the small print
+
+These parts make a site's other pages. All render in a Server Component except `OnThisPage`.
+
+- `PostList`: posts as cards (`grid`, the first one large with `featured`) or as dated `rows`.
+- `ArticleHeader`: a post's first screen: its tag, the h1, the lead, a byline, and a cover the
+  screen's edge cuts. Without a cover it is as tall as its words.
+- `Prose`: the look for the HTML your Markdown tool writes. It styles plain tags and adds no
+  classes, so any class you write inside wins.
+- `OnThisPage`: the post's contents. It marks the heading being read and stays in view beside the
+  text from 1024px; on a phone it is a folded list above the text. It runs in the browser.
+- `ProjectGrid`, `TagFilter` and `CaseHeader`: a portfolio two across, links to each tag's own page
+  (your server renders that page's list, so filtering needs no script), and a case study's first
+  screen with its facts and results.
+- `EventList`: coming events with a date tile, the time, the place and a booking link. `timeZone`
+  is the venue's. A date with `Z` or an offset is a moment, shown in that zone; one without is the
+  venue's own time as written. Pass the events to show: the list hides none by date.
+- `OpenRoles`: a careers page's jobs by team, with a count (`countLabel` and `locale` for your
+  language). A team with no roles is left out.
+- `CookieBar`: a cookie notice with Accept and Reject of the same look, a form that posts
+  `consent=accepted` or `consent=rejected` to your URL or server function. The package sets no
+  cookie: your server keeps the choice and stops rendering the bar.
+
+The lists' titles are h3, for a list under a section's h2. On an index page, where they sit right
+under the page's h1, pass `titleLevel={2}`.
+
+```tsx
+<ArticleHeader title={post.title} lead={post.lead} date={post.date} author={post.author} photo={post.cover} />
+<div className="wrap py-16">
+  <Grid>
+    <Col span={{ base: 12, lg: 3 }} start={{ lg: 10 }} className="lg:row-start-1">
+      <OnThisPage items={post.headings} />
+    </Col>
+    <Col span={{ base: 12, lg: 8 }} className="max-lg:mt-8 lg:row-start-1">
+      <Prose dangerouslySetInnerHTML={{ __html: post.html }} />
+    </Col>
+  </Grid>
+</div>
+```
+
+`OnThisPage` takes each heading's `id`, so your Markdown tool must write ids on the headings.
+
+**Sanitise the HTML you pass to `Prose`.** `dangerouslySetInnerHTML` writes it as it is, scripts
+and `javascript:` links included. HTML from your own files is yours; HTML that people other than
+you can write goes through a sanitiser (DOMPurify, or your Markdown tool's own) before it renders.
+
+A wide table or a long code block in `Prose` scrolls sideways inside its box. Give each one
+`tabindex="0"` (most Markdown tools have an option or a plugin) so keyboard users can scroll it.
+
+`CookieBar` sticks to the bottom of the screen: place it last on the page. On a page shorter than
+the screen it sits under the last section instead. While it shows, the page keeps `--cookie-room`
+(10rem, 6rem from 768px) at the bottom, so a control that takes focus scrolls above the bar; raise
+it if your text makes the bar taller. `ActionBar` waits until the bar is gone.
+
 ## An app's frame
 
 ```tsx

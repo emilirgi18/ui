@@ -25,8 +25,8 @@ export type OpenRolesTeam = {
 export type OpenRolesProps = {
   /** A team without roles is left out. */
   teams: OpenRolesTeam[]
-  /** The team names' outline level: 3 under the section's h2. */
-  titleLevel?: 3 | 4
+  /** The team names' outline level: 2 right under the page's h1 (a careers page), 3 under a section's h2. */
+  titleLevel?: 2 | 3 | 4
   /** The count under each team's name; `{count}` is the number, picked by `Intl.PluralRules` in `locale`. */
   countLabel?: { one: string; other: string }
   locale?: string

@@ -2,6 +2,9 @@ import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
 import { CaseHeader } from './CaseHeader.js'
+import { EventList } from './EventList.js'
+import { OpenRoles } from './OpenRoles.js'
+import { PostList } from './PostList.js'
 import { ProjectGrid, type Project } from './ProjectGrid.js'
 import { TagFilter } from './TagFilter.js'
 
@@ -133,5 +136,33 @@ describe('CaseHeader', () => {
     expect(hero).not.toHaveClass('hero')
     expect(container.querySelector('dl')).toBeNull()
     expect(screen.queryByRole('img')).toBeNull()
+  })
+})
+
+describe('an index page', () => {
+  it('puts the titles right under the h1 with titleLevel 2, skipping no level', async () => {
+    const { container } = render(
+      <main>
+        <h1>Everything</h1>
+        <PostList titleLevel={2} posts={[{ id: 'p', title: 'A post', href: '/p', date: '2027-03-12' }]} />
+        <ProjectGrid titleLevel={2} projects={projects.slice(0, 1)} />
+        <EventList
+          titleLevel={2}
+          timeZone="UTC"
+          events={[{ id: 'e', title: 'An event', start: '2027-03-12' }]}
+        />
+        <OpenRoles
+          titleLevel={2}
+          teams={[{ id: 't', name: 'Shop', roles: [{ id: 'r', title: 'A role', href: '/r' }] }]}
+        />
+      </main>,
+    )
+    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
+      'A post',
+      'A shop for a bakery',
+      'An event',
+      'Shop',
+    ])
+    await expectNoAxeViolations(container)
   })
 })

@@ -113,7 +113,7 @@ export const Index: Story = {
             Notes from the workshop in Tartu: the wood we buy, how we dry it, and how to keep a board for
             twenty years.
           </p>
-          <PostList {...args} className="mt-12" />
+          <PostList {...args} titleLevel={2} className="mt-12" />
           <div className="mt-16 flex justify-center">
             <ButtonLink href="#page-2" variant="secondary">
               Older posts
@@ -310,7 +310,7 @@ export const ProseWorstCases: Story = {
     <div className="wrap py-12">
       <Prose>
         <h2 id="wide-table">A wide table</h2>
-        <table>
+        <table tabIndex={0}>
           <thead>
             <tr>
               {['Board', 'Wood', 'Length', 'Width', 'Thickness', 'Weight', 'Oil', 'Price', 'In stock'].map(
@@ -341,7 +341,7 @@ export const ProseWorstCases: Story = {
           </tbody>
         </table>
         <h2 id="long-code">A long code block</h2>
-        <pre>
+        <pre tabIndex={0}>
           <code>{`<a href="${longUrl}" class="board-link">Why we dry oak for two years before we cut a board</a>`}</code>
         </pre>
         <h2 id="long-address">A long address</h2>

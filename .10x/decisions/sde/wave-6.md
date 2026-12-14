@@ -168,3 +168,43 @@ the timings are wrong (recorded below).
   12th); an offset value read as its moment and a wall-clock value as written; a span inside a
   month and one across months; a start that is not a date; empty; counts in English and Estonian
   ("1 vaba koht", "3 vaba kohta"); empty teams; no roles at all.
+
+## W5: release prep (T5.1–T5.6)
+- **Server render (`src/lib/server-render.test.tsx`, "wave 6 on the server", 4 tests):** every
+  wave 6 part rendered with `renderToString` in Node, `javascript:alert(1)` fed to every URL prop
+  (post, tag, author, project, event, booking, role, policy links, a link inside Prose, the cookie
+  form's `action`); none comes out runnable. No inline style. In the first HTML: the current tag
+  is the only `aria-current`, the evening written in UTC shows 18:00–20:00 in Tallinn, the consent
+  form posts two choices with no script, OnThisPage marks nothing and starts folded, each header
+  is its page's one h1.
+- **Bug fixed (found by the server test):** the article and case covers wrote `style="--pos:50% 0%"`
+  (HeroCover passed `position` to Photo), an inline style a strict CSP blocks, which would have
+  centred the crop. HeroCover now sets `[--pos:50%_0%]` on its wrapper, which the photo inherits;
+  a site's own `photo.position` still wins. Checked in Chromium: `object-position: 50% 0%` on
+  both covers, no `style` attribute.
+- **README:** "Posts, work, events and the small print": what each part is, an article page's
+  markup, ids on headings for OnThisPage, **sanitise HTML passed to Prose**, `tabindex="0"` on
+  wide tables and code blocks, CookieBar placed last (on a page shorter than the screen it sits
+  under the last section), `--cookie-room` and when to raise it, ActionBar waiting.
+- **size-limit:** two lines: `OnThisPage` (9.54 kB, limit 11) and the nine server-safe parts
+  (23.60 kB, limit 26).
+- **Changeset:** `.changeset/wave-6-site-variants.md`, minor.
+- **Ring sweep (real Tab presses in the top page, 1440):** Article 15 stops, Index 16, Filtered by
+  tag 14, Case study 10, Events 13, Jobs 11, Privacy page 27, 106 in all: every stop focus-visible
+  with a 2px ring, on the control itself or on its card (posts and projects three levels up, role
+  rows two); no focused control under the cookie bar.
+- **Bug fixed (found by the axe sweep in `check:full`, 12 violations in 6 stories × 2 themes):**
+  - *heading-order* on the blog index, work, events and jobs stories: the titles were h3 right
+    under the page's h1. The four list parts allowed only `titleLevel` 3 or 4, for a list under a
+    section's h2, but an index page puts them under the h1. **Deviation:** `titleLevel` on
+    PostList, ProjectGrid, EventList and OpenRoles now takes `2 | 3 | 4` (the look comes from
+    `size`, so level 2 changes nothing visible); the stories pass 2; a test renders all four at
+    level 2 under an h1 with axe; one README line says when.
+  - *scrollable-region-focusable* on the Prose worst-cases story's long `<pre>`: the story now
+    gives the `pre` and the wide table `tabIndex={0}`, as the README tells sites to.
+- **`check:full`:** green. 320 tests; check-dist 48 client and 82 server-safe modules; publint and
+  attw; sizes: `/site` 52.87 of 55, OnThisPage 9.54 of 11, wave 6 server-safe parts 23.6 of 26;
+  axe 141 stories × light and dark, 0 violations. `npm audit --omit=dev`: 0; no dependency added.
+- **Geometry against `main@6117220`:** both Storybook builds served from one origin; the 124
+  shared stories × 390, 820 and 1440 (372 pairs), animations off, every `data-slot` element and the
+  main tags measured: identical. Wave 6's CSS reaches nothing that existed.

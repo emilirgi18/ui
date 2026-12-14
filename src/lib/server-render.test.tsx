@@ -71,6 +71,16 @@ import { ContactDetails } from '../site/ContactDetails.js'
 import { ContactForm } from '../site/ContactForm.js'
 import { Gallery } from '../site/Gallery.js'
 import { NotFound } from '../site/NotFound.js'
+import { ArticleHeader } from '../site/ArticleHeader.js'
+import { CaseHeader } from '../site/CaseHeader.js'
+import { CookieBar } from '../site/CookieBar.js'
+import { EventList } from '../site/EventList.js'
+import { OnThisPage } from '../site/OnThisPage.js'
+import { OpenRoles } from '../site/OpenRoles.js'
+import { PostList } from '../site/PostList.js'
+import { ProjectGrid } from '../site/ProjectGrid.js'
+import { Prose } from '../site/Prose.js'
+import { TagFilter } from '../site/TagFilter.js'
 const evil = 'javascript:alert(1)'
 const html = {
   disclosure: renderToString(
@@ -732,5 +742,130 @@ describe('wave 5 on the server', () => {
     expect(wave5.contact).toContain('value="ann@b"')
     expect(wave5.contact).toContain('role="alert"')
     expect(wave5.notFound.match(/<h1/g)).toHaveLength(1)
+  })
+})
+
+const wave6 = {
+  blog: renderToString(
+    <>
+      <PostList
+        featured
+        posts={[
+          { id: 'a', title: 'A', href: evil, date: '2027-03-12', tag: 'Notes', photo: photo4, excerpt: 'E' },
+          { id: 'b', title: 'B', href: '/b', date: 'Spring' },
+        ]}
+      />
+      <PostList layout="rows" posts={[{ id: 'c', title: 'C', href: evil, date: '2027-03-12' }]} />
+      <ArticleHeader
+        title="T"
+        lead="L"
+        tag={{ label: 'Notes', href: evil }}
+        author={{ name: 'Ann', href: evil, photo: { src: '/a.jpg', width: 80, height: 80, alt: '' } }}
+        date="2027-03-12"
+        readingTime="6 min read"
+        photo={photo4}
+      />
+    </>,
+  ),
+  prose: renderToString(
+    <Prose>
+      <h2 id="a">A</h2>
+      <p>
+        Read <a href={evil}>this</a>.
+      </p>
+    </Prose>,
+  ),
+  onThisPage: renderToString(
+    <OnThisPage
+      items={[
+        { id: 'a', label: 'A' },
+        { id: 'b', label: 'B', level: 3 },
+      ]}
+    />,
+  ),
+  cookie: renderToString(
+    <>
+      <CookieBar action={evil} policy={{ label: 'Cookie policy', href: evil }}>
+        We use cookies.
+      </CookieBar>
+      <CookieBar action={async () => {}}>We use cookies.</CookieBar>
+    </>,
+  ),
+  work: renderToString(
+    <>
+      <TagFilter
+        all={{ label: 'All work', href: evil }}
+        tags={[{ id: 'web', label: 'Web', href: evil, count: 2 }]}
+        current="web"
+      />
+      <ProjectGrid featured projects={[{ id: 'p', title: 'P', href: evil, tags: ['Web'], photo: photo4 }]} />
+      <ProjectGrid projects={[]} empty="None yet." />
+      <CaseHeader
+        client="C"
+        title="T"
+        facts={[{ id: 'y', label: 'Year', value: '2026' }]}
+        figures={[{ id: 'f', value: '3×', label: 'orders' }]}
+        photo={photo4}
+      />
+    </>,
+  ),
+  events: renderToString(
+    <>
+      <EventList
+        timeZone="Europe/Tallinn"
+        events={[
+          {
+            id: 'e',
+            title: 'E',
+            href: evil,
+            start: '2027-03-25T16:00:00Z',
+            end: '2027-03-25T18:00:00Z',
+            place: 'Tartu',
+            action: { label: 'Book', href: evil },
+          },
+        ]}
+      />
+      <OpenRoles teams={[{ id: 't', name: 'Shop', roles: [{ id: 'r', title: 'R', href: evil }] }]} />
+    </>,
+  ),
+}
+
+describe('wave 6 on the server', () => {
+  it('renders every new part to HTML without throwing', () => {
+    for (const [name, out] of Object.entries(wave6)) expect(out.length, name).toBeGreaterThan(20)
+  })
+
+  it('adds no inline style, the covers included', () => {
+    const byPart = Object.fromEntries(
+      Object.entries(wave6)
+        .map(([name, out]) => [name, styleProperties(out)] as const)
+        .filter(([, p]) => p.length),
+    )
+    expect(byPart).toEqual({})
+  })
+
+  it('never writes a javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave6)) expect(out, name).not.toMatch(/javascript:alert/)
+  })
+
+  it('draws the current tag, the dates, the consent form and a closed contents list right in the first HTML', () => {
+    // the current tag is marked before any script runs
+    expect(wave6.work).toMatch(/aria-current="page"[^>]*>Web/)
+    expect(wave6.work.match(/aria-current=/g)).toHaveLength(1)
+    expect(wave6.work).toContain('data-empty=""')
+    // a moment shown in the venue's zone, whatever the server's own zone
+    expect(wave6.events).toMatch(/<time[^>]*dateTime="2027-03-25T16:00:00Z"/)
+    expect(wave6.events).toMatch(/25 March 2027, 18:00\s*–\s*20:00/)
+    // the consent form posts two choices with no script at all
+    expect(wave6.cookie).toMatch(/<form[^>]*method="post"/)
+    expect(wave6.cookie.match(/value="accepted"[^>]*name="consent"/g)).toHaveLength(2)
+    expect(wave6.cookie.match(/value="rejected"[^>]*name="consent"/g)).toHaveLength(2)
+    // no heading is marked until the page has scrolled; the phone's list starts folded
+    expect(wave6.onThisPage).not.toContain('aria-current')
+    expect(wave6.onThisPage).not.toMatch(/<details[^>]*open/)
+    expect(wave6.onThisPage).toContain('href="#a"')
+    // each header is its page's one h1
+    expect(wave6.blog.match(/<h1/g)).toHaveLength(1)
+    expect(wave6.work.match(/<h1/g)).toHaveLength(1)
   })
 })

@@ -117,5 +117,19 @@
     "import": "{ ContactForm }",
     "limit": "27 kB",
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "OnThisPage (a post's contents)",
+    "path": "dist/site/index.js",
+    "import": "{ OnThisPage }",
+    "limit": "11 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "wave 6 blocks (server-safe)",
+    "path": "dist/site/index.js",
+    "import": "{ PostList, ArticleHeader, Prose, CookieBar, ProjectGrid, TagFilter, CaseHeader, EventList, OpenRoles }",
+    "limit": "26 kB",
+    "ignore": ["react", "react-dom"]
   }
 ]

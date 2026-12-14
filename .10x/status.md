@@ -25,7 +25,7 @@ checks, released once as 0.4.0 after wave 6.
 | W2 Legal and help | Done: OnThisPage, CookieBar exported; 8 tests; `/site` 51.48 of 52 kB |
 | W3 Portfolio and cases | Done: ProjectGrid, TagFilter, CaseHeader; 7 tests; `/site` limit raised to 55 kB (owner) |
 | W4 Events and jobs | Done: EventList, OpenRoles; 9 tests; `/site` 52.87 of 55 kB |
-| W5 Release prep | Pending |
+| W5 Release prep | Done: server render (4), README, size lines, changeset, ring sweep (106 stops), axe fix (`titleLevel` 2), `check:full` green, geometry vs `main` identical |
 
 ### Wave 5: pricing and FAQ, contact and 404, logos, people and gallery
 **Phase:** Built, verified, merged into `main` and pushed (2026-12-14, `6117220`; CI and Release green, Version PR #7 holds it). Ships in 0.4.0 after wave 6.

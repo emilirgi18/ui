@@ -98,7 +98,7 @@ export const Events: Story = {
             Make a board with us, learn to care for one, or find our stall. Every class is in Tartu or
             Tallinn.
           </p>
-          <EventList {...args} className="mt-12" />
+          <EventList {...args} titleLevel={2} className="mt-12" />
         </div>
       </main>
     </>
@@ -131,7 +131,7 @@ export const Jobs: Story = {
           <p className="mt-4 max-w-[52ch] text-lead text-pretty text-muted">
             Eleven people make our boards in Tartu and sell them in Tallinn. We pay for every course you take.
           </p>
-          <OpenRoles teams={teams} className="mt-12" />
+          <OpenRoles teams={teams} titleLevel={2} className="mt-12" />
         </div>
       </main>
     </>
