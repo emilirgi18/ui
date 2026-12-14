@@ -2,7 +2,10 @@ import { act, render, screen, waitFor } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
+import { CentredHero } from './CentredHero.js'
+import { PhotoHero } from './PhotoHero.js'
 import { SignupForm } from './SignupForm.js'
+import { SplitHero } from './SplitHero.js'
 import { VideoFrame } from './VideoFrame.js'
 
 describe('SignupForm', () => {
@@ -127,5 +130,68 @@ describe('VideoFrame', () => {
     })
     delete document.documentElement.dataset.motion
     expect(play).not.toHaveBeenCalled()
+  })
+})
+
+const hills = { src: '/hills.jpg', width: 1600, height: 900 }
+
+describe('heroes', () => {
+  it('SplitHero: a section named by its h1, the picture on either side', async () => {
+    const { container, rerender } = render(
+      <SplitHero
+        title="Oak boards, cut to order"
+        lead="Ready in five days."
+        actions={<a href="#order">Order a board</a>}
+        visual={<img src="/hills.jpg" alt="Hills" />}
+      />,
+    )
+    const hero = screen.getByRole('region', { name: 'Oak boards, cut to order' })
+    expect(hero).toHaveAttribute('data-hero', 'split')
+    expect(hero).toHaveAttribute('data-side', 'right')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute('id', 'hero-title')
+    expect(container.querySelector('[data-slot="hero-text"]')).toBeInTheDocument()
+    expect(container.querySelector('[data-slot="hero-visual"]')).toContainElement(
+      screen.getByRole('img', { name: /Hills|invoice list/ }),
+    )
+    await expectNoAxeViolations(container)
+    rerender(<SplitHero side="left" id="intro" title="Boards" visual={<img src="/h.jpg" alt="Hills" />} />)
+    expect(screen.getByRole('region', { name: 'Boards' })).toHaveAttribute('data-side', 'left')
+    expect(container.querySelector('[data-slot="hero-visual"]')).toHaveClass('lg:order-1')
+  })
+
+  it('CentredHero: the largest title without a visual, the hero size with one', async () => {
+    const { container, rerender } = render(<CentredHero title="Boards that outlive the kitchen" />)
+    const hero = screen.getByRole('region', { name: 'Boards that outlive the kitchen' })
+    expect(hero).toHaveAttribute('data-hero', 'centred')
+    expect(hero).not.toHaveAttribute('data-visual')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('text-mega')
+    await expectNoAxeViolations(container)
+    rerender(
+      <CentredHero
+        title="Invoices that send themselves"
+        actions={<SignupForm action="/trial" labelHidden buttonLabel="Start a free trial" />}
+        visual={<img src="/screen.png" alt="The invoice list" />}
+      />,
+    )
+    expect(hero).toHaveAttribute('data-visual')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('text-hero')
+    expect(container.querySelector('[data-slot="hero-visual"]')).toContainElement(
+      screen.getByRole('img', { name: /Hills|invoice list/ }),
+    )
+    await expectNoAxeViolations(container)
+  })
+
+  it('PhotoHero: marked as the photo hero; its box centred with calm="centre"', () => {
+    const { container } = render(
+      <PhotoHero
+        calm="centre"
+        title="A workshop at the edge of the hills"
+        photo={{ ...hills, alt: 'Hills' }}
+      />,
+    )
+    const hero = container.querySelector('[data-slot="hero"]')
+    expect(hero).toHaveAttribute('data-hero', 'photo')
+    expect(hero).toHaveAttribute('data-calm', 'centre')
+    expect(container.querySelector('[data-slot="hero-text"]')).toHaveClass('lg:mx-auto')
   })
 })

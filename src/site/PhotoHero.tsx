@@ -10,8 +10,11 @@ export type PhotoHeroProps = {
   /** A ButtonRow: the main action first, two at most. */
   actions?: ReactNode
   photo: Omit<PhotoProps, 'priority' | 'frameClassName'>
-  /** Which side of the photograph is calm: the words sit there, in a solid box. */
-  calm?: 'left' | 'right'
+  /**
+   * Which part of the photograph is calm: the words sit there, in a solid box. `centre` puts the box in the
+   * middle, for a photograph with its subject around the edges.
+   */
+  calm?: 'left' | 'right' | 'centre'
   /** The h1's id (the section's aria-labelledby). */
   id?: string
   className?: string
@@ -58,6 +61,7 @@ export function PhotoHero({
               'rounded-box bg-bg p-12 lg:w-[calc(50%-var(--gutter)/2)]',
               'max-lg:rounded-none max-lg:bg-transparent max-lg:p-0',
               calm === 'right' && 'lg:ml-auto',
+              calm === 'centre' && 'lg:mx-auto',
             )}
           >
             <h1 id={id} className="text-hero tracking-display-xl text-ink">

@@ -43,3 +43,19 @@
 - **Checked in Chromium:** nothing loads before the press (network idle); after it the video plays
   with controls, focus and captions showing; the loop cycles; the brand ground turns the button
   white with brand text and the field's line white.
+
+## W2: heroes (T2.1–T2.4)
+- **SplitHero** (server-safe): `section.hero`, `data-hero="split"`, `data-side`; a grid of one
+  shrinkable column (`grid-cols-1`: an auto column grew to a video's own width at 820 and widened
+  the page), two from 1024px. The visual box sizes its child (`*:size-full`, panel radius; an
+  AppFrame keeps the box radius). Under 640 the picture is a 42svh band under the words.
+- **CentredHero** (server-safe): `data-hero="centred"`, `data-visual`. Without a visual the title is
+  `text-mega` on 14ch. **Deviation from the plan:** with a visual the words and picture are centred
+  together and the picture keeps its own height when there is room, shrinking and cut by the
+  screen's bottom edge (a negative bottom margin into the hero's padding) only when there is not.
+  The plan's "words at the top, picture fills the rest" left an empty band under a short
+  screenshot at 820×1180.
+- **PhotoHero:** `calm="centre"` centres the solid box (`lg:mx-auto`).
+- **Measured in Chromium** (1440×900, 1024×768, 820×1180, 390×844): every hero is one screen, no
+  sideways scroll, the words never overlap the picture; the product screen is cut at the edge at
+  1440 and 1024 and whole at 820 and 390.
