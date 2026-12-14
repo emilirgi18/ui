@@ -89,5 +89,19 @@
     "import": "{ FeatureGrid, LogoRow, Steps, Pricing, ComparisonTable, Quote, PeopleRow, PhotoPair, PhotoBand, AppFrame, FAQ }",
     "limit": "26 kB",
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "SignupForm (a sign-up in a hero or a closing)",
+    "path": "dist/site/index.js",
+    "import": "{ SignupForm }",
+    "limit": "27 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "wave 4 blocks (server-safe)",
+    "path": "dist/site/index.js",
+    "import": "{ SplitHero, CentredHero, FeatureRows, FigureBand, QuoteRow, ActionBand }",
+    "limit": "13 kB",
+    "ignore": ["react", "react-dom"]
   }
 ]

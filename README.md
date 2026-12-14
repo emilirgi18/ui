@@ -65,20 +65,61 @@ export default function Page() {
 
 ### Page sections: `@emilirgi/ui/site`
 
-`Section`, `SectionGroup`, `SectionFill`, `SectionHead`, `RuledList`, `RuledRow`, `TimelineList`,
-`SiteHeader` (`centre` or `split`; a word with a `menu` opens a panel of links), `PhotoHero`,
-`MediaCard`, `SiteFooter` (`columns`, `dark` or `visit`), `Closing` (the close above a `SiteFooter`). Each section is one or two screens tall, and all of
-them share the same left and right edges. They need one more stylesheet, after the others:
+`Section`, `SectionGroup`, `SectionFill`, `SectionHead` (on the left edge or `align="centre"`),
+`RuledList`, `RuledRow`, `TimelineList`, `SiteHeader` (`centre` or `split`; a word with a `menu`
+opens a panel of links and `cards`), `AnnouncementBar`, `MediaCard`, `SiteFooter` (`columns`,
+`dark`, `visit` or `minimal`) and `Closing` (the close above a `SiteFooter`). Each section is one or
+two screens tall, and all of them share the same left and right edges. They need one more
+stylesheet, after the others:
 
 ```css
 @import '@emilirgi/ui/site.css';
 ```
 
 Blocks go inside a `Section`, under its `SectionHead`; they bring no `<section>` and no h2, so their
-own headings start at h3: `FeatureGrid` (`grid` or `bento`), `LogoRow`, `Steps`, `Pricing`,
-`ComparisonTable`, `Quote`, `PeopleRow`, `PhotoPair`, `PhotoBand` (edge to edge), `AppFrame`, `FAQ`
-(every answer showing) and `Hours`. All render in a Server Component except `Hours`, which works
-out "Open now" in the venue's time zone once the page runs, so a cached page is never wrong.
+own headings start at h3: `FeatureGrid` (`grid`, `bento` or `list`), `FeatureRows`, `FigureBand`,
+`LogoRow`, `Steps` (`numbers` or `line`), `Pricing`, `ComparisonTable`, `Quote` (`default` or
+`pull`, with a portrait or a `logo`), `QuoteRow` (two or three quotes), `PeopleRow`, `PhotoPair`,
+`PhotoBand` (edge to edge), `AppFrame`, `VideoFrame`, `ActionBand`, `FAQ` (every answer showing) and
+`Hours`. All render in a Server Component except `Hours`, which works out "Open now" in the venue's
+time zone once the page runs, so a cached page is never wrong, and `VideoFrame` and `SignupForm`,
+which run in the browser.
+
+### The first screen and the last
+
+A page opens with one hero, which fills the first screen alone:
+
+- `PhotoHero`: a photograph across the screen, the words in a solid box on its calm side (`calm`
+  `left`, `right` or `centre`).
+- `SplitHero`: the words beside a photograph, a product screen in an `AppFrame` or a `VideoFrame`,
+  on either `side`.
+- `CentredHero`: the words centred, at the largest size alone, or above a wide product screen that
+  the screen's bottom edge cuts when it is taller than the room left.
+
+Any of them takes a `SignupForm` among its actions. Its `action` is a URL or a server function, and
+`message` with `tone` shows your server's answer:
+
+```tsx
+<CentredHero
+  title="Invoices that send themselves"
+  actions={<SignupForm action={startTrial} labelHidden buttonLabel="Start a free trial" />}
+  visual={<AppFrame url="app.example.com">…</AppFrame>}
+/>
+```
+
+`VideoFrame` shows its poster and loads nothing until the visitor presses play, then plays with the
+browser's controls and your captions. With `loop` it plays a short silent clip on its own, with a
+pause button, and rests under reduced motion.
+
+Over a `PhotoHero`, `<SiteHeader over>` is see-through from 1024px, its words white on a dark fade,
+and turns solid as the hero scrolls away or when a menu opens. It is CSS only (a scroll-driven
+animation); where the browser has no scroll timelines, the header stays solid. An `AnnouncementBar`
+sits above the header and moves it, the hero and anchor jumps down by its height; put it after
+`SiteHeader` in the markup, so the skip link stays the first Tab stop.
+
+The page ends with `Closing`. `ground="brand"` puts the last screen on your brand colour, `photo`
+puts the close in a box over a photograph, `aside` takes a form beside the words, and
+`footerVariant="minimal"` makes the directory one row.
 
 `ActionBar` keeps the page's main action at the bottom of a phone screen while its own buttons are
 scrolled away. Place it last on the page:
@@ -241,6 +282,11 @@ Re-point a few role colours in your own CSS, after the package's stylesheet. Set
   --color-action-ink: #0f172a;
 }
 ```
+
+A brand ground (`Closing ground="brand"`, `ActionBand ground="brand"`, the `AnnouncementBar`, or
+the `ground-brand` class on any box) paints the box in `--color-action` and its words in
+`--color-action-ink`, and swaps the two colours on the buttons inside it. The pair is the one your
+buttons already use, so the contrast check covers it.
 
 You can also change the grounds (`--color-bg`, `--color-surface`), the lines, the radii
 (`--radius-control`, `--radius-box`, `--radius-panel`) and the fonts (`--font-sans`,

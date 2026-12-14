@@ -97,14 +97,22 @@ for (const story of stories) {
         })
       })
     await page.evaluate(() => document.fonts.ready)
-    // let entrance animations end, so text is checked at its resting opacity (looping ones keep going)
+    // let entrance animations end, so text is checked at its resting opacity (looping ones keep going).
+    // Only time-based ones: a scroll-driven animation (the see-through header) finishes only when the
+    // page scrolls, so waiting for it would never end; and never more than five seconds in all.
     await page.evaluate(() =>
-      Promise.all(
-        document
-          .getAnimations()
-          .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
-          .map((a) => a.finished.catch(() => {})),
-      ),
+      Promise.race([
+        Promise.all(
+          document
+            .getAnimations()
+            .filter(
+              (a) =>
+                a.timeline === document.timeline && a.effect?.getComputedTiming().iterations !== Infinity,
+            )
+            .map((a) => a.finished.catch(() => {})),
+        ),
+        new Promise((done) => setTimeout(done, 5000)),
+      ]),
     )
     await page.addScriptTag({ content: axeSource })
     const violations = await page.evaluate(async () => {

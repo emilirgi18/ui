@@ -54,6 +54,19 @@ import { SaveBar } from '../forms/SaveBar.js'
 import { SettingsSection } from '../forms/SettingsSection.js'
 import { PageHeader } from '../navigation/PageHeader.js'
 import { Tab, TabList, TabPanel, Tabs } from '../navigation/Tabs.js'
+
+import { ActionBand } from '../site/ActionBand.js'
+import { AnnouncementBar } from '../site/AnnouncementBar.js'
+import { CentredHero } from '../site/CentredHero.js'
+import { Closing } from '../site/Closing.js'
+import { FeatureRows } from '../site/FeatureRows.js'
+import { FigureBand } from '../site/FigureBand.js'
+import { PhotoHero } from '../site/PhotoHero.js'
+import { QuoteRow } from '../site/QuoteRow.js'
+import { SectionHead } from '../site/SectionHead.js'
+import { SignupForm } from '../site/SignupForm.js'
+import { SplitHero } from '../site/SplitHero.js'
+import { VideoFrame } from '../site/VideoFrame.js'
 const evil = 'javascript:alert(1)'
 const html = {
   disclosure: renderToString(
@@ -486,5 +499,126 @@ describe('wave 3 on the server', () => {
     expect(wave3.settings).toMatch(/data-slot="save-bar"[^>]*hidden=""/)
     expect(wave3.settings).toMatch(/role="status"[^>]*><\/div>/)
     expect(wave3.pageHeader).toContain('aria-current="page"')
+  })
+})
+
+const photo4 = { src: '/p.jpg', width: 1600, height: 900, alt: 'A bench' }
+const wave4 = {
+  heroes: renderToString(
+    <>
+      <SplitHero
+        title="T"
+        lead="l"
+        side="left"
+        visual={<img src="/p.jpg" alt="p" />}
+        actions={<a href={evil}>a</a>}
+      />
+      <CentredHero title="T" visual={<img src="/s.png" alt="s" />} />
+      <CentredHero id="t2" title="T" />
+      <PhotoHero id="t3" calm="centre" title="T" photo={photo4} />
+    </>,
+  ),
+  signup: renderToString(
+    <>
+      <SignupForm action={evil} note="n" />
+      <SignupForm action={async () => {}} message="Thanks" tone="success" />
+    </>,
+  ),
+  video: renderToString(
+    <>
+      <VideoFrame
+        src={evil}
+        poster="/poster.jpg"
+        title="Tour"
+        captions={{ src: '/t.vtt', srclang: 'en', label: 'English' }}
+      />
+      <VideoFrame src="/loop.webm" poster="/loop.jpg" title="Loop" loop />
+    </>,
+  ),
+  header: renderToString(
+    <>
+      <SiteHeader
+        over
+        brand={{ name: 'B' }}
+        items={[
+          {
+            label: 'Shop',
+            href: '/shop',
+            menu: { columns: [], cards: [{ title: 'Gifts', description: 'd', href: evil }] },
+          },
+        ]}
+      />
+      <AnnouncementBar link={{ label: 'More', href: evil }} onDismiss={() => {}}>
+        News
+      </AnnouncementBar>
+      <AnnouncementBar tone="plain">News</AnnouncementBar>
+    </>,
+  ),
+  sections: renderToString(
+    <>
+      <SectionHead id="h" title="T" align="centre" aside={<a href="#a">a</a>} />
+      <FeatureGrid layout="list" items={[{ id: 'a', title: 'A', href: evil }]} />
+      <FeatureRows items={[{ id: 'a', title: 'A', visual: <img src="/p.jpg" alt="p" /> }]} start="text" />
+      <FigureBand items={[{ id: 'a', value: '1', label: 'one' }]} />
+      <Steps variant="line" items={[{ id: '1', title: 'One' }]} />
+      <Quote
+        variant="pull"
+        text="q"
+        name="n"
+        cite={evil}
+        logo={<img src="/l.svg" alt="L" />}
+        figure={{ value: '1', label: 'l' }}
+      />
+      <QuoteRow
+        items={[
+          { id: 'a', text: 'q', name: 'n', cite: evil },
+          { id: 'b', text: 'q', name: 'm', photo: photo4 },
+        ]}
+      />
+    </>,
+  ),
+  closing: renderToString(
+    <>
+      <Closing id="c1" ground="brand" title="T" brand={{ name: 'B' }} action={{ label: 'Go', href: evil }} />
+      <Closing id="c2" title="T" brand={{ name: 'B' }} photo={photo4} aside={<p>form</p>} />
+      <Closing
+        id="c3"
+        title="T"
+        brand={{ name: 'B' }}
+        footerVariant="minimal"
+        links={[{ label: 'L', href: evil }]}
+      />
+      <ActionBand title="T" ground="brand" actions={<a href="#b">b</a>} />
+    </>,
+  ),
+}
+
+describe('wave 4 on the server', () => {
+  it('renders every new part to HTML without throwing', () => {
+    for (const [name, out] of Object.entries(wave4)) expect(out.length, name).toBeGreaterThan(20)
+  })
+
+  it('adds no inline style', () => {
+    const byPart = Object.fromEntries(
+      Object.entries(wave4)
+        .map(([name, out]) => [name, styleProperties(out)] as const)
+        .filter(([, p]) => p.length),
+    )
+    expect(byPart).toEqual({})
+  })
+
+  it('never writes a javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave4)) expect(out, name).not.toMatch(/javascript:alert/)
+  })
+
+  it('draws the see-through header, the bar and the heroes right in the first HTML', () => {
+    expect(wave4.header).toMatch(/data-slot="site-header"[^>]*data-over="true"/)
+    expect(wave4.header).toContain('data-slot="announcement-bar"')
+    expect(wave4.heroes).toContain('data-hero="split"')
+    expect(wave4.heroes).toContain('data-hero="centred"')
+    expect(wave4.heroes).toContain('data-hero="photo"')
+    // the video waits for a press: nothing loads before it
+    expect(wave4.video).toContain('preload="none"')
+    expect(wave4.video).not.toMatch(/<video[^>]*controls/)
   })
 })
