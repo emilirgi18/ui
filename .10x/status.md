@@ -23,7 +23,7 @@ checks, released once as 0.4.0 after wave 6.
 | W0 Setup and spike | Done: tokens, brand scope, contrast pairs; the header's switch works in CSS (fade moved onto the header) |
 | W1 SignupForm, VideoFrame | Done: 7 tests; checked in Chromium |
 | W2 Heroes | Done: SplitHero, CentredHero, PhotoHero centred; 3 tests; measured at four sizes |
-| W3 Header | Pending |
+| W3 Header | Done: `over`, AnnouncementBar with `--announce`, menu cards; 4 tests |
 | W4 Features and quotes | Pending |
 | W5 Closing and footer | Pending |
 | W6 Release prep | Pending |

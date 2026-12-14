@@ -43,7 +43,7 @@ export function PhotoHero({
       aria-labelledby={id}
       className={cn(
         'section hero isolate lg:bg-surface',
-        'max-lg:[--photo:max(36svh,calc(100svh_-_var(--nav)_-_var(--hgap)_-_var(--hpadb)_-_300px))] max-sm:[--photo:42svh]',
+        'max-lg:[--photo:max(36svh,calc(100svh_-_var(--nav)_-_var(--announce,0px)_-_var(--hgap)_-_var(--hpadb)_-_300px))] max-sm:[--photo:42svh]',
         className,
       )}
     >
@@ -51,7 +51,7 @@ export function PhotoHero({
         sizes="100vw"
         {...photo}
         priority
-        frameClassName="absolute inset-0 z-0 size-full max-lg:top-(--nav) max-lg:bottom-auto max-lg:h-(--photo)"
+        frameClassName="absolute inset-0 z-0 size-full max-lg:top-[calc(var(--nav)+var(--announce,0px))] max-lg:bottom-auto max-lg:h-(--photo)"
       />
       <div className="wrap">
         <div className="relative flex h-full flex-col justify-center max-lg:justify-start">

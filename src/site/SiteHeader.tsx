@@ -10,10 +10,26 @@ import { MenuIcon } from '../lib/icons.js'
 import { NavMenu, NavMenuGroup } from '../navigation/NavMenu.js'
 import type { FooterColumn } from './SiteFooter.js'
 
+/** A link shown as a card in a menu panel: an icon, a title and one line. */
+export type NavMenuCard = {
+  title: ReactNode
+  /** One line under the title: what is there. */
+  description?: ReactNode
+  href: string
+  /** A small mark: an IconTile or an icon. */
+  icon?: ReactNode
+  external?: boolean
+}
+
 export type NavItemMenu = {
-  /** Link columns in the panel (one or more). */
+  /** Link columns in the panel (none, one or more). */
   columns: readonly FooterColumn[]
-  /** A picture card on the right of the panel (a MediaCard or anything else). Not shown in the sheet. */
+  /**
+   * Links as cards, on the right half of the panel beside the columns (or across it without columns).
+   * Two to four. In the phone sheet they are rows with their line under the title.
+   */
+  cards?: readonly NavMenuCard[]
+  /** A picture card on the right of the panel (a MediaCard or anything else). Not shown in the sheet, nor with `cards`. */
   feature?: ReactNode
 }
 
@@ -147,7 +163,10 @@ export function SiteHeader({
       data-variant={variant}
       data-over={over || undefined}
       data-open={open || undefined}
-      className={cn('fixed inset-x-0 top-0 z-40 h-(--nav,72px) border-b border-line bg-bg', className)}
+      className={cn(
+        'fixed inset-x-0 top-(--announce,0px) z-40 h-(--nav,72px) border-b border-line bg-bg',
+        className,
+      )}
     >
       <SkipLink href={skipTo} className="absolute top-1/2 left-(--gut) z-20 -translate-y-1/2">
         {skip}
@@ -175,7 +194,7 @@ export function SiteHeader({
           className={cn(
             'lg:flex lg:items-center lg:gap-8',
             variant === 'split' && 'lg:mr-auto lg:ml-4',
-            'max-lg:fixed max-lg:inset-x-0 max-lg:top-(--nav,72px) max-lg:bottom-0 max-lg:flex-col max-lg:overflow-y-auto max-lg:bg-bg max-lg:px-(--gut) max-lg:pt-4 max-lg:pb-8',
+            'max-lg:fixed max-lg:inset-x-0 max-lg:top-[calc(var(--nav,72px)+var(--announce,0px))] max-lg:bottom-0 max-lg:flex-col max-lg:overflow-y-auto max-lg:bg-bg max-lg:px-(--gut) max-lg:pt-4 max-lg:pb-8',
             open ? 'max-lg:flex' : 'max-lg:hidden',
           )}
         >
@@ -222,7 +241,12 @@ const panelLink =
 
 /** The panel: link columns on the twelve columns and a picture card on the right (wide screens). */
 function MenuPanel({ menu, onNavigate }: { menu: NavItemMenu; onNavigate: () => void }) {
-  const span = (menu.feature ? Math.max(2, Math.floor(8 / menu.columns.length)) : 3) as Cols
+  const cards = menu.cards ?? []
+  const feature = cards.length ? null : menu.feature
+  const n = Math.max(1, menu.columns.length)
+  const span = (
+    cards.length ? Math.max(2, Math.floor(6 / n)) : feature ? Math.max(2, Math.floor(8 / n)) : 3
+  ) as Cols
   return (
     <div className="lg:mx-auto lg:w-[min(100%_-_2*var(--gut),var(--container))] lg:py-10">
       <Grid className="gap-y-6">
@@ -247,12 +271,64 @@ function MenuPanel({ menu, onNavigate }: { menu: NavItemMenu; onNavigate: () => 
             </ul>
           </Col>
         ))}
-        {menu.feature ? (
+        {cards.length ? (
+          <Col
+            span={{ base: 12, lg: menu.columns.length ? 6 : 12 }}
+            start={menu.columns.length ? { lg: 7 } : undefined}
+          >
+            <ul
+              className={cn(
+                'grid gap-2 lg:grid-cols-2',
+                !menu.columns.length && 'lg:grid-cols-4',
+                'max-lg:flex max-lg:flex-col max-lg:gap-0 max-lg:pt-3',
+              )}
+            >
+              {cards.map((c) => (
+                <li key={c.href}>
+                  <MenuCard card={c} onNavigate={onNavigate} />
+                </li>
+              ))}
+            </ul>
+          </Col>
+        ) : null}
+        {feature ? (
           <Col span={{ base: 12, lg: 4 }} start={{ lg: 9 }} className="max-lg:hidden">
-            {menu.feature}
+            {feature}
           </Col>
         ) : null}
       </Grid>
     </div>
+  )
+}
+
+/** A card link: named by its title, described by its line. */
+function MenuCard({ card, onNavigate }: { card: NavMenuCard; onNavigate: () => void }) {
+  const id = useId()
+  return (
+    <RACLink
+      href={card.href}
+      onPress={onNavigate}
+      data-slot="nav-menu-card"
+      aria-labelledby={`${id}-title`}
+      aria-describedby={card.description ? `${id}-line` : undefined}
+      className={cn(
+        'flex h-full gap-4 rounded-box lg:p-4 lg:hovered:bg-surface-2',
+        'max-lg:min-h-14 max-lg:items-start max-lg:py-3',
+        focusRing,
+      )}
+      {...(card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
+      {card.icon ? <span className="shrink-0">{card.icon}</span> : null}
+      <span className="flex min-w-0 flex-col gap-1">
+        <span id={`${id}-title`} className="text-body font-medium text-ink">
+          {card.title}
+        </span>
+        {card.description ? (
+          <span id={`${id}-line`} className="text-small text-muted">
+            {card.description}
+          </span>
+        ) : null}
+      </span>
+    </RACLink>
   )
 }

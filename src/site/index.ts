@@ -3,7 +3,14 @@ export { Section, SectionGroup, SectionFill, type SectionProps } from './Section
 export { SectionHead, type SectionHeadProps } from './SectionHead.js'
 export { RuledList, RuledRow, type RuledRowProps } from './RuledList.js'
 export { TimelineList, type TimelineEntry } from './TimelineList.js'
-export { SiteHeader, type NavItem, type NavItemMenu, type SiteHeaderProps } from './SiteHeader.js'
+export {
+  SiteHeader,
+  type NavItem,
+  type NavItemMenu,
+  type NavMenuCard,
+  type SiteHeaderProps,
+} from './SiteHeader.js'
+export { AnnouncementBar, type AnnouncementBarProps } from './AnnouncementBar.js'
 export { PhotoHero, type PhotoHeroProps } from './PhotoHero.js'
 export { SplitHero, type SplitHeroProps } from './SplitHero.js'
 export { CentredHero, type CentredHeroProps } from './CentredHero.js'

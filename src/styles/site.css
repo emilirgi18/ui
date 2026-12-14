@@ -13,6 +13,7 @@
     --hgap: 48px; /* the header to the hero's words */
     --hpadb: 64px; /* the hero's bottom padding */
     --bar: 0px; /* a fixed bottom bar on phones, if the page has one */
+    --announce: 0px; /* an AnnouncementBar above the header, if the page has one */
     --head-gap: 48px; /* a section heading to its content */
     --gut: 80px;
     --gutter: 24px;
@@ -35,6 +36,17 @@
       --gutter: 12px;
       --card-gap: 12px;
       --head-gap: 32px;
+    }
+  }
+  /* an AnnouncementBar (ADR-014): the header, the hero and anchors move down by its height */
+  :root:has([data-slot='announcement-bar']) {
+    --announce: 40px;
+    scroll-padding-top: var(--announce);
+  }
+  /* on a touch screen its close button keeps a 44px target */
+  @media (pointer: coarse) {
+    :root:has([data-slot='announcement-bar']) {
+      --announce: 44px;
     }
   }
 }
@@ -162,7 +174,8 @@
   .section.hero {
     height: 100svh;
     min-height: 0;
-    padding: calc(var(--nav) + var(--photo, 0px) + var(--hgap)) 0 calc(var(--hpadb) + var(--bar));
+    padding: calc(var(--nav) + var(--announce, 0px) + var(--photo, 0px) + var(--hgap)) 0
+      calc(var(--hpadb) + var(--bar));
   }
   @media (max-width: 639px) {
     .section.hero {

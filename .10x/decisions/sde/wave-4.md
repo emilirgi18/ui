@@ -59,3 +59,19 @@
 - **Measured in Chromium** (1440×900, 1024×768, 820×1180, 390×844): every hero is one screen, no
   sideways scroll, the words never overlap the picture; the product screen is cut at the edge at
   1440 and 1024 and whole at 820 and 390.
+
+## W3: header (T3.1–T3.3)
+- **`over`** (from W0): tested for its attribute; the scroll behaviour is CSS, checked in
+  Chromium (W0) and again with the bar: the range follows `--announce` (708–788px with a 40px bar).
+- **AnnouncementBar** (server-safe; check-dist counts it so): fixed `top-0 z-50`, `ground-brand` or
+  the plain surface. `--announce` (0 by default in site.css) is 40px while the bar is on the page,
+  from `:root:has(...)`, and `scroll-padding-top` follows it. **Deviation:** 44px on touch screens,
+  so the close button keeps its 44px target (IconButton `sm` grows under `pointer-coarse`). The
+  header's top, the phone sheet's top, the hero's padding and PhotoHero's photo band add
+  `--announce`; FAQ's anchor margin needs nothing (scroll padding adds to it). The docs put the bar
+  after SiteHeader in the markup, so the skip link stays the first Tab stop (tested).
+- **Menu cards:** `NavItemMenu.cards`; on the panel's right half (2×2) beside the columns, or four
+  across without them; `feature` is not shown with cards. Each card is a RAC Link named by its
+  title (`aria-labelledby`) and described by its line: its content alone ran the two together.
+- **Checked in Chromium (1440, light and dark):** the bar moves the header and hero 40px and back
+  on dismiss; a menu open over the photo makes the header solid; the cards' grid.
