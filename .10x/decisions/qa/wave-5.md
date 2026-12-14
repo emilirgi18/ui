@@ -4,10 +4,11 @@
 
 ## Strategy
 - **Behaviour, in jsdom:** each new part has tests for its markup, its ARIA names and an axe pass.
-  24 new tests (274 in all): Pricing and FAQ 8 (the switch by keyboard, a plan without a yearly
-  price, one plan, both FAQ layouts and the aside), contact and 404 6 (a failed send through
-  `useActionState`: errors, refill and focus; success clearing; the external link), logos, people
-  and gallery 6 (the wall, the bio outside the link, tiles as links, open, move, wrap and
+  24 new tests (274 in all): Pricing and FAQ 8 (no switch without `billing`, the switch's group,
+  prices and buttons, `defaultPeriod`, two blocks switching apart, one plan's reading order, FAQ
+  rows by default, columns, the aside), contact and 404 6 (the ways and the external link, a URL
+  action, a failed send through `useActionState` with errors, refill and focus, success clearing,
+  NotFound, the newsletter band), logos, people and gallery 6 (the wall, the bio outside the link, tiles as links, open, move, wrap and
   announce, focus back to the last photo's tile, modifier presses), server render 4. Every earlier
   test passes unchanged.
 - **Hydration (spike T0.1):** a radio changed before `hydrateRoot` stays changed, with no
