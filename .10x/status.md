@@ -7,8 +7,17 @@
 Owner's choice 2026-12-14: twelve site groups in three waves, each with its own spec, build and
 checks, released once as 0.4.0 after wave 6.
 
+### Wave 5: pricing and FAQ, contact and 404, logos, people and gallery
+**Phase:** 0 Brainstorming: spec written (`specs/2026-12-14-wave-5-design.md`), waiting for the
+owner's review.
+
+| Phase | State |
+|---|---|
+| 0 Brainstorming | Owner chose: the price switch in Pricing, CSS only; the gallery's photo opens in a dialog with previous and next; bios on the card; contact details with a form. Design approved; spec written 2026-12-14 |
+
 ### Wave 4: heroes, header, feature sections, quotes, closing and footer
-**Phase:** 6 Delivery notes written; built and verified on `wave-4`, waiting for the owner's word to merge and push. Ships in 0.4.0 after wave 6.
+**Phase:** Built, verified, merged into `main` and pushed (2026-12-14); ships in 0.4.0 after wave 6. The
+0.4.0 Version PR (#7) stays open.
 
 | Phase | State |
 |---|---|
