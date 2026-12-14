@@ -174,11 +174,17 @@
       & [data-slot='tooltip'][data-exiting] {
         animation: ui-pop-out var(--ui-fast) var(--ease-ui);
       }
-      & [data-slot='modal-overlay'][data-entering] {
+      & [data-slot='modal-overlay'][data-entering],
+      & [data-slot='gallery-overlay'][data-entering] {
         animation: ui-fade-in var(--ui-mid) var(--ease-ui);
       }
-      & [data-slot='modal-overlay'][data-exiting] {
+      & [data-slot='modal-overlay'][data-exiting],
+      & [data-slot='gallery-overlay'][data-exiting] {
         animation: ui-fade-out var(--ui-mid) var(--ease-ui);
+      }
+      /* the gallery's photo is a new element at each move, so each one fades in */
+      & [data-slot='gallery-image'] {
+        animation: ui-fade-in var(--ui-mid) var(--ease-ui);
       }
       & [data-slot='modal'][data-entering] {
         animation: ui-rise-in var(--ui-slow) var(--ease-enter);

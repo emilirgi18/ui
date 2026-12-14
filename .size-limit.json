@@ -66,7 +66,7 @@
     "name": "site sections (everything in /site)",
     "path": "dist/site/index.js",
     "import": "*",
-    "limit": "45 kB",
+    "limit": "52 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -102,6 +102,20 @@
     "path": "dist/site/index.js",
     "import": "{ SplitHero, CentredHero, FeatureRows, FigureBand, QuoteRow, ActionBand }",
     "limit": "13 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Gallery (photos that open large)",
+    "path": "dist/site/index.js",
+    "import": "{ Gallery }",
+    "limit": "35 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "ContactForm",
+    "path": "dist/site/index.js",
+    "import": "{ ContactForm }",
+    "limit": "27 kB",
     "ignore": ["react", "react-dom"]
   }
 ]

@@ -23,7 +23,7 @@ checks, released once as 0.4.0 after wave 6.
 | W0 Spike | Done: the switch survives hydration; React Aria restores focus to the last shown tile through a function |
 | W1 Pricing and FAQ | Done: the switch, one plan, FAQ columns and aside; 8 tests |
 | W2 Contact and 404 | Done: ContactDetails, ContactForm, NotFound, the newsletter band; 6 tests |
-| W3 Logos, people and gallery | Pending |
+| W3 Logos, people and gallery | Done: LogoRow wall, Person.bio, Gallery; 6 tests; `/site` limit raised to 52 kB (owner, 2026-12-14) |
 | W4 Release prep | Pending |
 
 ### Wave 4: heroes, header, feature sections, quotes, closing and footer

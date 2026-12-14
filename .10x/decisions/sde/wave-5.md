@@ -71,3 +71,38 @@
   sideways scroll, nothing past an edge or out of its section; the failed-send form shows the error
   under the email field, the values kept, the alert under the button.
 - 6 tests (`site-contact.test.tsx`); `npm run check` green: 264 tests, `/site` 39.03 kB.
+
+## W3: Logos, people and gallery (T3.1–T3.4)
+- **`LogoRow variant="wall"`:** `data-variant` on the root (`row` by default, otherwise unchanged);
+  up to 24 logos, two across, three from 640px, four from 768px, six from 1024px, each cell 96px
+  tall with no box.
+- **Deviation, hairlines:** the plan said `gap-px` over a `bg-line` track. Instead each cell draws the
+  line above it and before it (`border-t border-l`, pulled back 1px), and the list clips its outer
+  edges. With a track, the empty cells of a short last row (20 logos in six columns) would fill
+  with the line colour; with borders they stay blank. The wall's linked cells put their ring 4px
+  inside, because the clipped edge would cut an outside ring.
+- **`Person.bio`:** a `<p data-slot="person-bio">` under the name and role, outside the person's
+  link, so the link's name stays "name role". When any person has a bio, the columns become one
+  across, two from 640px and three from 1024px.
+- **`Gallery`:** built as ADR-015 point 2 and the W0 spike describe. The tile's link name is
+  "{alt} Open larger", with a separate space node before the hidden words, as in SideNav's badge.
+- **Deviation from the senior notes, following the spec:** spec §3.11 says opening *and moving*
+  fade; the senior notes had only opening and closing. The image is keyed on the photo, so a move
+  mounts a new one, and one motion.css rule fades it in (0.18s, at rest under reduced motion
+  and `data-motion="off"`).
+- **Budget, the owner's decision (2026-12-14):** the Modal, Dialog and focus code took `/site`
+  from 39.03 to 49.48 kB, over its 45 kB limit. ADR-015 ruled out `<dialog>` because "React Aria is
+  already in the bundle", but that held for the app set, not for `/site`, which had only the
+  button and field parts. A native `<dialog>` prototype measured about 40 kB. The owner chose to
+  keep React Aria and raise the `/site` limit to 52 kB. New budget lines: Gallery 31.45 of 35 kB,
+  ContactForm 24 of 27 kB.
+- **Scenes:** five drawn 1600×1200 SVG scenes in `.storybook/public/demo` for the gallery and the
+  team portraits; `ChevronLeftIcon` added to the icon set.
+- **Checked in Chromium:** the grid, the mosaic (five photos), the wall (18 logos) and the team
+  (three bios), each one screen at 1440. At 1440, 1024, 820 and 390: no sideways scroll, nothing
+  past an edge or out of its section. In the dialog, opening photo 2 and pressing the right
+  arrow showed "3 of 6", and the live region read "3 of 6: Red hills under an evening sun". The
+  page scroll was locked. Escape returned focus to tile 3 with its 2px ring.
+- 6 tests (`site-people.test.tsx`: the wall, the bio outside the link, tiles as links,
+  open/move/wrap/announce, focus back to the last photo's tile, modifier presses left alone).
+  `npm run check` green: 270 tests, `/site` 49.48 of 52 kB.

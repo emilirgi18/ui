@@ -12,6 +12,8 @@ export type Person = {
   /** Cropped 4:5; `alt` is their name, or empty when it adds nothing to the name below. */
   photo: Omit<PhotoProps, 'frameClassName'>
   href?: string
+  /** Two or three lines about them, always showing under the name and role (outside the link). */
+  bio?: ReactNode
 }
 
 export type PeopleRowProps = {
@@ -20,8 +22,13 @@ export type PeopleRowProps = {
   className?: string
 }
 
-/** The team: portraits with a name and role under each. Four across from 1024px, three from 768px, two below. Server-safe. */
+/**
+ * The team: portraits with a name and role under each. Four across from 1024px, three from 768px, two
+ * below; with bios, three across from 1024px, two from 640px, one below, so the words have room.
+ * Server-safe.
+ */
 export function PeopleRow({ people, titleLevel = 3, className }: PeopleRowProps) {
+  const withBio = people.some((person) => person.bio)
   return (
     <Grid as="ul" data-slot="people-row" className={cn('gap-y-8', className)}>
       {people.map((person) => {
@@ -43,7 +50,12 @@ export function PeopleRow({ people, titleLevel = 3, className }: PeopleRowProps)
           </>
         )
         return (
-          <Col as="li" key={person.id} data-slot="person" span={{ base: 6, md: 4, lg: 3 }}>
+          <Col
+            as="li"
+            key={person.id}
+            data-slot="person"
+            span={withBio ? { base: 12, sm: 6, lg: 4 } : { base: 6, md: 4, lg: 3 }}
+          >
             {person.href ? (
               <a href={person.href} className={cn('group block rounded-box', focusRing)}>
                 {inner}
@@ -51,6 +63,11 @@ export function PeopleRow({ people, titleLevel = 3, className }: PeopleRowProps)
             ) : (
               inner
             )}
+            {person.bio ? (
+              <p data-slot="person-bio" className="mt-3 text-body text-pretty text-ink">
+                {person.bio}
+              </p>
+            ) : null}
           </Col>
         )
       })}

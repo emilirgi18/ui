@@ -46,6 +46,22 @@ export function ChevronDownIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+export function ChevronLeftIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M10 4l-4 4 4 4" />
+    </svg>
+  )
+}
 export function ChevronRightIcon({ className }: { className?: string }) {
   return (
     <svg
