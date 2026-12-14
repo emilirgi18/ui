@@ -14,6 +14,7 @@
     --hpadb: 64px; /* the hero's bottom padding */
     --bar: 0px; /* a fixed bottom bar on phones, if the page has one */
     --announce: 0px; /* an AnnouncementBar above the header, if the page has one */
+    --cookie-room: 10rem; /* room kept under a CookieBar for a focused control; raise it for longer text */
     --head-gap: 48px; /* a section heading to its content */
     --gut: 80px;
     --gutter: 24px;
@@ -42,6 +43,16 @@
   :root:has([data-slot='announcement-bar']) {
     --announce: 40px;
     scroll-padding-top: var(--announce);
+  }
+  @media (min-width: 768px) {
+    :root {
+      --cookie-room: 6rem;
+    }
+  }
+  /* a CookieBar (ADR-016): the page keeps room at the bottom, so a control that takes focus scrolls
+     above the bar (WCAG 2.4.11) */
+  :root:has([data-slot='cookie-bar']) {
+    scroll-padding-bottom: var(--cookie-room);
   }
   /* on a touch screen its close button keeps a 44px target */
   @media (pointer: coarse) {
@@ -245,6 +256,12 @@
    period. */
 [data-slot='pricing']:has([data-billing='yearly']:checked) [data-period='monthly'],
 [data-slot='pricing']:has([data-billing='monthly']:checked) [data-period='yearly'] {
+  display: none;
+}
+
+/* ActionBar waits while a CookieBar shows: both would sit at the bottom. Outside the layers, so no
+   display utility on the bar brings it back. */
+:root:has([data-slot='cookie-bar']) :is([data-slot='action-bar'], [data-slot='action-bar-spacer']) {
   display: none;
 }
 

@@ -1,0 +1,76 @@
+import type { ReactNode } from 'react'
+import { buttonProps } from '../foundations/buttonStyles.js'
+import { TextLink } from '../foundations/TextLink.js'
+import { cn } from '../lib/cn.js'
+
+export type CookieBarProps = {
+  /** One or two sentences: what the cookies are for. */
+  children: ReactNode
+  /** The cookie policy. */
+  policy?: { label: ReactNode; href: string }
+  /**
+   * Where the choice goes: a URL, a server function or a browser function. It receives `consent`,
+   * `accepted` or `rejected`. Keep the choice, then stop rendering the bar.
+   */
+  action: string | ((formData: FormData) => void | Promise<void>)
+  /** With a URL action. */
+  method?: 'post' | 'get'
+  acceptLabel?: ReactNode
+  rejectLabel?: ReactNode
+  /** The region's name. */
+  label?: string
+  className?: string
+}
+
+/**
+ * A cookie notice with Accept and Reject of the same look. It sticks to the bottom of the screen:
+ * place it last on the page. The package stores nothing and sets no cookie; the site keeps the
+ * choice. While it shows, the page keeps room at the bottom so a focused control scrolls above it,
+ * and ActionBar waits. Server-safe.
+ */
+export function CookieBar({
+  children,
+  policy,
+  action,
+  method = 'post',
+  acceptLabel = 'Accept',
+  rejectLabel = 'Reject',
+  label = 'Cookies',
+  className,
+}: CookieBarProps) {
+  const button = buttonProps({ variant: 'secondary', className: 'max-sm:flex-1' })
+  return (
+    <section
+      data-slot="cookie-bar"
+      aria-label={label}
+      className={cn(
+        'sticky bottom-0 z-40 border-t border-line bg-surface shadow-[0_-8px_24px_-12px_rgb(0_0_0/0.18)]',
+        className,
+      )}
+    >
+      <div className="wrap flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between md:gap-8">
+        <p className="max-w-[72ch] text-small text-pretty text-ink">
+          {children}
+          {policy ? (
+            <>
+              {' '}
+              <TextLink href={policy.href}>{policy.label}</TextLink>
+            </>
+          ) : null}
+        </p>
+        <form
+          action={action}
+          method={typeof action === 'string' ? method : undefined}
+          className="flex shrink-0 gap-3"
+        >
+          <button type="submit" name="consent" value="accepted" {...button}>
+            {acceptLabel}
+          </button>
+          <button type="submit" name="consent" value="rejected" {...button}>
+            {rejectLabel}
+          </button>
+        </form>
+      </div>
+    </section>
+  )
+}

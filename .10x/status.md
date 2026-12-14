@@ -8,7 +8,7 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 6: blog and articles, legal and help, portfolio and cases, events and jobs
-**Phase:** 3 Planning complete; implementation next on branch `wave-6`.
+**Phase:** 4 Implementation on branch `wave-6` (W0 done).
 
 | Phase | State |
 |---|---|
@@ -20,7 +20,7 @@ checks, released once as 0.4.0 after wave 6.
 
 | Batch | State |
 |---|---|
-| W0 Spike | Pending |
+| W0 Spike | Done: a scroll listener marks; a press holds until its jump lands; two renders for the fold; the bar 77–149px, room 6rem/10rem |
 | W1 Blog and articles | Pending |
 | W2 Legal and help | Pending |
 | W3 Portfolio and cases | Pending |
