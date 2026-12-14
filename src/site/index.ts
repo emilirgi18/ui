@@ -42,3 +42,6 @@ export { type Week, type DayKey, type DayHours, type TimeRange, type SpecialDay 
 export { FAQ, type FAQProps, type FAQItem } from './FAQ.js'
 export { SignupForm, type SignupFormProps } from './SignupForm.js'
 export { VideoFrame, type VideoFrameProps } from './VideoFrame.js'
+export { ContactDetails, type ContactDetailsProps, type ContactWay } from './ContactDetails.js'
+export { ContactForm, type ContactFormProps } from './ContactForm.js'
+export { NotFound, type NotFoundProps } from './NotFound.js'

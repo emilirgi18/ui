@@ -44,3 +44,30 @@
   after a 700px scroll; the four new stories at 1440, 1024, 820 and 390: no sideways scroll,
   nothing past the edges or out of its section.
 - 8 tests (`site-pricing.test.tsx`); `npm run check` green: 258 tests, `/site` 38.22 kB.
+
+## W2: Contact and 404 (T2.1–T2.4)
+- **`ContactDetails`:** a `<dl>` ruled by hairlines, label beside value from 640px (8rem column);
+  values link through `TextLink`; `link` adds an arrow link, `external` with `target` and `rel`
+  and the "opens in a new tab" words; `hours` under the list. Server-safe.
+- **`ContactForm`:** forms' `TextField` and `TextArea` (visible labels, `isRequired`,
+  `autoComplete`, `defaultValue`, `isInvalid` and `errorMessage` from `errors`); a child
+  `SendButton` reads `useFormStatus`; an effect on `errors` focuses the first
+  `[aria-invalid="true"]` input; the site's message under the button, `role="alert"` for a danger
+  answer, `role="status"` otherwise, `sr-only` when empty. Labels as a `labels` object.
+- **Finding (no code needed):** React 19 resets a form after its action runs; React Aria 1.23
+  resets each field to its *current* `defaultValue` (`useFormReset` reads the latest prop), so a
+  failed send keeps what the visitor typed when the site passes `defaultValues` back. A remount key
+  I first added made no difference (the test passed without it) and was removed; the test with
+  `useActionState` pins the behaviour.
+- **`NotFound`:** `section.hero` with `data-hero="not-found"`; the code `aria-hidden`; the links
+  in a `nav` named by its visible label (`aria-labelledby`), each row 48px tall. Server-safe.
+- **Newsletter band:** ActionBand with a SignupForm in `actions`, on both grounds, needed no change.
+- **Tooling note:** Storybook's dev server didn't generate Tailwind classes for files created after
+  it started (ContactDetails' `sm:grid-cols-[8rem_…]`); touching `.storybook/preview.css` made it
+  rescan. Built output (`build-storybook`, `npm run build`) is unaffected.
+- **Story data:** two `.example` email addresses instead of a phone number (no number format at
+  all, real or not).
+- **Checked in Chromium:** the four stories at 1440, 1024, 820 and 390: one screen at 1440, no
+  sideways scroll, nothing past an edge or out of its section; the failed-send form shows the error
+  under the email field, the values kept, the alert under the button.
+- 6 tests (`site-contact.test.tsx`); `npm run check` green: 264 tests, `/site` 39.03 kB.

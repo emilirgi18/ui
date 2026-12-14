@@ -1,0 +1,112 @@
+'use client'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { useFormStatus } from 'react-dom'
+import { TextArea, TextField } from '../forms/TextField.js'
+import { Button } from '../foundations/Button.js'
+import { cn } from '../lib/cn.js'
+
+type Field = 'name' | 'email' | 'message'
+
+export type ContactFormProps = {
+  /**
+   * Where the message goes: a URL (a plain form post, which works before the page's script runs) or a
+   * React action, a function that receives the form's `FormData` (`name`, `email`, `message` and
+   * whatever `children` add). The package sends and stores nothing.
+   */
+  action: string | ((formData: FormData) => void | Promise<void>)
+  /** For a URL action. */
+  method?: 'post' | 'get'
+  /** The fields' labels. */
+  labels?: Partial<Record<Field, string>>
+  buttonLabel?: ReactNode
+  /** A small line under the button: when you answer. */
+  note?: ReactNode
+  /** Your answer for the whole form after a send, shown under the button and announced. */
+  message?: ReactNode
+  /** `danger` shows the message as an error. */
+  tone?: 'success' | 'danger'
+  /** Your checks' answers, each shown under its field; the first field in error takes focus. */
+  errors?: Partial<Record<Field, ReactNode>>
+  /** What the fields hold when the form shows again after a failed send. */
+  defaultValues?: Partial<Record<Field, string>>
+  /** More fields between the message and the button: a company, a consent checkbox. */
+  children?: ReactNode
+  className?: string
+}
+
+const LABELS: Record<Field, string> = { name: 'Your name', email: 'Email address', message: 'Message' }
+
+/**
+ * A contact form: name, email and message, posted to your URL or server function. Your answer comes
+ * back as props: a message for the whole form, an error under each field, the values to refill. The
+ * browser checks only what it can (required fields, the email's shape). Client part.
+ */
+export function ContactForm({
+  action,
+  method = 'post',
+  labels,
+  buttonLabel = 'Send message',
+  note,
+  message,
+  tone = 'success',
+  errors,
+  defaultValues,
+  children,
+  className,
+}: ContactFormProps) {
+  const text = { ...LABELS, ...labels }
+  const form = useRef<HTMLFormElement>(null)
+  // after a send with errors, the first field in error takes focus
+  useEffect(() => {
+    if (!errors || !Object.values(errors).some(Boolean)) return
+    form.current?.querySelector<HTMLElement>('[data-slot="input"][aria-invalid="true"]')?.focus()
+  }, [errors])
+  const failed = tone === 'danger' && message != null && message !== ''
+  const field = (name: Field) => ({
+    name,
+    label: text[name],
+    isRequired: true,
+    defaultValue: defaultValues?.[name],
+    isInvalid: errors?.[name] ? true : undefined,
+    errorMessage: errors?.[name],
+  })
+  return (
+    <form
+      ref={form}
+      data-slot="contact-form"
+      action={action}
+      method={typeof action === 'string' ? method : undefined}
+      className={cn('flex flex-col gap-5', className)}
+    >
+      {/* React resets a form after its action runs; React Aria resets each field to its current
+          defaultValue, so a failed send keeps what the visitor typed when the site passes it back */}
+      <div className="grid gap-5 sm:grid-cols-2 sm:gap-x-(--gutter)">
+        <TextField {...field('name')} autoComplete="name" />
+        <TextField {...field('email')} type="email" autoComplete="email" />
+      </div>
+      <TextArea {...field('message')} rows={6} />
+      {children}
+      <div className="flex flex-col items-start gap-3">
+        <SendButton>{buttonLabel}</SendButton>
+        {note ? <p className="text-small text-muted">{note}</p> : null}
+        <p
+          role={failed ? 'alert' : 'status'}
+          data-slot="contact-message"
+          className={cn('text-small font-medium empty:sr-only', failed ? 'text-danger' : 'text-success')}
+        >
+          {message}
+        </p>
+      </div>
+    </form>
+  )
+}
+
+/** The submit button reads its form's status: pending while a function action runs. */
+function SendButton({ children }: { children: ReactNode }) {
+  const { pending } = useFormStatus()
+  return (
+    <Button type="submit" isPending={pending} className="max-sm:w-full">
+      {children}
+    </Button>
+  )
+}

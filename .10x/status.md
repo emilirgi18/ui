@@ -22,7 +22,7 @@ checks, released once as 0.4.0 after wave 6.
 |---|---|
 | W0 Spike | Done: the switch survives hydration; React Aria restores focus to the last shown tile through a function |
 | W1 Pricing and FAQ | Done: the switch, one plan, FAQ columns and aside; 8 tests |
-| W2 Contact and 404 | Pending |
+| W2 Contact and 404 | Done: ContactDetails, ContactForm, NotFound, the newsletter band; 6 tests |
 | W3 Logos, people and gallery | Pending |
 | W4 Release prep | Pending |
 
