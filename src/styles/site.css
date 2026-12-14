@@ -248,6 +248,179 @@
       }
     }
   }
+
+  /* ------------------------------------------------------------ Prose (ADR-016): an article's HTML */
+  /* The plain elements a Markdown tool, MDX or a CMS writes, styled inside one box. Every rule sits in
+     :where(), so it weighs no more than an element and a class the site puts on one wins. */
+  :where([data-slot='prose']) {
+    max-width: 68ch;
+    font-size: var(--text-body);
+    line-height: 1.75;
+    color: var(--color-ink);
+    overflow-wrap: break-word; /* a long URL or word breaks instead of widening the page */
+  }
+  :where([data-slot='prose']) > :where(* + *) {
+    margin-top: 1.25em;
+  }
+  :where([data-slot='prose']) :where(h2, h3, h4) {
+    color: var(--color-ink);
+    text-wrap: balance;
+    /* an anchor's jump leaves room for the header */
+    scroll-margin-top: calc(var(--nav) + var(--announce, 0px) + 1.5rem);
+  }
+  :where([data-slot='prose']) :where(h2) {
+    margin-top: 2em;
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--tracking-display);
+    font-weight: 400;
+  }
+  :where([data-slot='prose']) :where(h3) {
+    margin-top: 1.75em;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    font-weight: 500;
+  }
+  :where([data-slot='prose']) :where(h4) {
+    margin-top: 1.5em;
+    font-size: var(--text-body);
+    font-weight: 600;
+  }
+  :where([data-slot='prose']) > :where(h2, h3, h4) + :where(*) {
+    margin-top: 0.75rem;
+  }
+  :where([data-slot='prose']) :where(strong) {
+    font-weight: 600;
+  }
+  /* links: TextLink's look, a quiet underline that draws full on hover, and its ring */
+  :where([data-slot='prose']) :where(a) {
+    color: var(--color-ink);
+    border-radius: 2px;
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(var(--color-line-strong), var(--color-line-strong));
+    background-size:
+      0% 1px,
+      100% 1px;
+    background-position:
+      0 100%,
+      0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  :where([data-slot='prose']) :where(a:hover) {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+  :where([data-slot='prose']) :where(a:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  :where([data-slot='prose']) :where(ul, ol) {
+    padding-left: 1.5em;
+  }
+  :where([data-slot='prose']) :where(ul) {
+    list-style: disc;
+  }
+  :where([data-slot='prose']) :where(ol) {
+    list-style: decimal;
+  }
+  :where([data-slot='prose']) :where(li + li, li > ul, li > ol) {
+    margin-top: 0.5em;
+  }
+  :where([data-slot='prose']) :where(li)::marker {
+    color: var(--color-muted);
+  }
+  :where([data-slot='prose']) :where(blockquote) {
+    border-left: 2px solid var(--color-action);
+    padding-left: 1.25em;
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  :where([data-slot='prose']) :where(code, kbd, pre) {
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  :where([data-slot='prose']) :where(code) {
+    border-radius: 4px;
+    background-color: var(--color-surface-2);
+    padding: 0.15em 0.35em;
+    font-size: 0.875em;
+  }
+  :where([data-slot='prose']) :where(kbd) {
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0.3em;
+    background-color: var(--color-surface-2);
+    box-shadow: inset 0 -1px 0 var(--color-line-strong);
+    padding: 0 0.35em;
+    font-size: 0.8em;
+    font-weight: 500;
+  }
+  /* code blocks and tables scroll inside themselves instead of widening the page */
+  :where([data-slot='prose']) :where(pre) {
+    overflow-x: auto;
+    border-radius: var(--radius-box);
+    background-color: var(--color-surface-2);
+    padding: 1rem 1.25rem;
+    font-size: var(--text-small);
+    line-height: 1.6;
+  }
+  :where([data-slot='prose']) :where(pre code) {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+  }
+  :where([data-slot='prose']) :where(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+  }
+  :where([data-slot='prose']) :where(th, td) {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.625rem 1rem 0.625rem 0;
+    text-align: start;
+    vertical-align: top;
+  }
+  :where([data-slot='prose']) :where(th) {
+    border-bottom-color: var(--color-line-strong);
+    font-weight: 500;
+  }
+  :where([data-slot='prose']) :where(hr) {
+    margin-block: 2.5em;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  /* pictures: never wider than the text; in a figure, the text's full width */
+  :where([data-slot='prose']) :where(img, video, iframe) {
+    max-width: 100%;
+    border-radius: var(--radius-box);
+  }
+  :where([data-slot='prose']) :where(img, video) {
+    height: auto;
+  }
+  :where([data-slot='prose']) :where(figure) :where(img, video) {
+    width: 100%;
+  }
+  :where([data-slot='prose']) > :where(figure, pre, table, img, video, iframe) {
+    margin-block: 2em;
+  }
+  :where([data-slot='prose']) > :where(:first-child) {
+    margin-top: 0;
+  }
+  :where([data-slot='prose']) > :where(:last-child) {
+    margin-bottom: 0;
+  }
+  :where([data-slot='prose']) :where(figcaption) {
+    margin-top: 0.75em;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-muted);
+  }
 }
 
 /* Pricing's monthly and yearly switch: two radio buttons, no script. The checked one hides the other

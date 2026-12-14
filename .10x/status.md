@@ -21,7 +21,7 @@ checks, released once as 0.4.0 after wave 6.
 | Batch | State |
 |---|---|
 | W0 Spike | Done: a scroll listener marks; a press holds until its jump lands; two renders for the fold; the bar 77–149px, room 6rem/10rem |
-| W1 Blog and articles | Pending |
+| W1 Blog and articles | Done: dates helper, PostList, ArticleHeader, Prose; 17 tests |
 | W2 Legal and help | Pending |
 | W3 Portfolio and cases | Pending |
 | W4 Events and jobs | Pending |

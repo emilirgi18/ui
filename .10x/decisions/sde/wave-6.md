@@ -45,3 +45,54 @@ the timings are wrong (recorded below).
   shows.
 - **Deviation, a new custom property:** `--cookie-room` in site.css's `:root` (ADR-016 named only
   the scroll padding). A site whose bar holds longer text raises it; the README says so.
+
+## W1: blog and articles (T1.1–T1.4)
+- **`dates.ts` (not exported):** `readMoment` turns every value into the venue's wall-clock time held
+  in a UTC Date (an instant read in `timeZone` through `formatToParts`; a value without an offset
+  taken as written; `2027-02-30` and other non-dates give null), and every format runs in UTC, so
+  the machine's zone never moves a day. `longDate` for posts; `eventDates` (for W4) gives the
+  tile's month and day ("12–14" inside one month), the full text for screen readers and the
+  visible line, using `Intl.DateTimeFormat#formatRange` so each locale writes its own ranges.
+  10 tests, in Auckland and Los Angeles and with the machine at UTC+14 and UTC−11.
+- **`PostList`:** the grid is the 12-column Grid as a `ul` (`{base:12, sm:6, lg:4}`), cards
+  unboxed: the photo 3:2 with the box radius, the tag as text, the title (card size; the featured
+  one at h3, h2 from 1024px), the excerpt cut to two lines (three when featured), the `<time>`.
+  Featured: the first card spans 12 and becomes a 12-column grid from 1024px, photo on 7, words on
+  5. Rows: `RuledList` rows on `[7rem_1fr]` from 640px (TimelineList's column); on phones the date
+  sits above the title, since "30 November 2026" does not fit 4.5rem. The rows' title keeps the
+  quiet underline (no photo to zoom); the cards' does not.
+- **The stretched link:** the title's `<a>` has `after:absolute after:inset-0` and `outline-none`;
+  the card or row is `relative` and draws the ring with `has-focus-visible:` (offset 4px on cards).
+  Checked in Chromium after a real Tab: a 2px ring round the card, none on the link. Hovering the
+  excerpt hovers the link (its `::after`), and the photo zooms to 1.03.
+- **Deviation, motion.css:** the linked-photo zoom's selector list gains
+  `:is([data-slot='post'], [data-slot='project']):has(a:hover) [data-slot='photo'] > img` (the
+  spec said "motion.css: none new"; this extends the existing rule, per ADR-004).
+- **`ArticleHeader`:** `data-slot="article-header"` with `data-hero="article"` (the staff
+  engineer's slot names; it keeps its own slot as NotFound does, so the hero's rise-in does not
+  apply). Words on columns 1–8 (`calc` of the gutter, as CentredHero's ten), the tag as a TextLink,
+  the h1 at `text-h1`, the byline (a 40px round photo, the author, `<time>`, the reading time;
+  `·` hidden from screen readers).
+- **The cover, changed from CentredHero's:** the spec's "cut by the screen's bottom edge" alone left
+  an empty band at 820×1180, where the cover is shorter than the room (cover 457–988 of 1180). The
+  cover is now `flex-auto` with `min-h-0`: its own height at least, growing to fill the first
+  screen and shrinking to the room when there is less, cropped from the top (`position` 50% 0%,
+  the site's own `position` wins). Measured: 1440×900 577–900, 1024×768 532–768, 820×1180
+  457–1180, 390×844 472–820; on a 390×600 phone the header grows to 741 and the cover keeps its
+  245px. A 1440×700 screen leaves a 123px band of cover.
+- **Without a cover:** no `.section.hero` classes, `data-cover="none"`, the header's padding only
+  (`--nav` + `--announce` + `--hgap` above, `--hpadb` below): 422px tall at 1440.
+- **`Prose`:** a `div` or `article` with `data-slot="prose"`, nothing else; the rules are in
+  site.css's components layer, every selector inside `:where()` (a test reads site.css and checks
+  that nothing outside `:where()` carries weight). 68ch wide, line height 1.75, h2 at `text-h3`,
+  h3 at `text-lead` medium, h4 at body semibold.
+- **Deviation, no `text-h4`:** the plan named `text-h4`, which the tokens do not have; h3 takes the
+  card heading's look (`text-lead`, medium), the size `Heading size="card"` uses.
+- **Long words:** `overflow-wrap: break-word` on the box, not `anywhere`: `anywhere` also shrinks a
+  table's columns to one letter (it changes min-content); `break-word` breaks a long URL in a
+  paragraph and lets a table keep its columns and scroll.
+- **Checked in Chromium:** no sideways scroll for every Blog story at 1440, 1024, 820 and 390; the
+  header's words start on the text's left edge at every size (80, 80, 48, 24); at 1440 the 8
+  columns are 835px and the Prose's 68ch measure 622px, so the lines are shorter than the column.
+  The worst-case story: the code block scrolls inside itself at every size, the 9-column table
+  from 390, and the muted paragraph shows a site class winning.
