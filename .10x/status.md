@@ -24,7 +24,7 @@ checks, released once as 0.4.0 after wave 6.
 | W1 SignupForm, VideoFrame | Done: 7 tests; checked in Chromium |
 | W2 Heroes | Done: SplitHero, CentredHero, PhotoHero centred; 3 tests; measured at four sizes |
 | W3 Header | Done: `over`, AnnouncementBar with `--announce`, menu cards; 4 tests |
-| W4 Features and quotes | Pending |
+| W4 Features and quotes | Done: list, rows, figures, centred head, joined steps, pull and logo quotes, QuoteRow; 8 tests |
 | W5 Closing and footer | Pending |
 | W6 Release prep | Pending |
 

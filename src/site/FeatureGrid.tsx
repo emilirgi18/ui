@@ -4,6 +4,7 @@ import { LinkCard } from '../data/LinkCard.js'
 import { Col, Grid, type Cols, type Responsive } from '../foundations/Grid.js'
 import { Heading } from '../foundations/Typography.js'
 import { cn } from '../lib/cn.js'
+import { focusRing } from '../lib/compose.js'
 
 export type FeatureItem = {
   id: string
@@ -13,7 +14,7 @@ export type FeatureItem = {
   icon?: ReactNode
   /** A picture above the title instead: a Photo, an AppFrame, a piece of the product's UI. */
   visual?: ReactNode
-  /** Makes the whole card one link. */
+  /** Makes the whole card one link (in a `list`, the title). */
   href?: string
 }
 
@@ -21,16 +22,17 @@ export type FeatureGridProps = {
   items: FeatureItem[]
   /**
    * `grid`: equal cards, two across from 640px (three from 1024px for 3 or 6 items). `bento`: the
-   * first card, with its visual, spans two columns and two rows; the rest fill around it.
+   * first card, with its visual, spans two columns and two rows; the rest fill around it. `list`: the
+   * same columns without card boxes (icon, title and line), hairlines between the rows on phones.
    */
-  layout?: 'grid' | 'bento'
+  layout?: 'grid' | 'bento' | 'list'
   /** The cards' heading level: 3 under the section's h2. */
   titleLevel?: 3 | 4
   className?: string
 }
 
-function spanFor(layout: 'grid' | 'bento', index: number, count: number): Responsive<Cols> {
-  if (layout === 'grid') return { base: 12, sm: 6, lg: count === 3 || count === 6 ? 4 : 6 }
+function spanFor(layout: 'grid' | 'bento' | 'list', index: number, count: number): Responsive<Cols> {
+  if (layout !== 'bento') return { base: 12, sm: 6, lg: count === 3 || count === 6 ? 4 : 6 }
   if (index === 0) return { base: 12, lg: 8 }
   if (index <= 2) return { base: 12, sm: 6, lg: 4 }
   const below = count - 3 // the cards under the lead one and its two neighbours
@@ -47,9 +49,38 @@ export function FeatureGrid({ items, layout = 'grid', titleLevel = 3, className 
       as="ul"
       data-slot="feature-grid"
       data-layout={layout}
-      className={cn('gap-y-(--card-gap)', className)}
+      className={cn(layout === 'list' ? 'gap-y-12 max-sm:gap-y-6' : 'gap-y-(--card-gap)', className)}
     >
       {items.map((item, index) => {
+        if (layout === 'list') {
+          return (
+            <Col
+              as="li"
+              key={item.id}
+              data-slot="feature"
+              span={spanFor(layout, index, items.length)}
+              className="flex flex-col gap-4 max-sm:not-first:border-t max-sm:not-first:border-line max-sm:not-first:pt-6"
+            >
+              {item.visual ? (
+                <span className="block overflow-hidden rounded-control">{item.visual}</span>
+              ) : item.icon ? (
+                <span className="flex">{item.icon}</span>
+              ) : null}
+              <span className="flex flex-col gap-2">
+                <Heading level={titleLevel} size="card">
+                  {item.href ? (
+                    <a href={item.href} className={cn('link-underline', focusRing)}>
+                      {item.title}
+                    </a>
+                  ) : (
+                    item.title
+                  )}
+                </Heading>
+                {item.text ? <span className="text-body text-muted">{item.text}</span> : null}
+              </span>
+            </Col>
+          )
+        }
         const lead = layout === 'bento' && index === 0
         const body = (
           <span className="flex h-full flex-col gap-5">

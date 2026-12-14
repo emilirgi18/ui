@@ -75,3 +75,28 @@
   title (`aria-labelledby`) and described by its line: its content alone ran the two together.
 - **Checked in Chromium (1440, light and dark):** the bar moves the header and hero 40px and back
   on dismiss; a menu open over the photo makes the header solid; the cards' grid.
+
+## W4: feature sections and quotes (T4.1–T4.7)
+- **FeatureGrid `list`:** the grid's columns without Card or LinkCard; a linked item links its title
+  (a plain `<a>`, so the block stays server-safe); hairlines between rows under 640.
+- **SectionHead `align="centre"`** (`data-align`): head and intro centred on eight columns (the same
+  calc as CentredHero's ten), `aside` under the intro.
+- **Steps `variant="line"`:** small numbered marks (44px rings, `aria-hidden`; the `<ol>` carries the
+  order) joined by a `line-strong` hairline from each mark to the next, stopping 8px short of each:
+  across from 1024px, down the left below.
+- **FeatureRows** (server-safe): words first in the markup (so they come first when stacked), the
+  sides set by grid columns and `data-visual-side`; the picture fills a 3:2 box from 1024px, so
+  three rows fit two screens at 1440×900 (they end at 1622 of 1800px).
+- **FigureBand** (server-safe): a `<dl>`, each pair in a `<div>`, the `<dd>` figure shown first by
+  `flex-col-reverse`; on a 2-, 3- or 4-column grid that matches the 12 columns; hairlines between
+  columns (in the gap's middle) from 1024px and between rows below.
+- **Quote:** `variant="pull"` (`text-h1`, centred, at most 60rem; the figure under the name) and
+  `logo`. The caption, the quotation marks and the `cite` guard are shared with QuoteRow
+  (`QuoteCaption`, `QuoteWords`, `quoteSource`, not exported from the package).
+- **QuoteRow** (server-safe): `items` typed as a pair or a triple, so a fourth quote fails to
+  compile instead of being dropped; outline cards, two side by side from 640px or three from 1024px.
+- **Logo colours:** a logo shows in its own colours (as LogoRow's do); the docs point dark themes to
+  an inline SVG in `currentColor`, and the stories use one.
+- **Measured in Chromium** (7 stories at 1440×900, 1024×768, 820×1180 and 390×844): no sideways
+  scroll; every block inside its section; phones grow a section with its content (the six-item list
+  is 1.5 screens at 390). Checked by eye in light and dark.
