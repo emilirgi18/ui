@@ -8,12 +8,13 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 5: pricing and FAQ, contact and 404, logos, people and gallery
-**Phase:** 1 Strategy complete; design next.
+**Phase:** 2 Design complete (ADR-015); planning next.
 
 | Phase | State |
 |---|---|
 | 0 Brainstorming | Done: the price switch in Pricing, CSS only; the gallery's photo opens in a dialog with previous and next; bios on the card; contact details with a form. Spec approved 2026-12-14 |
 | 1 Strategy (CTO, PM) | Done: variants and new parts on what the package has, no new dependencies; the package sends and stores nothing |
+| 2 Design (Architect, Staff, ADR) | Done: ADR-015 (the price switch in CSS, the link-first gallery, ContactForm's answer contract) |
 
 ### Wave 4: heroes, header, feature sections, quotes, closing and footer
 **Phase:** Built, verified, merged into `main` and pushed (2026-12-14); ships in 0.4.0 after wave 6. The
