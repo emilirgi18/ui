@@ -9,3 +9,4 @@ provenance. Nothing is pushed or published without the owner's go-ahead.
 | wave-1 | [wave-1.md](wave-1.md) | Shipped in 0.1.0 (manual publish) |
 | wave-2 | [wave-2.md](wave-2.md) | Shipped in 0.2.0 through trusted publishing, with provenance |
 | wave-3 | [wave-3.md](wave-3.md) | Shipped in 0.3.0 through trusted publishing, with provenance |
+| wave-4 | [wave-4.md](wave-4.md) | Built and verified; ships in 0.4.0 after wave 6 |

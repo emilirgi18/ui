@@ -1,14 +1,14 @@
 # Status: @emilirgi/ui
 
 **Phase:** Released: 0.3.0 on npm (latest), published from Actions through trusted publishing
-**Updated:** 2026-12-13
+**Updated:** 2026-12-14
 
 ## Waves 4–6 (ship together in 0.4.0): site-side variants
 Owner's choice 2026-12-14: twelve site groups in three waves, each with its own spec, build and
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 4: heroes, header, feature sections, quotes, closing and footer
-**Phase:** 5 Verification complete on branch `wave-4`; delivery notes next.
+**Phase:** 6 Delivery notes written; built and verified on `wave-4`, waiting for the owner's word to merge and push. Ships in 0.4.0 after wave 6.
 
 | Phase | State |
 |---|---|
@@ -18,6 +18,7 @@ checks, released once as 0.4.0 after wave 6.
 | 3 Planning (EM, Senior) | Done: W0–W6, 21 tasks (decisions/engineering-manager/wave-4.md) |
 | 4 Implementation | Done: W0–W6 on `wave-4` (33 new tests, 250 in all); check:full green |
 | 5 Verification (QA, Security) | Done: pass; 11 bugs found and fixed; geometry same as 0.3.0; no security findings |
+| 6 Delivery (DevOps, SRE) | Notes written: merge and push on the owner's word; the 0.4.0 Version PR stays open until wave 6 |
 
 | Batch | State |
 |---|---|
