@@ -12,4 +12,4 @@ Aria's function className; colours only through role tokens; no motion outside `
 | wave-3 | [wave-3.md](wave-3.md) | Built (W0–W5), 2026-12-13 |
 | wave-4 | [wave-4.md](wave-4.md) | Built (W0–W6), 2026-12-14 |
 | wave-5 | [wave-5.md](wave-5.md) | Built (W0–W4), 2026-12-14 |
-| wave-6 | [wave-6.md](wave-6.md) | In progress (W0 done), 2026-12-14 |
+| wave-6 | [wave-6.md](wave-6.md) | Built (W0–W5), 2026-12-14 |

@@ -8,7 +8,7 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 6: blog and articles, legal and help, portfolio and cases, events and jobs
-**Phase:** 4 Implementation on branch `wave-6` (W0 done).
+**Phase:** 5 Verification on branch `wave-6` (implementation done).
 
 | Phase | State |
 |---|---|
@@ -16,7 +16,7 @@ checks, released once as 0.4.0 after wave 6.
 | 1 Strategy (CTO, PM) | Done: new parts on what the package has, no new dependencies; only `OnThisPage` runs script; the package stores nothing |
 | 2 Design (Architect, Staff, ADR) | Done: ADR-016 (the cookie bar as a form, `Prose` with `:where()`, the section marking, event dates) |
 | 3 Planning (EM, Senior) | Done: W0–W5, 17 tasks (decisions/engineering-manager/wave-6.md) |
-| 4 Implementation | In progress |
+| 4 Implementation | Done: W0–W5 (decisions/sde/wave-6.md); 320 tests; `/site` 52.87 of 55 kB (raised from 52 by the owner) |
 
 | Batch | State |
 |---|---|
