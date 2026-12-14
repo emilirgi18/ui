@@ -8,7 +8,7 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 4: heroes, header, feature sections, quotes, closing and footer
-**Phase:** 4 Implementation complete on branch `wave-4`; verification next.
+**Phase:** 5 Verification complete on branch `wave-4`; delivery notes next.
 
 | Phase | State |
 |---|---|
@@ -17,6 +17,7 @@ checks, released once as 0.4.0 after wave 6.
 | 2 Design (Architect, Staff, ADR) | Done: ADR-014 (the brand ground scope, the see-through header in CSS, `--announce`, hero markers) |
 | 3 Planning (EM, Senior) | Done: W0–W6, 21 tasks (decisions/engineering-manager/wave-4.md) |
 | 4 Implementation | Done: W0–W6 on `wave-4` (33 new tests, 250 in all); check:full green |
+| 5 Verification (QA, Security) | Done: pass; 11 bugs found and fixed; geometry same as 0.3.0; no security findings |
 
 | Batch | State |
 |---|---|

@@ -10,3 +10,4 @@ repo or the package.
 | wave-1 | [wave-1.md](wave-1.md) | Reviewed 2026-12-12, pass after one fix (row links) |
 | wave-2 | [wave-2.md](wave-2.md) | Reviewed 2026-12-12, pass after one fix (Quote `cite`) |
 | wave-3 | [wave-3.md](wave-3.md) | Reviewed 2026-12-13, pass |
+| wave-4 | [wave-4.md](wave-4.md) | Reviewed 2026-12-14, pass |
