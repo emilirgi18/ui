@@ -8,7 +8,7 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 5: pricing and FAQ, contact and 404, logos, people and gallery
-**Phase:** 5 Verification complete on branch `wave-5`; delivery notes next.
+**Phase:** Built and verified on branch `wave-5` (2026-12-14); waits for the owner's word to merge into `main` and push. Ships in 0.4.0 after wave 6.
 
 | Phase | State |
 |---|---|
@@ -18,7 +18,7 @@ checks, released once as 0.4.0 after wave 6.
 | 3 Planning (EM, Senior) | Done: W0–W4, 14 tasks (decisions/engineering-manager/wave-5.md) |
 | 4 Implementation | Done: W0–W4 (decisions/sde/wave-5.md); 274 tests; `/site` 49.48 of 52 kB |
 | 5 Verification (QA, Security) | Done: QA pass (7 bugs fixed in the batches), security pass, no findings (reviews/2026-12-14-wave-5-*) |
-| 6 Delivery (DevOps, SRE) | In progress |
+| 6 Delivery (DevOps, SRE) | Done: no pipeline change; release path and rollback in devops/wave-5.md; budgets and runbook in sre/wave-5.md |
 
 | Batch | State |
 |---|---|

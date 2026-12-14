@@ -1,10 +1,12 @@
 # Handoff
 
-**From:** QA and Security (wave 5 verified) · **To:** DevOps and SRE
+**From:** DevOps and SRE (wave 5 delivery notes) · **To:** the owner, then wave 6
 
-- **Release readiness:** wave 5 passes QA (`reviews/2026-12-14-wave-5-qa-report.md`) and security
-  (`reviews/2026-12-14-wave-5-security-review.md`), with no open findings. `check:full` is green.
-- **Ships in:** 0.4.0, with waves 4 and 6. The changeset is `.changeset/wave-5-site-variants.md`
-  (minor); once `wave-5` is on `main`, Release adds it to the open Version PR (#7).
-- **Do not publish** and do not merge #7 before wave 6.
-- **Budgets to watch:** `/site` 49.48 of 52 kB; Gallery 31.45 of 35; ContactForm 24 of 27.
+- **Wave 5 is built and verified** on branch `wave-5`: 12 commits ahead of `origin/main`, the four
+  planning commits included. Release path and rollback: `decisions/devops/wave-5.md`; budgets and
+  runbook: `decisions/sre/wave-5.md`.
+- **Waiting on the owner:** whether to fast-forward `main` to `wave-5` and push. Release then
+  updates the Version PR (#7). **Do not merge #7 or publish** before wave 6.
+- **Wave 6 next:** brainstorm, spec and phases 1–6 as for waves 4 and 5. `/site` has 2.52 kB left
+  under its 52 kB limit, and raising it again is the owner's decision.
+- **Still open for the owner:** delete the `NPM_TOKEN` secret and its npm token.

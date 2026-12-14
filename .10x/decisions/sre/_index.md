@@ -10,3 +10,4 @@ same as the one tested, and problems found later get a fast, clear fix.
 | wave-2 | [wave-2.md](wave-2.md) | Budgets and runbook additions written 2026-12-12 |
 | wave-3 | [wave-3.md](wave-3.md) | Budgets and runbook additions written 2026-12-13 |
 | wave-4 | [wave-4.md](wave-4.md) | Budgets and runbook additions written 2026-12-14 |
+| wave-5 | [wave-5.md](wave-5.md) | Budgets and runbook additions written 2026-12-14 |
