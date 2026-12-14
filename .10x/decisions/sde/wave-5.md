@@ -106,3 +106,30 @@
 - 6 tests (`site-people.test.tsx`: the wall, the bio outside the link, tiles as links,
   open/move/wrap/announce, focus back to the last photo's tile, modifier presses left alone).
   `npm run check` green: 270 tests, `/site` 49.48 of 52 kB.
+
+## W4: release prep (T4.1)
+- **Server render** (`src/lib/server-render.test.tsx`, a wave 5 block): Pricing with `billing`, both
+  FAQ layouts, the wall and a bio, both gallery layouts, ContactDetails, ContactForm (a URL and a
+  failed send) and NotFound render without throwing and add no inline style. `javascript:alert(1)`
+  goes to every new URL prop (a yearly link, a plan's action, the aside, a logo, a person, a
+  photo's `full`, a way's `href` and `link`, the form's `action`, NotFound's links), and none is
+  written in a form that runs. The first HTML already has Monthly checked with both prices, each photo
+  as a link and no dialog, and a failed send's `aria-invalid`, refilled value and alert.
+- **README:** the new variants in the blocks list; a "Prices, photos and contact" section (the
+  switch with an example, the gallery, ContactForm with `useActionState`, the newsletter band,
+  NotFound). The client list now names `ContactForm` and `Gallery`. One line says that checking what
+  arrives, stopping spam and limiting sends are the site server's job.
+- **Budgets:** done in W3 (`/site` 52 kB by the owner's decision; Gallery and ContactForm lines).
+- **Changeset:** `.changeset/wave-5-site-variants.md`, minor. With wave 4's, it makes 0.4.0 in the
+  open Version PR (#7) once `main` has wave 5.
+- **`check:full`:** green. 274 tests; Storybook build; axe: 124 stories × 2 themes, 0 violations.
+- **Geometry against `main` at `1d503f0`:** both Storybooks built (main's in a detached scratch
+  worktree, removed after) and served side by side. Every slot, landmark, heading and control of the
+  112 stories both have was measured at 390, 820 and 1440 with animations off: 336 pairs. 333 are
+  identical. In the other three (the Pricing story) only 3 of 71 entries differ, by the new
+  `plan-price` slot name, with the same rectangles. Every default lays out as on `main`.
+- **Ring sweep (Chromium, focus after a real Tab):** all 52 stops in the 11 new stories draw a 2px
+  ring. Orange-700 on light grounds, white on the brand band, 4px inside on the logo wall. The
+  dialog's Close, Previous and Next show orange-500 on the near-black ground. A first sweep inside
+  hidden iframes reported no rings anywhere, because a frame without page focus never matches
+  `:focus-visible`. Recorded so the next sweep runs in the top page.

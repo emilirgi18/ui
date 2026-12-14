@@ -67,6 +67,10 @@ import { SectionHead } from '../site/SectionHead.js'
 import { SignupForm } from '../site/SignupForm.js'
 import { SplitHero } from '../site/SplitHero.js'
 import { VideoFrame } from '../site/VideoFrame.js'
+import { ContactDetails } from '../site/ContactDetails.js'
+import { ContactForm } from '../site/ContactForm.js'
+import { Gallery } from '../site/Gallery.js'
+import { NotFound } from '../site/NotFound.js'
 const evil = 'javascript:alert(1)'
 const html = {
   disclosure: renderToString(
@@ -620,5 +624,113 @@ describe('wave 4 on the server', () => {
     // the video waits for a press: nothing loads before it
     expect(wave4.video).toContain('preload="none"')
     expect(wave4.video).not.toMatch(/<video[^>]*controls/)
+  })
+})
+
+const wave5 = {
+  pricing: renderToString(
+    <Pricing
+      id="plans"
+      billing={{ note: 'Two months free' }}
+      plans={[
+        {
+          id: 'team',
+          name: 'Team',
+          price: '€12',
+          yearly: { price: '€120', href: evil },
+          features: ['f'],
+          action: { label: 'Start', href: evil },
+        },
+      ]}
+    />,
+  ),
+  faq: renderToString(
+    <>
+      <FAQ layout="columns" items={[{ id: 'a', question: 'Q', answer: 'A' }]} />
+      <FAQ items={[{ id: 'b', question: 'Q', answer: 'A' }]} aside={<a href={evil}>Write to us</a>} />
+    </>,
+  ),
+  people: renderToString(
+    <>
+      <LogoRow variant="wall" logos={[{ name: 'K', logo: '/k.svg', href: evil }]} />
+      <PeopleRow
+        people={[{ id: 'p', name: 'P', role: 'r', photo: photo4, href: evil, bio: 'Cuts the boards.' }]}
+      />
+    </>,
+  ),
+  gallery: renderToString(
+    <>
+      <Gallery
+        photos={[
+          { id: 'a', ...photo4, full: evil },
+          { id: 'b', ...photo4, full: '/b.jpg' },
+        ]}
+      />
+      <Gallery layout="mosaic" photos={[{ id: 'c', ...photo4, full: '/c.jpg' }]} />
+    </>,
+  ),
+  contact: renderToString(
+    <>
+      <ContactDetails
+        ways={[
+          { id: 'e', label: 'Email', value: 'hello@b.example', href: evil },
+          {
+            id: 'w',
+            label: 'Workshop',
+            value: 'Telliskivi',
+            link: { label: 'Map', href: evil, external: true },
+          },
+        ]}
+      />
+      <ContactForm action={evil} />
+      <ContactForm
+        action={async () => {}}
+        message="One field needs another look."
+        tone="danger"
+        errors={{ email: 'Use your full address' }}
+        defaultValues={{ name: 'Ann', email: 'ann@b' }}
+      />
+    </>,
+  ),
+  notFound: renderToString(
+    <NotFound
+      title="We can’t find that page"
+      actions={<a href={evil}>Home</a>}
+      links={[{ label: 'Boards', href: evil }]}
+    />,
+  ),
+}
+
+describe('wave 5 on the server', () => {
+  it('renders every new part to HTML without throwing', () => {
+    for (const [name, out] of Object.entries(wave5)) expect(out.length, name).toBeGreaterThan(20)
+  })
+
+  it('adds no inline style', () => {
+    const byPart = Object.fromEntries(
+      Object.entries(wave5)
+        .map(([name, out]) => [name, styleProperties(out)] as const)
+        .filter(([, p]) => p.length),
+    )
+    expect(byPart).toEqual({})
+  })
+
+  it('never writes a javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave5)) expect(out, name).not.toMatch(/javascript:alert/)
+  })
+
+  it('draws the switch, the gallery links and the form answer right in the first HTML', () => {
+    // monthly is checked before any script runs, and both prices are in the HTML for the CSS rule
+    expect(wave5.pricing).toMatch(/<input[^>]*data-billing="monthly"[^>]*checked=""/)
+    expect(wave5.pricing).toContain('data-period="monthly"')
+    expect(wave5.pricing).toContain('data-period="yearly"')
+    // every photo is a link to its full image; the dialog is not in the page until a press
+    expect(wave5.gallery).toContain('href="/b.jpg"')
+    expect(wave5.gallery).not.toContain('role="dialog"')
+    // a failed send arrives with the error, the refilled value and the alert
+    expect(wave5.contact).toContain('aria-invalid="true"')
+    expect(wave5.contact).toContain('value="ann@b"')
+    expect(wave5.contact).toContain('role="alert"')
+    expect(wave5.notFound.match(/<h1/g)).toHaveLength(1)
   })
 })

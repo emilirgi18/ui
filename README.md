@@ -68,7 +68,8 @@ export default function Page() {
 `Section`, `SectionGroup`, `SectionFill`, `SectionHead` (on the left edge or `align="centre"`),
 `RuledList`, `RuledRow`, `TimelineList`, `SiteHeader` (`centre` or `split`; a word with a `menu`
 opens a panel of links and `cards`), `AnnouncementBar`, `MediaCard`, `SiteFooter` (`columns`,
-`dark`, `visit` or `minimal`) and `Closing` (the close above a `SiteFooter`). Each section is one or
+`dark`, `visit` or `minimal`), `Closing` (the close above a `SiteFooter`) and `NotFound` (a missing
+page). Each section is one or
 two screens tall, and all of them share the same left and right edges. They need one more
 stylesheet, after the others:
 
@@ -78,12 +79,14 @@ stylesheet, after the others:
 
 Blocks go inside a `Section`, under its `SectionHead`; they bring no `<section>` and no h2, so their
 own headings start at h3: `FeatureGrid` (`grid`, `bento` or `list`), `FeatureRows`, `FigureBand`,
-`LogoRow`, `Steps` (`numbers` or `line`), `Pricing`, `ComparisonTable`, `Quote` (`default` or
-`pull`, with a portrait or a `logo`), `QuoteRow` (two or three quotes), `PeopleRow`, `PhotoPair`,
-`PhotoBand` (edge to edge), `AppFrame`, `VideoFrame`, `ActionBand`, `FAQ` (every answer showing) and
-`Hours`. All render in a Server Component except `Hours`, which works out "Open now" in the venue's
-time zone once the page runs, so a cached page is never wrong, and `VideoFrame` and `SignupForm`,
-which run in the browser.
+`LogoRow` (a `row` of boxes, or a `wall` of up to 24 split by hairlines), `Steps` (`numbers` or
+`line`), `Pricing`, `ComparisonTable`, `Quote` (`default` or `pull`, with a portrait or a `logo`),
+`QuoteRow` (two or three quotes), `PeopleRow` (each person with an optional `bio`), `PhotoPair`,
+`PhotoBand` (edge to edge), `Gallery`, `AppFrame`, `VideoFrame`, `ActionBand`, `FAQ` (every answer
+showing, in `rows` or `columns`, with an optional `aside` beside them), `ContactDetails`,
+`ContactForm` and `Hours`. All render in a Server Component except `Hours`, which works out "Open
+now" in the venue's time zone once the page runs, so a cached page is never wrong, and
+`VideoFrame`, `SignupForm`, `ContactForm` and `Gallery`, which run in the browser.
 
 ### The first screen and the last
 
@@ -132,6 +135,61 @@ scrolled away. Place it last on the page:
   </ButtonLink>
 </ActionBar>
 ```
+
+### Prices, photos and contact
+
+`Pricing` with `billing` shows a Monthly and Yearly switch above the plans. A plan's `yearly` price
+and link show while Yearly is chosen. The switch is two radios and a rule in `site.css`, so it works
+before any script runs and keeps no state. `id` is required with it, because it names the radios.
+
+```tsx
+<Pricing
+  id="plans"
+  billing={{ note: 'Two months free' }}
+  plans={[
+    {
+      id: 'team',
+      name: 'Team',
+      price: '€12',
+      period: 'a month',
+      yearly: { price: '€120', period: 'a year', href: '/signup?plan=team-yearly' },
+      features: ['Unlimited invoices', 'Five people'],
+      action: { label: 'Start a free trial', href: '/signup?plan=team' },
+    },
+  ]}
+/>
+```
+
+With one plan, the card spans the width, with its features in two columns beside the price.
+
+`Gallery` (`grid` or `mosaic`, where the first photo is twice the size) shows each photo as a link
+to its `full` image, so it works without script. A plain press opens the photo large in a dark,
+full-screen dialog. Previous, Next, the arrow keys and "3 of 12" move between the photos, and
+closing returns focus to the photo last shown. Only the shown photo's full image loads. A press
+with Ctrl, Cmd, Shift or Alt stays a link.
+
+`ContactDetails` lists the ways to reach you, each with an optional link, and `Hours` under them.
+`ContactForm` asks for a name, an email address and a message, and posts them to your URL or server
+function. The package sends and stores nothing: checking what arrives, stopping spam and limiting
+sends are your server's job. Pass your server's answer back: `message` with `tone` for the whole
+form, `errors` under each field (the first one is focused), and `defaultValues` to fill in again
+what the visitor typed:
+
+```tsx
+'use client'
+import { useActionState } from 'react'
+import { ContactForm } from '@emilirgi/ui/site'
+import { sendMessage } from './actions' // 'use server': returns { message, tone, errors, defaultValues }
+
+export function Contact() {
+  const [answer, send] = useActionState(sendMessage, {})
+  return <ContactForm action={send} {...answer} />
+}
+```
+
+A newsletter band is an `ActionBand` with a `SignupForm` in its `actions`. `NotFound` fills one
+screen under the header for a missing page: the code, an h1, a way home, your search and a few
+links.
 
 ## An app's frame
 

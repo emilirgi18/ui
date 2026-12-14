@@ -24,7 +24,7 @@ checks, released once as 0.4.0 after wave 6.
 | W1 Pricing and FAQ | Done: the switch, one plan, FAQ columns and aside; 8 tests |
 | W2 Contact and 404 | Done: ContactDetails, ContactForm, NotFound, the newsletter band; 6 tests |
 | W3 Logos, people and gallery | Done: LogoRow wall, Person.bio, Gallery; 6 tests; `/site` limit raised to 52 kB (owner, 2026-12-14) |
-| W4 Release prep | Pending |
+| W4 Release prep | Done: server render, README, changeset; `check:full` green (274 tests, axe 124 × 2: 0); geometry same as `main`; rings |
 
 ### Wave 4: heroes, header, feature sections, quotes, closing and footer
 **Phase:** Built, verified, merged into `main` and pushed (2026-12-14); ships in 0.4.0 after wave 6. The
