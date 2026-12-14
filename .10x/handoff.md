@@ -1,10 +1,9 @@
 # Handoff
 
-**From:** Architect and Staff Engineer (wave 6 design) · **To:** Engineering Manager and Senior Engineer
+**From:** Engineering Manager and Senior Engineer (wave 6 plan) · **To:** SDE
 
-- **ADR-016** governs the cookie bar (a server-safe form), `Prose` (`:where()` rules), how
-  `OnThisPage` marks the section, and the event date rules.
-- Boundaries and geometry: `decisions/architect/wave-6.md`; patterns, slots, files:
-  `decisions/staff-engineer/wave-6.md`.
-- **For planning:** a W0 spike on the marking and the bar's scroll room; then a batch per group;
-  `/site` measured after each (49.48 of 52 kB).
+- **Wave 6:** ten parts, branch `wave-6`. Plan: `decisions/engineering-manager/wave-6.md` (W0–W5,
+  17 tasks); approach: `decisions/senior-engineer/wave-6.md`. ADR-016 governs the cookie bar,
+  `Prose`, the section marking and the dates.
+- **Start with:** the T0.1 and T0.2 spikes; answers to `decisions/sde/wave-6.md` before W1.
+- **Every batch:** `npm run check` green, `/site` measured (stop at 52 kB), then commit.

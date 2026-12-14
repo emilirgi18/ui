@@ -8,13 +8,24 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 6: blog and articles, legal and help, portfolio and cases, events and jobs
-**Phase:** 2 Design complete (ADR-016); planning next.
+**Phase:** 3 Planning complete; implementation next on branch `wave-6`.
 
 | Phase | State |
 |---|---|
 | 0 Brainstorming | Owner's answers 2026-12-14: a `Prose` wrapper; "On this page" marks where you are; the cookie bar with Accept and Reject; the tag filter as links to filtered pages. Design approved; spec approved 2026-12-14 |
 | 1 Strategy (CTO, PM) | Done: new parts on what the package has, no new dependencies; only `OnThisPage` runs script; the package stores nothing |
 | 2 Design (Architect, Staff, ADR) | Done: ADR-016 (the cookie bar as a form, `Prose` with `:where()`, the section marking, event dates) |
+| 3 Planning (EM, Senior) | Done: W0–W5, 17 tasks (decisions/engineering-manager/wave-6.md) |
+| 4 Implementation | In progress |
+
+| Batch | State |
+|---|---|
+| W0 Spike | Pending |
+| W1 Blog and articles | Pending |
+| W2 Legal and help | Pending |
+| W3 Portfolio and cases | Pending |
+| W4 Events and jobs | Pending |
+| W5 Release prep | Pending |
 
 ### Wave 5: pricing and FAQ, contact and 404, logos, people and gallery
 **Phase:** Built, verified, merged into `main` and pushed (2026-12-14, `6117220`; CI and Release green, Version PR #7 holds it). Ships in 0.4.0 after wave 6.
