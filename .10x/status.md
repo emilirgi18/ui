@@ -8,7 +8,7 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 6: blog and articles, legal and help, portfolio and cases, events and jobs
-**Phase:** 6 Delivery on branch `wave-6` (verified).
+**Phase:** Built and verified on branch `wave-6`; waiting for the owner's word to merge into `main` and push. Ships in 0.4.0 (merging Version PR #7, a separate decision).
 
 | Phase | State |
 |---|---|
@@ -18,6 +18,7 @@ checks, released once as 0.4.0 after wave 6.
 | 3 Planning (EM, Senior) | Done: W0–W5, 17 tasks (decisions/engineering-manager/wave-6.md) |
 | 4 Implementation | Done: W0–W5 (decisions/sde/wave-6.md); 320 tests; `/site` 52.87 of 55 kB (raised from 52 by the owner) |
 | 5 Verification (QA, Security) | Done: QA pass (7 bugs fixed in the batches), security pass, one finding fixed (reviews/2026-12-14-wave-6-*) |
+| 6 Delivery (DevOps, SRE) | Done: no pipeline change; release path and rollback in devops/wave-6.md; budgets and runbook in sre/wave-6.md |
 
 | Batch | State |
 |---|---|
