@@ -3,6 +3,7 @@ import { Photo, type PhotoProps } from '../foundations/Photo.js'
 import { TextLink } from '../foundations/TextLink.js'
 import { cn } from '../lib/cn.js'
 import { longDate } from './dates.js'
+import { HeroCover } from './HeroCover.js'
 
 export type ArticleAuthor = {
   name: ReactNode
@@ -115,16 +116,7 @@ export function ArticleHeader({
               </div>
             ) : null}
           </div>
-          {photo ? (
-            // at least its own height, growing to fill the first screen; when there is less room, shrunk
-            // to it and cut from the bottom (the photo's top stays), so the screen's edge cuts it
-            <div
-              data-slot="hero-visual"
-              className="mt-10 -mb-[calc(var(--hpadb)+var(--bar))] flex min-h-0 flex-auto flex-col overflow-hidden rounded-t-box max-sm:mb-0 max-sm:rounded-box"
-            >
-              <Photo sizes="100vw" position="50% 0%" {...photo} frameClassName="min-h-0 flex-auto" />
-            </div>
-          ) : null}
+          {photo ? <HeroCover photo={photo} /> : null}
         </div>
       </div>
     </section>

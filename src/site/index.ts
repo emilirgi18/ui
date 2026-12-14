@@ -51,3 +51,6 @@ export { ArticleHeader, type ArticleHeaderProps, type ArticleAuthor } from './Ar
 export { Prose, type ProseProps } from './Prose.js'
 export { OnThisPage, type OnThisPageProps, type OnThisPageItem } from './OnThisPage.js'
 export { CookieBar, type CookieBarProps } from './CookieBar.js'
+export { ProjectGrid, type ProjectGridProps, type Project } from './ProjectGrid.js'
+export { TagFilter, type TagFilterProps, type FilterTag } from './TagFilter.js'
+export { CaseHeader, type CaseHeaderProps, type CaseFact } from './CaseHeader.js'

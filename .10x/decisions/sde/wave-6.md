@@ -117,3 +117,28 @@ the timings are wrong (recorded below).
   screen's bottom. Every page in the site system starts with a full-screen hero, so it does not
   arise there; the README says so.
 - **Size:** `/site` 51.48 of 52 kB after W2 (OnThisPage and CookieBar together 0.91 kB).
+
+## W3: portfolio and cases (T3.1–T3.3)
+- **`ProjectGrid`:** the Grid as a `ul`, cards `{base:12, md:6}`, unboxed as PostList's: the photo
+  4:3 (16:9 and full width when featured), the client, the title (a stretched link), the tags as
+  text joined by " · ". `empty` renders a bordered line in place of the grid; without it, nothing.
+- **`TagFilter`:** a `nav` (`label`, "Filter by tag") with pill links 44px tall (`min-h-11`), "All"
+  first and marked when `current` is unset. The current one is ink on the ground, as a chosen
+  ToggleButton; its count keeps the ground's colour. The rest are outlined in `line-strong`.
+- **Bug fixed:** a tag with a count read as "Branding4" (only the flex gap spaced them); a `{' '}`
+  before the count, as SideNav's badge and wave 5's billing switch. Found by the test.
+- **`CaseHeader`:** `data-slot="case-header"`, `data-hero="case"`; the client, the h1 and the lead
+  on 7 columns, the facts (`case-facts`, a `dl`, two by two, at most four) on 4 from column 9, the
+  figures (`case-figures`, a `dl` of FigureItem, at most three, `text-h2`) in a row under them, then
+  the cover. Without a cover, as ArticleHeader: as tall as its contents.
+- **`HeroCover` (internal):** the cover ArticleHeader and CaseHeader share, moved out of
+  ArticleHeader unchanged.
+- **Checked in Chromium (Portfolio and cases stories at 1440, 1024, 820 and 390):** no sideways
+  scroll, one h1, cards two across from 768, every pill 44px, the cover starts on the first screen
+  (542 of 900 at 1440, 594 of 768 at 1024, 672 of 1180 at 820, 801 of 844 at 390, where the
+  header stacks), the words on the text's left edge.
+- **Size, the owner's decision:** with W3 `/site` measured 52.09 kB, 86 B over its 52 kB limit,
+  and 52.87 kB with W4 drafted (W1 +1.09, W2 +0.91, W3 +0.61, W4 +0.78 kB). OnThisPage alone is
+  9.54 kB, most of it the shared class helper; the nine other parts are server-safe (23.60 kB
+  together). Asked with three choices (55 kB; 53 kB; keep 52 kB and move wave 6 to a new entry
+  point); the owner chose **"Raise to 55 kB"**. `.size-limit.json` updated.
