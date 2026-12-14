@@ -1,11 +1,12 @@
 # Handoff
 
-**From:** CTO and Product Manager (wave 4 strategy) · **To:** Architect and Staff Engineer
+**From:** Architect and Staff Engineer (wave 4 design) · **To:** Engineering Manager and Senior Engineer
 
-- **Wave 4:** 21 site-side items (spec `specs/2026-12-14-wave-4-design.md`, approved 2026-12-14),
-  the first of three site waves released together as 0.4.0.
-- **Design must settle:** the brand scope (`ground-brand`) and its colour roles; the header's
-  scroll-driven switch and its fallback; `--announce` and every offset that adds it; where each new
-  part sits in the one-screen geometry (site.css). Record them in ADR-014.
-- **Constraints:** no new dependencies; every default unchanged (geometry against 0.3.0); every
-  new part in `site`.
+- **ADR-014** (`adrs/014-wave-4-brand-ground-and-see-through-header.md`): `.ground-brand` reads
+  the brand from captured `--ground-brand` variables; the header's see-through state is a
+  scroll-driven animation gated by `@supports`, a photo hero and 1024px; two `over` tokens;
+  `--announce` from the bar's presence; heroes marked `data-hero`.
+- **Design notes:** `decisions/architect/wave-4.md` (geometry, data flow, failure modes),
+  `decisions/staff-engineer/wave-4.md` (files, slots, cross-cutting).
+- **Plan must start with the spike:** the scroll-driven range with viewport units in Chromium, the
+  token switch, `.ground-brand` on a SignupForm, `--announce` at 390/820/1440; MDN support check.
