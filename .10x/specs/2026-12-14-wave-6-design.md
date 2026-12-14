@@ -1,6 +1,6 @@
 # Wave 6: site-side variants, part 3 (blog and articles, legal and help, portfolio and cases, events and jobs) — design spec
 
-**Date:** 2026-12-14 · **Status:** Written, for the owner's review
+**Date:** 2026-12-14 · **Status:** Approved by the owner 2026-12-14
 **Feature slug:** `wave-6` · **Follows:** `2026-12-14-wave-5-design.md` · **Release:** 0.4.0, with
 waves 4 and 5
 

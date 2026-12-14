@@ -1,12 +1,8 @@
 # Handoff
 
-**From:** DevOps and SRE (wave 5 delivery notes) · **To:** the owner, then wave 6
+**From:** CTO and Product Manager (wave 6 strategy) · **To:** Architect and Staff Engineer
 
-- **Wave 5 is built and verified** on branch `wave-5`: 12 commits ahead of `origin/main`, the four
-  planning commits included. Release path and rollback: `decisions/devops/wave-5.md`; budgets and
-  runbook: `decisions/sre/wave-5.md`.
-- **Waiting on the owner:** whether to fast-forward `main` to `wave-5` and push. Release then
-  updates the Version PR (#7). **Do not merge #7 or publish** before wave 6.
-- **Wave 6 next:** brainstorm, spec and phases 1–6 as for waves 4 and 5. `/site` has 2.52 kB left
-  under its 52 kB limit, and raising it again is the owner's decision.
-- **Still open for the owner:** delete the `NPM_TOKEN` secret and its npm token.
+- **Wave 6:** ten new parts, spec `specs/2026-12-14-wave-6-design.md` (approved). Strategy in
+  `decisions/cto/wave-6.md`, scope and success criteria in `decisions/product-manager/wave-6.md`.
+- **For design:** ADR-016 on the cookie bar's contract, `Prose`'s `:where()` rules, how
+  `OnThisPage` marks the section, and the event date rules. Budget: `/site` 49.48 of 52 kB.
