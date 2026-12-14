@@ -1,11 +1,11 @@
 # Handoff
 
-**From:** DevOps and SRE (wave 4 delivery notes) · **To:** the owner, then wave 5
+**From:** CTO and Product Manager (wave 5 strategy) · **To:** Principal Architect and Staff Engineer
 
-- **Wave 4 is built and verified** on `wave-4`: QA and security pass, notes in
-  `decisions/*/wave-4.md` and `reviews/2026-12-14-wave-4-*`.
-- **Waiting on the owner:** fast-forward `main` to `wave-4` and push (with the four planning commits
-  on `main`). Release will open the 0.4.0 Version PR: leave it open until wave 6; do not publish.
-- **Next:** wave 5 (pricing and FAQ, contact and 404, logos, people and gallery) starts with its
-  own spec, from the list in `.10x/specs/2026-12-14-wave-4-design.md` §6.
+- **Wave 5:** 11 items (spec `specs/2026-12-14-wave-5-design.md`, approved). Strategy:
+  `decisions/cto/wave-5.md`, scope and success criteria: `decisions/product-manager/wave-5.md`.
+- **Design needs:** ADR-015 for the CSS price switch, the link-first gallery dialog and
+  ContactForm's answer and error contract; where each part's markup and CSS live; the server-safe
+  list.
+- **Wave 4:** merged and pushed; the 0.4.0 Version PR (#7) stays open until wave 6.
 - **Owner action still open:** delete the `NPM_TOKEN` secret and its npm token.

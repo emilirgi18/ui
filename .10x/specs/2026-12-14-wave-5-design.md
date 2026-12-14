@@ -1,6 +1,6 @@
 # Wave 5: site-side variants, part 2 (pricing and FAQ, contact and 404, logos, people, gallery) — design spec
 
-**Date:** 2026-12-14 · **Status:** Written; waiting for the owner's review
+**Date:** 2026-12-14 · **Status:** Approved by the owner 2026-12-14
 **Feature slug:** `wave-5` · **Follows:** `2026-12-14-wave-4-design.md` · **Release:** 0.4.0, with
 waves 4 and 6
 
