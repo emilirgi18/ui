@@ -119,3 +119,36 @@
   section's head), a line, the buttons on the right from 1024px; `surface` or `brand`.
 - **Measured in Chromium** (6 stories at 1440, 1024, 820 and 390): no sideways scroll; the closing
   is one screen at 1440 and grows with its content below. Checked by eye in light and dark.
+
+## W6: release prep (T6.1–T6.6)
+- **Server render:** a wave 4 block renders every new part with `javascript:alert(1)` fed to each
+  link, form action, video source and `cite`; no runnable URL is written and no inline style is
+  added. 4 tests.
+- **README:** the page-sections list, "The first screen and the last" (heroes, SignupForm,
+  VideoFrame, the see-through header, AnnouncementBar, Closing's looks) and the brand ground
+  under "Your brand".
+- **Budgets:** SignupForm 23.66 kB (limit 27 kB); wave 4 blocks (SplitHero, CentredHero,
+  FeatureRows, FigureBand, QuoteRow, ActionBand) 10.89 kB (limit 13 kB); everything in `/site`
+  37.43 of 45 kB (31.48 in 0.3.0). **Changeset:** minor (0.4.0, shipped after wave 6).
+- **Accessibility sweep fixed:** `scripts/a11y-stories.mjs` waited for every finite animation
+  before running axe; the see-through header's scroll-driven animations finish only on scroll, so
+  the sweep hung on the first story with it. It now waits only for time-based animations, five
+  seconds at most. Then: 112 stories × light and dark, 0 violations.
+- **Geometry against 0.3.0:** both Storybooks built (0.3.0 from a detached worktree at `7fd416e`)
+  and served; every slot, landmark, heading and control of all 89 existing stories measured at
+  390, 820 and 1440 with animations off (267 pairs). 258 identical; the other 9 (People, the dark
+  Closing and the Page) differ only by the new `quote-figure` and `closing-close` slots, and are
+  identical without them. Every default lays out as in 0.3.0.
+- **Ring sweep, by keyboard in Chromium:** SignupForm (plain and brand ground), VideoFrame (play,
+  loop toggle), the bar's link and close button, a menu card, the see-through header's links, a
+  FeatureGrid list title, the brand Closing's button and directory, ActionBand on the brand ground,
+  the minimal footer: every stop draws a 2px ring; white on the brand ground and over the photo.
+- `npm run check:full`: green (250 tests; 33 new in wave 4).
+
+## Tech debt
+- The see-through header needs scroll timelines; browsers without them keep the solid header (by
+  design, ADR-014).
+- FeatureRows at 1024×768 leaves a band under three short rows in a two-screen section: the
+  section's height, not the block's.
+- Logos show in their own colours; a dark theme needs a dark-ready logo or an inline SVG in
+  `currentColor` (documented).

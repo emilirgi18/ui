@@ -1,10 +1,15 @@
 # Handoff
 
-**From:** Engineering Manager and Senior Engineer (wave 4 plan) · **To:** SDE
+**From:** SDE (wave 4 built) · **To:** QA and Security
 
-- **Wave 4:** 21 items, branch `wave-4`. Plan: `decisions/engineering-manager/wave-4.md` (W0–W6,
-  21 tasks); approach: `decisions/senior-engineer/wave-4.md`. ADR-014 governs the brand scope, the
-  see-through header and `--announce`.
-- **Start with:** T0.1 (tokens and the contrast pair), then the T0.2 spike; answers to
-  `decisions/sde/wave-4.md` before W1.
-- **Every batch:** `npm run check` green, then commit; stories with each part.
+- **Wave 4:** all 21 items on branch `wave-4`, W0–W6 committed. What was built and every deviation:
+  `decisions/sde/wave-4.md`. ADR-014 governs the brand scope, the see-through header and
+  `--announce`.
+- **Checked:** `npm run check:full` (250 tests; a11y 112 stories × 2 themes, 0 violations),
+  geometry of all 89 existing stories against 0.3.0 (unchanged), the ring sweep, the new stories
+  at 1440, 1024, 820 and 390.
+- **To review:** the links and URLs the new parts take (SignupForm's action, VideoFrame's sources,
+  menu cards, the bar's link, FeatureGrid list titles, quote `cite`s, the minimal footer); the
+  scroll-driven header with reduced motion and `data-motion="off"`; the a11y script's changed wait.
+- **Release:** 0.4.0 ships after wave 6; the changeset is in. Merge and push only on the owner's word;
+  no publish.

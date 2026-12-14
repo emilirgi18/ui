@@ -8,7 +8,7 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 4: heroes, header, feature sections, quotes, closing and footer
-**Phase:** 3 Planning complete; implementation next on branch `wave-4`.
+**Phase:** 4 Implementation complete on branch `wave-4`; verification next.
 
 | Phase | State |
 |---|---|
@@ -16,7 +16,7 @@ checks, released once as 0.4.0 after wave 6.
 | 1 Strategy (CTO, PM) | Done: variants of our own site parts, no new dependencies; every new behaviour behind a prop |
 | 2 Design (Architect, Staff, ADR) | Done: ADR-014 (the brand ground scope, the see-through header in CSS, `--announce`, hero markers) |
 | 3 Planning (EM, Senior) | Done: W0–W6, 21 tasks (decisions/engineering-manager/wave-4.md) |
-| 4 Implementation | In progress |
+| 4 Implementation | Done: W0–W6 on `wave-4` (33 new tests, 250 in all); check:full green |
 
 | Batch | State |
 |---|---|
@@ -26,7 +26,7 @@ checks, released once as 0.4.0 after wave 6.
 | W3 Header | Done: `over`, AnnouncementBar with `--announce`, menu cards; 4 tests |
 | W4 Features and quotes | Done: list, rows, figures, centred head, joined steps, pull and logo quotes, QuoteRow; 8 tests |
 | W5 Closing and footer | Done: brand ground, photo, aside, ActionBand, minimal footer; 7 tests |
-| W6 Release prep | Pending |
+| W6 Release prep | Done: server render, README, budgets, changeset; a11y 0 violations; geometry same as 0.3.0; rings |
 
 ## Wave 3 (ships in 0.3.0): app-side variants (cards, side menu, page header, settings)
 **Phase:** Released in 0.3.0 (2026-12-13).
