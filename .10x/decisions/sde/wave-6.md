@@ -142,3 +142,29 @@ the timings are wrong (recorded below).
   9.54 kB, most of it the shared class helper; the nine other parts are server-safe (23.60 kB
   together). Asked with three choices (55 kB; 53 kB; keep 52 kB and move wave 6 to a new entry
   point); the owner chose **"Raise to 55 kB"**. `.size-limit.json` updated.
+
+## W4: events and jobs (T4.1, T4.2)
+- **`EventList`:** `RuledList` rows (`loose`) on `[4.5rem_1fr]`, `[4.5rem_1fr_auto]` from 768px.
+  The tile (`event-date`, `aria-hidden`) holds the short month and the day ("19–21" a size smaller
+  when it is a span). Under the title (a link with `href`, the quiet underline) an `sr-only`
+  `<time dateTime={start}>` holds the full date or range with times, and the visible line holds the
+  time (or a range across months) hidden from screen readers, then the place, read; then the
+  status; the action a secondary `ButtonLink` at `sm` (44px on touch screens), right from 768px,
+  under the words on a phone. A start that is not a date shows as written, with no `<time>`.
+  `timeZone` is required; `empty` as ProjectGrid's.
+- **`OpenRoles`:** teams without roles are skipped; none at all shows `empty` ("No open roles
+  right now."). Each team is a 12-column grid from 1024px: the name (a heading, `titleLevel`) and
+  the count on 3 columns, the roles on 9. The count is `countLabel.one` or `.other` by
+  `Intl.PluralRules(locale)`, `{count}` filled by `Intl.NumberFormat`. Each role is a ruled row with
+  a stretched title link (the quiet underline that draws on hover), the place and type, an arrow.
+- **Deviation, motion.css:** the arrow rule gains `[data-slot='role']:has(a:hover) >
+  [data-slot='arrow']`, so a row's arrow slides 3px as a link's does (the arrow sits outside the
+  link, which is named by the title alone). Checked: hovering "Finisher" moved its arrow 3px.
+- **Checked in Chromium (Events and jobs stories at 1440, 1024, 820 and 390):** no sideways scroll;
+  the tile hidden; the action beside the words from 768px and under them at 390; team and roles
+  side by side from 1024px; role rows 59px (83 on a phone, where place and type wrap under the
+  title). Dates: the evening written as 16:00 UTC shows 18:00–20:00 in Tallinn (UTC+2 in March).
+- **Tests (9):** a row's parts and what is read; a moment in Auckland and Los Angeles (13th and
+  12th); an offset value read as its moment and a wall-clock value as written; a span inside a
+  month and one across months; a start that is not a date; empty; counts in English and Estonian
+  ("1 vaba koht", "3 vaba kohta"); empty teams; no roles at all.

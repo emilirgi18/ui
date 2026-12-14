@@ -24,7 +24,7 @@ checks, released once as 0.4.0 after wave 6.
 | W1 Blog and articles | Done: dates helper, PostList, ArticleHeader, Prose; 17 tests |
 | W2 Legal and help | Done: OnThisPage, CookieBar exported; 8 tests; `/site` 51.48 of 52 kB |
 | W3 Portfolio and cases | Done: ProjectGrid, TagFilter, CaseHeader; 7 tests; `/site` limit raised to 55 kB (owner) |
-| W4 Events and jobs | Pending |
+| W4 Events and jobs | Done: EventList, OpenRoles; 9 tests; `/site` 52.87 of 55 kB |
 | W5 Release prep | Pending |
 
 ### Wave 5: pricing and FAQ, contact and 404, logos, people and gallery

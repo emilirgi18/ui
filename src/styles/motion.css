@@ -157,7 +157,8 @@
       & [data-slot='arrow'] {
         transition: translate var(--ui-mid) var(--ease-ui);
       }
-      & :is(a, button, [data-hovered]):hover > [data-slot='arrow'] {
+      & :is(a, button, [data-hovered]):hover > [data-slot='arrow'],
+      & [data-slot='role']:has(a:hover) > [data-slot='arrow'] {
         translate: 3px 0;
       }
 
