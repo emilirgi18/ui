@@ -174,7 +174,9 @@ export const PAIRS = [
   ]),
   ['ink', ['surface-2', 'surface'], 7, 'text on a quiet fill'],
   ['muted', ['surface-2', 'surface'], 4.5, 'secondary text on a quiet fill'],
-  ['action-ink', ['action'], 4.5, 'text on the main button'],
+  // the brand ground (.ground-brand) draws only this pair: text, lines and the ring in action-ink
+  ['action-ink', ['action'], 4.5, 'text on the main button and on a brand ground'],
+  ['over-ink', ['over-fade'], 4.5, "the see-through header's words on its fade, over a white photo"],
   ['tile-ink', ['tile'], 4.5, 'text on a logo tile'],
   ...STATUS.map((s) => [`${s}-ink`, [s], 4.5, `text on a filled ${s} badge`]),
   ...Object.entries(FILLED_BASE).flatMap(([mode, base]) =>

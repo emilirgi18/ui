@@ -173,4 +173,72 @@
       grid-template-rows: 1fr;
     }
   }
+
+  /* ------------------------------------------------------------ the see-through header (ADR-014) */
+  /* SiteHeader over: from 1024px, over a PhotoHero's photo, the header has no ground or hairline and
+     white words; it turns solid over the 80px before the hero's bottom passes under it. CSS only:
+     where scroll-driven animations are missing, the rule never applies and the header is solid. */
+  @media (min-width: 64rem) {
+    @supports (animation-timeline: scroll()) {
+      :root:has([data-hero='photo']) [data-slot='site-header'][data-over] {
+        --over-end: calc(100svh - var(--nav) - var(--announce, 0px));
+        animation: ui-header-solid linear both;
+        animation-timeline: scroll(root);
+        animation-range: calc(var(--over-end) - 80px) var(--over-end);
+      }
+      /* a menu panel open over the photo: solid at once */
+      :root:has([data-hero='photo'])
+        [data-slot='site-header'][data-over]:has([data-slot='nav-menu-panel']:not([hidden])) {
+        animation: none;
+      }
+      /* the fade the white words stand on: fixed with the header (so it stays under the words while the
+         photo scrolls), full strength to the header's bottom, gone one header lower; it fades out as
+         the ground fades in */
+      :root:has([data-hero='photo']) [data-slot='site-header'][data-over]::before {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        top: 0;
+        z-index: -1;
+        height: calc(2 * var(--nav));
+        background: linear-gradient(to bottom, var(--color-over-fade) var(--nav), transparent);
+        pointer-events: none;
+        animation: ui-header-fade-out linear both;
+        animation-timeline: scroll(root);
+        animation-range: calc(var(--over-end) - 80px) var(--over-end);
+      }
+      :root:has([data-hero='photo'])
+        [data-slot='site-header'][data-over]:has([data-slot='nav-menu-panel']:not([hidden]))::before {
+        display: none;
+      }
+      /* reduced motion: the switch happens at one point instead of over 80px */
+      @media (prefers-reduced-motion: reduce) {
+        :root:has([data-hero='photo']) [data-slot='site-header'][data-over],
+        :root:has([data-hero='photo']) [data-slot='site-header'][data-over]::before {
+          animation-range: calc(var(--over-end) - 1px) var(--over-end);
+        }
+      }
+      :root[data-motion='off']:has([data-hero='photo']) [data-slot='site-header'][data-over],
+      :root[data-motion='off']:has([data-hero='photo']) [data-slot='site-header'][data-over]::before {
+        animation-range: calc(var(--over-end) - 1px) var(--over-end);
+      }
+    }
+  }
+}
+
+/* see-through to solid: the ground and hairline fade in; the words' colours switch halfway (custom
+   properties animate in one step) */
+@keyframes ui-header-solid {
+  from {
+    --color-ink: var(--color-over-ink);
+    --color-muted: var(--color-over-ink);
+    --color-focus: var(--color-over-ink);
+    background-color: transparent;
+    border-bottom-color: transparent;
+  }
+}
+@keyframes ui-header-fade-out {
+  to {
+    opacity: 0;
+  }
 }

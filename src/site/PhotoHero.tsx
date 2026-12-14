@@ -35,6 +35,7 @@ export function PhotoHero({
   return (
     <section
       data-slot="hero"
+      data-hero="photo"
       data-calm={calm}
       aria-labelledby={id}
       className={cn(

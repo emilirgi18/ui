@@ -35,6 +35,12 @@ export type SiteHeaderProps = {
   action?: { label: ReactNode; href: string; external?: boolean }
   /** `centre`: the words in the middle of the bar. `split`: the words right after the brand. */
   variant?: 'centre' | 'split'
+  /**
+   * See-through over a PhotoHero's photo from 1024px, with white words on a dark fade; solid once the
+   * hero has scrolled away and whenever a menu is open (CSS, site.css). Solid where the browser has no
+   * scroll-driven animations, on a page without a PhotoHero, and under 1024px.
+   */
+  over?: boolean
   /** Where the skip link goes: the id of the page's `<main>`. */
   skipTo?: string
   labels?: { skip?: string; nav?: string; menu?: string }
@@ -68,6 +74,7 @@ export function SiteHeader({
   items,
   action,
   variant = 'centre',
+  over = false,
   skipTo = '#main',
   labels = {},
   className,
@@ -138,6 +145,7 @@ export function SiteHeader({
     <header
       data-slot="site-header"
       data-variant={variant}
+      data-over={over || undefined}
       data-open={open || undefined}
       className={cn('fixed inset-x-0 top-0 z-40 h-(--nav,72px) border-b border-line bg-bg', className)}
     >

@@ -37,9 +37,10 @@ pattern for a value derived from `action`: it is declared on `:root` and re-decl
    switch at the range's midpoint (custom properties animate discretely). Solid whenever a menu
    panel is open (`:has([data-slot='nav-menu-panel']:not([hidden]))`). Without support, without a
    photo hero or under 1024px the rule never applies and the header is today's.
-3. **The photo carries the fade.** A photo hero under an `over` header draws a fade
-   (`--color-over-fade`, the same in both modes) at full strength from the photo's top to the
-   header's bottom edge, then to nothing by one more header height. Two new tokens:
+3. **The header carries the fade.** An `over` header draws a fade (`--color-over-fade`, the same
+   in both modes) in its own `::before`, fixed with it: full strength to its bottom edge, then to
+   nothing by one more header height; it fades out as the ground fades in. (Amended in the W0
+   spike: a fade on the photo scrolled away from under the words.) Two new tokens:
    `--color-over-ink: #ffffff` and `--color-over-fade: rgb(2 6 23 / 0.6)`; the contrast checker
    pairs them over white (5.4:1).
 4. **`--announce` is the bar's offset.** `:root:has([data-slot='announcement-bar'])` sets

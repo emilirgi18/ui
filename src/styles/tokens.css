@@ -12,6 +12,11 @@
     :root { --color-action: #0369a1; --color-action-ink: #ffffff; }
     .dark { --color-action: #38bdf8; --color-action-ink: #0f172a; }
   then check it: npx ui-contrast your-theme.css
+
+  `.ground-brand` (ADR-014) paints what is inside it on the brand colour: the ground is `action`,
+  text is `action-ink`, and the button colours swap. Its pairs are the main button's pair, so a brand
+  that passes ui-contrast passes on its own ground. It reads the brand from --ground-brand and
+  --ground-brand-ink, captured on :root and .dark; a brand set on a wrapper instead sets them there.
 */
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
@@ -96,6 +101,10 @@
   --color-warning-ink: #ffffff;
   --color-info: #0369a1;
   --color-info-ink: #ffffff;
+  /* the see-through site header (SiteHeader over): its words, and the fade on the photo under them;
+     the same in both modes, white on at least 60% near-black */
+  --color-over-ink: #ffffff;
+  --color-over-fade: rgb(2 6 23 / 0.6);
 
   /* ------------------------------------------------------------ type */
   --font-display: var(--font-sans);
@@ -137,6 +146,13 @@
 
 /* ------------------------------------------------------------ role colours, dark */
 @layer theme {
+  /* the brand's two colours, captured where they are set, for .ground-brand (a scope that swaps
+     --color-action cannot read the brand from it on the same element) */
+  :root {
+    --ground-brand: var(--color-action);
+    --ground-brand-ink: var(--color-action-ink);
+  }
+
   .dark,
   [data-theme='dark'] {
     --color-bg: #0f172a;
@@ -162,5 +178,32 @@
     --color-info-ink: #0f172a;
     --shadow-overlay: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(241 245 249 / 0.08);
     --shadow-raised: 0 12px 28px -12px rgb(0 0 0 / 0.7);
+    --ground-brand: var(--color-action);
+    --ground-brand-ink: var(--color-action-ink);
+  }
+
+  /* ------------------------------------------------------------ the brand ground (ADR-014) */
+  .ground-brand {
+    --color-bg: var(--ground-brand);
+    --color-surface: var(--ground-brand);
+    --color-surface-2: color-mix(in srgb, var(--ground-brand-ink) 12%, transparent);
+    --color-ink: var(--ground-brand-ink);
+    --color-muted: var(--ground-brand-ink);
+    --color-line: color-mix(in srgb, var(--ground-brand-ink) 25%, transparent);
+    --color-line-strong: var(--ground-brand-ink);
+    --color-action: var(--ground-brand-ink);
+    --color-action-ink: var(--ground-brand);
+    --color-focus: var(--ground-brand-ink);
+    /* status colours lose their hue here: a message on the brand ground carries words, not colour */
+    --color-danger: var(--ground-brand-ink);
+    --color-danger-ink: var(--ground-brand);
+    --color-success: var(--ground-brand-ink);
+    --color-success-ink: var(--ground-brand);
+    --color-warning: var(--ground-brand-ink);
+    --color-warning-ink: var(--ground-brand);
+    --color-info: var(--ground-brand-ink);
+    --color-info-ink: var(--ground-brand);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
   }
 }
