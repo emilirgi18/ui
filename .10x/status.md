@@ -8,13 +8,25 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 4: heroes, header, feature sections, quotes, closing and footer
-**Phase:** 2 Design complete (ADR-014); planning next.
+**Phase:** 3 Planning complete; implementation next on branch `wave-4`.
 
 | Phase | State |
 |---|---|
 | 0 Brainstorming | Done: twelve groups in three waves, one 0.4.0; the header turns solid on scroll; spec approved 2026-12-14 |
 | 1 Strategy (CTO, PM) | Done: variants of our own site parts, no new dependencies; every new behaviour behind a prop |
 | 2 Design (Architect, Staff, ADR) | Done: ADR-014 (the brand ground scope, the see-through header in CSS, `--announce`, hero markers) |
+| 3 Planning (EM, Senior) | Done: W0–W6, 21 tasks (decisions/engineering-manager/wave-4.md) |
+| 4 Implementation | In progress |
+
+| Batch | State |
+|---|---|
+| W0 Setup and spike | Pending |
+| W1 SignupForm, VideoFrame | Pending |
+| W2 Heroes | Pending |
+| W3 Header | Pending |
+| W4 Features and quotes | Pending |
+| W5 Closing and footer | Pending |
+| W6 Release prep | Pending |
 
 ## Wave 3 (ships in 0.3.0): app-side variants (cards, side menu, page header, settings)
 **Phase:** Released in 0.3.0 (2026-12-13).
