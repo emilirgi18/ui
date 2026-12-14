@@ -12,3 +12,4 @@ repo or the package.
 | wave-3 | [wave-3.md](wave-3.md) | Reviewed 2026-12-13, pass |
 | wave-4 | [wave-4.md](wave-4.md) | Reviewed 2026-12-14, pass |
 | wave-5 | [wave-5.md](wave-5.md) | Reviewed 2026-12-14, pass |
+| wave-6 | [wave-6.md](wave-6.md) | Reviewed 2026-12-14, pass (one finding fixed) |
