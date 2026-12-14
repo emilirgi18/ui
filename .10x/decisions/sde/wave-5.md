@@ -128,8 +128,8 @@
   112 stories both have was measured at 390, 820 and 1440 with animations off: 336 pairs. 333 are
   identical. In the other three (the Pricing story) only 3 of 71 entries differ, by the new
   `plan-price` slot name, with the same rectangles. Every default lays out as on `main`.
-- **Ring sweep (Chromium, focus after a real Tab):** all 52 stops in the 11 new stories draw a 2px
-  ring. Orange-700 on light grounds, white on the brand band, 4px inside on the logo wall. The
+- **Ring sweep (Chromium, focus after a real Tab):** all 47 stops in 10 of the new stories draw a
+  2px ring (the grid's tiles are the mosaic's, swept there). Orange-700 on light grounds, white on the brand band, 4px inside on the logo wall. The
   dialog's Close, Previous and Next show orange-500 on the near-black ground. A first sweep inside
   hidden iframes reported no rings anywhere, because a frame without page focus never matches
   `:focus-visible`. Recorded so the next sweep runs in the top page.
