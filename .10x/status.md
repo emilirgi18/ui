@@ -8,12 +8,12 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 4: heroes, header, feature sections, quotes, closing and footer
-**Phase:** 0 Brainstorming: spec written (`specs/2026-12-14-wave-4-design.md`), waiting on the
-owner's review.
+**Phase:** 1 Strategy complete; design next.
 
 | Phase | State |
 |---|---|
-| 0 Brainstorming | Spec written: 21 items; the header over the photo turns solid by scroll-driven CSS; a brand colour scope |
+| 0 Brainstorming | Done: twelve groups in three waves, one 0.4.0; the header turns solid on scroll; spec approved 2026-12-14 |
+| 1 Strategy (CTO, PM) | Done: variants of our own site parts, no new dependencies; every new behaviour behind a prop |
 
 ## Wave 3 (ships in 0.3.0): app-side variants (cards, side menu, page header, settings)
 **Phase:** Released in 0.3.0 (2026-12-13).

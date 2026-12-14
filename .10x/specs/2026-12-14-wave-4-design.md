@@ -1,6 +1,6 @@
 # Wave 4: site-side variants, part 1 (heroes, header, features, quotes, closing) — design spec
 
-**Date:** 2026-12-14 · **Status:** Draft for the owner's review
+**Date:** 2026-12-14 · **Status:** Approved by the owner 2026-12-14
 **Feature slug:** `wave-4` · **Follows:** `2026-12-13-wave-3-design.md` · **Release:** 0.4.0, with
 waves 5 and 6
 

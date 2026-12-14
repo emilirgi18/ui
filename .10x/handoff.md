@@ -1,10 +1,11 @@
 # Handoff
 
-**From:** DevOps and SRE (wave 3 release) · **To:** the owner
+**From:** CTO and Product Manager (wave 4 strategy) · **To:** Architect and Staff Engineer
 
-- **0.3.0 is on npm** (`latest`), published from Actions through trusted publishing with provenance;
-  tag `v0.3.0` and its GitHub release exist. How it shipped: `decisions/devops/wave-3.md`.
-- **Runbook:** `decisions/sre/wave-3.md` (folding menu, strip tooltips, SaveBar offset, filled
-  look). Watch the app frame budget (2.19 kB left).
-- **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
-- **Next waves (spec §6):** site-side variants, then dates and more forms.
+- **Wave 4:** 21 site-side items (spec `specs/2026-12-14-wave-4-design.md`, approved 2026-12-14),
+  the first of three site waves released together as 0.4.0.
+- **Design must settle:** the brand scope (`ground-brand`) and its colour roles; the header's
+  scroll-driven switch and its fallback; `--announce` and every offset that adds it; where each new
+  part sits in the one-screen geometry (site.css). Record them in ADR-014.
+- **Constraints:** no new dependencies; every default unchanged (geometry against 0.3.0); every
+  new part in `site`.

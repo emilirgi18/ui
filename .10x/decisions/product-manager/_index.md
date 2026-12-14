@@ -11,3 +11,4 @@ Principles:
 | wave-1 | [wave-1.md](wave-1.md) | Decided 2026-12-12 |
 | wave-2 | [wave-2.md](wave-2.md) | Decided 2026-12-12 |
 | wave-3 | [wave-3.md](wave-3.md) | Decided 2026-12-13 |
+| wave-4 | [wave-4.md](wave-4.md) | Decided 2026-12-14 |
