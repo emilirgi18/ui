@@ -8,7 +8,7 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 6: blog and articles, legal and help, portfolio and cases, events and jobs
-**Phase:** Built and verified on branch `wave-6`; waiting for the owner's word to merge into `main` and push. Ships in 0.4.0 (merging Version PR #7, a separate decision).
+**Phase:** Built, verified, merged into `main` and pushed (2026-12-14, `86f2c06`; CI and Release green; Version PR #7 now holds waves 4–6 as 0.4.0). Publishing is merging #7, the owner's separate decision.
 
 | Phase | State |
 |---|---|
