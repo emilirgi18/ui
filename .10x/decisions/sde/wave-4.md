@@ -100,3 +100,22 @@
 - **Measured in Chromium** (7 stories at 1440×900, 1024×768, 820×1180 and 390×844): no sideways
   scroll; every block inside its section; phones grow a section with its content (the six-item list
   is 1.5 screens at 390). Checked by eye in light and dark.
+
+## W5: closing, ActionBand, minimal footer (T5.1–T5.3)
+- **Closing `ground="brand"`** (`data-ground`): `ground-brand` on the root, in place of `dark`.
+- **Closing `photo`:** the photograph runs edge to edge (PhotoBand's `50% - 50vw` bleed, the root
+  clips sideways overflow) from the screen's top to the directory's gap, the words in a solid box
+  on it at half width; a 36svh band (42 on phones) above the words under 1024px; lazy. `lg:py-8`
+  keeps photo round the box where the closing grows to its content (1024×768).
+- **Deviation:** photo with the brand ground is a type error (a union on `ground`), not a
+  development warning; a JavaScript caller passing both gets the brand ground (tested). The package
+  has no development-warning helper, and a type error catches it earlier.
+- **Closing `aside`:** five columns beside the words from 1024px, under them below; with a photo,
+  inside the words' box. **Closing over `minimal`:** the close is centred in the space above the
+  one-row directory (at the top it left most of the screen empty).
+- **SiteFooter `minimal`** with `links`: one row (brand, links in a `nav` named "Footer", the
+  copyright and legal line) over a hairline; stacked under 1024px; 44px link targets as the others.
+- **ActionBand** (server-safe): a rounded panel, title level 2 (its own section) or 3 (under a
+  section's head), a line, the buttons on the right from 1024px; `surface` or `brand`.
+- **Measured in Chromium** (6 stories at 1440, 1024, 820 and 390): no sideways scroll; the closing
+  is one screen at 1440 and grows with its content below. Checked by eye in light and dark.

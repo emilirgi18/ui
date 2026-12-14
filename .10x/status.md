@@ -25,7 +25,7 @@ checks, released once as 0.4.0 after wave 6.
 | W2 Heroes | Done: SplitHero, CentredHero, PhotoHero centred; 3 tests; measured at four sizes |
 | W3 Header | Done: `over`, AnnouncementBar with `--announce`, menu cards; 4 tests |
 | W4 Features and quotes | Done: list, rows, figures, centred head, joined steps, pull and logo quotes, QuoteRow; 8 tests |
-| W5 Closing and footer | Pending |
+| W5 Closing and footer | Done: brand ground, photo, aside, ActionBand, minimal footer; 7 tests |
 | W6 Release prep | Pending |
 
 ## Wave 3 (ships in 0.3.0): app-side variants (cards, side menu, page header, settings)
