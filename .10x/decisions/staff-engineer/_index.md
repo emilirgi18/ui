@@ -14,3 +14,4 @@ Standards for all code here:
 | wave-3 | [wave-3.md](wave-3.md) | Patterns set 2026-12-13 |
 | wave-4 | [wave-4.md](wave-4.md) | Patterns set 2026-12-14 |
 | wave-5 | [wave-5.md](wave-5.md) | Patterns set 2026-12-14 |
+| wave-6 | [wave-6.md](wave-6.md) | Patterns written 2026-12-14 |

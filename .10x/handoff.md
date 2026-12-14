@@ -1,8 +1,10 @@
 # Handoff
 
-**From:** CTO and Product Manager (wave 6 strategy) · **To:** Architect and Staff Engineer
+**From:** Architect and Staff Engineer (wave 6 design) · **To:** Engineering Manager and Senior Engineer
 
-- **Wave 6:** ten new parts, spec `specs/2026-12-14-wave-6-design.md` (approved). Strategy in
-  `decisions/cto/wave-6.md`, scope and success criteria in `decisions/product-manager/wave-6.md`.
-- **For design:** ADR-016 on the cookie bar's contract, `Prose`'s `:where()` rules, how
-  `OnThisPage` marks the section, and the event date rules. Budget: `/site` 49.48 of 52 kB.
+- **ADR-016** governs the cookie bar (a server-safe form), `Prose` (`:where()` rules), how
+  `OnThisPage` marks the section, and the event date rules.
+- Boundaries and geometry: `decisions/architect/wave-6.md`; patterns, slots, files:
+  `decisions/staff-engineer/wave-6.md`.
+- **For planning:** a W0 spike on the marking and the bar's scroll room; then a batch per group;
+  `/site` measured after each (49.48 of 52 kB).
