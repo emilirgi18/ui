@@ -1,5 +1,90 @@
 # @emilirgi/ui
 
+## 0.4.0
+
+### Minor Changes
+
+- 6050ed4: Forms that show your server's answer can be sent again after a failed send.
+  
+  - `ContactForm` and `SignupForm`: an error from your server now clears once the visitor edits its
+    field. Before, it stayed on the field as a browser validation error, and the browser refused
+    every later send until the page was reloaded.
+  - `SignupForm` takes `defaultValue`: pass the address back with a `danger` answer so it stays in
+    the field (React empties a form after its action runs).
+- 0456250: Wave 4: more looks for marketing pages. Every default keeps today's look.
+  
+  - Heroes: new `SplitHero` (words beside a photo, a screen or a video) and `CentredHero` (centred
+    words, alone or above a product screen); `PhotoHero calm="centre"`.
+  - New `SignupForm` (an email field and a button, posting to a URL or a server function) and
+    `VideoFrame` (a poster that plays on a press, or a short silent loop with a pause button).
+  - Header: `SiteHeader over` is see-through over a `PhotoHero` from 1024px and turns solid as the
+    hero scrolls away (CSS only); new `AnnouncementBar` above the header; menu panels take `cards`.
+  - Feature sections: `FeatureGrid layout="list"`, `SectionHead align="centre"`, `Steps variant="line"`;
+    new `FeatureRows` and `FigureBand`.
+  - Quotes: `Quote variant="pull"` and `logo`; new `QuoteRow` for two or three quotes.
+  - Closing: `ground="brand"`, `photo` and `aside`; `SiteFooter variant="minimal"` with `links`; new
+    `ActionBand`.
+  - A `ground-brand` class puts any box on the brand colour, and `tokens.css` adds `--color-over-ink`
+    and `--color-over-fade` for the see-through header.
+- 5841855: Wave 5: prices, photos and contact for marketing pages. Every default keeps today's look.
+  
+  - `Pricing billing` adds a Monthly and Yearly switch (two radios and a CSS rule, no script) and a
+    plan's `yearly` price and link; one plan spans the width with its features in two columns.
+  - `FAQ layout="columns"` and `aside` (a box beside the questions that stays in view).
+  - `LogoRow variant="wall"` for up to 24 logos split by hairlines; `PeopleRow` takes a `bio` for
+    each person.
+  - New `Gallery` (`grid` or `mosaic`): each photo a link to its full image, opening large in a dark
+    dialog with previous, next, the arrow keys and a count.
+  - New `ContactDetails` (the ways to reach you), `ContactForm` (name, email and message to your URL or
+    server function, showing your answer, errors and the values typed) and `NotFound` (a missing
+    page in one screen).
+  - The `/site` size budget goes from 45 to 52 kB for the gallery's dialog; `Gallery` and
+    `ContactForm` have their own lines.
+- 8251400: Wave 6: a site's other pages, for blogs, portfolios, events, careers and the small print. Nothing
+  that exists changes.
+  
+  - New `PostList` (cards in a `grid`, the first large with `featured`, or dated `rows`),
+    `ArticleHeader` (a post's first screen with its byline and cover) and `Prose` (the look for the
+    HTML your Markdown tool writes; sanitise what others can write).
+  - New `OnThisPage`: a post's contents that marks the heading being read, in view beside the text
+    from 1024px and folded above it on a phone.
+  - New `ProjectGrid`, `TagFilter` (links to each tag's page, the current one marked) and
+    `CaseHeader` (a case study's first screen with its facts and results).
+  - New `EventList` (dates shown in the venue's time zone, the full date read to screen readers) and
+    `OpenRoles` (jobs by team with a count in your language).
+  - New `CookieBar`: Accept and Reject of the same look, posted as a form to your URL or server
+    function; while it shows, a focused control scrolls above it and `ActionBar` waits.
+  - The `/site` size budget goes from 52 to 55 kB; `OnThisPage` and the server-safe parts have
+    their own lines.
+
+### Patch Changes
+
+- b18de8b: A closed `NavMenu` panel draws nothing. React Aria hides a closed panel with
+  `hidden="until-found"`, which still painted the panel's padding, border and ground: an empty box
+  under each menu in `NavMenu`, and a doubled line under a closed menu in `SiteHeader`'s phone sheet
+  and under the bar on a wide screen. `Disclosure`'s `panelClassName` now says to put padding,
+  borders and grounds on an element inside the panel.
+- 1d05862: `FAQ`: with an `AnnouncementBar`, a jump to a question lands just under the header, as a heading in
+  `Prose` does; the bar's height was counted twice.
+- 340deae: - `SiteHeader over`: the fade under the white words eases out, so it reads as shade rather than a
+    grey band. Its colour is `--color-over-fade`; a dark of the photo's own hue blends best.
+  - `CaseHeader`: on a phone the results follow the cover, so the first screen ends on the picture.
+- ac68cbc: Text at 200% and wider text spacing (WCAG 1.4.4, 1.4.12) no longer push words out of their box.
+  
+  - On a wide screen a section, a `Closing` and a hero keep their one or two screens and grow only when
+    their words need more; before, the words ran over the next section.
+  - A hero's picture (`CentredHero`, `SplitHero`, a post's or a case's cover) fills the room the words
+    leave and never makes the hero taller.
+  - `SegmentedControl` and underline `Tabs` take a second row rather than run past a phone's edge;
+    segments grow with their text.
+  - A `DropdownMenu` is at most the screen's width less its margins.
+- 8e09a2d: Nothing runs past a 320px phone's edge.
+  
+  - `NumberField` can shrink: in a grid or a flex row its input held it at 345px.
+  - `Quote`'s caption wraps: a logo beside the name takes the next line rather than running past the
+    edge.
+  - `Pricing`'s Yearly choice puts its tag under the word when there is no room beside it.
+
 ## 0.3.0
 
 ### Minor Changes
