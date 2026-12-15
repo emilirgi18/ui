@@ -71,7 +71,10 @@ export function QuoteCaption({
     </span>
   ) : null
   return (
-    <figcaption className={cn('flex items-center gap-4', centred && 'justify-center', className)}>
+    // it wraps: on a 320px phone the logo takes the next line rather than running past the edge
+    <figcaption
+      className={cn('flex flex-wrap items-center gap-x-4 gap-y-3', centred && 'justify-center', className)}
+    >
       {photo ? <Photo {...photo} frameClassName="size-14 shrink-0 rounded-box" /> : logoBox}
       <span
         className={cn(

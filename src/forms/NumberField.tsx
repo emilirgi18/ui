@@ -51,7 +51,9 @@ export function NumberField({
       data-slot="number-field"
       isWheelDisabled
       {...props}
-      className={composeClass(className, fieldStyles)}
+      // min-w-0: in a grid or a flex row the input's own width (20 characters) would hold the
+      // field at 345px, past a 320px phone's edge; it still starts at its natural width
+      className={composeClass(className, cn(fieldStyles, 'min-w-0'))}
     >
       {label ? <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel> : null}
       <Group

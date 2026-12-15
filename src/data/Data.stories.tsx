@@ -39,7 +39,7 @@ export const Badges: Story = {
 
 export const Avatars: Story = {
   render: () => (
-    <div className="flex items-center gap-6">
+    <div className="flex flex-wrap items-center gap-6">
       <Avatar name="Ada Lovelace" size="sm" />
       <Avatar name="Grace Hopper" />
       <Avatar name="Linus Torvalds" size="lg" />

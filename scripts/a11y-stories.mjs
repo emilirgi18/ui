@@ -153,6 +153,33 @@ for (const story of stories) {
         })
       return found
     })
+    // not axe: nothing runs past a 320px phone's edge (WCAG 1.4.10 reflow), checked once per story
+    if (theme === 'light') {
+      await page.setViewportSize({ width: 320, height: 640 })
+      const past = await page.evaluate(
+        () =>
+          new Promise((done) =>
+            requestAnimationFrame(() => {
+              const page = document.documentElement
+              if (page.scrollWidth <= page.clientWidth) return done([])
+              const slots = new Set()
+              for (const el of document.querySelectorAll('#storybook-root *')) {
+                const box = el.getBoundingClientRect()
+                if (box.width > 0 && box.right > innerWidth + 1)
+                  slots.add(el.getAttribute('data-slot') || el.tagName.toLowerCase())
+              }
+              done([...slots].slice(0, 5))
+            }),
+          ),
+      )
+      await page.setViewportSize({ width: 1024, height: 768 })
+      if (past.length)
+        violations.push({
+          id: 'sideways-320',
+          help: 'The page scrolls sideways at 320px',
+          nodes: past,
+        })
+    }
     if (violations.length) {
       failures += violations.length
       console.log(`FAIL ${story.id} (${theme})`)
