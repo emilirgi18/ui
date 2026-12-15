@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Col, Grid } from '../foundations/Grid.js'
 import { Mark } from '../foundations/Mark.js'
+import { Heading } from '../foundations/Typography.js'
 import { CaseHeader } from './CaseHeader.js'
 import { ProjectGrid, type Project } from './ProjectGrid.js'
 import { Prose } from './Prose.js'
@@ -125,26 +127,46 @@ export const EmptyTag: Story = {
   render: (args) => <WorkPage list={args.projects} current="wayfinding" />,
 }
 
+const chapters = [
+  {
+    id: 'the-problem',
+    title: 'The problem',
+    text: 'Saar Bakery took cake orders by phone, on paper, between serving customers. One in ten orders had a wrong date, and the ovens were full on Fridays and empty on Tuesdays.',
+  },
+  {
+    id: 'what-we-made',
+    title: 'What we made',
+    text: "A shop that shows each cake with the days it can be ready, and takes orders a week ahead. The bakers see the week's orders on one screen in the kitchen.",
+  },
+]
+
+/** The case's chapters: each heading on the left, its text on the right, both on the page's edges. */
 function CaseBody() {
   return (
-    <div className="wrap py-16">
-      <Prose as="article">
-        <h2 id="the-problem">The problem</h2>
-        <p>
-          Saar Bakery took cake orders by phone, on paper, between serving customers. One in ten orders had a
-          wrong date, and the ovens were full on Fridays and empty on Tuesdays.
-        </p>
-        <h2 id="what-we-made">What we made</h2>
-        <p>
-          A shop that shows each cake with the days it can be ready, and takes orders a week ahead. The bakers
-          see the week&apos;s orders on one screen in the kitchen.
-        </p>
-      </Prose>
-    </div>
+    <article className="wrap flex flex-col gap-16 py-16 lg:gap-24">
+      {chapters.map((chapter) => (
+        <Grid key={chapter.id} as="section" aria-labelledby={chapter.id} className="gap-y-4">
+          <Col span={{ base: 12, lg: 5 }}>
+            <Heading level={2} size="h3" id={chapter.id} className="text-balance">
+              {chapter.title}
+            </Heading>
+          </Col>
+          <Col span={{ base: 12, lg: 6 }} start={{ lg: 7 }}>
+            <Prose>
+              <p>{chapter.text}</p>
+            </Prose>
+          </Col>
+        </Grid>
+      ))}
+    </article>
   )
 }
 
-/** A case study: the client and title, four facts beside them, three results, the cover cut by the screen. */
+/**
+ * A case study: the client and title, four facts beside them, three results, the cover cut by the
+ * screen; then each chapter's heading on the left and its text on the right. Cover: Johann Jaritz,
+ * CC BY-SA 3.0 AT, via Wikimedia Commons.
+ */
 export const CaseStudy: Story = {
   args: { projects },
   render: () => (
@@ -166,7 +188,15 @@ export const CaseStudy: Story = {
             { id: 'wrong', value: '0', label: 'orders with a wrong date since May' },
             { id: 'days', value: '7', label: 'days ahead you can order' },
           ]}
-          photo={{ ...scene('dawn'), alt: 'The shop open on a phone beside a cake', priority: true }}
+          photo={{
+            src: 'demo/photos/m33603672-1800.webp',
+            srcSet: 'demo/photos/m33603672-1200.webp 1200w, demo/photos/m33603672-1800.webp 1800w',
+            width: 1800,
+            height: 1192,
+            alt: "Rye loaves on the stone floor of the bakery's oven",
+            position: '50% 80%',
+            priority: true,
+          }}
         />
         <CaseBody />
       </main>

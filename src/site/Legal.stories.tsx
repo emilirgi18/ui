@@ -101,13 +101,23 @@ function PrivacyBody({ args }: { args: Story['args'] }) {
     <>
       <main id="main" className="pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))] pb-24">
         <div className="wrap">
-          <h1 className="text-h1 tracking-display-xl text-balance text-ink">Privacy</h1>
-          <p className="mt-4 text-body text-muted">Updated 1 December 2026</p>
+          {/* the heading on the reading column's line, the text in the middle columns, "On this page"
+              beside it: no gap opens between them on a wide screen */}
+          <Grid>
+            <Col span={{ base: 12, lg: 7, xl: 6 }} start={{ lg: 3, xl: 4 }}>
+              <h1 className="text-h1 tracking-display-xl text-balance text-ink">Privacy</h1>
+              <p className="mt-4 text-body text-muted">Updated 1 December 2026</p>
+            </Col>
+          </Grid>
           <Grid className="mt-12">
             <Col span={{ base: 12, lg: 3 }} start={{ lg: 10 }} className="lg:row-start-1">
               <OnThisPage {...args} items={args?.items ?? items} />
             </Col>
-            <Col span={{ base: 12, lg: 8 }} className="max-lg:mt-8 lg:row-start-1">
+            <Col
+              span={{ base: 12, lg: 7, xl: 6 }}
+              start={{ lg: 3, xl: 4 }}
+              className="max-lg:mt-8 lg:row-start-1"
+            >
               <Prose>
                 {sections.map(({ id, label, level, text }) => {
                   const Heading = level === 3 ? 'h3' : 'h2'

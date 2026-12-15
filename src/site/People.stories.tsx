@@ -117,6 +117,7 @@ const team: Person[] = [
     role: 'Wood and drying',
     photo: portrait('meadow'),
     bio: 'Buys the logs, stacks them and decides when a plank is dry enough to cut.',
+    href: '#jaan',
   },
   {
     id: 'eva',
@@ -124,6 +125,7 @@ const team: Person[] = [
     role: 'Orders and visits',
     photo: portrait('dusk'),
     bio: 'Answers the email, packs the boxes and shows visitors round on Saturdays.',
+    href: '#eva',
   },
 ]
 

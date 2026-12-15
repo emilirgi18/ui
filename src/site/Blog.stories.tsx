@@ -247,7 +247,7 @@ function OakArticle() {
   )
 }
 
-/** A post: the header with its cover, then the text on eight columns and "On this page" beside it. */
+/** A post: the header with its cover, then the text in the middle columns and "On this page" beside it. */
 export const Article: Story = {
   args: { posts },
   render: () => (
@@ -268,7 +268,11 @@ export const Article: Story = {
             <Col span={{ base: 12, lg: 3 }} start={{ lg: 10 }} className="lg:row-start-1">
               <OnThisPage items={contents} />
             </Col>
-            <Col span={{ base: 12, lg: 8 }} className="max-lg:mt-8 lg:row-start-1">
+            <Col
+              span={{ base: 12, lg: 7, xl: 6 }}
+              start={{ lg: 3, xl: 4 }}
+              className="max-lg:mt-8 lg:row-start-1"
+            >
               <OakArticle />
             </Col>
           </Grid>

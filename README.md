@@ -231,13 +231,15 @@ under the page's h1, pass `titleLevel={2}`.
     <Col span={{ base: 12, lg: 3 }} start={{ lg: 10 }} className="lg:row-start-1">
       <OnThisPage items={post.headings} />
     </Col>
-    <Col span={{ base: 12, lg: 8 }} className="max-lg:mt-8 lg:row-start-1">
+    <Col span={{ base: 12, lg: 7, xl: 6 }} start={{ lg: 3, xl: 4 }} className="max-lg:mt-8 lg:row-start-1">
       <Prose dangerouslySetInnerHTML={{ __html: post.html }} />
     </Col>
   </Grid>
 </div>
 ```
 
+The text sits in the middle columns with "On this page" beside it: `Prose` keeps lines to 68
+characters, so on eight columns from the left a wide screen would show a gap between the two.
 `OnThisPage` takes each heading's `id`, so your Markdown tool must write ids on the headings.
 
 **Sanitise the HTML you pass to `Prose`.** `dangerouslySetInnerHTML` writes it as it is, scripts
