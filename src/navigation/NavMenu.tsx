@@ -239,7 +239,12 @@ function NavMenuInner({
       </div>
       {/* a link in the panel closes it (the page is changing) */}
       <div onClickCapture={onPanelClick} className="contents">
-        <RACDisclosurePanel data-slot="nav-menu-panel" className={cn('z-30', panelClassName)}>
+        {/* closed, React Aria marks the panel hidden="until-found", which still draws its padding,
+            border and ground: hide it fully (a closed menu's links are not found by find-in-page) */}
+        <RACDisclosurePanel
+          data-slot="nav-menu-panel"
+          className={cn('z-30', panelClassName, '[&[hidden]]:hidden')}
+        >
           {children}
         </RACDisclosurePanel>
       </div>

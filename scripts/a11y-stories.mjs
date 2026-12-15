@@ -134,11 +134,24 @@ for (const story of stories) {
           await new Promise((wait) => setTimeout(wait, 250))
         }
       }
-      return result.violations.map((v) => ({
+      const found = result.violations.map((v) => ({
         id: v.id,
         help: v.help,
         nodes: v.nodes.map((n) => n.target.join(' ')),
       }))
+      // not axe: a hidden element draws nothing. React Aria hides a closed panel with
+      // hidden="until-found", which still paints its padding, border and ground (release QA, 2026-12-15)
+      const drawn = [...document.querySelectorAll('#storybook-root [hidden]')].filter((el) => {
+        const box = el.getBoundingClientRect()
+        return box.width > 0 && box.height > 0
+      })
+      if (drawn.length)
+        found.push({
+          id: 'hidden-drawn',
+          help: 'A hidden element still takes space and paints (padding, border or ground)',
+          nodes: drawn.map((el) => el.getAttribute('data-slot') || el.tagName.toLowerCase()),
+        })
+      return found
     })
     if (violations.length) {
       failures += violations.length

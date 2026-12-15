@@ -20,6 +20,11 @@ export type DisclosureProps = Omit<RACDisclosureProps, 'children'> & {
   children: ReactNode
   /** The heading level the button sits in (the WAI-ARIA accordion pattern). */
   headingLevel?: 2 | 3 | 4 | 5 | 6
+  /**
+   * Classes for the panel. A closed panel stays in the page so find-in-page can open it
+   * (`hidden="until-found"`): padding, a border or a ground here would still show while it is
+   * closed, so put those on an element inside the panel.
+   */
   panelClassName?: string
 }
 
