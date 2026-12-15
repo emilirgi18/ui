@@ -258,16 +258,30 @@
         animation: none;
       }
       /* the fade the white words stand on: fixed with the header (so it stays under the words while the
-         photo scrolls), full strength to the header's bottom, gone one header lower; it fades out as
-         the ground fades in */
+         photo scrolls), full strength under the words (the header's top three quarters), then easing in
+         and out to nothing two and a half headers down, so it reads as shade rather than a band (a
+         fade that starts at full speed shows its edge); it fades out as the ground fades in.
+         --color-over-fade sets its colour: a dark of the photo's own hue blends best */
       :root:has([data-hero='photo']) [data-slot='site-header'][data-over]::before {
         content: '';
         position: absolute;
         inset-inline: 0;
         top: 0;
         z-index: -1;
-        height: calc(2 * var(--nav));
+        height: calc(2.5 * var(--nav));
         background: linear-gradient(to bottom, var(--color-over-fade) var(--nav), transparent);
+        background: linear-gradient(
+          to bottom,
+          var(--color-over-fade) calc(0.75 * var(--nav)),
+          color-mix(in oklab, var(--color-over-fade) 95.7%, transparent) calc(0.969 * var(--nav)),
+          color-mix(in oklab, var(--color-over-fade) 84.4%, transparent) calc(1.188 * var(--nav)),
+          color-mix(in oklab, var(--color-over-fade) 68.4%, transparent) calc(1.406 * var(--nav)),
+          color-mix(in oklab, var(--color-over-fade) 50%, transparent) calc(1.625 * var(--nav)),
+          color-mix(in oklab, var(--color-over-fade) 31.6%, transparent) calc(1.844 * var(--nav)),
+          color-mix(in oklab, var(--color-over-fade) 15.6%, transparent) calc(2.063 * var(--nav)),
+          color-mix(in oklab, var(--color-over-fade) 4.3%, transparent) calc(2.281 * var(--nav)),
+          transparent
+        );
         pointer-events: none;
         animation: ui-header-fade-out linear both;
         animation-timeline: scroll(root);

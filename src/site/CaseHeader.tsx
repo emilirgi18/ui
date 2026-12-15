@@ -84,10 +84,12 @@ export function CaseHeader({
               </dl>
             ) : null}
           </div>
+          {/* on a phone the results follow the cover, so the first screen ends on the picture rather than
+              cutting it off below three figures */}
           {figures.length ? (
             <dl
               data-slot="case-figures"
-              className="mt-8 grid grid-cols-2 gap-x-(--gutter) gap-y-6 sm:grid-cols-3 lg:mt-10"
+              className="mt-8 grid grid-cols-2 gap-x-(--gutter) gap-y-6 max-sm:order-last sm:grid-cols-3 lg:mt-10"
             >
               {figures.slice(0, 3).map((figure) => (
                 <div key={figure.id} className="flex flex-col-reverse justify-end gap-1">

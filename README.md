@@ -120,7 +120,9 @@ browser's controls and your captions. With `loop` it plays a short silent clip o
 pause button, and rests under reduced motion.
 
 Over a `PhotoHero`, `<SiteHeader over>` is see-through from 1024px, its words white on a dark fade,
-and turns solid as the hero scrolls away or when a menu opens. It is CSS only (a scroll-driven
+and turns solid as the hero scrolls away or when a menu opens. The fade's colour is
+`--color-over-fade`; a dark of the photo's own hue blends best (keep it at least 60% opaque, so the
+white words keep their contrast). It is CSS only (a scroll-driven
 animation); where the browser has no scroll timelines, the header stays solid. An `AnnouncementBar`
 sits above the header and moves it, the hero and anchor jumps down by its height; put it after
 `SiteHeader` in the markup, so the skip link stays the first Tab stop.
