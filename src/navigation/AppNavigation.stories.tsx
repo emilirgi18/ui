@@ -250,7 +250,7 @@ export const SideNavStory: Story = {
   name: 'SideNav',
   args: { header: null, nav: null, children: null },
   render: () => (
-    <div className="w-64">
+    <div className="w-64 max-w-full">
       <SideNav sections={sections} currentHref="#plans-team" />
     </div>
   ),

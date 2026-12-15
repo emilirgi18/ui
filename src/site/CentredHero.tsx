@@ -61,10 +61,11 @@ export function CentredHero({
           </div>
           {visual ? (
             // its own height when there is room (the words and picture centred together); shrunk to the
-            // room left and cut by the screen's bottom edge when there is not
+            // room left and cut by the screen's bottom edge when there is not. From a basis of 0, so it
+            // never makes the hero taller: only the words can (larger text)
             <div
               data-slot="hero-visual"
-              className="mt-12 -mb-[calc(var(--hpadb)+var(--bar))] min-h-0 w-full shrink overflow-hidden max-sm:mt-10 max-sm:mb-0 lg:w-[calc((100%-11*var(--gutter))*10/12+9*var(--gutter))] *:w-full"
+              className="mt-12 -mb-[calc(var(--hpadb)+var(--bar))] max-h-max min-h-0 w-full flex-[1_1_0px] overflow-hidden max-sm:mt-10 max-sm:mb-0 max-sm:max-h-none max-sm:flex-initial lg:w-[calc((100%-11*var(--gutter))*10/12+9*var(--gutter))] *:w-full"
             >
               {visual}
             </div>

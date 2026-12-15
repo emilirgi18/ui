@@ -43,7 +43,8 @@ export function DropdownMenu<T extends object>({
       data-slot="popover"
       placement={placement}
       offset={6}
-      className={cn(surfaceStyles, 'min-w-48', popoverClassName)}
+      // 12rem at most the screen less its margins: at 200% text 12rem alone is 384px
+      className={cn(surfaceStyles, 'min-w-[min(12rem,calc(100vw-2rem))]', popoverClassName)}
     >
       <Menu
         {...props}

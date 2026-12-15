@@ -40,8 +40,9 @@ export function Tabs({
 }
 
 const LIST = {
+  // wraps: with large text the tabs take a second row rather than run past the edge
   underline:
-    'flex gap-6 border-b border-line data-[orientation=vertical]:flex-col data-[orientation=vertical]:gap-1 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-l',
+    'flex flex-wrap gap-x-6 border-b border-line data-[orientation=vertical]:flex-col data-[orientation=vertical]:gap-1 data-[orientation=vertical]:border-b-0 data-[orientation=vertical]:border-l',
   pills: 'flex flex-wrap gap-1 data-[orientation=vertical]:flex-col',
 } as const
 

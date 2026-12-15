@@ -153,7 +153,8 @@ for (const story of stories) {
         })
       return found
     })
-    // not axe: nothing runs past a 320px phone's edge (WCAG 1.4.10 reflow), checked once per story
+    // not axe: nothing runs past a 320px phone's edge (WCAG 1.4.10 reflow), checked once per story;
+    // then text at 200%
     if (theme === 'light') {
       await page.setViewportSize({ width: 320, height: 640 })
       const past = await page.evaluate(
@@ -172,12 +173,39 @@ for (const story of stories) {
             }),
           ),
       )
-      await page.setViewportSize({ width: 1024, height: 768 })
       if (past.length)
         violations.push({
           id: 'sideways-320',
           help: 'The page scrolls sideways at 320px',
           nodes: past,
+        })
+      // not axe: with text at 200% (WCAG 1.4.4), a 390px phone does not scroll sideways, and on a wide
+      // screen no section's content runs past its box onto the next
+      const large = await page.addStyleTag({ content: 'html { font-size: 200% !important }' })
+      await page.setViewportSize({ width: 390, height: 844 })
+      const wide = await page.evaluate(() => {
+        const page = document.documentElement
+        return page.scrollWidth > page.clientWidth
+      })
+      await page.setViewportSize({ width: 1440, height: 900 })
+      const spilt = await page.evaluate(() =>
+        [...document.querySelectorAll('.section, .closing')]
+          .filter((box) => box.scrollHeight > box.clientHeight + 1)
+          .map((box) => box.getAttribute('data-slot') || 'section'),
+      )
+      await large.evaluate((style) => style.remove())
+      await page.setViewportSize({ width: 1024, height: 768 })
+      if (wide)
+        violations.push({
+          id: 'sideways-text-200',
+          help: 'With text at 200%, the page scrolls sideways at 390px',
+          nodes: ['html'],
+        })
+      if (spilt.length)
+        violations.push({
+          id: 'spill-text-200',
+          help: "With text at 200%, a section's content runs past its box at 1440px",
+          nodes: spilt,
         })
     }
     if (violations.length) {

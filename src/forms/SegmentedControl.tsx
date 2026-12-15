@@ -63,7 +63,8 @@ export function SegmentedControl({
       className={composeClass(
         className,
         cn(
-          'gap-0.5 rounded-control border border-line-strong bg-surface-2 p-0.5',
+          // flex-wrap: with large text the segments take a second row rather than run past the edge
+          'flex-wrap gap-0.5 rounded-control border border-line-strong bg-surface-2 p-0.5',
           stretch ? 'flex w-full' : 'inline-flex w-fit max-w-full',
         ),
       )}
@@ -76,7 +77,7 @@ export function SegmentedControl({
           data-slot="segment"
           className={cn(
             'relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-[6px] px-3 font-medium whitespace-nowrap text-muted',
-            size === 'sm' ? 'h-8 text-small pointer-coarse:h-10' : 'h-10 text-body',
+            size === 'sm' ? 'min-h-8 text-small pointer-coarse:min-h-10' : 'min-h-10 text-body',
             stretch && 'flex-1',
             'hovered:text-ink data-selected:text-ink',
             'is-disabled:cursor-not-allowed is-disabled:opacity-50',

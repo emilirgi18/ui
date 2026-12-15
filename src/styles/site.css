@@ -130,6 +130,31 @@
       grid-template-rows: 1fr 1fr;
     }
   }
+  /* desktop: exactly its screens while the content fits. With larger text or wider spacing the
+     bottom padding gives way first, then the section grows rather than run over the next one
+     (WCAG 1.4.4, 1.4.12). Two grid rows: the content, at least what the screens leave inside the
+     padding (a definite height, so a fill block still takes what is left under the heading), and the
+     air under it. */
+  @media (min-width: 1280px) {
+    .section:not(.hero),
+    .closing {
+      height: auto;
+      min-height: calc(var(--h, 1) * 100svh);
+      padding-bottom: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+    .section:not(.hero) > .wrap,
+    .closing > .wrap {
+      height: auto;
+      min-height: calc(var(--h, 1) * 100svh - var(--padt) - var(--padb) - var(--bar));
+    }
+    .section.g2 > .wrap,
+    .closing > .wrap.rows-2 {
+      grid-template-rows: 1fr 1fr;
+    }
+  }
   /* wherever a section grows with its content, the fill block keeps its content's height too */
   @media (max-width: 1279px) {
     .section > .wrap > .section-fill,
@@ -183,10 +208,27 @@
 
   /* ------------------------------------------------------------ the hero: exactly the first screen */
   .section.hero {
+    --hero-padt: calc(var(--nav) + var(--announce, 0px) + var(--photo, 0px) + var(--hgap));
     height: 100svh;
     min-height: 0;
-    padding: calc(var(--nav) + var(--announce, 0px) + var(--photo, 0px) + var(--hgap)) 0
-      calc(var(--hpadb) + var(--bar));
+    padding: var(--hero-padt) 0 calc(var(--hpadb) + var(--bar));
+  }
+  /* from a tablet up, the same as a section: exactly the first screen while its words fit; with larger
+     text or wider spacing the bottom padding gives way first, then the hero grows (WCAG 1.4.4,
+     1.4.12). A picture that fills the room left does not count towards it. */
+  @media (min-width: 640px) {
+    .section.hero {
+      height: auto;
+      min-height: 100svh;
+      padding-bottom: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+    .section.hero > .wrap {
+      height: auto;
+      min-height: calc(100svh - var(--hero-padt) - var(--hpadb) - var(--bar));
+    }
   }
   @media (max-width: 639px) {
     .section.hero {

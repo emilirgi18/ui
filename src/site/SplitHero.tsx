@@ -55,10 +55,12 @@ export function SplitHero({
             {lead ? <p className="mt-6 max-w-[42ch] text-lead text-pretty text-ink">{lead}</p> : null}
             {actions ? <div className="mt-8">{actions}</div> : null}
           </div>
+          {/* contain-size: the picture fills the room the words leave and never makes the hero taller;
+              only the words can (larger text) */}
           <div
             data-slot="hero-visual"
             className={cn(
-              'min-h-0 lg:h-full max-sm:h-[42svh] max-sm:shrink-0',
+              'min-h-0 sm:contain-size lg:h-full max-sm:h-[42svh] max-sm:shrink-0',
               '*:size-full *:rounded-panel [&>[data-slot=app-frame]]:rounded-box',
               side === 'left' && 'lg:order-1',
             )}

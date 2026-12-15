@@ -22,7 +22,7 @@ export const Photograph: Story = {
 export const LogoTiles: Story = {
   args: { src: '', alt: '', width: 1, height: 1 },
   render: () => (
-    <Stack direction="row" gap={4} align="center">
+    <Stack direction="row" gap={4} align="center" wrap>
       <IconTile src="demo/logo-ring.svg" label="Ring" size="sm" />
       <IconTile src="demo/logo-ring.svg" label="Ring" />
       <IconTile src="demo/logo-ring.svg" label="Ring" size="lg" />
