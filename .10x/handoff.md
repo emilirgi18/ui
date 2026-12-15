@@ -8,8 +8,9 @@
   the two forms, the closed menus, narrow phones, the README, the swap files. Second round: large
   text and text spacing, the FAQ jump, the six design notes (stories, `CaseHeader` on phones, the
   header fade). The story sweep has four new guards.
-- **Waiting on the owner:** (1) merge `qa-release-0-4-0` into `main` and push, which updates
-  Version PR #7 with six more changesets; (2) separately, publish 0.4.0 by merging #7.
+- **Merged and pushed:** `qa-release-0-4-0` is on `main` (fast-forward, 2026-12-15), so Version
+  PR #7 now holds six more changesets.
+- **Waiting on the owner:** publish 0.4.0 by merging Version PR #7.
 - **Nothing known open from QA.**
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
 

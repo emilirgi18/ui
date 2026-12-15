@@ -5,7 +5,7 @@
 
 ## Release QA before 0.4.0 (2026-12-15)
 **Verdict:** Pass after fixes (`decisions/qa/release-0-4-0.md`, `reviews/2026-12-15-qa-report.md`).
-Branch `qa-release-0-4-0`, not yet merged.
+Branch `qa-release-0-4-0`, merged into `main` (fast-forward) and pushed 2026-12-15; Version PR #7 picks up its six changesets.
 
 - **Blocking bug, fixed:** after a failed send, ContactForm and SignupForm refused every later send
   until a reload.
@@ -17,9 +17,8 @@ Branch `qa-release-0-4-0`, not yet merged.
   column, case chapters, case results on phones, a softer header fade, team links).
 - **New browser guards in CI's story sweep:** `hidden-drawn`, `sideways-320`, `sideways-text-200`,
   `spill-text-200`.
-- **Release readiness:** ready once the branch is merged and pushed. The Version PR then holds
-  six more changesets (one minor, five patches). Publishing is merging that PR, the owner's
-  decision.
+- **Release readiness:** ready. The branch is on `main`; Version PR #7 holds 0.4.0 with six more
+  changesets (one minor, five patches). Publishing is merging that PR, the owner's decision.
 - **Open:** nothing from QA.
 
 ## Waves 4–6 (ship together in 0.4.0): site-side variants
