@@ -17,8 +17,9 @@ Branch `qa-release-0-4-0`, merged into `main` (fast-forward) and pushed 2026-12-
   column, case chapters, case results on phones, a softer header fade, team links).
 - **New browser guards in CI's story sweep:** `hidden-drawn`, `sideways-320`, `sideways-text-200`,
   `spill-text-200`.
-- **Release readiness:** ready. The branch is on `main`; Version PR #7 holds 0.4.0 with six more
-  changesets (one minor, five patches). Publishing is merging that PR, the owner's decision.
+- **Released:** 0.4.0 is on npm as `latest` (2026-12-15), with provenance. Version PR #7 was
+  squash-merged as `3df9b81`; the Release run published it and made the `v0.4.0` tag and GitHub
+  release. CI green on that commit.
 - **Open:** nothing from QA.
 
 ## Waves 4–6 (ship together in 0.4.0): site-side variants
@@ -26,7 +27,7 @@ Owner's choice 2026-12-14: twelve site groups in three waves, each with its own 
 checks, released once as 0.4.0 after wave 6.
 
 ### Wave 6: blog and articles, legal and help, portfolio and cases, events and jobs
-**Phase:** Built, verified, merged into `main` and pushed (2026-12-14, `86f2c06`; CI and Release green; Version PR #7 now holds waves 4–6 as 0.4.0). Publishing is merging #7, the owner's separate decision.
+**Phase:** Built, verified, merged into `main` and pushed (2026-12-14, `86f2c06`; CI and Release green; Version PR #7 then held waves 4–6 as 0.4.0). **Published as 0.4.0 on 2026-12-15** (#7 merged as `3df9b81`).
 
 | Phase | State |
 |---|---|

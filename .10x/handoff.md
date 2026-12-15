@@ -1,6 +1,6 @@
 # Handoff
 
-**From:** QA (release QA before 0.4.0) · **To:** the owner, then DevOps
+**From:** QA and DevOps (0.4.0 released) · **To:** the owner
 
 - **Verdict:** pass after fixes. Read `decisions/qa/release-0-4-0.md`; results in
   `reviews/2026-12-15-qa-report.md`.
@@ -10,7 +10,10 @@
   header fade). The story sweep has four new guards.
 - **Merged and pushed:** `qa-release-0-4-0` is on `main` (fast-forward, 2026-12-15), so Version
   PR #7 now holds six more changesets.
-- **Waiting on the owner:** publish 0.4.0 by merging Version PR #7.
+- **Released:** on the owner's word ("Do until published"), Version PR #7 was squash-merged as
+  `3df9b81`. The Release run published `@emilirgi/ui@0.4.0` to npm with provenance (now `latest`)
+  and made the `v0.4.0` tag and GitHub release; CI green. Rollback, if needed: `npm deprecate` the
+  version and publish a patch (never unpublish).
 - **Nothing known open from QA.**
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
 
