@@ -1,7 +1,22 @@
 # Status: @emilirgi/ui
 
 **Phase:** Released: 0.3.0 on npm (latest), published from Actions through trusted publishing
-**Updated:** 2026-12-14
+**Updated:** 2026-12-15
+
+## Release QA before 0.4.0 (2026-12-15)
+**Verdict:** Pass after fixes (`decisions/qa/release-0-4-0.md`, `reviews/2026-12-15-qa-report.md`).
+Branch `qa-release-0-4-0`, not yet merged.
+
+- **Blocking bug, fixed:** after a failed send, ContactForm and SignupForm refused every later send
+  until a reload.
+- **Also fixed:** closed NavMenu panels drew their box; NumberField, Quote and Pricing ran past a
+  320px phone's edge; the README's first example failed `next build`.
+- **New browser guards in CI's story sweep:** `hidden-drawn` and `sideways-320`.
+- **Release readiness:** ready once the branch is merged and pushed. The Version PR then holds
+  three more changesets (one minor, two patches). Publishing is merging that PR, the owner's
+  decision.
+- **Open, low:** sideways scroll at 200% text on a phone in some app parts; FAQ's double-counted
+  bar on a jump.
 
 ## Waves 4–6 (ship together in 0.4.0): site-side variants
 Owner's choice 2026-12-14: twelve site groups in three waves, each with its own spec, build and
