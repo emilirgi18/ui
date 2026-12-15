@@ -1,11 +1,14 @@
 'use client'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useFormStatus } from 'react-dom'
 import { TextArea, TextField } from '../forms/TextField.js'
 import { Button } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
+import { ActionSettled } from './ActionSettled.js'
 
 type Field = 'name' | 'email' | 'message'
+
+const NONE: ReadonlySet<Field> = new Set()
 
 export type ContactFormProps = {
   /**
@@ -56,20 +59,33 @@ export function ContactForm({
 }: ContactFormProps) {
   const text = { ...LABELS, ...labels }
   const form = useRef<HTMLFormElement>(null)
+  // A site's error stands until the visitor edits its field. Left on the field, it would stay a
+  // native custom error, and the browser would refuse every later send. A new answer shows again.
+  const [edited, setEdited] = useState(NONE)
+  const [answered, setAnswered] = useState(errors)
+  if (answered !== errors) {
+    setAnswered(errors)
+    setEdited(NONE)
+  }
+  const clearEdits = useCallback(() => setEdited(NONE), [])
   // after a send with errors, the first field in error takes focus
   useEffect(() => {
     if (!errors || !Object.values(errors).some(Boolean)) return
     form.current?.querySelector<HTMLElement>('[data-slot="input"][aria-invalid="true"]')?.focus()
   }, [errors])
   const failed = tone === 'danger' && message != null && message !== ''
-  const field = (name: Field) => ({
-    name,
-    label: text[name],
-    isRequired: true,
-    defaultValue: defaultValues?.[name],
-    isInvalid: errors?.[name] ? true : undefined,
-    errorMessage: errors?.[name],
-  })
+  const field = (name: Field) => {
+    const error = edited.has(name) ? undefined : errors?.[name]
+    return {
+      name,
+      label: text[name],
+      isRequired: true,
+      defaultValue: defaultValues?.[name],
+      isInvalid: error ? true : undefined,
+      errorMessage: error,
+      onChange: error ? () => setEdited((was) => new Set(was).add(name)) : undefined,
+    }
+  }
   return (
     <form
       ref={form}
@@ -86,6 +102,7 @@ export function ContactForm({
       </div>
       <TextArea {...field('message')} rows={6} />
       {children}
+      <ActionSettled onSettle={clearEdits} />
       <div className="flex flex-col items-start gap-3">
         <SendButton>{buttonLabel}</SendButton>
         {note ? <p className="text-small text-muted">{note}</p> : null}

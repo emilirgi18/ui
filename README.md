@@ -100,7 +100,8 @@ A page opens with one hero, which fills the first screen alone:
   the screen's bottom edge cuts when it is taller than the room left.
 
 Any of them takes a `SignupForm` among its actions. Its `action` is a URL or a server function, and
-`message` with `tone` shows your server's answer:
+`message` with `tone` shows your server's answer. With `tone="danger"`, pass the address back as
+`defaultValue` so it stays in the field; the field is marked until the visitor edits it:
 
 ```tsx
 <CentredHero
@@ -172,8 +173,8 @@ with Ctrl, Cmd, Shift or Alt stays a link.
 `ContactForm` asks for a name, an email address and a message, and posts them to your URL or server
 function. The package sends and stores nothing: checking what arrives, stopping spam and limiting
 sends are your server's job. Pass your server's answer back: `message` with `tone` for the whole
-form, `errors` under each field (the first one is focused), and `defaultValues` to fill in again
-what the visitor typed:
+form, `errors` under each field (the first one is focused; each clears once the visitor edits its
+field, so the form can be sent again), and `defaultValues` to fill in again what the visitor typed:
 
 ```tsx
 'use client'

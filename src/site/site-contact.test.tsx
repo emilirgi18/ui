@@ -97,6 +97,41 @@ describe('ContactForm', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('One field needs another look.')
   })
 
+  it('after a failed send, a corrected field clears its error and the form sends again', async () => {
+    // regression: the site's error stayed on the field as a native custom error, so the browser
+    // refused every later send (found in a real Next.js app, 2026-12-15)
+    render(<Contact />)
+    await userEvent.type(screen.getByRole('textbox', { name: /Your name/ }), 'Ann Kask')
+    await userEvent.type(screen.getByRole('textbox', { name: /Email address/ }), 'ann@nordhaus')
+    await userEvent.type(screen.getByRole('textbox', { name: /Message/ }), 'Hello')
+    await userEvent.click(screen.getByRole('button', { name: 'Send message' }))
+    const email = await screen.findByRole('textbox', { name: /Email address/, description: /full address/ })
+    expect((email as HTMLInputElement).validity.valid).toBe(false)
+    await userEvent.type(email, '.example')
+    expect(email).not.toHaveAttribute('aria-invalid')
+    expect(email).not.toHaveAccessibleDescription(/full address/)
+    expect((email as HTMLInputElement).validity.valid).toBe(true)
+    expect(screen.getByRole('textbox', { name: /Your name/ })).toHaveValue('Ann Kask')
+    await userEvent.click(screen.getByRole('button', { name: 'Send message' }))
+    expect(await screen.findByRole('status')).toHaveTextContent('Thanks, we will write back')
+  })
+
+  it('the same error twice: it shows again after the second send', async () => {
+    render(<Contact />)
+    await userEvent.type(screen.getByRole('textbox', { name: /Your name/ }), 'Ann Kask')
+    await userEvent.type(screen.getByRole('textbox', { name: /Email address/ }), 'ann@nordhaus')
+    await userEvent.type(screen.getByRole('textbox', { name: /Message/ }), 'Hello')
+    await userEvent.click(screen.getByRole('button', { name: 'Send message' }))
+    const email = await screen.findByRole('textbox', { name: /Email address/, description: /full address/ })
+    await userEvent.clear(email)
+    await userEvent.type(email, 'ann@kask')
+    expect(email).not.toHaveAttribute('aria-invalid')
+    await userEvent.click(screen.getByRole('button', { name: 'Send message' }))
+    await waitFor(() => expect(email).toHaveAttribute('aria-invalid', 'true'))
+    expect(email).toHaveAccessibleDescription(/full address/)
+    expect(email).toHaveValue('ann@kask')
+  })
+
   it('a success: announced, the fields cleared', async () => {
     render(<Contact />)
     await userEvent.type(screen.getByRole('textbox', { name: /Your name/ }), 'Ann Kask')

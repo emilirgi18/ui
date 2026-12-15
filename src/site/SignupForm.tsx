@@ -1,10 +1,11 @@
 'use client'
-import type { ReactNode } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { useFormStatus } from 'react-dom'
 import { Input, TextField as RACTextField } from 'react-aria-components'
 import { FieldDescription, FieldError, FieldLabel, inputStyles } from '../forms/Field.js'
 import { Button } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
+import { ActionSettled } from './ActionSettled.js'
 
 export type SignupFormProps = {
   /**
@@ -25,8 +26,13 @@ export type SignupFormProps = {
   note?: ReactNode
   /** Your answer after a send, shown under the row and announced. */
   message?: ReactNode
-  /** `danger` also marks the field invalid and links the message to it. */
+  /** `danger` also marks the field invalid and links the message to it, until the visitor edits it. */
   tone?: 'success' | 'danger'
+  /**
+   * The address the visitor typed, passed back with a `danger` answer. React empties a form after
+   * its action runs; the field refills from this.
+   */
+  defaultValue?: string
   className?: string
 }
 
@@ -44,9 +50,15 @@ export function SignupForm({
   note,
   message,
   tone = 'success',
+  defaultValue,
   className,
 }: SignupFormProps) {
   const invalid = tone === 'danger' && message != null && message !== ''
+  // A danger answer stands until the visitor edits the address. Left on the field, it would stay a
+  // native custom error, and the browser would refuse every later send. A new answer shows again.
+  const [edited, setEdited] = useState(false)
+  const clearEdit = useCallback(() => setEdited(false), [])
+  const shown = invalid && !edited
   return (
     <form
       data-slot="signup-form"
@@ -56,10 +68,12 @@ export function SignupForm({
     >
       <RACTextField
         name={name}
+        defaultValue={defaultValue}
         type="email"
         autoComplete="email"
         isRequired
-        isInvalid={invalid || undefined}
+        isInvalid={shown || undefined}
+        onChange={shown ? () => setEdited(true) : undefined}
         aria-label={labelHidden ? label : undefined}
         className="group flex flex-col gap-1.5"
       >
@@ -69,8 +83,9 @@ export function SignupForm({
           <SendButton>{buttonLabel}</SendButton>
         </div>
         {note ? <FieldDescription>{note}</FieldDescription> : null}
-        <FieldError>{invalid ? message : undefined}</FieldError>
+        <FieldError>{shown ? message : undefined}</FieldError>
       </RACTextField>
+      <ActionSettled onSettle={clearEdit} />
       {/* the answer, announced; a danger answer is shown by the field's error under it */}
       <p
         role="status"

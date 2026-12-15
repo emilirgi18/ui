@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
+import { useActionState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
 import { CentredHero } from './CentredHero.js'
@@ -47,6 +48,74 @@ describe('SignupForm', () => {
     expect(field).not.toHaveAttribute('aria-invalid')
     expect(screen.getByRole('status')).toHaveTextContent("Thanks, you're on the list.")
     expect(screen.getByRole('status')).not.toHaveClass('sr-only')
+  })
+
+  it('after a failed sign-up, a corrected address clears the error and sends again', async () => {
+    // regression: the danger answer kept the field invalid, so the browser refused every later send
+    const user = userEvent.setup()
+    const sent: string[] = []
+    function Signup() {
+      const [answer, send] = useActionState(
+        async (_: { error: string; email: string } | null, data: FormData) => {
+          const email = String(data.get('email'))
+          sent.push(email)
+          return email.endsWith('.example') ? null : { error: 'That address bounced.', email }
+        },
+        null,
+      )
+      return (
+        <SignupForm
+          action={send}
+          message={answer?.error}
+          tone={answer ? 'danger' : 'success'}
+          defaultValue={answer?.email}
+        />
+      )
+    }
+    render(<Signup />)
+    const field = screen.getByRole('textbox', { name: 'Email address' }) as HTMLInputElement
+    await user.type(field, 'dana@studio')
+    await user.click(screen.getByRole('button', { name: 'Sign up' }))
+    await waitFor(() => expect(field).toHaveAttribute('aria-invalid', 'true'))
+    // the address the visitor typed comes back with the answer
+    expect(field).toHaveValue('dana@studio')
+    expect(field.validity.valid).toBe(false)
+    await user.type(field, '.example')
+    expect(field).not.toHaveAttribute('aria-invalid')
+    expect(field.validity.valid).toBe(true)
+    // the error is not left showing in the success colour
+    expect(screen.getByRole('status')).toHaveClass('sr-only')
+    await user.click(screen.getByRole('button', { name: 'Sign up' }))
+    await waitFor(() => expect(sent).toEqual(['dana@studio', 'dana@studio.example']))
+  })
+
+  it('the same failure twice: the field is marked again after the second send', async () => {
+    const user = userEvent.setup()
+    function Signup() {
+      const [answer, send] = useActionState(
+        async (_: string | null, data: FormData) => String(data.get('email')),
+        null as string | null,
+      )
+      return (
+        <SignupForm
+          action={send}
+          message={answer ? 'That address bounced.' : undefined}
+          tone={answer ? 'danger' : 'success'}
+          defaultValue={answer ?? undefined}
+        />
+      )
+    }
+    render(<Signup />)
+    const field = screen.getByRole('textbox', { name: 'Email address' })
+    await user.type(field, 'dana@studio.example')
+    await user.click(screen.getByRole('button', { name: 'Sign up' }))
+    await waitFor(() => expect(field).toHaveAttribute('aria-invalid', 'true'))
+    await user.type(field, 'x')
+    expect(field).not.toHaveAttribute('aria-invalid')
+    await user.click(screen.getByRole('button', { name: 'Sign up' }))
+    await waitFor(() => expect(field).toHaveAttribute('aria-invalid', 'true'))
+    expect(field).toHaveAccessibleDescription('That address bounced.')
+    expect(field).toHaveValue('dana@studio.examplex')
   })
 })
 
