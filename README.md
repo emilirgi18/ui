@@ -31,7 +31,11 @@ Next.js, `app/globals.css`):
 Tailwind does not scan `node_modules` by itself. Without the `@source` line the components render
 unstyled.
 
+Interactive parts run in the browser. A part given a function (here the dialog's contents) has to be
+used from a Client Component: in Next.js, a file that starts with `'use client'`.
+
 ```tsx
+'use client'
 import { Button, Dialog, DialogTrigger, TextField } from '@emilirgi/ui'
 
 export default function Page() {
