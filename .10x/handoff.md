@@ -4,13 +4,13 @@
 
 - **Verdict:** pass after fixes. Read `decisions/qa/release-0-4-0.md`; results in
   `reviews/2026-12-15-qa-report.md`.
-- **What changed:** the fixes are on branch `qa-release-0-4-0`, one commit per fix: the two forms,
-  the closed menus, narrow phones, the README, the swap files. The story sweep has two new guards
-  (`hidden-drawn`, `sideways-320`).
+- **What changed:** the fixes are on branch `qa-release-0-4-0`, one commit per fix. First round:
+  the two forms, the closed menus, narrow phones, the README, the swap files. Second round: large
+  text and text spacing, the FAQ jump, the six design notes (stories, `CaseHeader` on phones, the
+  header fade). The story sweep has four new guards.
 - **Waiting on the owner:** (1) merge `qa-release-0-4-0` into `main` and push, which updates
-  Version PR #7 with three more changesets; (2) separately, publish 0.4.0 by merging #7.
-- **Design notes, the owner's call:** six, in the decisions file (short sections, the article's
-  empty middle, the case head on phones, the header scrim, story pictures, mixed name links).
+  Version PR #7 with six more changesets; (2) separately, publish 0.4.0 by merging #7.
+- **Nothing known open from QA.**
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
 
 ## History

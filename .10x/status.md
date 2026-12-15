@@ -10,13 +10,17 @@ Branch `qa-release-0-4-0`, not yet merged.
 - **Blocking bug, fixed:** after a failed send, ContactForm and SignupForm refused every later send
   until a reload.
 - **Also fixed:** closed NavMenu panels drew their box; NumberField, Quote and Pricing ran past a
-  320px phone's edge; the README's first example failed `next build`.
-- **New browser guards in CI's story sweep:** `hidden-drawn` and `sideways-320`.
+  320px phone's edge; the README's first example failed `next build`. Second round: sections,
+  closings and heroes now grow with 200% text and wider spacing instead of spilling; SegmentedControl,
+  Tabs and DropdownMenu fit a phone at 200% text; FAQ's jump no longer counts the bar twice.
+- **Design notes:** all six done (real stand-in photographs in the stories, the article's middle
+  column, case chapters, case results on phones, a softer header fade, team links).
+- **New browser guards in CI's story sweep:** `hidden-drawn`, `sideways-320`, `sideways-text-200`,
+  `spill-text-200`.
 - **Release readiness:** ready once the branch is merged and pushed. The Version PR then holds
-  three more changesets (one minor, two patches). Publishing is merging that PR, the owner's
+  six more changesets (one minor, five patches). Publishing is merging that PR, the owner's
   decision.
-- **Open, low:** sideways scroll at 200% text on a phone in some app parts; FAQ's double-counted
-  bar on a jump.
+- **Open:** nothing from QA.
 
 ## Waves 4–6 (ship together in 0.4.0): site-side variants
 Owner's choice 2026-12-14: twelve site groups in three waves, each with its own spec, build and

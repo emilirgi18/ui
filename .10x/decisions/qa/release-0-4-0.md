@@ -1,7 +1,8 @@
 # QA: release-0-4-0 (release QA before publishing 0.4.0)
 
 **Date:** 2026-12-15 · **Verdict:** Pass after fixes. One release-blocking bug was found and fixed
-(report: `reviews/2026-12-15-qa-report.md`)
+(report: `reviews/2026-12-15-qa-report.md`). A second round the same day, on the owner's word ("Fix
+all suggestions and also the ones still open"), fixed every known item and did the six design notes.
 
 The owner chose the scope "Release QA, no downloads": everything ran on what was already installed
 (the npm cache, Chromium 1228, Firefox 162). WebKit and a coverage tool would have needed downloads.
@@ -38,38 +39,46 @@ narrowest phones and user text settings, and the site parts' look.
 | 7 | README | The first example fails `next build` in an App Router page: a function child passed from a Server Component | Medium (docs) | Fixed: `'use client'` and a sentence on Client Components |
 | 8 | Avatars story | The story's row ran past a phone's edge | Story only | Fixed: the row wraps |
 | 9 | Repository | Nine vim swap files have been tracked since `c02f3f8` (wave 3) | Hygiene | Deletion committed; `.*.sw?` ignored |
+| 10 | Section, Closing, every hero (site) | At 1440 with text at 200% (WCAG 1.4.4), the words ran past their box onto the next section in 15 of 63 site stories; with wider text spacing (1.4.12) in 10. The first sweep missed it: it looked for cut-off text, not overlap | Medium | Fixed: from 1280px a section's one or two screens are a minimum (grid `auto 1fr`, the wrap's own minimum), so only words grow it; a hero is `100svh` at least from 640px. Hero pictures grow from a `0px` basis (`0%` counts the picture's height in an unsized parent; `SplitHero`'s uses `contain-size`), so they fill what the words leave and never make a hero taller. Now 0 of 63 at 1440 and 820 in both modes. Guard `spill-text-200` (fails on the old code) |
+| 11 | SegmentedControl, underline Tabs, DropdownMenu (app); the logo tiles and SideNav stories | At 200% text a 390px phone scrolled sideways: the segments and tabs did not wrap, the menu's 12rem minimum is 384px | Low | Fixed: segments and tabs wrap (segments grow with their text), the menu's minimum is capped by the screen, the two stories wrap. Guard `sideways-text-200` (fails on the old code) |
+| 12 | ProductHero (CentredHero) | Its picture was clipped at 200% text | Low | Fixed with 10: the words keep their room and the picture fills the rest of the screen, cut by its edge as designed |
+| 13 | FAQ (wave 5) | With an AnnouncementBar a jump to a question landed at 176px, the bar counted twice | Low | Fixed: the root's scroll padding gives the bar. Measured in Chromium: 136px with the bar, 96 without, as a heading in Prose |
 
 ## Known, not fixed
-- At 200% text on a 390px phone, some app parts scroll sideways: SegmentedControl, Tabs, logo
-  tiles, SideNav, DropdownMenu. Nothing is cut off, and the 320px check passes at normal text size.
-  Low; a follow-up.
-- Closing is exactly one screen tall (a height, not a minimum). At 200% text its content runs below
-  its box. That does no harm while a Closing is last on the page, as designed. Low.
-- ProductHero's screen picture is clipped at 200% text. It is a picture of an interface, not
-  content.
-- FAQ counts an AnnouncementBar's height twice on a jump (from wave 6, still open).
+None. (The Hours story's open-or-closed line follows the clock, so a geometry baseline differs there
+by the time of day.)
 
-## Design notes for the owner (not changed)
-1. A short section still fills a whole screen. Site/Page's "About" band is 23% content at 1440.
-   Either an option for content height, or a picture beside it.
-2. Article and case study at 1440: the reading column sits on the left, "On this page" at the far
-   right, and about 350px between them is empty. Either centre the column with the contents beside
-   it, or put a case's chapters as heading left, text right.
-3. The case study head is 1.28 screens on a 390px phone: the facts and results push the cover
-   below the fold. The results could move under the cover on phones.
-4. The see-through header's dark scrim reads as a grey band over a light, warm picture. A scrim
-   tinted from the picture would sit better.
-5. The stories use drawn landscapes, the same one three times in Site/Page's work cards. Real
-   photographs (licensed stand-ins), a different one per card, would show the look better.
-6. Team with bios: one linked (underlined) name beside two plain ones looks uneven. Link all or
-   none.
+## Design notes for the owner (done in the second round)
+1. **Site/Page's "About" band was 23% content.** Done in the story: a photograph on the right,
+   the timeline under the words.
+2. **The article's empty middle at 1440.** Done: the reading column sits in the middle columns
+   (3–9 from 1024px, 4–9 from 1280px) with "On this page" beside it, in the article and privacy
+   stories and the README recipe. The case study's chapters now set the heading left (5 columns),
+   the text right (columns 7–12).
+3. **The case head on a phone.** Done in `CaseHeader`: below 640px the results follow the cover, so
+   the first screen ends on the picture. Only the look moves (`order`); the results come first in
+   the markup and hold nothing that takes focus.
+4. **The header scrim read as a grey band.** Done: full strength under the words (the header's top
+   three quarters), then an ease-in-out tail to two and a half headers. `--color-over-fade`, a dark
+   of the photo's hue, is now in the README; it must stay at least 60% opaque.
+5. **Drawn landscapes, one three times.** Done: six Wikimedia Commons photographs (CC BY 2.0,
+   CC BY-SA 2.0, 3.0 and 3.0 AT, public domain) from the taste skill's vetted local library, so
+   nothing was downloaded. They are in `.storybook/public/demo/photos/` with `CREDITS.md`, for
+   Storybook only (not in the package). Site/Page: the hero, three different work cards, the About
+   band, and a credit line in its footer. The case study's cover is the bakery's oven, credited in
+   the story's description.
+6. **One linked name among plain ones.** Done: all three names in Team with bios link.
 
 ## Quality gates
 - `npm run check`: green, 324 tests.
-- The story sweep (`npm run a11y`, CI): 141 stories × light and dark, now with the two new guards:
-  0 violations.
-- Sizes: `/site` 53.12 of 55 kB; all app 133.04 of 150.
-- `.changeset/`: `qa-form-answers` (minor), `qa-closed-menus` and `qa-narrow-phones` (patch).
+- The story sweep (`npm run a11y`, CI): 141 stories × light and dark, with four guards
+  (`hidden-drawn`, `sideways-320`, `sideways-text-200`, `spill-text-200`): 0 violations.
+- Geometry of every story at 390, 820 and 1440 against the build before the second round: only
+  the stories that were meant to change, and the wrap's own height in six 1440 sections; no hero
+  moves at normal text size.
+- Sizes: `/site` 53.13 of 55 kB; all app 132.96 of 150.
+- `.changeset/`: `qa-form-answers` (minor); `qa-closed-menus`, `qa-narrow-phones`,
+  `qa-large-text`, `qa-faq-jump` and `qa-header-fade` (patch).
 
 ## Not covered
 Safari and WebKit (needs a download), real touch devices, screen readers, a coverage report (needs
