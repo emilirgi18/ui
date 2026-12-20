@@ -219,3 +219,34 @@ export function CalendarIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+
+export function FileIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9.25 1.75h-5a1.5 1.5 0 0 0-1.5 1.5v9.5a1.5 1.5 0 0 0 1.5 1.5h7.5a1.5 1.5 0 0 0 1.5-1.5v-7.25Z" />
+      <path d="M9.25 1.75v3.5h4" />
+    </svg>
+  )
+}
+
+export function GripIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className={className} fill="currentColor">
+      <circle cx="6" cy="3.5" r="1.25" />
+      <circle cx="10" cy="3.5" r="1.25" />
+      <circle cx="6" cy="8" r="1.25" />
+      <circle cx="10" cy="8" r="1.25" />
+      <circle cx="6" cy="12.5" r="1.25" />
+      <circle cx="10" cy="12.5" r="1.25" />
+    </svg>
+  )
+}

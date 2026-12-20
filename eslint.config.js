@@ -8,7 +8,8 @@ import globals from 'globals'
 // imports site. Stories and tests compose freely.
 const FOLDERS = ['foundations', 'forms', 'overlays', 'navigation', 'feedback', 'data', 'site']
 const EDGES = {
-  forms: ['../overlays/Popover.js', '../overlays/styles.js'],
+  // ADR-018: TagInput's tags are TagGroup's
+  forms: ['../overlays/Popover.js', '../overlays/styles.js', '../data/TagGroup.js'],
   navigation: [
     '../overlays/Popover.js',
     '../overlays/styles.js',

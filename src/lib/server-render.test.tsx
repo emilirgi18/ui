@@ -1,5 +1,17 @@
 // @vitest-environment node
 import { renderToString } from 'react-dom/server'
+import { ColorField } from '../forms/ColorField.js'
+import { FileUpload } from '../forms/FileUpload.js'
+import { TagInput } from '../forms/TagInput.js'
+import { ProgressList, ProgressListItem } from '../navigation/ProgressList.js'
+import {
+  Wizard,
+  WizardButtons,
+  WizardPanel,
+  WizardPanels,
+  WizardStep,
+  WizardStepList,
+} from '../navigation/Wizard.js'
 import { describe, expect, it } from 'vitest'
 import { Calendar, RangeCalendar } from '../dates/Calendar.js'
 import { DateField } from '../dates/DateField.js'
@@ -1080,5 +1092,87 @@ describe('wave 7, batch 2 on the server', () => {
       expect(out).toContain('data-preview')
       expect(out).not.toContain('role="grid"')
     }
+  })
+})
+
+const wave8Batch1 = {
+  fileUpload: renderToString(
+    <FileUpload label="Floor plans" name="plans" multiple accept={['application/pdf']} isRequired />,
+  ),
+  tagInput: renderToString(<TagInput label="Skills" name="skills" defaultValue={['wheel', 'kiln']} />),
+  tagSuggestions: renderToString(
+    <TagInput label="Towns" name="towns" suggestions={['Tartu', 'Tallinn']} defaultValue={['Tartu']} />,
+  ),
+  colorField: renderToString(
+    <ColorField label="Brand colour" name="brand" defaultValue="#1F6FEB" swatches={['#1f6feb', '#2da44e']} />,
+  ),
+  wizard: renderToString(
+    <form>
+      <Wizard aria-label="Open a shop">
+        <WizardStepList>
+          <WizardStep id="shop">Shop</WizardStep>
+          <WizardStep id="pay">Payments</WizardStep>
+        </WizardStepList>
+        <WizardPanels>
+          <WizardPanel id="shop">
+            <input name="shop" defaultValue="Savi" />
+          </WizardPanel>
+          <WizardPanel id="pay">
+            <input name="account" defaultValue="EE00" />
+          </WizardPanel>
+        </WizardPanels>
+        <WizardButtons />
+      </Wizard>
+    </form>,
+  ),
+  progressList: renderToString(
+    <ProgressList aria-label="Order" currentStep="b">
+      <ProgressListItem id="a" title="Placed" />
+      <ProgressListItem id="b" title="Packed" />
+    </ProgressList>,
+  ),
+}
+
+describe('wave 8 batch 1 on the server', () => {
+  it('posts from the first HTML: tags, the colour as #rrggbb, every wizard step', () => {
+    expect(wave8Batch1.tagInput.match(/<input type="hidden" name="skills"/g)).toHaveLength(2)
+    expect(wave8Batch1.tagSuggestions).toMatch(/<input type="hidden" name="towns" value="Tartu"/)
+    expect(wave8Batch1.colorField).toMatch(/<input type="hidden" name="brand" value="#1f6feb"/)
+    const fileInput = wave8Batch1.fileUpload.match(/<input type="file"[^>]*name="plans"[^>]*>/)?.[0] ?? ''
+    for (const attr of ['multiple=""', 'hidden=""', 'required=""']) expect(fileInput).toContain(attr)
+    expect(wave8Batch1.wizard).toContain('name="shop"')
+    expect(wave8Batch1.wizard).toContain('name="account"')
+    expect(wave8Batch1.progressList).toContain('aria-current="step"')
+  })
+
+  it('writes only the inline styles the README lists', () => {
+    const allowed = new Set([
+      // React Aria's hidden inputs and buttons (FileTrigger, DropZone)
+      'border',
+      'clip',
+      'clip-path',
+      'height',
+      'margin',
+      'overflow',
+      'padding',
+      'position',
+      'white-space',
+      'width',
+      'display',
+      // ColorSwatch's colour, kept in forced-colours mode
+      'background-color',
+      'forced-color-adjust',
+      // the wizard's panels (React Aria's TabPanels, for size transitions)
+      '--tab-panel-width',
+      '--tab-panel-height',
+    ])
+    for (const [name, out] of Object.entries(wave8Batch1))
+      expect(
+        styleProperties(out).filter((p) => !allowed.has(p)),
+        name,
+      ).toEqual([])
+    // React Aria's tag cells are display: contents; the progress list writes none
+    expect(styleProperties(wave8Batch1.tagInput)).toEqual(['display'])
+    expect(styleProperties(wave8Batch1.progressList)).toEqual([])
   })
 })

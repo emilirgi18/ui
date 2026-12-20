@@ -61,3 +61,49 @@ in Chromium 156 and Firefox 162, and with `renderToString` in Vitest.
   - React Aria's side adds about 57 kB brotli to "everything" (esbuild, before the spikes): drag and
     drop 23, the drop zone 14.9, ColorField with swatches 13.3, long lists 10.6. Our parts' own lines
     are measured after each batch.
+
+## W1: input (T1.1–T1.7)
+
+Built: `FileUpload`, `TagInput`, `ColorField` (`src/forms`), `Wizard` with `WizardStepList`,
+`WizardStep`, `WizardPanels`, `WizardPanel`, `WizardButtons`, and `ProgressList` with
+`ProgressListItem` (`src/navigation`); `useControlled` (`src/lib/controlled.ts`), `FileIcon` and
+`GripIcon`. Stories `Forms/FileUpload, TagInput, ColorField` and `Navigation/Wizard, ProgressList`;
+tests `file-upload`, `tag-input`, `color-field`, `wizard`; a wave 8 block in the server-render test.
+
+- **FileUpload.** `checkFiles`, `acceptsFile`, `formatFileSize` and `describeAccept` are pure and
+  exported. One file by default (a new pick replaces it; the button reads "Choose a file"). Refusals
+  read "Only PDF or DOCX files" (not "Not a PDF or Word file": it needs no article), "Too large:
+  12 MB, the most is 5 MB", "Only 3 files", "Already added"; listed under the area and announced.
+  Required with native validation: the hidden input is `required`; its `invalid` event is cancelled,
+  the field shows "Add a file" ("Choose a file" would repeat the button) and focus goes to the
+  button — no browser bubble, no console error (Chromium). React Aria's drop zone adds a hidden
+  button that also takes pasted files: named "Drop or paste files". The upload's progress bar is
+  drawn in the part (React Aria's ProgressBar): the layer rule keeps `forms` out of `feedback`. A
+  preview the browser can't decode falls back to the file icon.
+- **TagInput.** React Aria's ComboBox reads its children for list items, so with `suggestions` the
+  tags sit outside it (a plain label linked by `aria-labelledby`); without suggestions a TextField
+  holds everything. `labels.remove` is the verb (React Aria appends the tag's name), as Tag's
+  `removeLabel`. A refused word stays in the input for fixing; the reason shows under the field
+  until the next keystroke. Required only while there are no tags. **Lint edge added:** `forms` may
+  import `data/TagGroup.js` (ADR-018 records it at W5).
+- **ColorField.** A React Aria TextField with our hex parsing (`normalizeHex`), not React Aria's
+  ColorField: that one reverts bad text on blur, and the spec wants it refused in words. The
+  swatches are React Aria's `ColorSwatchPicker`; a hidden input posts `#rrggbb`. Native validation
+  shows the refusal on leaving the field or submitting and clears on the next leave, as every text
+  field; with `aria` it clears as soon as the text is fixed.
+- **Wizard.** Our state: the selected step (`useControlled`) and the steps Next accepted, joined
+  with the app's `completedSteps`. Next (ours, never disabled) awaits `onNext`, marks the step done
+  and moves; focus goes to the new panel's first heading. The last step's button calls `onFinish`
+  or `requestSubmit()`s the wizard's form (so `onNext` can still refuse). React Aria already marks
+  the current step (`aria-current="step"`) and reads the others as "Completed" / "Not completed".
+  Under 768px the list folds behind "Step 2 of 4: Payments" (a button with `aria-expanded`).
+- **ProgressList.** React Aria's, which reads steps as "Completed", "Current" or "Not completed"
+  (its own strings; the spec said "Done"). Each step is one image-role element named by its words.
+- **Server HTML (CSP list grows):** FileTrigger's input `display: none` and the drop zone's hidden
+  button; ColorSwatch `background-color` and `forced-color-adjust`; the wizard's
+  `--tab-panel-width` / `--tab-panel-height`; tag cells `display: contents` (already listed).
+- **Sizes after W1:** the app set 165.16 kB (was 133.42); its line set to 168 kB, inside the owner's
+  210 kB. New lines: FileUpload 42.45 / 45, ColorField with swatches 56.55 / 60, TagInput 68.53 / 72,
+  Wizard + ProgressList 44.02 / 47. Projection: W2 adds about 40 kB (drag and drop 23, long lists
+  10.6, ours), W3 about 8: close to 210, so measured after each part of W2.
+- `npm run check` green: 490 tests (48 new), check-dist 66 client and 91 server-safe modules.

@@ -24,7 +24,7 @@
     "name": "everything (app set)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "150 kB",
+    "limit": "168 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -39,6 +39,34 @@
     "path": "dist/index.js",
     "import": "{ ComboBox, ComboBoxItem, NumberField, Slider }",
     "limit": "80 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "FileUpload",
+    "path": "dist/index.js",
+    "import": "{ FileUpload }",
+    "limit": "45 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "ColorField with swatches",
+    "path": "dist/index.js",
+    "import": "{ ColorField }",
+    "limit": "60 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "TagInput",
+    "path": "dist/index.js",
+    "import": "{ TagInput }",
+    "limit": "72 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Wizard + ProgressList",
+    "path": "dist/index.js",
+    "import": "{ Wizard, WizardStepList, WizardStep, WizardPanels, WizardPanel, WizardButtons, ProgressList, ProgressListItem }",
+    "limit": "47 kB",
     "ignore": ["react", "react-dom"]
   },
   {

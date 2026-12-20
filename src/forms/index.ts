@@ -19,3 +19,16 @@ export { Slider, RangeSlider, type SliderProps, type RangeSliderProps } from './
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl.js'
 export { SettingsSection, type SettingsSectionProps } from './SettingsSection.js'
 export { SaveBar, type SaveBarProps } from './SaveBar.js'
+export {
+  FileUpload,
+  checkFiles,
+  acceptsFile,
+  formatFileSize,
+  type FileUploadProps,
+  type FileUploadLabels,
+  type FileStatus,
+  type FileRefusal,
+  type CheckFilesOptions,
+} from './FileUpload.js'
+export { TagInput, type TagInputProps, type TagInputLabels } from './TagInput.js'
+export { ColorField, normalizeHex, type ColorFieldProps, type ColorSwatchOption } from './ColorField.js'
