@@ -40,6 +40,15 @@ for (const [path, target] of Object.entries(pkg.exports)) {
   for (const t of targets) if (!existsSync(t)) problems.push(`exports["${path}"] → ${t} is missing`)
 }
 
+// the date parts use React Aria's copy of @internationalized/date: the ranges must match, or an app
+// can end up with two copies and dates that fail instanceof checks between them
+const raDates = JSON.parse(readFileSync('node_modules/react-aria-components/package.json', 'utf8'))
+  .dependencies?.['@internationalized/date']
+if (pkg.dependencies['@internationalized/date'] !== raDates)
+  problems.push(
+    `@internationalized/date is ${pkg.dependencies['@internationalized/date']} here but ${raDates} in react-aria-components`,
+  )
+
 if (problems.length) {
   console.error(problems.map((p) => `check-dist: ${p}`).join('\n'))
   process.exit(1)

@@ -1,0 +1,88 @@
+'use client'
+/*
+  What the date fields share: the input frame and segment looks, the ISO conversion of value,
+  defaultValue, onChange and the bounds, and the hidden input that puts the ISO string in the
+  form's data (React Aria's own sends '10:00:00'; ours sends what onChange gives, '10:00').
+*/
+import { useMemo } from 'react'
+import type { DateValue } from 'react-aria-components'
+import { isMoment, readDate, readValue, writeValue, type Granularity } from './values.js'
+
+/** The frame round the segments: the TextField look, its ring while a segment has focus. */
+export const dateInputStyles = [
+  'flex min-h-11 w-full min-w-0 flex-wrap items-center rounded-control border border-line-strong bg-surface px-3 py-1 text-body text-ink',
+  'hovered:border-ink/60',
+  'outline-none data-focus-within:outline-solid data-focus-within:outline-2 data-focus-within:outline-offset-2 data-focus-within:outline-focus',
+  'data-invalid:border-danger group-data-invalid:border-danger',
+  'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+].join(' ')
+
+/** One segment (day, month, hour…): typed into or stepped with the arrow keys. */
+export const segmentStyles = [
+  'rounded-[4px] px-0.5 tabular-nums caret-transparent outline-none',
+  'data-placeholder:not-data-focused:text-muted',
+  'data-[type=literal]:px-0',
+  'data-focused:bg-action data-focused:text-action-ink',
+].join(' ')
+
+export type IsoValueProps = {
+  value?: string | null
+  defaultValue?: string | null
+  onChange?: (value: string | null) => void
+  minValue?: string
+  maxValue?: string
+}
+
+/** A bound may be a date even on a field with a time: '2027-01-04' means from that day. */
+const readBound = (iso: string | undefined, granularity: Granularity, timeZone?: string) =>
+  iso === undefined
+    ? undefined
+    : ((/^\d{4}-\d{2}-\d{2}$/.test(iso) ? readDate(iso) : readValue(iso, granularity, timeZone)) ?? undefined)
+
+/** React Aria's date props from ISO strings, and a writer back to the form they came in. */
+export function useIsoDateProps(
+  { value, defaultValue, onChange, minValue, maxValue }: IsoValueProps,
+  granularity: Granularity,
+  timeZone?: string,
+) {
+  const moment = isMoment(value ?? defaultValue)
+  const parsed = useMemo(
+    () => (value === undefined ? undefined : readValue(value, granularity, timeZone)),
+    [value, granularity, timeZone],
+  )
+  const parsedDefault = useMemo(
+    () => readValue(defaultValue, granularity, timeZone),
+    // React Aria reads the default once, as an input does
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  )
+  const min = useMemo(() => readBound(minValue, granularity, timeZone), [minValue, granularity, timeZone])
+  const max = useMemo(() => readBound(maxValue, granularity, timeZone), [maxValue, granularity, timeZone])
+  const write = (d: DateValue | null | undefined) => writeValue(d, granularity, { moment, timeZone })
+  return {
+    props: {
+      value: parsed,
+      defaultValue: parsedDefault,
+      minValue: min,
+      maxValue: max,
+      onChange: onChange ? (d: DateValue | null) => onChange(write(d)) : undefined,
+    },
+    write,
+  }
+}
+
+/** The form's copy of the value, as an ISO string. */
+export function IsoInput({
+  name,
+  form,
+  value,
+  isDisabled,
+}: {
+  name?: string
+  form?: string
+  value: string | null
+  isDisabled?: boolean
+}) {
+  if (!name) return null
+  return <input type="hidden" name={name} form={form} value={value ?? ''} disabled={isDisabled} />
+}
