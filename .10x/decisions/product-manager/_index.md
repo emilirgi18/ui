@@ -14,3 +14,4 @@ Principles:
 | wave-4 | [wave-4.md](wave-4.md) | Decided 2026-12-14 |
 | wave-5 | [wave-5.md](wave-5.md) | Decided 2026-12-14 |
 | wave-6 | [wave-6.md](wave-6.md) | Scope and criteria written 2026-12-14 |
+| roadmap | [roadmap.md](roadmap.md) | Waves 7–11 and charts decided 2026-12-20; set-aside items placed or kept out with reasons |
