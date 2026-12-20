@@ -34,6 +34,9 @@ looks and behaves the same (Table, Toolbar, AppShell and Drawer included).
 | Sheet and Drawer | Sheet is a new part (bottom sheet on phones, swipe and stops); Drawer stays as it is (proposed) |
 | A pointer way without dragging (WCAG 2.5.7) | Every drag handle (reorder, column width, inspector width), pressed without dragging, opens a small menu of moves (proposed) |
 | Wizard in a form | Every step's panel stays in the page (hidden when not current), so one form posts all steps' fields (proposed) |
+| Image previews in FileUpload | In this wave, opt-in with `previews`, since a strict content security policy must allow `img-src blob:` (owner) |
+| Loading more rows on scroll | In this wave: `onLoadMore` on DataTable, ListView and Tree, with React Aria's load-more rows (owner) |
+| Sending files to a server | The app's: FileUpload hands the files to the form or to the app's code and shows the app's progress (owner, from the roadmap's "Kept out") |
 | How the work is built and released | One wave in four batches on one branch; one changeset (proposed) |
 
 ## 3. Components
@@ -60,9 +63,15 @@ default (`labels` where there are several); numbers, sizes and counts follow `lo
   shows why in plain words ("Too large: 12 MB, the most is 5 MB", "Not a PDF or Word file", "Only 3
   files") and is not kept. A polite live region says "2 files added" and "{file} removed"; removing
   moves focus to the next file's button, or to Choose files.
-- **Posting:** a real `<input type="file" name multiple>` holds the kept files (set through
-  `DataTransfer`), so a plain form or a server function receives them. The package never uploads.
-- Images show no preview in this wave (Not in wave 8).
+- **Sending:** FileUpload never sends the files itself; it hands them over in two ways. In a form,
+  a real `<input type="file" name multiple>` holds the kept files (set through `DataTransfer`), so
+  they post with the other fields to the app's URL or server function. To send them as soon as they
+  are picked, the app's code takes them from `onChange` and reports each file's progress or error
+  through `status`, which FileUpload shows beside the file.
+- **Previews:** with `previews`, each image (`image/*`) shows a 40px square thumbnail before its
+  name (`URL.createObjectURL`, freed when the file is removed or the field leaves the page; `alt=""`,
+  as the row names the file). Off by default, since a strict content security policy must allow
+  `img-src blob:` (README).
 
 ### 3.3 TagInput
 - A field holding the tags (our `TagGroup`, removable) and a text input after them.
@@ -114,6 +123,7 @@ default (`labels` where there are several); numbers, sizes and counts follow `lo
 - `selectionMode` `none` / `single` / `multiple` (checkboxes); `selectedKeys`, `onSelectionChange`,
   `onAction`, `disabledKeys`; `renderEmptyState` with an EmptyState by default ("Nothing here yet").
 - `height` draws only the visible rows (React Aria `Virtualizer`), as DataTable.
+- `onLoadMore` and `isLoadingMore` (3.10).
 - `onReorder` (3.9).
 
 ### 3.8 Tree
@@ -123,6 +133,7 @@ default (`labels` where there are several); numbers, sizes and counts follow `lo
 - `TreeItem`: `title`, `description` (React Aria 1.23's slot), `start`, `end`, child items. Each
   level indents 16px.
 - `onReorder` (3.9), with dropping into an item (`allowsDropInto`).
+- `onLoadMore` and `isLoadingMore` per item, for children fetched when an item opens (3.10).
 
 ### 3.9 Reordering
 - `onReorder({ keys, target, position })` on ListView, Tree and DataTable: `position` is `before`
@@ -155,6 +166,10 @@ default (`labels` where there are several); numbers, sizes and counts follow `lo
 - **Long lists:** `height` scrolls the rows in a box of that height under a sticky header and draws
   only the visible rows (`Virtualizer` with `TableLayout`). On a phone the table scrolls sideways
   inside its box, as Table does.
+- **Loading more:** `onLoadMore` is called when the last row scrolls into view (React Aria's
+  `TableLoadMoreItem`, `GridListLoadMoreItem` and `TreeLoadMoreItem`), inside the `height` box or
+  the page; `isLoadingMore` shows a "Loading more…" row with a Spinner, announced politely. With
+  `total` the count line reads "40 of 240 rows" as rows arrive.
 - `onRowAction`, `rowHref(row)`, `isLoading` (skeleton rows), `renderEmptyState`, `onReorder`.
 
 ### 3.11 HoverCard
@@ -225,12 +240,13 @@ default (`labels` where there are several); numbers, sizes and counts follow `lo
 - **Inline styles (CSP):** new ones are React Aria's row positions in long lists (`position`, `top`,
   `left`, `width`, `height`), column widths (`width`), Tree's level variable, and the inspector's
   width variable; the README's CSP list grows with them. The spike checks whether long lists write
-  them in server HTML.
+  them in server HTML. FileUpload's `previews` need `img-src blob:` in a strict policy (README).
 - **Strings:** "Drop files here or", "Choose files", "Remove {file}", the refusal reasons, "{n} files
   added", "Already added", "Up to {n} tags", "Enter a colour like #1f6feb", "Step {n} of {total}",
   "Previous", "Next", "Finish", "Done", "Drag {title}", "Move up", "Move down", "Move to top", "Move
   to bottom", "Move out of {parent}", "Search", "{shown} of {total} rows", "No rows match “{words}”",
-  "Clear", "Narrower", "Wider", "Reset", "More", "Close", "Resize {label}", "Nothing here yet".
+  "Clear", "Loading more…", "Narrower", "Wider", "Reset", "More", "Close", "Resize {label}",
+  "Nothing here yet".
 - **size-limit:** "everything (app set)" set to the measured size, at most 210 kB (owner's line;
   passing it means stopping to ask); new lines for DataTable, ListView with reordering, FileUpload,
   ColorField and the adapter entry, each set from its measurement; every other line unchanged.
@@ -243,7 +259,8 @@ the server-render test. Plus:
   build of `main` at `4f4b643`; every existing test passes unchanged; Table, Toolbar, AppShell and
   Drawer render the same without the new props.
 - **FileUpload:** accept, size and count refusals with their words; FormData holds the kept files;
-  remove and focus; works with the button alone.
+  remove and focus; works with the button alone; with `previews` each image gets a thumbnail whose
+  URL is freed on remove and unmount, and nothing else does.
 - **TagInput:** Enter, comma, paste, duplicates, `maxTags`, Backspace twice, suggestions by keyboard;
   FormData holds every tag.
 - **ColorField:** the three accepted forms, the refusal, a swatch sets the value, FormData holds hex.
@@ -254,6 +271,9 @@ the server-render test. Plus:
 - **DataTable:** sorting text (accents, numbers in text), numbers and dates, empty last; filtering
   ignores case and accents; the count line; manual modes leave `rows` alone; column widths by
   keyboard and menu; 1,000 rows with `height` keep under 60 rows in the page.
+- **Loading more:** DataTable, ListView and Tree call `onLoadMore` once when the end comes into view
+  (with and without `height`), not again while `isLoadingMore`; the loading row is announced; the
+  keyboard reaches the new rows.
 - **HoverCard:** opens on focus and after the delay, stays while focus is inside, Escape closes, the
   trigger's link still works.
 - **Sheet and the inspector:** at 320px the sheet fits and its Close button is reachable; the
@@ -271,10 +291,11 @@ the server-render test. Plus:
 ## 6. Not in wave 8
 - **Later (roadmap):** W9 shop and places, W10 docs and updates, W11 accounts, charts (its own
   entry, after this wave).
-- **Not planned:** uploading files, image previews and cropping; a colour wheel, colour area or
-  alpha; mentions and inline tokens (TokenField); editable cells, column hiding and moving columns;
-  loading more rows on scroll; dragging between two lists or trees; React Hook Form 8 before it is
-  stable; adapters for other form libraries.
+- **Not planned:** sending files to a server (FileUpload hands them to the form or to the app's
+  code); cropping or editing images; a colour wheel, colour area or alpha (the roadmap: only when an
+  app asks); mentions and inline tokens (TokenField); editable cells (no React Aria part; a wave of
+  its own), column hiding and moving columns; dragging between two lists or trees; React Hook Form 8
+  before it is stable; adapters for other form libraries.
 
 ## 7. Risks
 
@@ -284,6 +305,7 @@ the server-render test. Plus:
 | The drag handle's press menu fights React Aria's own drag button | Spike first; fallback: a separate "Move" menu button beside the handle |
 | Sheet (React Aria 1.22) and Wizard (1.23) are new and may change | Wrap them behind our own props; pin React Aria's minor range (`~1.23.0`); spike both at 320px |
 | `DataTransfer` cannot set a file input's files in an old browser | Feature-checked; `onChange` still gives the files; the README says to send them with `fetch` there |
+| The load-more row misfires with the page's own scroll (no `height`) | Spike it with and without `height`; fallback: a "Load more" button row in place of the scroll trigger |
 | The app set passes 210 kB | Measured after every batch; the owner decides before it is raised again |
 | The More menu's measuring makes the toolbar flicker | One clipped row until measured; measured in a layout effect before paint |
 | React Hook Form's API drifts within 7.x | Peer `^7.55.0`; tests on 7.94.0; only `useController` and `Controller`'s documented props are used |
