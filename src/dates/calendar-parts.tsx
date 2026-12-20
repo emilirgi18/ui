@@ -118,7 +118,7 @@ const headingStyles = 'min-w-0 flex-1 text-center text-body font-medium text-ink
 
 /** One day: 40px tall (44 on touch), sharing the month's width up to 44px. */
 export const cellStyles = [
-  'mx-auto flex h-10 w-full max-w-11 cursor-default items-center justify-center rounded-control text-body tabular-nums text-ink pointer-coarse:h-11',
+  'relative mx-auto flex h-10 w-full max-w-11 cursor-default items-center justify-center rounded-control text-body tabular-nums text-ink pointer-coarse:h-11',
   'hovered:bg-surface-2 pressed:bg-surface-2',
   'data-outside-month:invisible',
   'data-current:font-medium data-current:inset-ring-1 data-current:inset-ring-action',
@@ -225,10 +225,10 @@ export function CalendarMonths({
               className={range ? rangeCellStyles : cellStyles}
             >
               {day
-                ? ({ formattedDate }: CalendarCellRenderProps) => (
+                ? ({ formattedDate, isOutsideMonth }: CalendarCellRenderProps) => (
                     <>
                       {formattedDate}
-                      {day(iso)}
+                      {isOutsideMonth ? null : day(iso)}
                     </>
                   )
                 : undefined}

@@ -158,3 +158,16 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   `calendar.place`; without a text title AddToCalendar is left out with a warning. `calendar={false}`
   hides it. 5 tests; the server HTML has no zone note and no inline style. `/site` **56.12 of 58 kB**.
 
+## W2 /dates parts
+- **T2.6 EventCalendar:** client, with the mount gate. Events are spread over every day they cover
+  on the venue's clock (at most 92 days each); a day with events gets an `aria-hidden` dot (only in
+  the month's own days; `relative` added to the shared cell styles, no box moves). React Aria won't
+  name a cell "2 events" (T0.1), so the calendar's `aria-describedby` points at a `hidden` line
+  listing the shown month's days with their counts ("Days with events: 12 March, 2 events; …"),
+  updated from `onFocusChange` as the month changes; under the grid a live caption ("Friday 12
+  March · 2 events", read with a comma) and the day's EventList rows, or "Nothing on this day". The
+  first day with events from `today` on in the start month (`defaultMonth`, else that event's
+  month) is picked at the start; without one, `empty` shows. Labels for every string. React Aria
+  adds a hidden second "Next" for touch screen readers (tests click the first). 6 tests incl. an
+  Auckland server render hydrating in UTC. `/dates` **82.02 of 90 kB** (EventList comes with it).
+
