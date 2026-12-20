@@ -143,6 +143,50 @@ describe('ContactForm', () => {
   })
 })
 
+describe('honeypot', () => {
+  const posted = (form: HTMLFormElement) => [...new FormData(form).keys()]
+
+  it('is off by default: each form posts only its own fields', () => {
+    const { container } = render(
+      <>
+        <ContactForm action="/contact" />
+        <SignupForm action="/subscribe" />
+      </>,
+    )
+    const [contact, signup] = container.querySelectorAll('form')
+    expect(posted(contact!)).toEqual(['name', 'email', 'message'])
+    expect(posted(signup!)).toEqual(['email'])
+    expect(container.querySelector('[data-slot="honeypot"]')).toBeNull()
+  })
+
+  it('adds an empty field people never reach, in both forms', async () => {
+    const { container } = render(
+      <>
+        <ContactForm action="/contact" honeypot="website" />
+        <SignupForm action="/subscribe" honeypot="website" />
+      </>,
+    )
+    for (const form of container.querySelectorAll('form')) {
+      expect(new FormData(form).get('website')).toBe('')
+      const trap = form.querySelector<HTMLInputElement>('input[name="website"]')!
+      expect(trap).toHaveAttribute('tabindex', '-1')
+      expect(trap).toHaveAttribute('autocomplete', 'off')
+      expect(trap.closest('[data-slot="honeypot"]')).toHaveAttribute('aria-hidden', 'true')
+      expect(trap.closest('[data-slot="honeypot"]')).toHaveClass('sr-only')
+      expect(trap.closest('label')).toHaveTextContent('Website')
+    }
+    expect(screen.queryByRole('textbox', { name: 'Website' })).toBeNull()
+    // Tab goes from the name field to the email field to the message, never to the trap
+    const user = userEvent.setup()
+    await user.click(screen.getAllByRole('textbox', { name: /Email address/ })[0]!)
+    await user.tab()
+    expect(screen.getByRole('textbox', { name: /Message/ })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Send message' })).toHaveFocus()
+    await expectNoAxeViolations(container)
+  })
+})
+
 describe('NotFound', () => {
   it('one h1 naming the section; the code hidden; the links in a named nav', async () => {
     const { container } = render(

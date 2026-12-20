@@ -124,4 +124,9 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   is a `data:` link with `download`. Server-safe. 14 + 6 tests (`ics.test.ts`,
   `site-event-header.test.tsx`). Two bugs caught by them: a `';'` that escaped nothing, and accents
   splitting file names ('u-ber'). `/site` after T2.1: **54.46 of 55 kB**.
+- **T2.2 Honeypot:** `Honeypot` (server-safe, exported from `/site`): a `div` with `sr-only` and
+  `aria-hidden` round a labelled text input (`tabIndex={-1}`, `autoComplete="off"`, empty), the
+  label the name capitalised by default. ContactForm and SignupForm render it only with
+  `honeypot="…"`: without it they post exactly their old fields (tested). Tab skips it; axe clean.
+  2 tests. `/site` 54.56 kB.
 

@@ -6,6 +6,7 @@ import { FieldDescription, FieldError, FieldLabel, inputStyles } from '../forms/
 import { Button } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
 import { ActionSettled } from './ActionSettled.js'
+import { Honeypot } from './Honeypot.js'
 
 export type SignupFormProps = {
   /**
@@ -33,6 +34,11 @@ export type SignupFormProps = {
    * its action runs; the field refills from this.
    */
   defaultValue?: string
+  /**
+   * Names a hidden field a person never fills and a bot often does (`'website'`); drop a post where
+   * it isn't empty. Off by default, so the form posts exactly its own fields.
+   */
+  honeypot?: string
   className?: string
 }
 
@@ -51,6 +57,7 @@ export function SignupForm({
   message,
   tone = 'success',
   defaultValue,
+  honeypot,
   className,
 }: SignupFormProps) {
   const invalid = tone === 'danger' && message != null && message !== ''
@@ -85,6 +92,7 @@ export function SignupForm({
         {note ? <FieldDescription>{note}</FieldDescription> : null}
         <FieldError>{shown ? message : undefined}</FieldError>
       </RACTextField>
+      {honeypot ? <Honeypot name={honeypot} /> : null}
       <ActionSettled onSettle={clearEdit} />
       {/* the answer, announced; a danger answer is shown by the field's error under it */}
       <p

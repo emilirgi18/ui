@@ -5,6 +5,7 @@ import { TextArea, TextField } from '../forms/TextField.js'
 import { Button } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
 import { ActionSettled } from './ActionSettled.js'
+import { Honeypot } from './Honeypot.js'
 
 type Field = 'name' | 'email' | 'message'
 
@@ -32,6 +33,11 @@ export type ContactFormProps = {
   errors?: Partial<Record<Field, ReactNode>>
   /** What the fields hold when the form shows again after a failed send. */
   defaultValues?: Partial<Record<Field, string>>
+  /**
+   * Names a hidden field a person never fills and a bot often does (`'website'`); drop a post where
+   * it isn't empty. Off by default, so the form posts exactly its own fields.
+   */
+  honeypot?: string
   /** More fields between the message and the button: a company, a consent checkbox. */
   children?: ReactNode
   className?: string
@@ -55,6 +61,7 @@ export function ContactForm({
   errors,
   defaultValues,
   children,
+  honeypot,
   className,
 }: ContactFormProps) {
   const text = { ...LABELS, ...labels }
@@ -102,6 +109,7 @@ export function ContactForm({
       </div>
       <TextArea {...field('message')} rows={6} />
       {children}
+      {honeypot ? <Honeypot name={honeypot} /> : null}
       <ActionSettled onSettle={clearEdits} />
       <div className="flex flex-col items-start gap-3">
         <SendButton>{buttonLabel}</SendButton>
