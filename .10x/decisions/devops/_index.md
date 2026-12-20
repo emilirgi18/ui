@@ -12,3 +12,4 @@ provenance. Nothing is pushed or published without the owner's go-ahead.
 | wave-4 | [wave-4.md](wave-4.md) | Built and verified; ships in 0.4.0 after wave 6 |
 | wave-5 | [wave-5.md](wave-5.md) | Built and verified; ships in 0.4.0 after wave 6 |
 | wave-6 | [wave-6.md](wave-6.md) | Built and verified; ships in 0.4.0 with waves 4 and 5 |
+| wave-7 | [wave-7.md](wave-7.md) | Built and verified; ships in 0.5.0 on the owner's word |

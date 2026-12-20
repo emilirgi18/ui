@@ -77,3 +77,17 @@ The budget in Decision 1 was an estimate (React Aria's date parts bundled alone)
 real imports, `/dates` was 79 kB after batch 1; the owner raised its line to 90 kB and set
 DatePicker alone at 75 kB. The decision itself (a separate entry, so other pages don't pay) stands.
 Later the same day `/site` reached 55.79 kB with Schedule; the owner raised its line to 58 kB.
+
+## Update 2026-12-20: built
+Built as decided on branch `wave-7`. What the build added to the decision:
+- **Today:** React Aria reads the clock in three places while it renders (the shown month, each
+  cell's today mark, the cell's name), so the live calendar renders only after hydration and the
+  server draws a still month of the same size (`MonthPreview`). The today ring is our own
+  `data-current`.
+- **The year menu** spans `minValue` to `maxValue` (100 years either side without bounds), and a
+  picker opens on its chosen date, so a date of birth takes one pick (owner's request).
+- **Form values:** the fields and Booking post through our own hidden inputs, which keep their ISO
+  value through React's form reset; an unnamed TimeSlots posts nothing.
+- **The calendar file** escapes every line break and drops control characters, and keeps a URL only
+  without whitespace or control characters (security review, finding 1).
+- **Sizes** (owner's decisions): `/dates` 90 kB, DatePicker alone 75, Booking alone 52, `/site` 58.

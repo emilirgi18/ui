@@ -203,4 +203,11 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   Aria's locale plugin with `enforce: 'pre'` as its docs show), the new `/site` parts with the
   `toIcs` route and honeypot recipes, the date fields' inline styles in the CSP list, and the event
   url rule in "Links from data". Changeset `wave-7-dates-and-booking.md` (minor, 0.5.0).
+- **Fix from the security review (`6940823`):** `toIcs`'s text escape handled LF and CRLF only;
+  now CR, LF and CRLF become `\n`, other control characters (`\p{Cc}` but tab) are dropped, and the
+  event url is kept only without whitespace or control characters. One test tries a lone CR, NUL,
+  ESC, NEL and a CRLF in the URL. The README asks Booking's sites to re-check the posted date and
+  time.
+- **Final check:** `npm run check` green: 442 tests (118 new in wave 7, none removed), check-dist
+  60 client and 91 server-safe modules, every size line under its limit.
 

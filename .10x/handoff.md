@@ -1,6 +1,22 @@
 # Handoff
 
-**From:** Planning (EM + Senior Engineer, wave 7) · **To:** SDE
+**From:** QA, Security, DevOps and SRE (wave 7) · **To:** the owner
+
+- **Wave 7 is built and verified** on branch `wave-7`: QA pass (`decisions/qa/wave-7.md`), security
+  pass with one finding fixed (`decisions/security/wave-7.md`), release and rollback in
+  `decisions/devops/wave-7.md`, budgets and runbook lines in `decisions/sre/wave-7.md`. ADR-017
+  is closed with a "built" update.
+- **What changed for sites:** the new `@emilirgi/ui/dates` entry, the event parts in `/site`, the
+  opt-in honeypot, EventList's `price` and `when`; nothing existing renamed or moved (README's dates
+  section and the changeset say how to use them).
+- **Owner's words needed:** (1) fast-forward `main` to `wave-7` and push: CI and Release run, and
+  Release opens the Version PR for 0.5.0; (2) publish 0.5.0 by merging that PR.
+- **Separate:** Dependabot's PR #8 (dev dependencies) is open.
+- **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
+
+## History
+
+### 2026-12-20: Planning (EM + Senior Engineer, wave 7) → SDE
 
 - **Build wave 7** on branch `wave-7` from `specs/2026-12-20-wave-7-design.md` (approved
   2026-12-20) and ADR-017.
@@ -9,8 +25,6 @@
 - **Spike answers go to** `decisions/sde/wave-7.md` before W1 starts.
 - **Owner's words needed later:** merge and push; then publish 0.5.0 by merging the Version PR.
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
-
-## History
 
 ### 2026-12-15: QA and DevOps (0.4.0 released) → the owner
 - **Verdict:** pass after fixes. Read `decisions/qa/release-0-4-0.md`; results in

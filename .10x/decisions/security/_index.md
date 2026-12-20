@@ -13,3 +13,4 @@ repo or the package.
 | wave-4 | [wave-4.md](wave-4.md) | Reviewed 2026-12-14, pass |
 | wave-5 | [wave-5.md](wave-5.md) | Reviewed 2026-12-14, pass |
 | wave-6 | [wave-6.md](wave-6.md) | Reviewed 2026-12-14, pass (one finding fixed) |
+| wave-7 | [wave-7.md](wave-7.md) | Reviewed 2026-12-20, pass (one finding fixed: calendar file lines) |

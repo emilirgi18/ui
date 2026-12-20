@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.4.0 on npm (latest). Wave 7 (dates and booking): implementation
+**Phase:** Released: 0.4.0 on npm (latest). Wave 7 (dates and booking): built and verified on `wave-7`; 0.5.0 waits on the owner's word
 **Updated:** 2026-12-20
 
 ## Roadmap after 0.4.0 (2026-12-20)
@@ -8,10 +8,25 @@ Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 `decisions/product-manager/roadmap.md`.
 
 ## Wave 7: dates and booking
-**Phase:** 3 Planning done 2026-12-20 (spec approved; ADR-017; role notes `decisions/*/wave-7.md`);
-4 Implementation: W0 spike and W1 (date parts, the chore) done; `/dates` 79 kB, its line raised by the owner to 90 kB (DatePicker alone 75); W2 next; on branch `wave-7`. Scope from the roadmap: the date parts and
-TimeSlots, booking, schedule, event header, class list, add to calendar, an event month view, a
-honeypot, and the move off React Aria's deprecated Checkbox, Radio and Switch.
+**Phase:** 6 Delivery ready (2026-12-20). Spec approved; ADR-017 (closed with a "built" update);
+role notes `decisions/*/wave-7.md`. On branch `wave-7`, a fast-forward of local `main` (18
+commits past `origin/main`). **Not merged, pushed or published:** each waits on the owner's word.
+
+- **Built:** the `/dates` entry (DateField, TimeField, DatePicker, DateRangePicker, Calendar,
+  RangeCalendar, TimeSlots, EventCalendar, Booking) and in `/site` EventHeader, AddToCalendar with
+  `toIcs`, Schedule, ZoneNote and an opt-in Honeypot; EventList's `price` and `when`; Checkbox,
+  Radio and Switch off React Aria's deprecated parts. The owner's mid-wave request: a year menu that
+  spans the allowed dates, and pickers that open on the chosen date.
+- **QA:** pass (`decisions/qa/wave-7.md`, `reviews/2026-12-20-wave-7-qa-report.md`). 442 tests (118
+  new); `npm run check` green; Chromium and Firefox sweeps of the new stories; geometry against
+  `main` unchanged but for three new wrapper boxes.
+- **Security:** pass, one finding fixed (`toIcs` line breaks; `reviews/2026-12-20-wave-7-security-review.md`).
+- **Sizes (owner's lines):** `/dates` 84.47 of 90, DatePicker alone 72.91 of 75, Booking alone
+  50.00 of 52, `/site` 56.14 of 58, app set 133.42 of 150.
+- **Release:** changeset `wave-7-dates-and-booking.md` (minor): 0.4.0 → 0.5.0.
+- **Open (owner):** merge `wave-7` into `main` and push; then publish 0.5.0 by merging the Version
+  PR. Dependabot's PR #8 (dev dependencies) is open and separate. Delete the `NPM_TOKEN` secret and
+  its npm token.
 
 ## Release QA before 0.4.0 (2026-12-15)
 **Verdict:** Pass after fixes (`decisions/qa/release-0-4-0.md`, `reviews/2026-12-15-qa-report.md`).
