@@ -201,3 +201,21 @@ export function PauseIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+
+export function CalendarIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="2.25" y="3.25" width="11.5" height="10.5" rx="1.75" />
+      <path d="M2.25 6.75h11.5M5.25 1.75v3M10.75 1.75v3" />
+    </svg>
+  )
+}

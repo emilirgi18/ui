@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { Calendar, RangeCalendar } from '../dates/Calendar.js'
+import { DateField } from '../dates/DateField.js'
+import { DatePicker, DateRangePicker } from '../dates/DatePicker.js'
+import { TimeField } from '../dates/TimeField.js'
+import { TimeSlots } from '../dates/TimeSlots.js'
 import { Disclosure, DisclosureGroup } from '../foundations/Disclosure.js'
 import { SkipLink } from '../foundations/SkipLink.js'
 import { SearchField } from '../forms/SearchField.js'
@@ -867,5 +872,82 @@ describe('wave 6 on the server', () => {
     // each header is its page's one h1
     expect(wave6.blog.match(/<h1/g)).toHaveLength(1)
     expect(wave6.work.match(/<h1/g)).toHaveLength(1)
+  })
+})
+
+const wave7 = {
+  dateField: renderToString(<DateField label="Date" name="d" defaultValue="2027-03-12" />),
+  timeField: renderToString(<TimeField label="Time" name="t" defaultValue="09:30" />),
+  datePicker: renderToString(<DatePicker label="Delivery" name="d" defaultValue="2027-03-12" />),
+  dateRangePicker: renderToString(
+    <DateRangePicker
+      label="Stay"
+      startName="a"
+      endName="b"
+      defaultValue={{ start: '2027-06-10', end: '2027-06-13' }}
+    />,
+  ),
+  calendar: renderToString(<Calendar aria-label="Day" defaultValue="2027-03-12" today="2027-03-10" />),
+  rangeCalendar: renderToString(
+    <RangeCalendar
+      aria-label="Days"
+      defaultValue={{ start: '2027-06-10', end: '2027-06-13' }}
+      visibleMonths={2}
+    />,
+  ),
+  timeSlots: renderToString(
+    <TimeSlots label="Times" name="time" slots={['09:00', { time: '10:00', taken: true }]} />,
+  ),
+}
+
+describe('wave 7 on the server', () => {
+  it('renders every new part to HTML without throwing', () => {
+    for (const [name, out] of Object.entries(wave7)) expect(out.length, name).toBeGreaterThan(20)
+  })
+
+  it('writes only the inline styles the README names: React Aria’s hidden inputs and segments', () => {
+    // hidden inputs (as in Checkbox), the hidden autofill input's top and left, each segment's caret
+    // colour and bidi isolation
+    const allowed = new Set([
+      'border',
+      'clip',
+      'clip-path',
+      'height',
+      'margin',
+      'overflow',
+      'padding',
+      'position',
+      'white-space',
+      'width',
+      'top',
+      'left',
+      'caret-color',
+      'unicode-bidi',
+    ])
+    for (const [name, out] of Object.entries(wave7))
+      expect(
+        styleProperties(out).filter((p) => !allowed.has(p)),
+        name,
+      ).toEqual([])
+    // the calendars' still months and the slots write none
+    for (const name of ['calendar', 'rangeCalendar'] as const)
+      expect(styleProperties(wave7[name]), name).toEqual([])
+  })
+
+  it('puts the ISO strings in the first HTML and draws the calendars as still, hidden months', () => {
+    expect(wave7.dateField).toMatch(/<input type="hidden" name="d" value="2027-03-12"/)
+    expect(wave7.timeField).toMatch(/<input type="hidden" name="t" value="09:30"/)
+    expect(wave7.dateRangePicker).toMatch(/name="a" value="2027-06-10"/)
+    expect(wave7.dateRangePicker).toMatch(/name="b" value="2027-06-13"/)
+    for (const out of [wave7.calendar, wave7.rangeCalendar]) {
+      expect(out).toContain('data-preview')
+      expect(out).toContain('aria-hidden="true"')
+      expect(out).not.toContain('role="grid"')
+    }
+    expect(wave7.calendar).toContain('March 2027')
+    expect(wave7.rangeCalendar).toMatch(/June.+July 2027/)
+    // the picker's calendar is not in the page until it opens
+    expect(wave7.datePicker).not.toContain('role="grid"')
+    expect(wave7.timeSlots).toContain('value="09:00"')
   })
 })

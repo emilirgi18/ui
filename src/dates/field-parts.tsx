@@ -4,7 +4,7 @@
   defaultValue, onChange and the bounds, and the hidden input that puts the ISO string in the
   form's data (React Aria's own sends '10:00:00'; ours sends what onChange gives, '10:00').
 */
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import type { DateValue } from 'react-aria-components'
 import { isMoment, readDate, readValue, writeValue, type Granularity } from './values.js'
 
@@ -50,12 +50,7 @@ export function useIsoDateProps(
     () => (value === undefined ? undefined : readValue(value, granularity, timeZone)),
     [value, granularity, timeZone],
   )
-  const parsedDefault = useMemo(
-    () => readValue(defaultValue, granularity, timeZone),
-    // React Aria reads the default once, as an input does
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
-  )
+  const [parsedDefault] = useState(() => readValue(defaultValue, granularity, timeZone))
   const min = useMemo(() => readBound(minValue, granularity, timeZone), [minValue, granularity, timeZone])
   const max = useMemo(() => readBound(maxValue, granularity, timeZone), [maxValue, granularity, timeZone])
   const write = (d: DateValue | null | undefined) => writeValue(d, granularity, { moment, timeZone })

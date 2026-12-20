@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
 import { DateField } from './DateField.js'
+import { DatePicker, DateRangePicker } from './DatePicker.js'
 import { TimeField } from './TimeField.js'
 
 const formData = (container: HTMLElement) => new FormData(container.querySelector('form') ?? undefined)
@@ -137,5 +138,86 @@ describe('TimeField', () => {
       </form>,
     )
     expect(formData(container).get('lap')).toBe('00:01:30')
+  })
+})
+
+const dayIn = (grid: HTMLElement, n: number) =>
+  within(grid)
+    .getAllByRole('button')
+    .find((b) => b.textContent === String(n) && !b.hasAttribute('data-outside-month'))!
+
+describe('DatePicker', () => {
+  it('opens a calendar from its button and puts the chosen day in the field and the form', async () => {
+    const onChange = vi.fn()
+    const user = userEvent.setup()
+    const { container } = render(
+      <form>
+        <DatePicker label="Delivery date" name="delivery" today="2027-03-10" onChange={onChange} />
+      </form>,
+    )
+    await user.click(screen.getByRole('button', { name: /Show calendar/ }))
+    const dialog = await screen.findByRole('dialog')
+    const grid = within(dialog).getByRole('grid')
+    expect(grid).toHaveAccessibleName(/March 2027/)
+    expect(dayIn(grid, 10)).toHaveAttribute('data-current')
+    await expectNoAxeViolations(document.body)
+    await user.click(dayIn(grid, 15))
+    expect(onChange).toHaveBeenLastCalledWith('2027-03-15')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(formData(container).get('delivery')).toBe('2027-03-15')
+  })
+
+  it('greys out unavailable days and marks a typed one invalid', async () => {
+    const user = userEvent.setup()
+    render(
+      <DatePicker
+        label="Delivery date"
+        defaultValue="2027-03-07"
+        unavailable={['2027-03-07']}
+        validationBehavior="aria"
+        errorMessage="We don't deliver that day"
+      />,
+    )
+    expect(screen.getByText("We don't deliver that day")).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Show calendar/ }))
+    const grid = within(await screen.findByRole('dialog')).getByRole('grid')
+    expect(dayIn(grid, 7)).toHaveAttribute('data-unavailable')
+  })
+
+  it('adds a time with granularity minute', () => {
+    const { container } = render(
+      <form>
+        <DatePicker label="Starts" name="starts" granularity="minute" defaultValue="2027-03-12T10:00" />
+      </form>,
+    )
+    expect(formData(container).get('starts')).toBe('2027-03-12T10:00')
+    expect(segments().map((s) => s.getAttribute('data-type'))).toContain('minute')
+  })
+})
+
+describe('DateRangePicker', () => {
+  it('picks a range in its calendar and posts both ends', async () => {
+    const onChange = vi.fn()
+    const user = userEvent.setup()
+    const { container } = render(
+      <form>
+        <DateRangePicker
+          label="Your stay"
+          startName="arrive"
+          endName="leave"
+          defaultValue={{ start: '2027-06-10', end: '2027-06-13' }}
+          onChange={onChange}
+        />
+      </form>,
+    )
+    expect(formData(container).get('arrive')).toBe('2027-06-10')
+    expect(formData(container).get('leave')).toBe('2027-06-13')
+    await user.click(screen.getByRole('button', { name: /Show calendar/ }))
+    const grid = within(await screen.findByRole('dialog')).getByRole('grid')
+    await user.click(dayIn(grid, 20))
+    await user.click(dayIn(grid, 22))
+    expect(onChange).toHaveBeenLastCalledWith({ start: '2027-06-20', end: '2027-06-22' })
+    expect(formData(container).get('leave')).toBe('2027-06-22')
+    await expectNoAxeViolations(container)
   })
 })

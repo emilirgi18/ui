@@ -1,5 +1,5 @@
 'use client'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import {
   DateInput,
   DateSegment,
@@ -52,9 +52,7 @@ export function TimeField({
   const seconds = granularity === 'second'
   const write = (t: TimeValue | null | undefined) => (t ? writeTime(t, seconds) : null)
   const parsed = useMemo(() => (value === undefined ? undefined : readTime(value)), [value])
-  // React Aria reads the default once, as an input does
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const parsedDefault = useMemo(() => readTime(defaultValue), [])
+  const [parsedDefault] = useState(() => readTime(defaultValue))
   const min = useMemo(() => readTime(minValue) ?? undefined, [minValue])
   const max = useMemo(() => readTime(maxValue) ?? undefined, [maxValue])
   return (

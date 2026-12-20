@@ -138,5 +138,12 @@
     "import": "*",
     "limit": "65 kB",
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "DatePicker alone",
+    "path": "dist/dates/index.js",
+    "import": "{ DatePicker }",
+    "limit": "50 kB",
+    "ignore": ["react", "react-dom"]
   }
 ]

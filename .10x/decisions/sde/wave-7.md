@@ -70,3 +70,33 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   sends seconds: `10:00:00`); React Aria keeps its own unnamed input for validation and reset.
   DateField: `granularity` adds a time, `timeZone` shows moments on the venue's clock; a bound may
   be a date on a date-time field. 10 tests (`dates-fields.test.tsx`).
+- **T1.3 Calendar, RangeCalendar:** `calendar-parts.tsx` holds the header (back, the month, next;
+  or the month and year menus as native `<select>`s, `pickers`), the month grids, the day cells
+  (40px, 44 on touch, sharing the width up to 44px; today ringed from our `data-current`; struck
+  unavailable days) and `MonthPreview`, the still month the server renders (T0.1). The preview uses
+  the same classes and the locale's calendar system and weekday order, and is `aria-hidden` and
+  `inert`. Deviation: no `headingLevel`; React Aria always adds its own hidden `<h2>` naming the
+  calendar and month and hides the visible month, so a level prop changed nothing. Values,
+  defaults and the start month are read once (`useState`), as an input reads its default. 14 tests
+  (`dates-calendars.test.tsx`), one rendering on the server in Pacific/Auckland and hydrating in UTC:
+  no mismatch, then live.
+- **T1.4 DatePicker, DateRangePicker:** the field frame with the calendar button over its end
+  (44px tall); the calendar in our Popover, at most the screen less 12px each side. Checked at 320px
+  in Chromium: popover 296px wide, cells 37.4 × 44px on touch, no sideways scroll. The dialog is
+  named by the field's label (React Aria). `startName` and `endName` post both ends. 4 tests.
+- **T1.5 TimeSlots:** React Aria's RadioGroup with the new RadioField and RadioButton; groups as
+  `role="group"` named Morning, Afternoon (from 12:00), Evening (from 17:00) when the day has more
+  than one; taken times disabled with a hidden ", taken"; 24-hour times padded (`09:30`), 12-hour
+  ones not (`9:30 AM`); the zone label is the group's description. 8 tests.
+- **T1.7 Stories and size:** `Dates.stories.tsx` ("Dates/Fields and calendars": fields, pickers, the
+  picker open, calendars incl. en-US and Hebrew right to left, two months, ranges, slots), every one
+  with today fixed at 10 March 2027. Server render: the ISO strings in the first HTML, the
+  calendars as still hidden months, inline styles only React Aria's (hidden inputs, and each date
+  segment's `caret-color` and `unicode-bidi`; for the README's CSP list).
+  **Size: over the line.** Everything in `/dates` is **79.18 kB** (line 65), DatePicker alone
+  **72.86 kB**; the app set (133.42) and `/site` (53.13) are unchanged. The spike's 55 kB counted
+  React Aria's date parts bundled alone; real imports bring React Aria's shared code, its strings
+  for 30-odd locales (about a fifth of the minified code), every calendar system (React Aria's own
+  `createCalendar`), our Popover and fields, and tailwind-merge (through `cn`). For comparison, the
+  main entry's ComboBox + NumberField + Slider line is 70.71 kB. Batch 2 should add about 6–8 kB.
+  Raising the line is the owner's decision: asked 2026-12-20.
