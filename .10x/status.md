@@ -7,6 +7,13 @@
 Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 `decisions/product-manager/roadmap.md`.
 
+## Wave 8: app data and input
+**Phase:** 0 Brainstorming done 2026-12-20: spec `specs/2026-12-20-wave-8-design.md` written, waiting
+for the owner's review. Branch `wave-8` (from `wave-7`). Owner's answers: every part in the main
+entry, its line raised to the measured size, at most about 210 kB; a React Hook Form adapter entry
+with an optional peer; TagInput on stable parts; DataTable sorts and filters in memory or leaves it
+to the app.
+
 ## Wave 7: dates and booking
 **Phase:** 6 Delivery ready (2026-12-20). Spec approved; ADR-017 (closed with a "built" update);
 role notes `decisions/*/wave-7.md`. **Merged and pushed** on the owner's word ("Yes, push it",
