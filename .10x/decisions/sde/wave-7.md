@@ -187,4 +187,20 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   `form=""` (React Aria's own trick for its hidden date input), and posts nothing. 1 test.
   Sizes: `/dates` **84.47 of 90 kB**; new line **Booking alone 50.00 kB, set at 52 kB** (the owner's
   decision named a Booking line of about 60 kB; the measurement came in lower).
+- **T2.8 Stories and checks for W2:** `src/dates/Booking.stories.tsx` ("Site/Booking and events":
+  BookAClass, AfterAFailedSend, EventMonth, Programme, ProgrammeAsList, EventPage, EventPageNoCover,
+  ClassList; today fixed at 10 March 2027; invented names, towns only). `server-render.test.tsx`
+  gains a batch 2 block: every new part renders, no `javascript:` URL runs (fed to icsUrl, the
+  event url, Schedule's href, EventHeader's action), no inline style in the site parts or still
+  months, the Add to calendar `<details>` closed with its `data:` file, the grid attributes, the
+  booking's first free day and honeypot in the first HTML; the zone note renders nothing there.
+  Sweep in Chromium (Storybook dev, all 16 new stories): axe clean at 1280; no sideways scroll at
+  320 and 390 with touch, nor at 200% text at 390 and 1280; touch targets 44px (title links in
+  headings as EventList's; NumberField's 42px buttons and the skip link are existing parts).
+
+## W3 docs and release prep
+- README: the `/dates` section (ISO values, today, date of birth, Booking, EventCalendar, React
+  Aria's locale plugin with `enforce: 'pre'` as its docs show), the new `/site` parts with the
+  `toIcs` route and honeypot recipes, the date fields' inline styles in the CSP list, and the event
+  url rule in "Links from data". Changeset `wave-7-dates-and-booking.md` (minor, 0.5.0).
 

@@ -200,7 +200,8 @@ links.
 
 ### Posts, work, events and the small print
 
-These parts make a site's other pages. All render in a Server Component except `OnThisPage`.
+These parts make a site's other pages. All render in a Server Component except `OnThisPage` and
+`ZoneNote`.
 
 - `PostList`: posts as cards (`grid`, the first one large with `featured`) or as dated `rows`.
 - `ArticleHeader`: a post's first screen: its tag, the h1, the lead, a byline, and a cover the
@@ -215,6 +216,20 @@ These parts make a site's other pages. All render in a Server Component except `
 - `EventList`: coming events with a date tile, the time, the place and a booking link. `timeZone`
   is the venue's. A date with `Z` or an offset is a moment, shown in that zone; one without is the
   venue's own time as written. Pass the events to show: the list hides none by date.
+  `price` shows beside the status; `when` puts your own words in place of the date line (a course:
+  "Tuesdays from 2 March, 6 weeks").
+- `EventHeader`: one event's first screen: the h1, the lead, the date and time on the venue's
+  clock, the place, the main button and `AddToCalendar`, and a cover the screen's edge cuts.
+- `AddToCalendar`: "Add to calendar" opens four plain links in a native `<details>`: Apple Calendar
+  and Outlook take an `.ics` file, Google Calendar and Outlook.com open their own page with the event
+  filled in. It needs no script. Pass `icsUrl`, a route of yours that serves `toIcs(event)`; without
+  it the file is built into the page as a `data:` link, which some phones handle less well.
+- `Schedule`: a programme by day. From 1024px, with `tracks`, a column per track with each session
+  as tall as it runs; below that, one list by start time. A day with more than 6 tracks or 48 start
+  and end times, or with two sessions at once in one track, shows as the list (with a warning while
+  you develop).
+- `ZoneNote`: "Times are Tallinn time", for a visitor whose clock differs from the venue's. It shows
+  only after the page runs; `Schedule`, `EventHeader` and `Booking` hold one already.
 - `OpenRoles`: a careers page's jobs by team, with a count (`countLabel` and `locale` for your
   language). A team with no roles is left out.
 - `CookieBar`: a cookie notice with Accept and Reject of the same look, a form that posts
@@ -253,6 +268,67 @@ A wide table or a long code block in `Prose` scrolls sideways inside its box. Gi
 the screen it sits under the last section instead. While it shows, the page keeps `--cookie-room`
 (10rem, 6rem from 768px) at the bottom, so a control that takes focus scrolls above the bar; raise
 it if your text makes the bar taller. `ActionBar` waits until the bar is gone.
+
+An event's calendar file from your own route (Next.js shown), so phones open it in their calendar:
+
+```ts
+// app/events/[slug]/event.ics/route.ts
+import { toIcs } from '@emilirgi/ui/site'
+
+export async function GET(_: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const event = await getEvent((await params).slug) // { title, start, end, timeZone, place, url }
+  return new Response(toIcs(event), { headers: { 'content-type': 'text/calendar; charset=utf-8' } })
+}
+```
+
+`ContactForm`, `SignupForm` and `Booking` take `honeypot="website"`: a field people never see or
+reach, which a bot that fills every field fills too. It is off unless you name it. Your server drops
+a post where it isn't empty:
+
+```ts
+if (formData.get('website')) return { message: 'Thanks!' } // a bot: answer as if sent, send nothing
+```
+
+### Dates and booking: `@emilirgi/ui/dates`
+
+`DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`,
+`TimeSlots`, `EventCalendar` and `Booking`, from their own entry so pages without them don't load
+their code. All run in the browser.
+
+```tsx
+import { Booking, DatePicker } from '@emilirgi/ui/dates'
+```
+
+- **Values are ISO strings**, in and out: a date `'2027-03-12'`, a time `'10:00'`, a date and time
+  on the venue's clock `'2027-03-12T10:00'`, a range `{ start, end }`. A value with `Z` or an offset
+  is a moment, shown in `timeZone`. `name` posts the same string in the form's data. A string that
+  isn't one of these counts as empty, with a warning while you develop.
+- **Today** is read from your `today` prop (the venue's date, from your server), else worked out in
+  the browser once the page runs. The calendars render a still copy of the month on the server and
+  the live one after, so a server in another time zone never disagrees with the browser.
+- **A date of birth:** `pickers` puts month and year menus in the calendar's heading, and the year
+  menu lists every year from `minValue` to `maxValue`:
+  `<DatePicker label="Date of birth" pickers minValue="1900-01-01" maxValue={today} />`. The year can
+  also be typed in the field.
+- **Booking** takes your `availability` (each day's times, taken ones marked) and posts `date`,
+  `time` and `timeZone` with name, email, the note and your own `children` fields to your URL or
+  server function. It shows your answer like `ContactForm`: `message`, `tone`, `errors` (`date` and
+  `time` too) and `defaultValues`. The calendar and times need the page's script: put a line with
+  your email or phone page near it for visitors without.
+- `EventCalendar` takes `EventList`'s events, marks each day that has some and lists the picked
+  day's events under the month.
+
+React Aria brings its words ("Next", "Today") for 30-odd languages. If your site uses a few, its
+build plugin (for Vite, Rollup, webpack and esbuild) drops the rest:
+
+```ts
+// vite.config.ts
+import optimizeLocales from '@react-aria/optimize-locales-plugin'
+
+export default {
+  plugins: [{ ...optimizeLocales.vite({ locales: ['en-GB', 'et-EE'] }), enforce: 'pre' }],
+}
+```
 
 ## An app's frame
 
@@ -486,8 +562,13 @@ Some components write a `style` attribute:
   and a table row's level.
 - Positions: `ProgressBar` and `Meter` their fill's width; `Slider` and `RangeSlider` their fill and
   thumbs (`left`, `width`, `transform`, `touch-action`).
-- React Aria's native inputs inside `Checkbox`, `Radio`, `Switch`, `Slider` and `RangeSlider`,
-  hidden from sight with `position`, `clip`, `width` and the like; `display` in a few collections.
+- React Aria's native inputs inside `Checkbox`, `Radio`, `Switch`, `Slider`, `RangeSlider` and
+  `TimeSlots`, hidden from sight with `position`, `clip`, `width` and the like; `display` in a few
+  collections.
+- The date and time fields (`/dates`): each segment's `caret-color` and `unicode-bidi`, and React
+  Aria's hidden input for autofill (`top`, `left` and the hiding properties). The calendars, the
+  `Schedule` grid and the other site parts write none: `Schedule` places its sessions with
+  attributes that `site.css` styles.
 
 In server-rendered HTML a policy needs `style-src-attr 'unsafe-inline'` (or `style-src
 'unsafe-inline'`) for those to apply; without it the hidden inputs show beside their controls.
@@ -496,7 +577,8 @@ nothing from the network and runs no inline scripts.
 
 ## Links from data
 
-React replaces a `javascript:` URL in a link's `href` with one that does nothing. React Aria's rows
+React replaces a `javascript:` URL in a link's `href` with one that does nothing. `toIcs` and the
+calendar links leave out an event `url` that isn't `http(s)` or a path. React Aria's rows
 (`SideNav` items, and `Table` rows and `Tag`s with `href`) open their link themselves, so the package
 does the same for them, and `Quote` drops such a `cite`. Other schemes pass through: check links that come from your users before you render them.
 

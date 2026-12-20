@@ -86,6 +86,12 @@ import { PostList } from '../site/PostList.js'
 import { ProjectGrid } from '../site/ProjectGrid.js'
 import { Prose } from '../site/Prose.js'
 import { TagFilter } from '../site/TagFilter.js'
+import { AddToCalendar } from '../site/AddToCalendar.js'
+import { EventHeader } from '../site/EventHeader.js'
+import { Schedule } from '../site/Schedule.js'
+import { ZoneNote } from '../site/ZoneNote.js'
+import { Booking } from '../dates/Booking.js'
+import { EventCalendar } from '../dates/EventCalendar.js'
 const evil = 'javascript:alert(1)'
 const html = {
   disclosure: renderToString(
@@ -949,5 +955,130 @@ describe('wave 7 on the server', () => {
     // the picker's calendar is not in the page until it opens
     expect(wave7.datePicker).not.toContain('role="grid"')
     expect(wave7.timeSlots).toContain('value="09:00"')
+  })
+})
+
+const market = {
+  title: 'Spring market',
+  start: '2027-04-17T10:00',
+  end: '2027-04-17T17:00',
+  timeZone: 'Europe/Tallinn',
+}
+const wave7Batch2 = {
+  addToCalendar: renderToString(<AddToCalendar event={{ ...market, url: evil }} icsUrl={evil} />),
+  addToCalendarFile: renderToString(<AddToCalendar event={market} />),
+  eventHeader: renderToString(
+    <EventHeader
+      title="Spring market"
+      start={market.start}
+      end={market.end}
+      timeZone={market.timeZone}
+      place="Telliskivi, Tallinn"
+      action={{ label: 'Get a ticket', href: evil }}
+      calendar={{ url: evil }}
+    />,
+  ),
+  schedule: renderToString(
+    <Schedule
+      timeZone="Europe/Tallinn"
+      tracks={[
+        { id: 'a', name: 'Main hall' },
+        { id: 'b', name: 'Studio' },
+      ]}
+      sessions={[
+        { id: '1', title: 'Welcome', start: '2027-04-17T09:30', end: '2027-04-17T10:00', track: 'all' },
+        {
+          id: '2',
+          title: 'Type',
+          start: '2027-04-17T10:00',
+          end: '2027-04-17T11:00',
+          track: 'a',
+          href: evil,
+        },
+        { id: '3', title: 'Clay', start: '2027-04-17T10:00', end: '2027-04-17T11:30', track: 'b' },
+      ]}
+    />,
+  ),
+  zoneNote: renderToString(<ZoneNote timeZone="Europe/Tallinn" />),
+  contactForm: renderToString(<ContactForm action="/contact" honeypot="website" />),
+  eventCalendar: renderToString(
+    <EventCalendar
+      timeZone="Europe/Tallinn"
+      today="2027-03-10"
+      events={[{ id: 'e', title: 'Glaze night', start: '2027-03-12T18:00', href: evil }]}
+    />,
+  ),
+  booking: renderToString(
+    <Booking
+      action="/book"
+      timeZone="Europe/Tallinn"
+      today="2027-03-10"
+      honeypot="website"
+      availability={[{ date: '2027-03-11', slots: ['10:00', '11:30'] }]}
+    />,
+  ),
+}
+
+describe('wave 7, batch 2 on the server', () => {
+  it('renders every new part to HTML without throwing; the zone note waits for the browser', () => {
+    for (const [name, out] of Object.entries(wave7Batch2))
+      if (name !== 'zoneNote') expect(out.length, name).toBeGreaterThan(20)
+    expect(wave7Batch2.zoneNote).toBe('')
+    for (const out of [wave7Batch2.eventHeader, wave7Batch2.schedule, wave7Batch2.booking])
+      expect(out).not.toContain('zone-note')
+  })
+
+  it('never writes a javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave7Batch2)) expect(out, name).not.toMatch(/javascript:alert/)
+  })
+
+  it('writes no inline style but React Aria’s hidden inputs and segments', () => {
+    const allowed = new Set([
+      'border',
+      'clip',
+      'clip-path',
+      'height',
+      'margin',
+      'overflow',
+      'padding',
+      'position',
+      'white-space',
+      'width',
+      'top',
+      'left',
+      'caret-color',
+      'unicode-bidi',
+    ])
+    for (const [name, out] of Object.entries(wave7Batch2))
+      expect(
+        styleProperties(out).filter((p) => !allowed.has(p)),
+        name,
+      ).toEqual([])
+    // the site parts and the calendars' still months write none at all
+    for (const name of ['addToCalendar', 'eventHeader', 'schedule', 'eventCalendar'] as const)
+      expect(styleProperties(wave7Batch2[name]), name).toEqual([])
+  })
+
+  it('works before the page’s script: the calendar links, the schedule grid, the booking’s first day', () => {
+    // Add to calendar: a closed <details> of plain links, the file built into the page
+    expect(wave7Batch2.addToCalendar).toMatch(/<details[^>]*data-slot="add-to-calendar"/)
+    expect(wave7Batch2.addToCalendar).not.toMatch(/<details[^>]*open/)
+    expect(wave7Batch2.addToCalendarFile).toContain('href="data:text/calendar;charset=utf-8,')
+    expect(wave7Batch2.addToCalendarFile).toContain('download="spring-market.ics"')
+    expect(wave7Batch2.addToCalendar).toContain('https://calendar.google.com/calendar/render?')
+    // the schedule's grid is set by attributes
+    expect(wave7Batch2.schedule).toContain('data-tracks="2"')
+    expect(wave7Batch2.schedule).toMatch(/data-row-start="3" data-row-end="4" data-track="2"/)
+    // one h1 in the event header
+    expect(wave7Batch2.eventHeader.match(/<h1/g)).toHaveLength(1)
+    // the booking: the first free day posted from the first HTML; the calendars still months
+    expect(wave7Batch2.booking).toMatch(/<input type="hidden" name="date" value="2027-03-11"/)
+    expect(wave7Batch2.booking).toMatch(/<input type="hidden" name="timeZone" value="Europe\/Tallinn"/)
+    expect(wave7Batch2.booking).toContain('name="website"')
+    expect(wave7Batch2.contactForm).toContain('name="website"')
+    for (const out of [wave7Batch2.booking, wave7Batch2.eventCalendar]) {
+      expect(out).toContain('data-preview')
+      expect(out).not.toContain('role="grid"')
+    }
   })
 })
