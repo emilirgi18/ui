@@ -86,6 +86,25 @@ describe('toIcs', () => {
     expect(field(ics, 'DESCRIPTION')).toBe('DESCRIPTION:Line one\\nLine two')
   })
 
+  it('lets no text or link start a line of its own: a lone carriage return, a control character, a line break in a URL', () => {
+    const ics = toIcs({
+      ...market,
+      title: 'Market\rATTACH:https://evil.example/x',
+      place: 'Hall\u0000\u001b\u0085 B\tside',
+      description: 'One Two',
+      url: 'https://shop.example/a\r\nATTACH:https://evil.example/y',
+    })
+    const all = lines(ics)
+    expect(all.filter((l) => l.startsWith('ATTACH'))).toEqual([])
+    expect(ics.replace(/\r\n/g, '')).not.toMatch(/[\r\n]/)
+    expect(field(ics, 'SUMMARY')).toBe('SUMMARY:Market\\nATTACH:https://evil.example/x')
+    expect(field(ics, 'LOCATION')).toBe('LOCATION:Hall B\tside')
+    expect(field(ics, 'URL')).toBeUndefined()
+    expect(field(toIcs({ ...market, url: 'https://shop.example/a b' }), 'URL')).toBeUndefined()
+    expect(all[all.length - 1]).toBe('')
+    expect(all[all.length - 2]).toBe('END:VCALENDAR')
+  })
+
   it('folds lines at 75 octets without splitting a character', () => {
     const description = 'Café crème, pâtisserie et thé: '.repeat(8)
     const ics = toIcs({ ...market, description })

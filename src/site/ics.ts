@@ -47,9 +47,17 @@ export function eventSpan(event: CalendarEvent): Span | null {
 const compact = (d: Date, allDay: boolean) =>
   allDay ? d.toISOString().slice(0, 10).replaceAll('-', '') : d.toISOString().replace(/[-:]|\.\d{3}/g, '')
 
-/** RFC 5545 text: backslash, semicolon, comma and line breaks escaped. */
+/**
+ * RFC 5545 text: backslash, semicolon, comma and every kind of line break escaped, other control
+ * characters dropped, so a title from someone else's hands can't start a line of its own.
+ */
 const text = (s: string) =>
-  s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n')
+  s
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/(?!\t)\p{Cc}/gu, '')
 
 /** Lines longer than 75 octets folded (RFC 5545 §3.1), never inside a character. */
 function fold(line: string): string {
@@ -72,9 +80,9 @@ function fold(line: string): string {
   return parts.join('\r\n ')
 }
 
-/** A link worth keeping: http(s) or a path, never a script. */
+/** A link worth keeping: http(s) or a path, never a script, nothing that could break the line. */
 const usableUrl = (url: string | undefined) =>
-  url && /^(https?:\/\/|\/)/i.test(url.trim()) && safeHref(url) === url ? url : undefined
+  url && /^(https?:\/\/|\/)/i.test(url) && !/[\s\p{Cc}]/u.test(url) && safeHref(url) === url ? url : undefined
 
 const slug = (s: string) =>
   s

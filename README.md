@@ -313,8 +313,9 @@ import { Booking, DatePicker } from '@emilirgi/ui/dates'
 - **Booking** takes your `availability` (each day's times, taken ones marked) and posts `date`,
   `time` and `timeZone` with name, email, the note and your own `children` fields to your URL or
   server function. It shows your answer like `ContactForm`: `message`, `tone`, `errors` (`date` and
-  `time` too) and `defaultValues`. The calendar and times need the page's script: put a line with
-  your email or phone page near it for visitors without.
+  `time` too) and `defaultValues`. Check on your server that the posted date and time are still one
+  of your free times: a post can carry any values. The calendar and times need the page's script:
+  put a line with your email or phone page near it for visitors without.
 - `EventCalendar` takes `EventList`'s events, marks each day that has some and lists the picked
   day's events under the month.
 
