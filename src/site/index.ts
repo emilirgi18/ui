@@ -59,6 +59,7 @@ export { EventList, type EventListProps, type EventItem } from './EventList.js'
 export { Schedule, type ScheduleProps, type ScheduleSession, type ScheduleTrack } from './Schedule.js'
 export { ZoneNote, type ZoneNoteProps } from './ZoneNote.js'
 export { AddToCalendar, type AddToCalendarProps, type AddToCalendarLabels } from './AddToCalendar.js'
+export { EventHeader, type EventHeaderProps, type EventHeaderCalendar } from './EventHeader.js'
 export {
   toIcs,
   googleCalendarUrl,

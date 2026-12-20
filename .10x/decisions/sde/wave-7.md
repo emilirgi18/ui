@@ -150,4 +150,11 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   (`site-schedule.test.tsx`), incl. a New York server render hydrating with no mismatch.
   **`/site` 55.79 kB, over 55: the owner raised the line to 58 kB** ("Raise to 58 kB
   (Recommended)", 2026-12-20).
+- **T2.5 EventHeader:** ArticleHeader's frame (`data-hero="event"`, eight columns, optional
+  HeroCover): the h1, lead, the date and time from `eventDates` in a `<time>` (a start it can't read
+  shown as written), ZoneNote, place, status, then the main ButtonLink and AddToCalendar (both full
+  width under 640px; AddToCalendar's summary now fills the width its fold is given). The calendar
+  entry takes the title and place when they are plain text, else `calendar.title` and
+  `calendar.place`; without a text title AddToCalendar is left out with a warning. `calendar={false}`
+  hides it. 5 tests; the server HTML has no zone note and no inline style. `/site` **56.12 of 58 kB**.
 

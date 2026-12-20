@@ -60,7 +60,7 @@ export function AddToCalendar({
       <summary
         className={cn(
           buttonVariants({ variant: 'secondary', size: 'md' }),
-          'list-none [&::-webkit-details-marker]:hidden [&_svg]:size-4',
+          'w-full list-none [&::-webkit-details-marker]:hidden [&_svg]:size-4',
           focusRing,
         )}
       >
