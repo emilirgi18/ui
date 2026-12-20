@@ -1,6 +1,7 @@
 'use client'
 import {
-  Checkbox as RACCheckbox,
+  CheckboxButton,
+  CheckboxField,
   CheckboxGroup as RACCheckboxGroup,
   composeRenderProps,
   type CheckboxGroupProps as RACCheckboxGroupProps,
@@ -9,6 +10,7 @@ import {
 import { composeClass } from '../lib/compose.js'
 import { FieldDescription, FieldError, FieldLabel, type FieldParts } from './Field.js'
 import { CheckIcon, MinusIcon } from '../lib/icons.js'
+import { splitChoiceProps } from './choice-props.js'
 
 /** A choice row: the control and its label, the whole row pressable. */
 export const choiceRowStyles =
@@ -18,31 +20,34 @@ export type CheckboxProps = RACCheckboxProps
 
 /** A checkbox and its label. `isIndeterminate` shows a dash (some of a group chosen). */
 export function Checkbox({ className, children, ...props }: CheckboxProps) {
+  const [field, button] = splitChoiceProps(props)
   return (
-    <RACCheckbox data-slot="checkbox" {...props} className={composeClass(className, choiceRowStyles)}>
-      {composeRenderProps(children, (children, { isSelected, isIndeterminate }) => (
-        <>
-          <span
-            data-slot="checkbox-box"
-            className={[
-              'grid size-5 shrink-0 place-items-center rounded-[5px] border border-line-strong bg-surface text-action-ink',
-              'group-data-hovered:border-ink/60',
-              'group-data-selected:border-action group-data-selected:bg-action',
-              'group-data-indeterminate:border-action group-data-indeterminate:bg-action',
-              'group-data-invalid:border-danger',
-              'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-focus',
-            ].join(' ')}
-          >
-            {isIndeterminate ? (
-              <MinusIcon className="size-3.5" />
-            ) : isSelected ? (
-              <CheckIcon className="size-3.5" />
-            ) : null}
-          </span>
-          {children}
-        </>
-      ))}
-    </RACCheckbox>
+    <CheckboxField data-slot="checkbox-field" {...field} className="contents">
+      <CheckboxButton data-slot="checkbox" {...button} className={composeClass(className, choiceRowStyles)}>
+        {composeRenderProps(children, (children, { isSelected, isIndeterminate }) => (
+          <>
+            <span
+              data-slot="checkbox-box"
+              className={[
+                'grid size-5 shrink-0 place-items-center rounded-[5px] border border-line-strong bg-surface text-action-ink',
+                'group-data-hovered:border-ink/60',
+                'group-data-selected:border-action group-data-selected:bg-action',
+                'group-data-indeterminate:border-action group-data-indeterminate:bg-action',
+                'group-data-invalid:border-danger',
+                'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-focus',
+              ].join(' ')}
+            >
+              {isIndeterminate ? (
+                <MinusIcon className="size-3.5" />
+              ) : isSelected ? (
+                <CheckIcon className="size-3.5" />
+              ) : null}
+            </span>
+            {children}
+          </>
+        ))}
+      </CheckboxButton>
+    </CheckboxField>
   )
 }
 

@@ -1,7 +1,8 @@
 'use client'
 import type { ReactNode } from 'react'
 import {
-  Radio as RACRadio,
+  RadioButton,
+  RadioField,
   RadioGroup as RACRadioGroup,
   composeRenderProps,
   type RadioGroupProps as RACRadioGroupProps,
@@ -10,6 +11,7 @@ import {
 import { composeClass } from '../lib/compose.js'
 import { choiceRowStyles } from './Checkbox.js'
 import { FieldDescription, FieldError, FieldLabel, type FieldParts } from './Field.js'
+import { splitChoiceProps } from './choice-props.js'
 
 export type RadioGroupProps = Omit<RACRadioGroupProps, 'children'> & FieldParts & { children: ReactNode }
 
@@ -41,23 +43,26 @@ export function RadioGroup({
 export type RadioProps = RACRadioProps
 
 export function Radio({ className, children, ...props }: RadioProps) {
+  const [field, button] = splitChoiceProps(props)
   return (
-    <RACRadio data-slot="radio" {...props} className={composeClass(className, choiceRowStyles)}>
-      {composeRenderProps(children, (children) => (
-        <>
-          <span
-            data-slot="radio-dot"
-            className={[
-              'size-5 shrink-0 rounded-full border border-line-strong bg-surface',
-              'group-data-hovered:border-ink/60',
-              'group-data-selected:border-[6px] group-data-selected:border-action',
-              'group-data-invalid:border-danger',
-              'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-focus',
-            ].join(' ')}
-          />
-          {children}
-        </>
-      ))}
-    </RACRadio>
+    <RadioField data-slot="radio-field" {...field} value={props.value} className="contents">
+      <RadioButton data-slot="radio" {...button} className={composeClass(className, choiceRowStyles)}>
+        {composeRenderProps(children, (children) => (
+          <>
+            <span
+              data-slot="radio-dot"
+              className={[
+                'size-5 shrink-0 rounded-full border border-line-strong bg-surface',
+                'group-data-hovered:border-ink/60',
+                'group-data-selected:border-[6px] group-data-selected:border-action',
+                'group-data-invalid:border-danger',
+                'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-focus',
+              ].join(' ')}
+            />
+            {children}
+          </>
+        ))}
+      </RadioButton>
+    </RadioField>
   )
 }
