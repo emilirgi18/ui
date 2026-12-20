@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.4.0 on npm (latest). Wave 7 (dates and booking): Phase 0, brainstorming
+**Phase:** Released: 0.4.0 on npm (latest). Wave 7 (dates and booking): spec for review
 **Updated:** 2026-12-20
 
 ## Roadmap after 0.4.0 (2026-12-20)
@@ -8,7 +8,8 @@ Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 `decisions/product-manager/roadmap.md`.
 
 ## Wave 7: dates and booking
-**Phase:** 0 Brainstorming, on branch `wave-7`. Scope from the roadmap: the date parts and
+**Phase:** 0 Brainstorming done; design approved 2026-12-20; spec written for the owner's review
+(`specs/2026-12-20-wave-7-design.md`), on branch `wave-7`. Scope from the roadmap: the date parts and
 TimeSlots, booking, schedule, event header, class list, add to calendar, an event month view, a
 honeypot, and the move off React Aria's deprecated Checkbox, Radio and Switch.
 
