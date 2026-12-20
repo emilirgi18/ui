@@ -1,6 +1,6 @@
 # ADR-017: Wave 7 dates entry, ISO strings at the boundary, today after the script, add to calendar without script, an opt-in honeypot
 
-**Status:** Accepted
+**Status:** Accepted (its last "Dependencies" line, "any further heavy group gets its own entry", is superseded for app parts by ADR-018)
 **Date:** 2026-12-20
 **Feature:** wave-7
 **Author:** 10x-Team (Architect + Staff Engineer)

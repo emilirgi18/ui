@@ -14,3 +14,4 @@ Principles:
 | wave-5 | [wave-5.md](wave-5.md) | Designed 2026-12-14 (ADR-015) |
 | wave-6 | [wave-6.md](wave-6.md) | Designed 2026-12-14, ADR-016 |
 | wave-7 | [wave-7.md](wave-7.md) | Designed 2026-12-20, ADR-017 |
+| wave-8 | [wave-8.md](wave-8.md) | Main entry gains 13 parts; a `react-hook-form` adapter entry; ADR-018 |
