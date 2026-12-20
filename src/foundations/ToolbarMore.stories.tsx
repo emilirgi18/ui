@@ -62,7 +62,7 @@ export const MoreMenu: Story = {
   render: () => (
     <div className="grid gap-6">
       {[600, 360, 240].map((width) => (
-        <div key={width} style={{ maxWidth: width }}>
+        <div key={width} className="min-w-0" style={{ maxWidth: width }}>
           <p className="mb-2 text-small text-muted">{width}px</p>
           <Editor />
         </div>

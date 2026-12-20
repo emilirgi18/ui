@@ -78,3 +78,33 @@ the app, and apps need both.
 - Builds on ADR-001 (React Aria as the base), ADR-002 (entries and `'use client'`), ADR-010 (Table's
   detail rows, kept in Table), ADR-015 (the forms frame) and ADR-017 (entries and values).
 - Constrains W9–W11: app parts join the main entry; the adapter grows with each new field.
+
+## Update 2026-12-20: built
+Built as decided on branch `wave-8` (W0–W4). What the build added to the decision:
+- **Layer edges** (lint, `eslint.config.js`): `data` imports `forms/SearchField`, `forms/Checkbox`
+  (the box's look), `overlays/HandleMenu` and `feedback/Spinner`, `Skeleton`, `EmptyState`; `forms`
+  imports `data/TagGroup` (TagInput's tags); `navigation` imports `overlays/Sheet` and
+  `overlays/HandleMenu` (the inspector). The adapter is a layer of its own (`foundations` and
+  `forms`; nothing imports it), and only it may import the `react-hook-form` package.
+- **The press menu** (Decision 3) is `overlays/HandleMenu.tsx`, not `lib/`: `lib` imports nothing
+  from the folders. It takes a `placement` so the inspector's opens beside its handle.
+- **Shared looks moved down:** `surfaceStyles` and `listItemStyles` live in `lib/surface.ts`
+  (`overlays/styles.ts` re-exports them), so Toolbar's More menu in `foundations` shares the menus'
+  look.
+- **A part carries its heavy half:** `ToolbarAction` carries the More menu and Toolbar finds it
+  through its actions. With the menu inside Toolbar, a plain Toolbar went from 20 to 58 kB; now
+  19.8 kB, guarded by its own size line. AppShell has no such seam: the inspector's Sheet and press
+  menu come with it whether or not an app gives an `inspector`.
+- **Long lists** (Decision 1's risk): React Aria's Virtualizer writes every row with inline
+  positions on the server, so the server and hydration draw the first screen of rows as a plain
+  list or table and the Virtualizer takes over after.
+- **DataTable:** as decided, `manualSort` and `manualFilter` (with `filter` / `onFilterChange`)
+  leave sorting and the search to the app.
+- **The adapter** hands React Hook Form a box (`display: contents`) whose `focus()` finds the part's
+  input, since our parts put `ref` on their outer box; so `render` gets no `ref`. Select and
+  ComboBox use React Aria 1.23's `value` / `onChange`.
+- **Sizes:** the app set 197.41 kB, its line 200 (inside the owner's 210). The app frame (AppShell,
+  AppHeader, SideNav) 71.19 kB from 62.94; the owner raised its line from 65 to 74 kB. New lines:
+  FileUpload 45, ColorField 60, TagInput 72, Wizard with ProgressList 47, ListView 93, Tree 88,
+  DataTable 115, Toolbar without actions 22, the adapter entry 116 (the form parts it wires;
+  react-hook-form is a peer).

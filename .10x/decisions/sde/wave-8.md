@@ -136,7 +136,7 @@ checkbox, `firstRows`) and the internal press menu `HandleMenu` / `DragHandle`
 - **DataTable.** Columns as data (`DataTableColumn`), our Table underneath. Sorting and the search
   run in memory (`sortRows`: numbers, dates, text with a numeric collator, empty last, stable;
   `filterRows`: every word must match, accents folded, so "parnu" finds Pärnu), or the app does it
-  (`manualSort`, controlled `filter`). The count reads "24 rows", "4 of 24 rows", "200 of 1,000
+  (`manualSort`, `manualFilter`). The count reads "24 rows", "4 of 24 rows", "200 of 1,000
   rows" (`total`). Select all selects the rows shown. `height` gives a sticky header and a virtual
   body; `resizableColumns` adds React Aria's column resizers, and a press on one opens "Narrower",
   "Wider", "Reset width". Loading shows skeleton rows with `aria-busy` on the frame.
@@ -294,3 +294,34 @@ word (registry.npmjs.org, 1.86 MB unpacked; the lockfile gained only that packag
 - **Sizes:** the adapter entry 112.91 / 116 kB (the twelve form parts it wires, 111.82 on their
   own; react-hook-form is a peer and not counted). The main entry is unchanged.
 - `npm run check` green: 558 tests (8 new), check-dist 77 client and 94 server-safe modules.
+
+## W5: release prep (T5.1)
+
+- **README:** the wave 8 parts in "What is in it"; new sections "A details panel beside the page"
+  (the inspector), "Lists, trees and tables" (reordering and its press menu, long lists,
+  `onLoadMore`, built-in sorting and search or `manualSort` / `manualFilter`), "Files, tags,
+  colours and steps" (FileUpload never sends; the empty file entry servers should skip; `previews`
+  need `img-src blob:`), "Sheets, hover cards and crowded toolbars" (Sheet or Drawer; a HoverCard is
+  never the only way; `overflow="menu"`) and "Forms with React Hook Form" (the optional peer, the
+  ready fields, value kinds, focus on the first error). The CSP list gains the wave's inline styles.
+  Every code sample typechecks (checked in a throwaway file, removed).
+- **ADR-018:** "Update 2026-12-20: built" (layer edges, HandleMenu in overlays, `lib/surface`,
+  ToolbarAction carrying the More menu, long lists' server rows, the adapter's box, the sizes and
+  the owner's 74 kB app-frame line). The changeset: a minor, `wave-8-app-data-and-input.md`.
+- **Found in the sweep:** the More-menu story scrolled sideways at 390. Its boxes were grid items,
+  which never shrink below their content, so the 600px toolbar grew the grid to 446px instead of
+  folding. Not the toolbar's to fix (`contain: inline-size` would collapse it in a flex row that
+  relies on its natural width; React Spectrum's ActionGroup has the same contract): the story's
+  boxes take `min-w-0` and the README says so.
+- **Checks:**
+  - Geometry against `main` (`4f4b643`): 157 shared stories × 390, 820, 1440 (471 views), all
+    identical.
+  - Chromium 149 (Chrome for Testing): the 13 new stories at 320, 390, 1440, and at 390 and 1440
+    with 200% text (65 views): no sideways scroll, nothing past the edge; the one console error is
+    the test server's missing `/favicon.ico`.
+  - Firefox 162 (headless, WebDriver BiDi): the 13 new stories at 320, 390, 1440 (39 views): no
+    sideways scroll, nothing past the edge, no console errors.
+  - The project's sweep (`npm run a11y`): 170 stories × light and dark, 0 violations, no guard
+    fired.
+- `npm run check` green: 558 tests; check-dist 77 client and 94 server-safe modules; every size line
+  holds (app set 197.41 / 200, app frame 71.19 / 74, adapter 112.91 / 116).

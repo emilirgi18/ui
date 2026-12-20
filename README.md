@@ -57,15 +57,15 @@ export default function Page() {
 
 ## What is in it
 
-| Group        | Components                                                                                                                                                                                                                                                                                               |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`, `Disclosure`, `DisclosureGroup`, `SkipLink`, `Kbd`, `ToggleButton`, `Toolbar`, `ToolbarGroup`, `ToolbarSeparator` |
-| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`, `ComboBox`, `ComboBoxItem`, `ComboBoxSection`, `NumberField`, `Slider`, `RangeSlider`, `SegmentedControl`, `SettingsSection`, `SaveBar`                   |
-| Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger`, `CommandPalette`, `CommandPaletteTrigger`                                                                    |
-| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`, `BottomNav`, `PageHeader`                                                                                                                                |
-| Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`, `EmptyState`, `Meter`                                                                                                                                                                                       |
-| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `CardHeader`, `CardFooter`, `LinkCard`, `StatCard`, `ProfileCard`, `SettingsCard`, `ListCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`, `Stat`, `TagGroup`, `Tag`, `TableFooter`         |
-| Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`                                                                                                                                                                                                                     |
+| Group        | Components                                                                                                                                                                                                                                                                                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`, `Disclosure`, `DisclosureGroup`, `SkipLink`, `Kbd`, `ToggleButton`, `Toolbar`, `ToolbarGroup`, `ToolbarSeparator`, `ToolbarAction`                                     |
+| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`, `ComboBox`, `ComboBoxItem`, `ComboBoxSection`, `NumberField`, `Slider`, `RangeSlider`, `SegmentedControl`, `SettingsSection`, `SaveBar`, `FileUpload`, `TagInput`, `ColorField`                                |
+| Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger`, `CommandPalette`, `CommandPaletteTrigger`, `Sheet`, `SheetTrigger`, `HoverCard`, `HoverCardTrigger`                                                               |
+| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`, `BottomNav`, `PageHeader`, `InspectorButton`, `Wizard`, `WizardStepList`, `WizardStep`, `WizardPanels`, `WizardPanel`, `WizardButtons`, `ProgressList`, `ProgressListItem`                                    |
+| Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`, `EmptyState`, `Meter`                                                                                                                                                                                                                                            |
+| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `CardHeader`, `CardFooter`, `LinkCard`, `StatCard`, `ProfileCard`, `SettingsCard`, `ListCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`, `Stat`, `TagGroup`, `Tag`, `TableFooter`, `ListView`, `ListViewItem`, `Tree`, `TreeItem`, `DataTable` |
+| Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`, `reorderItems`, `moveTreeItems`, `checkFiles`, `acceptsFile`, `formatFileSize`, `normalizeHex`                                                                                                                                                                          |
 
 ### Page sections: `@emilirgi/ui/site`
 
@@ -443,6 +443,132 @@ themselves for the strip with the `nav-strip:` variant (it comes with `tokens.cs
 `Tabs`. `SaveBar` goes last in the page: it shows while the form has changes, says "Unsaved
 changes" once, and sticks to the bottom of the screen above a `BottomNav`.
 
+### A details panel beside the page
+
+```tsx
+<AppShell
+  header={<AppHeader brand={{ name: 'Acme' }} actions={<InspectorButton />} />}
+  nav={…}
+  inspector={<OrderDetails order={current} />}
+  inspectorLabel="Order details"
+  inspectorOpen={open}
+  onInspectorOpenChange={setOpen}
+  defaultInspectorWidth={320}
+  onInspectorWidthChange={saveWidth}
+>
+```
+
+From 1280px the panel is a column at the end of the page, 280 to 560px wide. Its edge is a handle:
+drag it, use the arrow keys (16px, 64 with Shift; Home and End for the limits), or press it without
+moving for "Narrower", "Wider" and "Reset width". Under 1280px the same panel opens as a `Sheet` from
+the end. `InspectorButton` opens and closes it and says which. An open panel that has no room
+(the window narrows, or it opens on a phone from a saved choice) waits closed until asked for or until
+the window is wide again; `inspectorOpen` keeps your value. Keep the width as you keep `collapsed`.
+
+## Lists, trees and tables
+
+```tsx
+import { DataTable, ListView, ListViewItem, reorderItems, type DataTableColumn } from '@emilirgi/ui'
+
+;<ListView aria-label="Today’s work" items={jobs} onReorder={(e) => setJobs((list) => reorderItems(list, e))}>
+  {(job) => <ListViewItem title={job.name} description={job.town} />}
+</ListView>
+
+const columns: DataTableColumn<Order>[] = [
+  { id: 'customer', label: 'Customer', sortable: true, isRowHeader: true },
+  { id: 'total', label: 'Total', sortable: true, align: 'end', render: (o) => money.format(o.total) },
+]
+;<DataTable aria-label="Orders" columns={columns} rows={orders} searchable selectionMode="multiple" />
+```
+
+- **Reordering.** With `onReorder`, each row (`ListView`, `Tree`, `DataTable`) gets a grip: drag it,
+  or press Enter on it and use the arrow keys. Pressed without dragging, the grip opens "Move up",
+  "Move down", "Move to top", "Move to bottom" (and "Move out of …" in a tree), so a drag is never
+  the only way. Every move reaches you as one event; `reorderItems` and `moveTreeItems` apply it to
+  an array or a tree.
+- **Long lists.** Give `ListView` or `DataTable` a `height` and only the rows in view are drawn. The
+  server sends the first screen of rows and the browser takes over. `onLoadMore` asks for more near
+  the end, or shows a "Load more" button without a `height`. `total` makes the count read "200 of
+  1,000 rows".
+- **Sorting and the search** run in memory: numbers, dates and text, empty last; a search matches
+  every word, ignoring accents ("parnu" finds Pärnu). For rows from a server, pass `manualSort`
+  and `manualFilter`: the table reports the sort and the words (`onSortChange`, `onFilterChange`)
+  and shows `rows` as you give them.
+- `Tree` shows folders with chevrons; `onLoadMore` on an item loads its children when it opens.
+  `resizableColumns` adds column handles, with "Narrower", "Wider" and "Reset width" on a press.
+
+## Files, tags, colours and steps
+
+```tsx
+<form action={send}>
+  <FileUpload name="sketch" label="Sketch" accept={['image/*', '.pdf']} maxSize={5_000_000} />
+  <TagInput name="tags" label="Tags" suggestions={['gift', 'blue', 'large']} />
+  <ColorField name="rim" label="Rim colour" swatches={['#1f6feb', '#2f855a']} />
+</form>
+```
+
+- **FileUpload never sends files.** With `name`, the kept files post with the form, like a file
+  input. To upload as soon as they are picked, take them from `onChange` and show each one's
+  progress or error through `status`. A form with an empty file field posts one empty entry (name
+  `''`, size 0), as every browser does: skip it on your server. Refusals are in words ("Too large:
+  12 MB, the most is 5 MB"). `previews` shows a thumbnail of each image; a strict content security
+  policy must allow `img-src blob:` for it.
+- **TagInput** adds a tag on Enter or a comma, takes "a, b, c" pasted as three, and posts one value
+  per tag. `validate` refuses a tag in words, as an email list would.
+- **ColorField** takes "1f6feb", "#1F6FEB" or "#1f6" and posts `#rrggbb`; other text is refused in
+  words.
+- **Wizard** puts steps in order: `WizardStepList`, `WizardPanels` and `WizardButtons`, whose Next
+  awaits your `onNext` before it moves. Every panel stays in the page, so all steps' fields post
+  together. `ProgressList` shows steps that run by themselves (an import, a setup).
+
+## Sheets, hover cards and crowded toolbars
+
+- **Sheet or Drawer.** `Drawer` is a side panel on any screen. `Sheet` is a phone's panel: from the
+  bottom (the default), the top or a side, with a grab bar, `snapPoints` (`['50%', '100%']`), swipe
+  or Escape to close, and a `footer` that stays in view. From 768px a bottom sheet is at most 640px
+  wide, centred.
+- **HoverCard** shows more about a link or button after a short hover or keyboard focus:
+  `<HoverCardTrigger><TextLink href="/people/liis">Liis Tamm</TextLink><HoverCard>…</HoverCard></HoverCardTrigger>`.
+  Touch screens never see it, so it must never be the only way to an action or a fact; link to the
+  full page.
+- **A toolbar's More menu.** `<Toolbar overflow="menu">` keeps one row: `ToolbarAction`s that don't
+  fit move into a More menu from the end, in order (never one marked `keep`), toggles as checkable
+  items. It folds to the width its box gives it: in a grid or a flex row, let that box shrink
+  (`min-w-0`), or it grows to fit every action. A toolbar without `overflow` wraps as before.
+
+## Forms with React Hook Form
+
+```bash
+npm install react-hook-form
+```
+
+```tsx
+'use client'
+import { useForm } from 'react-hook-form'
+import { SelectItem } from '@emilirgi/ui'
+import { DatePicker } from '@emilirgi/ui/dates'
+import { FormField, FormSelect, FormTextField } from '@emilirgi/ui/react-hook-form'
+
+const { control, handleSubmit } = useForm<Order>({ defaultValues: { name: '', glaze: null, date: null } })
+
+;<form onSubmit={handleSubmit(save)}>
+  <FormTextField control={control} name="name" label="Name" rules={{ required: 'Enter your name' }} />
+  <FormSelect control={control} name="glaze" label="Glaze" rules={{ required: 'Choose a glaze' }}>
+    <SelectItem id="moss">Moss</SelectItem>
+  </FormSelect>
+  <FormField control={control} name="date" render={(props) => <DatePicker {...props} label="Ready by" />} />
+</form>
+```
+
+The adapter is its own entry and `react-hook-form` (7.55 or newer) an optional peer: install it only
+if you use the adapter. Ready-wired fields: `FormTextField`, `FormTextArea`, `FormNumberField`,
+`FormSelect`, `FormComboBox`, `FormCheckbox`, `FormSwitch`, `FormCheckboxGroup`, `FormRadioGroup`,
+`FormTagInput`, `FormFileUpload` and `FormColorField`. Each takes the part's own props with
+`control`, `name` and `rules`, and gives the form a value of its kind: a string, a number (null while
+empty), an option's id, a boolean, a list, `File[]` or `#rrggbb`. `FormField` wires any other part,
+the `/dates` fields included (ISO strings). The rule's message shows under the field, the first
+invalid field takes focus on submit, and the browser's own bubbles stay off.
+
 ## Looks
 
 A look is a prop, with today's look as the default; the root carries it as a data attribute, so
@@ -570,11 +696,21 @@ Some components write a `style` attribute:
   Aria's hidden input for autofill (`top`, `left` and the hiding properties). The calendars, the
   `Schedule` grid and the other site parts write none: `Schedule` places its sessions with
   attributes that `site.css` styles.
+- The app's lists and panels: `ListView` and `DataTable` their box's height with `height`
+  (`--list-height`, `--table-height`), React Aria a `Tree` item's level, a resizable table its
+  `table-layout`, column widths and its handles' `touch-action`, the selection checkboxes' hidden
+  inputs, `Wizard` its panel's size (`--tab-panel-width`, `--tab-panel-height`), and `AppShell`
+  the open inspector's width (`--inspector-w`).
+- `FileUpload` its file input (`display: none`) and the drop zone's hidden button; `ColorField` each
+  swatch's `background-color` and `forced-color-adjust`; a `HoverCardTrigger`'s link or button
+  `-webkit-touch-callout` and `-webkit-user-drag`. Long lists place their rows after the page runs,
+  so those styles never reach the server's HTML.
 
 In server-rendered HTML a policy needs `style-src-attr 'unsafe-inline'` (or `style-src
 'unsafe-inline'`) for those to apply; without it the hidden inputs show beside their controls.
 Styles set after the page runs go through the DOM, which a policy doesn't block. The package loads
-nothing from the network and runs no inline scripts.
+nothing from the network and runs no inline scripts. `FileUpload`'s `previews` show images from
+`blob:` URLs: allow `img-src blob:` to use them.
 
 ## Links from data
 
