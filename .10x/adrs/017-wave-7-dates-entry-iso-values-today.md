@@ -71,3 +71,9 @@ forms post.
   (ContactForm's contract, reused by Booking) and ADR-016 (event date rules, reused by Schedule,
   EventHeader and `toIcs`).
 - Constrains W8–W11: any further heavy group gets its own entry the same way.
+
+## Update 2026-12-20
+The budget in Decision 1 was an estimate (React Aria's date parts bundled alone). Measured with the
+real imports, `/dates` was 79 kB after batch 1; the owner raised its line to 90 kB and set
+DatePicker alone at 75 kB. The decision itself (a separate entry, so other pages don't pay) stands.
+

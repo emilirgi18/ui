@@ -99,4 +99,7 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   for 30-odd locales (about a fifth of the minified code), every calendar system (React Aria's own
   `createCalendar`), our Popover and fields, and tailwind-merge (through `cn`). For comparison, the
   main entry's ComboBox + NumberField + Slider line is 70.71 kB. Batch 2 should add about 6–8 kB.
-  Raising the line is the owner's decision: asked 2026-12-20.
+  Raising the line is the owner's decision: asked 2026-12-20. **The owner raised it** ("Raise to 90
+  kB (Recommended)"): everything in `/dates` 90 kB, DatePicker alone 75 kB, a Booking line (about
+  60 kB) once it is built; the README tells apps how to drop unused languages with React Aria's
+  build plugin.

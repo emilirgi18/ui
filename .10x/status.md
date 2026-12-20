@@ -9,7 +9,7 @@ Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 
 ## Wave 7: dates and booking
 **Phase:** 3 Planning done 2026-12-20 (spec approved; ADR-017; role notes `decisions/*/wave-7.md`);
-4 Implementation: W0 spike and W1 (date parts, the chore) done; `/dates` is 79 kB against its 65 kB line, raise asked of the owner; on branch `wave-7`. Scope from the roadmap: the date parts and
+4 Implementation: W0 spike and W1 (date parts, the chore) done; `/dates` 79 kB, its line raised by the owner to 90 kB (DatePicker alone 75); W2 next; on branch `wave-7`. Scope from the roadmap: the date parts and
 TimeSlots, booking, schedule, event header, class list, add to calendar, an event month view, a
 honeypot, and the move off React Aria's deprecated Checkbox, Radio and Switch.
 
