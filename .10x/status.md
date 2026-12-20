@@ -1,6 +1,6 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.4.0 on npm (latest). Wave 7 (dates and booking): built and verified on `wave-7`; 0.5.0 waits on the owner's word
+**Phase:** Released: 0.4.0 on npm (latest). Wave 7 (dates and booking): on `main` and pushed (`4f4b643`, CI and Release green); Version PR #9 (0.5.0) open; publishing waits on the owner's word
 **Updated:** 2026-12-20
 
 ## Roadmap after 0.4.0 (2026-12-20)
@@ -9,8 +9,10 @@ Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 
 ## Wave 7: dates and booking
 **Phase:** 6 Delivery ready (2026-12-20). Spec approved; ADR-017 (closed with a "built" update);
-role notes `decisions/*/wave-7.md`. On branch `wave-7`, a fast-forward of local `main` (18
-commits past `origin/main`). **Not merged, pushed or published:** each waits on the owner's word.
+role notes `decisions/*/wave-7.md`. **Merged and pushed** on the owner's word ("Yes, push it",
+2026-12-20): `main` fast-forwarded to `wave-7` and pushed (`3df9b81..4f4b643`); CI and Release green
+on `4f4b643`; Release opened Version PR #9 (0.4.0 → 0.5.0). **Not published:** merging #9 waits on
+the owner's word.
 
 - **Built:** the `/dates` entry (DateField, TimeField, DatePicker, DateRangePicker, Calendar,
   RangeCalendar, TimeSlots, EventCalendar, Booking) and in `/site` EventHeader, AddToCalendar with
@@ -24,8 +26,7 @@ commits past `origin/main`). **Not merged, pushed or published:** each waits on 
 - **Sizes (owner's lines):** `/dates` 84.47 of 90, DatePicker alone 72.91 of 75, Booking alone
   50.00 of 52, `/site` 56.14 of 58, app set 133.42 of 150.
 - **Release:** changeset `wave-7-dates-and-booking.md` (minor): 0.4.0 → 0.5.0.
-- **Open (owner):** merge `wave-7` into `main` and push; then publish 0.5.0 by merging the Version
-  PR. Dependabot's PR #8 (dev dependencies) is open and separate. Delete the `NPM_TOKEN` secret and
+- **Open (owner):** publish 0.5.0 by merging Version PR #9. Dependabot's PR #8 (dev dependencies) is open and separate. Delete the `NPM_TOKEN` secret and
   its npm token.
 
 ## Release QA before 0.4.0 (2026-12-15)

@@ -9,8 +9,10 @@
 - **What changed for sites:** the new `@emilirgi/ui/dates` entry, the event parts in `/site`, the
   opt-in honeypot, EventList's `price` and `when`; nothing existing renamed or moved (README's dates
   section and the changeset say how to use them).
-- **Owner's words needed:** (1) fast-forward `main` to `wave-7` and push: CI and Release run, and
-  Release opens the Version PR for 0.5.0; (2) publish 0.5.0 by merging that PR.
+- **Pushed** on the owner's word: `main` is at `4f4b643` on GitHub; CI and Release green; Version
+  PR #9 (0.4.0 → 0.5.0) is open.
+- **Owner's word needed:** publish 0.5.0 by merging #9; Release then publishes with provenance and
+  tags `v0.5.0`.
 - **Separate:** Dependabot's PR #8 (dev dependencies) is open.
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
 
