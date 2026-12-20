@@ -76,8 +76,13 @@ export function InspectorButton({ label, children, variant = 'ghost', className 
   )
 }
 
+/** The width without one from the app, and for one that isn't a number (a bad cookie). */
+export const INSPECTOR_DEFAULT = 320
+
 export const clampInspector = (width: number) =>
-  Math.round(Math.min(INSPECTOR_MAX, Math.max(INSPECTOR_MIN, width)))
+  Number.isFinite(width)
+    ? Math.round(Math.min(INSPECTOR_MAX, Math.max(INSPECTOR_MIN, width)))
+    : INSPECTOR_DEFAULT
 
 type ColumnProps = {
   id: string

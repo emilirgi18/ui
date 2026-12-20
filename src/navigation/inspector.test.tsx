@@ -248,4 +248,12 @@ describe('AppShell inspector on the server', () => {
     expect(html).toContain('Order 1023, Tartu')
     expect(html).toContain('aria-valuenow="400"')
   })
+
+  it('opens at 320px when the width it is given is not a number (a bad cookie)', () => {
+    for (const width of [Number('wide'), Infinity]) {
+      const html = renderToString(<Shell defaultInspectorOpen defaultInspectorWidth={width} />)
+      expect(html).toContain('--inspector-w:320px')
+      expect(html).toContain('aria-valuenow="320"')
+    }
+  })
 })

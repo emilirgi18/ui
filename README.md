@@ -511,15 +511,18 @@ const columns: DataTableColumn<Order>[] = [
   input. To upload as soon as they are picked, take them from `onChange` and show each one's
   progress or error through `status`. A form with an empty file field posts one empty entry (name
   `''`, size 0), as every browser does: skip it on your server. Refusals are in words ("Too large:
-  12 MB, the most is 5 MB"). `previews` shows a thumbnail of each image; a strict content security
-  policy must allow `img-src blob:` for it.
+  12 MB, the most is 5 MB"). These checks help people choose; a post can carry any file, so check
+  the type (by its content, not its name), the size and the count again on your server. `previews`
+  shows a thumbnail of each image; a strict content security policy must allow `img-src blob:` for
+  it.
 - **TagInput** adds a tag on Enter or a comma, takes "a, b, c" pasted as three, and posts one value
   per tag. `validate` refuses a tag in words, as an email list would.
 - **ColorField** takes "1f6feb", "#1F6FEB" or "#1f6" and posts `#rrggbb`; other text is refused in
   words.
 - **Wizard** puts steps in order: `WizardStepList`, `WizardPanels` and `WizardButtons`, whose Next
   awaits your `onNext` before it moves. Every panel stays in the page, so all steps' fields post
-  together. `ProgressList` shows steps that run by themselves (an import, a setup).
+  together. `onNext` runs in the browser, so check every step's fields again on your server.
+  `ProgressList` shows steps that run by themselves (an import, a setup).
 
 ## Sheets, hover cards and crowded toolbars
 

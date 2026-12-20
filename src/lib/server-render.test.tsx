@@ -1232,6 +1232,19 @@ const wave8Batch2 = {
   longTable: renderToString(
     <DataTable aria-label="All jobs" columns={jobColumns} rows={jobs} height={480} resizableColumns />,
   ),
+  // rows open their own links, so a link from data must not reach them
+  links: renderToString(
+    <>
+      <ListView aria-label="Files">
+        <ListViewItem id="e" title="E" href={evil} />
+      </ListView>
+      <Tree aria-label="Folders">
+        <TreeItem id="e" title="E" href={evil} />
+      </Tree>
+      <DataTable aria-label="Jobs" columns={jobColumns} rows={jobs.slice(0, 2)} rowHref={() => evil} />
+      <DataTable aria-label="All jobs" columns={jobColumns} rows={jobs} height={480} rowHref={() => evil} />
+    </>,
+  ),
 }
 
 describe('wave 8 batch 2 on the server', () => {
@@ -1247,6 +1260,11 @@ describe('wave 8 batch 2 on the server', () => {
     expect(wave8Batch2.table).toContain('Job 4')
     expect(wave8Batch2.longTable.match(/<tr/g)).toHaveLength(12)
     expect(wave8Batch2.longTable).toContain('--table-height:480px')
+  })
+
+  it('never writes a javascript: URL that runs', () => {
+    expect(wave8Batch2.links.match(/role="row"/g)?.length).toBeGreaterThan(4)
+    for (const [name, out] of Object.entries(wave8Batch2)) expect(out, name).not.toMatch(/javascript:alert/)
   })
 
   it('writes only the inline styles the README lists', () => {
