@@ -145,5 +145,12 @@
     "import": "{ DatePicker }",
     "limit": "75 kB",
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Booking alone",
+    "path": "dist/dates/index.js",
+    "import": "{ Booking }",
+    "limit": "52 kB",
+    "ignore": ["react", "react-dom"]
   }
 ]

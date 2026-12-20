@@ -170,4 +170,21 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   month) is picked at the start; without one, `empty` shows. Labels for every string. React Aria
   adds a hidden second "Next" for touch screen readers (tests click the first). 6 tests incl. an
   Auckland server render hydrating in UTC. `/dates` **82.02 of 90 kB** (EventList comes with it).
+- **T2.7 Booking:** client, in `/dates`. A calendar (the mount gate; days off when not listed,
+  fully taken or before `today`, else the venue's today after hydration), the chosen day's
+  TimeSlots labelled with that day, ZoneNote, then Name and Email (required), Note, the app's
+  `children`, the honeypot when asked, Book. The day starts on `defaultValues.date` when still free,
+  else the first free day from today; the time on `defaultValues.time` when still free. `date`,
+  `time` and `timeZone` post through hidden inputs, which keep their values through React's form
+  reset. A missing time: an unnamed, hidden input carries a custom validity ("Choose a time"); its
+  `invalid` handler cancels the browser's bubble, shows the message on the times and, when it is the
+  form's first invalid control, focuses the chosen or first free time; React Aria's fields do the
+  same, so no bubble shows and nothing is sent. The site's `errors` (date, time and the fields)
+  follow ContactForm's rule: the first in error takes focus (the times for date or time), each
+  clears once its field is edited, a new answer shows again. 8 tests.
+  **Bug found and fixed in TimeSlots:** React Aria names an unnamed radio group itself, so its
+  radios posted a made-up `react-aria-…` field in any form; without `name`, TimeSlots now sets
+  `form=""` (React Aria's own trick for its hidden date input), and posts nothing. 1 test.
+  Sizes: `/dates` **84.47 of 90 kB**; new line **Booking alone 50.00 kB, set at 52 kB** (the owner's
+  decision named a Booking line of about 60 kB; the measurement came in lower).
 

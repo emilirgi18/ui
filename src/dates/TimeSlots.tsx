@@ -121,6 +121,9 @@ export function TimeSlots({
     <RadioGroup
       data-slot="time-slots"
       {...props}
+      // React Aria names an unnamed group itself, and the radios would post under that made-up name:
+      // without `name`, an empty `form` keeps them out of every form (React Aria's own trick)
+      form={props.name ? props.form : ''}
       className={composeClass(className, 'group flex flex-col gap-3')}
     >
       {label ? <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel> : null}

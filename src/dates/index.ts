@@ -13,3 +13,4 @@ export type { CalendarBaseProps, FirstDayOfWeek, Unavailable } from './calendar-
 export { DatePicker, DateRangePicker, type DatePickerProps, type DateRangePickerProps } from './DatePicker.js'
 export { TimeSlots, type TimeSlotsProps, type TimeSlotsLabels, type Slot } from './TimeSlots.js'
 export { EventCalendar, type EventCalendarProps, type EventCalendarLabels } from './EventCalendar.js'
+export { Booking, type BookingProps, type BookingDay, type BookingLabels } from './Booking.js'

@@ -77,4 +77,16 @@ describe('TimeSlots', () => {
     expect(screen.getByText('Choose a time')).toBeInTheDocument()
     expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true')
   })
+  it('posts the time under its name, and nothing without one', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <form>
+        <TimeSlots label="Named" name="time" slots={['09:00', '10:30']} />
+        <TimeSlots label="Unnamed" slots={['11:00', '12:30']} />
+      </form>,
+    )
+    await user.click(screen.getByRole('radio', { name: '10:30' }))
+    await user.click(screen.getByRole('radio', { name: '12:30' }))
+    expect([...new FormData(container.querySelector('form')!)]).toEqual([['time', '10:30']])
+  })
 })
