@@ -1,7 +1,18 @@
 # Handoff
 
-**From:** QA and DevOps (0.4.0 released) · **To:** the owner
+**From:** Planning (EM + Senior Engineer, wave 7) · **To:** SDE
 
+- **Build wave 7** on branch `wave-7` from `specs/2026-12-20-wave-7-design.md` (approved
+  2026-12-20) and ADR-017.
+- **Order:** `decisions/engineering-manager/wave-7.md` (W0 spike, W1 date parts and the chore, W2
+  site parts, W3 release prep); approach per task in `decisions/senior-engineer/wave-7.md`.
+- **Spike answers go to** `decisions/sde/wave-7.md` before W1 starts.
+- **Owner's words needed later:** merge and push; then publish 0.5.0 by merging the Version PR.
+- **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
+
+## History
+
+### 2026-12-15: QA and DevOps (0.4.0 released) → the owner
 - **Verdict:** pass after fixes. Read `decisions/qa/release-0-4-0.md`; results in
   `reviews/2026-12-15-qa-report.md`.
 - **What changed:** the fixes are on branch `qa-release-0-4-0`, one commit per fix. First round:
@@ -17,7 +28,6 @@
 - **Nothing known open from QA.**
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
 
-## History
 
 ### 2026-12-14: DevOps and SRE (wave 6 ready) → the owner
 **From:** DevOps and SRE (wave 6 ready) · **To:** the owner

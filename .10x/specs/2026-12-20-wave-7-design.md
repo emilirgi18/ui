@@ -171,7 +171,8 @@ looks and posts the same.
 - Sessions are grouped by day, each day under a heading (`titleLevel`), dates in `locale`.
 - From 1024px, with `tracks`: times down the left, one column per track; a session's rows run from
   its start to its end. Sessions in one track must not overlap: if they do, a warning in development
-  and that day shows as the list.
+  and that day shows as the list. The grid holds up to 6 tracks and 48 start or end times a day
+  (rows are set by attributes, not inline styles); a larger day shows as the list.
 - Below 1024px, or without `tracks`: one list by start time; each session shows its time, title,
   speakers and its room (the track's name, or `room`).
 - Server-safe: times are formatted with `timeZone`, never the server's clock. The zone note ("Times

@@ -12,3 +12,4 @@
 | wave-4 | [wave-4.md](wave-4.md) | Planned 2026-12-14: W0–W6, 21 tasks |
 | wave-5 | [wave-5.md](wave-5.md) | Planned 2026-12-14: W0–W4, 14 tasks |
 | wave-6 | [wave-6.md](wave-6.md) | Planned 2026-12-14: W0–W5, 17 tasks |
+| wave-7 | [wave-7.md](wave-7.md) | Planned 2026-12-20: W0–W3, 20 tasks |

@@ -13,3 +13,4 @@ Principles:
 | wave-4 | [wave-4.md](wave-4.md) | Designed 2026-12-14 (ADR-014) |
 | wave-5 | [wave-5.md](wave-5.md) | Designed 2026-12-14 (ADR-015) |
 | wave-6 | [wave-6.md](wave-6.md) | Designed 2026-12-14, ADR-016 |
+| wave-7 | [wave-7.md](wave-7.md) | Designed 2026-12-20, ADR-017 |

@@ -15,3 +15,4 @@ Principles for everything in this repo:
 | wave-4 | [wave-4.md](wave-4.md) | Decided 2026-12-14 |
 | wave-5 | [wave-5.md](wave-5.md) | Decided 2026-12-14 |
 | wave-6 | [wave-6.md](wave-6.md) | Strategy written 2026-12-14 |
+| wave-7 | [wave-7.md](wave-7.md) | Strategy written 2026-12-20 |
