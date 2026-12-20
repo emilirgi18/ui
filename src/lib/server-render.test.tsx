@@ -13,6 +13,9 @@ import {
   WizardStepList,
 } from '../navigation/Wizard.js'
 import { describe, expect, it } from 'vitest'
+import { DataTable, type DataTableColumn } from '../data/DataTable.js'
+import { ListView, ListViewItem } from '../data/ListView.js'
+import { Tree, TreeItem } from '../data/Tree.js'
 import { Calendar, RangeCalendar } from '../dates/Calendar.js'
 import { DateField } from '../dates/DateField.js'
 import { DatePicker, DateRangePicker } from '../dates/DatePicker.js'
@@ -1174,5 +1177,124 @@ describe('wave 8 batch 1 on the server', () => {
     // React Aria's tag cells are display: contents; the progress list writes none
     expect(styleProperties(wave8Batch1.tagInput)).toEqual(['display'])
     expect(styleProperties(wave8Batch1.progressList)).toEqual([])
+  })
+})
+
+type Job = { id: string; name: string; town: string; total: number }
+const jobs: Job[] = Array.from({ length: 120 }, (_, i) => ({
+  id: `j${i}`,
+  name: `Job ${i}`,
+  town: ['Tartu', 'Pärnu', 'Narva'][i % 3] as string,
+  total: (i * 37) % 400,
+}))
+const jobColumns: DataTableColumn<Job>[] = [
+  { id: 'name', label: 'Job', sortable: true, isRowHeader: true },
+  { id: 'town', label: 'Town', sortable: true },
+  { id: 'total', label: 'Total', align: 'end' },
+]
+
+const wave8Batch2 = {
+  list: renderToString(
+    <ListView aria-label="Jobs" selectionMode="multiple" onReorder={() => {}}>
+      <ListViewItem id="a" title="Glaze the cups" description="Tartu" />
+      <ListViewItem id="b" title="Plan.pdf" href="/files/plan" />
+    </ListView>,
+  ),
+  longList: renderToString(
+    <ListView aria-label="Feed" items={jobs} height={440}>
+      {(job) => <ListViewItem title={job.name} />}
+    </ListView>,
+  ),
+  tree: renderToString(
+    <Tree aria-label="Folders" defaultExpandedKeys={['shop']} onReorder={() => {}}>
+      <TreeItem id="shop" title="Shop" description="2 items">
+        <TreeItem id="cups" title="Cups" />
+        <TreeItem id="bowls" title="Bowls" />
+      </TreeItem>
+      <TreeItem id="readme" title="Read me" />
+    </Tree>,
+  ),
+  table: renderToString(
+    <DataTable
+      aria-label="Jobs"
+      columns={jobColumns}
+      rows={jobs.slice(0, 5)}
+      searchable
+      selectionMode="multiple"
+    />,
+  ),
+  longTable: renderToString(
+    <DataTable aria-label="All jobs" columns={jobColumns} rows={jobs} height={480} resizableColumns />,
+  ),
+}
+
+describe('wave 8 batch 2 on the server', () => {
+  it('sends the rows in the first HTML, the long views only their first screen', () => {
+    expect(wave8Batch2.list).toContain('Glaze the cups')
+    expect(wave8Batch2.list).toContain('href="/files/plan"')
+    expect(wave8Batch2.list.match(/role="row"/g)).toHaveLength(2)
+    expect(wave8Batch2.longList.match(/role="row"/g)).toHaveLength(11)
+    expect(wave8Batch2.longList).toContain('--list-height:440px')
+    expect(wave8Batch2.tree).toContain('Cups')
+    expect(wave8Batch2.tree).toContain('aria-expanded="true"')
+    expect(wave8Batch2.table).toContain('5 rows')
+    expect(wave8Batch2.table).toContain('Job 4')
+    expect(wave8Batch2.longTable.match(/<tr/g)).toHaveLength(12)
+    expect(wave8Batch2.longTable).toContain('--table-height:480px')
+  })
+
+  it('writes only the inline styles the README lists', () => {
+    const allowed = new Set([
+      // the long views' heights; React Aria's row levels
+      '--list-height',
+      '--table-height',
+      '--tree-item-level',
+      '--table-row-level',
+      // React Aria's hidden inputs (selection checkboxes, column resizers)
+      'border',
+      'clip',
+      'clip-path',
+      'height',
+      'margin',
+      'overflow',
+      'padding',
+      'position',
+      'white-space',
+      'width',
+      // React Aria's resizable table and its handles
+      'table-layout',
+      'touch-action',
+      'display',
+    ])
+    const seen = new Set<string>()
+    for (const [name, out] of Object.entries(wave8Batch2)) {
+      const props = styleProperties(out)
+      for (const p of props) seen.add(p)
+      expect(
+        props.filter((p) => !allowed.has(p)),
+        name,
+      ).toEqual([])
+    }
+    expect([...seen].sort()).toMatchInlineSnapshot(`
+      [
+        "--list-height",
+        "--table-height",
+        "--table-row-level",
+        "--tree-item-level",
+        "border",
+        "clip",
+        "clip-path",
+        "display",
+        "height",
+        "margin",
+        "overflow",
+        "padding",
+        "position",
+        "table-layout",
+        "touch-action",
+        "white-space",
+        "width",
+      ]
+    `)
   })
 })

@@ -18,7 +18,7 @@ import {
   firstMonth,
   type FirstDayOfWeek,
 } from './calendar-parts.js'
-import { useHydrated } from './hydrated.js'
+import { useHydrated } from '../lib/hydrated.js'
 import { TimeSlots, type Slot, type TimeSlotsLabels } from './TimeSlots.js'
 import { readDate, todayIn, writeDate } from './values.js'
 

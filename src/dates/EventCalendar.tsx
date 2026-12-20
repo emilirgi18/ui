@@ -14,7 +14,7 @@ import {
   firstMonth,
   type FirstDayOfWeek,
 } from './calendar-parts.js'
-import { useHydrated } from './hydrated.js'
+import { useHydrated } from '../lib/hydrated.js'
 import { readDate, writeDate } from './values.js'
 
 export type EventCalendarLabels = {

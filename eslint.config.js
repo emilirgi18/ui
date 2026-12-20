@@ -8,6 +8,15 @@ import globals from 'globals'
 // imports site. Stories and tests compose freely.
 const FOLDERS = ['foundations', 'forms', 'overlays', 'navigation', 'feedback', 'data', 'site']
 const EDGES = {
+  // ADR-018: the data views' search, checkbox look, press menus and loading and empty states
+  data: [
+    '../forms/SearchField.js',
+    '../forms/Checkbox.js',
+    '../overlays/HandleMenu.js',
+    '../feedback/Spinner.js',
+    '../feedback/Skeleton.js',
+    '../feedback/EmptyState.js',
+  ],
   // ADR-018: TagInput's tags are TagGroup's
   forms: ['../overlays/Popover.js', '../overlays/styles.js', '../data/TagGroup.js'],
   navigation: [

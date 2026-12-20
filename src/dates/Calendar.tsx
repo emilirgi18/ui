@@ -18,7 +18,7 @@ import {
   yearCount,
   type CalendarBaseProps,
 } from './calendar-parts.js'
-import { useHydrated } from './hydrated.js'
+import { useHydrated } from '../lib/hydrated.js'
 import { readDate, writeDate } from './values.js'
 
 type Single = {

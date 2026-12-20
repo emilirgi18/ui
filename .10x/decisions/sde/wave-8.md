@@ -107,3 +107,74 @@ tests `file-upload`, `tag-input`, `color-field`, `wizard`; a wave 8 block in the
   Wizard + ProgressList 44.02 / 47. Projection: W2 adds about 40 kB (drag and drop 23, long lists
   10.6, ours), W3 about 8: close to 210, so measured after each part of W2.
 - `npm run check` green: 490 tests (48 new), check-dist 66 client and 91 server-safe modules.
+
+## W2: data (T2.1–T2.6)
+
+Built: `ListView` with `ListViewItem`, `Tree` with `TreeItem`, `DataTable` (`src/data`), the pure
+`reorderItems` and `moveTreeItems` (`src/data/reorder.ts`, exported), the internal
+`collection-parts.tsx` (move labels and actions, focus after a move, the drop line, the selection
+checkbox, `firstRows`) and the internal press menu `HandleMenu` / `DragHandle`
+(`src/overlays/HandleMenu.tsx`). Story `Data/ListView, Tree, DataTable`; tests `list-view`, `tree`,
+`data-table`; a wave 8 batch 2 block in the server-render test.
+
+- **Reordering.** React Aria's drag and drop with `pointerDragSource: 'handle'`: a pointer drags
+  from the grip only; on the keyboard Enter on the grip starts the drag, arrows pick the place and
+  Enter drops (checked in Chromium: "Post the parcels" up one place, focus back on its grip). A
+  press on the grip without moving opens a menu ("Move up", "Move down", "Move to top", "Move to
+  bottom", in a tree "Move out of {parent}"), showing only moves that go somewhere. Every move
+  reaches the app as one `ReorderEvent {keys, target, position}`; `reorderItems` and
+  `moveTreeItems` apply it to plain arrays and trees.
+- **ListView.** React Aria's GridList, stacked rows (44px, 56px with a description or on touch),
+  links through `safeHref`, a checkbox in multiple selection, a check mark in single. With `height`
+  it scrolls inside its box and renders only the rows in view (React Aria's Virtualizer, after
+  hydration); with `onLoadMore` it loads more near the end (with `height`) or shows a "Load more"
+  button (without).
+- **Tree.** React Aria's Tree: chevrons (`slot="chevron"`, 44px on touch), indent from React Aria's
+  `--tree-item-level`, a description joined into the row's name ("Cups 12 items"), drops into a
+  folder with `allowsDropInto`, `onLoadMore` on an item loads its children when opened ("Loading
+  more…" status).
+- **DataTable.** Columns as data (`DataTableColumn`), our Table underneath. Sorting and the search
+  run in memory (`sortRows`: numbers, dates, text with a numeric collator, empty last, stable;
+  `filterRows`: every word must match, accents folded, so "parnu" finds Pärnu), or the app does it
+  (`manualSort`, controlled `filter`). The count reads "24 rows", "4 of 24 rows", "200 of 1,000
+  rows" (`total`). Select all selects the rows shown. `height` gives a sticky header and a virtual
+  body; `resizableColumns` adds React Aria's column resizers, and a press on one opens "Narrower",
+  "Wider", "Reset width". Loading shows skeleton rows with `aria-busy` on the frame.
+- **Deviations from the plan:**
+  - The press menu lives in `overlays/HandleMenu.tsx`, not `lib/` (the layer rule lets `lib` import
+    nothing). **Lint edges added for `data`:** `forms/SearchField`, `forms/Checkbox` (the box's
+    look), `overlays/HandleMenu`, `feedback/Spinner`, `feedback/Skeleton`, `feedback/EmptyState`
+    (ADR-018 records them at W5). `useHydrated` moved from `dates/` to `lib/hydrated.ts`.
+  - Rows use React Aria's Checkbox with our box classes (`checkboxBoxStyles`, exported from
+    `forms/Checkbox.tsx` but not from the package): our Checkbox reads a field context, rows
+    provide React Aria's selection slot.
+  - `dragAndDropHooks` is always passed, with `isDisabled` when there is no `onReorder` or a sorted
+    DataTable: adding or removing the hooks between renders breaks React's hook order.
+  - Reordering is off while a DataTable is sorted (unless `manualSort`): a move in a sorted view
+    has no clear meaning.
+  - The no-match button reads "Show all rows" ("Clear search" was taken by SearchField's own clear
+    button). `aria-busy` sits on the frame (React Aria's Table drops it). Our `Table` takes a `ref`.
+  - The press menu is a React Aria Menu in a Popover without a MenuTrigger, so Escape and choosing
+    an item close it by hand; focus goes back to the grip. After a move across levels React Aria
+    focuses the moved row a frame later, so the grip is refocused for up to six frames.
+  - The width menu calls React Aria's `startResize`, `updateResizedColumns`, `endResize` in turn,
+    as a drag does: with `updateResizedColumns` alone a virtual table did not redraw in Chromium
+    (cause not pinned down; jsdom can't show it).
+  - The DataTable's outer box is `min-w-0`, so in a grid or flex parent it scrolls inside its frame
+    instead of widening the page (found at 1024 in Storybook).
+- **Server HTML (CSP list grows):** `--list-height`, `--table-height`, React Aria's
+  `--tree-item-level` and `--table-row-level` (listed since wave 1), the selection checkboxes'
+  hidden inputs, and on a resizable table `table-layout` and the resizers' `touch-action`. The
+  long views send their first screen: ListView `min(50, ceil(height / 44) + 1)` rows, DataTable by
+  48px rows (40 compact). In the browser the Virtualizer writes its own position styles after
+  hydration (not in the server HTML).
+- **Checked in Chromium (Storybook):** pointer and keyboard drag, the menu (Escape, choose, focus),
+  a move out of a folder, lazy months, search and count, load more to 400 of 1,000 with the header
+  held, a width drag and the width menu; no sideways scroll at 1024, 390 and 320; axe clean in
+  light and dark on the three stories. A hidden Browser pane pauses CSS animations, so the menus
+  were checked with `data-motion="off"`.
+- **Sizes after W2:** the app set 189.76 kB (was 165.16); its line set to 192 kB, inside the owner's
+  210 kB. New lines: ListView 90.45 / 93, Tree 84.68 / 88, DataTable 112.21 / 115 (each alone
+  carries React Aria's collections, drag and drop, Virtualizer and Menu; together they add 24.6 kB
+  to the app set). W3 is projected at about 8 kB.
+- `npm run check` green: 523 tests (33 new), check-dist 71 client and 92 server-safe modules.

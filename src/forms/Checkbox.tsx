@@ -16,6 +16,16 @@ import { splitChoiceProps } from './choice-props.js'
 export const choiceRowStyles =
   'group flex w-fit cursor-pointer items-center gap-3 text-body text-ink pointer-coarse:min-h-11 data-disabled:cursor-not-allowed data-disabled:opacity-50'
 
+/** The box itself, inside an element with `group` and React Aria's data attributes. */
+export const checkboxBoxStyles = [
+  'grid size-5 shrink-0 place-items-center rounded-[5px] border border-line-strong bg-surface text-action-ink',
+  'group-data-hovered:border-ink/60',
+  'group-data-selected:border-action group-data-selected:bg-action',
+  'group-data-indeterminate:border-action group-data-indeterminate:bg-action',
+  'group-data-invalid:border-danger',
+  'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-focus',
+].join(' ')
+
 export type CheckboxProps = RACCheckboxProps
 
 /** A checkbox and its label. `isIndeterminate` shows a dash (some of a group chosen). */
@@ -26,17 +36,7 @@ export function Checkbox({ className, children, ...props }: CheckboxProps) {
       <CheckboxButton data-slot="checkbox" {...button} className={composeClass(className, choiceRowStyles)}>
         {composeRenderProps(children, (children, { isSelected, isIndeterminate }) => (
           <>
-            <span
-              data-slot="checkbox-box"
-              className={[
-                'grid size-5 shrink-0 place-items-center rounded-[5px] border border-line-strong bg-surface text-action-ink',
-                'group-data-hovered:border-ink/60',
-                'group-data-selected:border-action group-data-selected:bg-action',
-                'group-data-indeterminate:border-action group-data-indeterminate:bg-action',
-                'group-data-invalid:border-danger',
-                'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-focus',
-              ].join(' ')}
-            >
+            <span data-slot="checkbox-box" className={checkboxBoxStyles}>
               {isIndeterminate ? (
                 <MinusIcon className="size-3.5" />
               ) : isSelected ? (

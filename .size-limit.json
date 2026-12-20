@@ -24,7 +24,7 @@
     "name": "everything (app set)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "168 kB",
+    "limit": "192 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -67,6 +67,27 @@
     "path": "dist/index.js",
     "import": "{ Wizard, WizardStepList, WizardStep, WizardPanels, WizardPanel, WizardButtons, ProgressList, ProgressListItem }",
     "limit": "47 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "ListView",
+    "path": "dist/index.js",
+    "import": "{ ListView, ListViewItem }",
+    "limit": "93 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Tree",
+    "path": "dist/index.js",
+    "import": "{ Tree, TreeItem }",
+    "limit": "88 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "DataTable",
+    "path": "dist/index.js",
+    "import": "{ DataTable }",
+    "limit": "115 kB",
     "ignore": ["react", "react-dom"]
   },
   {

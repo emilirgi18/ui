@@ -9,8 +9,9 @@ Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 
 ## Wave 8: app data and input
 **Phase:** 3 Planning done 2026-12-20 (spec approved by the owner; ADR-018; role notes
-`decisions/*/wave-8.md`); 4 Implementation: W0 spikes and W1 input done (FileUpload, TagInput, ColorField, Wizard,
-ProgressList; `check` green, 490 tests; app set 165.16 kB); W2 data next. Branch `wave-8` (from
+`decisions/*/wave-8.md`); 4 Implementation: W0 spikes, W1 input (FileUpload, TagInput, ColorField, Wizard,
+ProgressList) and W2 data (ListView, Tree, DataTable, reordering) done; `check` green, 523 tests;
+app set 189.76 kB of the owner's 210. W3 overlays next. Branch `wave-8` (from
 `wave-7`). Owner's answers: every part in the main entry, its line raised to the measured size, at
 most about 210 kB; a React Hook Form adapter entry with an optional peer; TagInput on stable parts;
 DataTable sorts and filters in memory or leaves it to the app; image previews and loading more rows

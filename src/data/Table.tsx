@@ -12,6 +12,7 @@ import {
   useState,
   type ReactElement,
   type ReactNode,
+  type Ref,
 } from 'react'
 import {
   Button as RACButton,
@@ -68,6 +69,7 @@ function ColumnCountReporter() {
 }
 
 export type TableProps = RACTableProps & {
+  ref?: Ref<HTMLTableElement | HTMLDivElement>
   /** Classes for the scrolling frame around the table. */
   frameClassName?: string
   /** The rows whose detail is open (controlled). */
