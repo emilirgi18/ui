@@ -118,3 +118,22 @@ export function eventDates(
   }
   return { month, day: dayOf(from.at), full, line: format(locale, LONG).formatRange(from.at, to.at) }
 }
+
+/**
+ * The moment a value stands for: a date alone is an all-day date (midnight UTC in `at`); a time
+ * without an offset is the venue's wall time in `timeZone`, turned into the UTC moment it names
+ * (across summer-time changes); a value with `Z` or an offset is that moment. Null when not a date.
+ */
+export function instantOf(iso: string, timeZone = 'UTC'): { at: Date; allDay: boolean } | null {
+  const wall = readMoment(iso)
+  if (!wall) return null
+  if (!wall.hasTime) return { at: wall.at, allDay: true }
+  if (/(Z|[+-]\d{2}:\d{2})$/i.test(iso.trim())) return { at: new Date(iso.trim()), allDay: false }
+  const target = wall.at.getTime()
+  // the zone's offset at a moment: its wall time there, less the moment itself
+  const offsetAt = (t: number) => (readMoment(new Date(t).toISOString(), timeZone)?.at.getTime() ?? t) - t
+  let t = target - offsetAt(target)
+  const again = offsetAt(t)
+  if (target - t !== again) t = target - again
+  return { at: new Date(t), allDay: false }
+}

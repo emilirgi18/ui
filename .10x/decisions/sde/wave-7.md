@@ -112,3 +112,16 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   Story "DatePicker, date of birth". 4 tests. Menus 44px tall on touch, no sideways scroll at 390.
   `pickers` stays opt-in: a booking calendar needs no year menu.
 
+## W2 Site parts
+- **T2.1 toIcs and AddToCalendar:** `ics.ts` (pure): `toIcs`, `googleCalendarUrl`, `outlookComUrl`,
+  `icsDataUrl`, `icsFileName`, `eventSpan`; `instantOf` in `dates.ts` turns the venue's wall time
+  into the UTC moment, across summer-time changes (checked on Berlin's 28 March 2027 switch).
+  DTSTAMP is the start, so one event always gives one file (server and browser agree); an all-day
+  end is the day after; a timed event without a valid end lasts an hour; URLs other than http(s)
+  or a path are left out. Outlook.com gets `startdt` in UTC with Z, so no `+` offset can be lost
+  in the address (a known Outlook.com fault). AddToCalendar: a `<details>` whose summary has the
+  secondary button look, then four TextLinks in the flow (44px on touch); without `icsUrl` the file
+  is a `data:` link with `download`. Server-safe. 14 + 6 tests (`ics.test.ts`,
+  `site-event-header.test.tsx`). Two bugs caught by them: a `';'` that escaped nothing, and accents
+  splitting file names ('u-ber'). `/site` after T2.1: **54.46 of 55 kB**.
+

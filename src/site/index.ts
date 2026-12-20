@@ -55,4 +55,13 @@ export { ProjectGrid, type ProjectGridProps, type Project } from './ProjectGrid.
 export { TagFilter, type TagFilterProps, type FilterTag } from './TagFilter.js'
 export { CaseHeader, type CaseHeaderProps, type CaseFact } from './CaseHeader.js'
 export { EventList, type EventListProps, type EventItem } from './EventList.js'
+export { AddToCalendar, type AddToCalendarProps, type AddToCalendarLabels } from './AddToCalendar.js'
+export {
+  toIcs,
+  googleCalendarUrl,
+  outlookComUrl,
+  icsDataUrl,
+  icsFileName,
+  type CalendarEvent,
+} from './ics.js'
 export { OpenRoles, type OpenRolesProps, type OpenRolesTeam, type OpenRole } from './OpenRoles.js'
