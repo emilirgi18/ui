@@ -37,6 +37,10 @@
       "types": "./dist/dates/index.d.ts",
       "default": "./dist/dates/index.js"
     },
+    "./react-hook-form": {
+      "types": "./dist/react-hook-form/index.d.ts",
+      "default": "./dist/react-hook-form/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",
@@ -82,7 +86,13 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwindcss": "^4.1.0"
+    "tailwindcss": "^4.1.0",
+    "react-hook-form": "^7.55.0"
+  },
+  "peerDependenciesMeta": {
+    "react-hook-form": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
@@ -118,6 +128,7 @@
     "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
     "size-limit": "^14.3.0",
     "storybook": "^11.0.5",
     "tailwindcss": "^4.3.5",

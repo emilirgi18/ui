@@ -14,4 +14,4 @@ Aria's function className; colours only through role tokens; no motion outside `
 | wave-5 | [wave-5.md](wave-5.md) | Built (W0–W4), 2026-12-14 |
 | wave-6 | [wave-6.md](wave-6.md) | Built (W0–W5), 2026-12-14 |
 | wave-7 | [wave-7.md](wave-7.md) | Building: W0 done, W1 in progress, 2026-12-20 |
-| wave-8 | [wave-8.md](wave-8.md) | W0 spikes, W1 input, W2 data and W3 overlays done 2026-12-20; W4 adapter next |
+| wave-8 | [wave-8.md](wave-8.md) | W0–W4 done 2026-12-20 (input, data, overlays, the React Hook Form adapter); W5 release prep next |

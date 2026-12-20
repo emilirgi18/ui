@@ -13,7 +13,8 @@ Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 ProgressList), W2 data (ListView, Tree, DataTable, reordering) and W3 overlays and layout
 (HoverCard, Sheet, Toolbar's More menu, the inspector sidebar) done; `check` green, 550 tests;
 app set 197.41 kB of the owner's 210; the owner raised the app frame line to 74 kB (71.19). W4 the
-React Hook Form adapter next. Branch `wave-8` (from
+React Hook Form adapter (`@emilirgi/ui/react-hook-form`, react-hook-form an optional peer) done;
+558 tests. W5 release prep next. Branch `wave-8` (from
 `wave-7`). Owner's answers: every part in the main entry, its line raised to the measured size, at
 most about 210 kB; a React Hook Form adapter entry with an optional peer; TagInput on stable parts;
 DataTable sorts and filters in memory or leaves it to the app; image previews and loading more rows

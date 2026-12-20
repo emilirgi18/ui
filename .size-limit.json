@@ -97,6 +97,12 @@
     "ignore": ["react", "react-dom"]
   },
   {
+    "name": "React Hook Form adapter (/react-hook-form; the form parts it wires, not react-hook-form)",
+    "path": "dist/react-hook-form/index.js",
+    "import": "*",
+    "limit": "116 kB"
+  },
+  {
     "name": "CommandPalette with its trigger",
     "path": "dist/index.js",
     "import": "{ CommandPalette, CommandPaletteTrigger }",

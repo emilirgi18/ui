@@ -5,8 +5,18 @@ import globals from 'globals'
 
 // The layer rule (ADR-009, enforced since ADR-012, Tooltip edge ADR-013): a component folder imports foundations and
 // lib only, plus the allowed edges into overlays. site may import every app folder; nothing
-// imports site. Stories and tests compose freely.
-const FOLDERS = ['foundations', 'forms', 'overlays', 'navigation', 'feedback', 'data', 'site']
+// imports site. Stories and tests compose freely. ADR-018: the React Hook Form adapter imports
+// foundations and forms; nothing imports it, and only it imports react-hook-form.
+const FOLDERS = [
+  'foundations',
+  'forms',
+  'overlays',
+  'navigation',
+  'feedback',
+  'data',
+  'site',
+  'react-hook-form',
+]
 const EDGES = {
   // ADR-018: the data views' search, checkbox look, press menus and loading and empty states
   data: [
@@ -36,6 +46,15 @@ const layerRule = (folder, below) => ({
     'no-restricted-imports': [
       'error',
       {
+        paths:
+          folder === 'react-hook-form'
+            ? []
+            : [
+                {
+                  name: 'react-hook-form',
+                  message: 'Only src/react-hook-form imports react-hook-form (ADR-018).',
+                },
+              ],
         patterns: [
           {
             group: [
@@ -69,6 +88,7 @@ export default tseslint.config(
   layerRule('lib', []),
   layerRule('foundations', []),
   ...APP.map((folder) => layerRule(folder, ['foundations'])),
+  layerRule('react-hook-form', ['foundations', 'forms']),
   {
     files: ['**/*.test.{ts,tsx}', '**/*.stories.tsx'],
     rules: { '@typescript-eslint/no-non-null-assertion': 'off' },

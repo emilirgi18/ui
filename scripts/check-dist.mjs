@@ -15,7 +15,7 @@ const walk = (dir) =>
   })
 
 const CLIENT =
-  /from ['"]react-aria-components['"]|\buse(State|Effect|LayoutEffect|Context|Ref|Reducer|Id|Callback|Memo|SyncExternalStore|Transition|Optimistic|ActionState|ImperativeHandle)\b|\bcreateContext\b/
+  /from ['"](react-aria-components|react-hook-form)['"]|\buse(State|Effect|LayoutEffect|Context|Ref|Reducer|Id|Callback|Memo|SyncExternalStore|Transition|Optimistic|ActionState|ImperativeHandle)\b|\bcreateContext\b/
 const DIRECTIVE = /^(['"])use client\1;?/
 
 let client = 0
@@ -31,6 +31,9 @@ for (const file of walk('dist').filter((f) => f.endsWith('.js'))) {
   // a module without the directive is evaluated on the server: it must not import React Aria ("client-only")
   if (!has && /from ['"]react-aria-components['"]/.test(src))
     problems.push(`${file}: imports React Aria without "use client"`)
+  // react-hook-form is an optional peer: only the adapter entry may load it (ADR-018)
+  if (/from ['"]react-hook-form['"]/.test(src) && !file.startsWith(join('dist', 'react-hook-form')))
+    problems.push(`${file}: imports react-hook-form outside dist/react-hook-form`)
   if (needs) client++
   else server++
 }

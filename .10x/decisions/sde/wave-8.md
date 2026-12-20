@@ -245,3 +245,52 @@ server-render test.
   AppShell; the owner raised its line from 65 to 74 kB (2026-12-20). New line: Toolbar without
   actions 19.80 / 22 kB.
 - `npm run check` green: 550 tests (27 new), check-dist 75 client and 93 server-safe modules.
+
+## W4: the React Hook Form adapter (T4.0–T4.3)
+
+Built: the entry `@emilirgi/ui/react-hook-form` (`src/react-hook-form/`, built to
+`dist/react-hook-form/`): `FormField` and the ready-wired `FormTextField`, `FormTextArea`,
+`FormNumberField`, `FormSelect`, `FormComboBox`, `FormCheckbox`, `FormSwitch`, `FormCheckboxGroup`,
+`FormRadioGroup`, `FormTagInput`, `FormFileUpload`, `FormColorField`. Story `Forms/React Hook Form`;
+test `react-hook-form` (8 tests). react-hook-form 7.94.0 installed as a dev dependency on the owner's
+word (registry.npmjs.org, 1.86 MB unpacked; the lockfile gained only that package); `peerDependencies`
+`react-hook-form: ^7.55.0`, optional in `peerDependenciesMeta`.
+
+- **FormField** (`control`, `name`, `rules`, `defaultValue`, `shouldUnregister`, `disabled`,
+  `render`): `render` receives `name`, `value`, `onChange`, `onBlur`, `isInvalid`, `errorMessage` (the
+  rule's message), `isDisabled`, `validationBehavior="aria"`, and as a second argument React Hook
+  Form's own `field` and `fieldState`. Works with any part, a `/dates` field included (ISO strings).
+- **Ready-wired fields** take the part's own props plus `control`, `name`, `rules`. Values: text a
+  string; NumberField a number, or **null while empty** (React Aria's NaN would pass `required`);
+  Select and ComboBox the chosen option's id or null; Checkbox and Switch a boolean; CheckboxGroup
+  and TagInput a `string[]`; RadioGroup a string or null; FileUpload a `File[]`; ColorField
+  `#rrggbb` or ''. The rule's message wins over the part's own `errorMessage`; `isDisabled` is the
+  part's or the form's.
+- **Deviations from the plan:**
+  - **No `ref` in `render`'s props.** Our parts put `ref` on their outer box (React Aria's), not on
+    the input, so `FormField` and every ready field wrap the part in a `<div class="contents">`
+    (`data-slot="form-field"`, no layout box of its own) and hand React Hook Form an object whose
+    `focus()` finds the first control a person could focus inside it (skipping hidden, `tabindex=-1`,
+    `aria-hidden` and disabled ones). So `shouldFocusError` works for every part: checked for a
+    text field, a Select's button, a checkbox, a TagInput and a DateField's first segment.
+  - Select and ComboBox use React Aria 1.23's `value` / `onChange`; `selectedKey` /
+    `onSelectionChange` are deprecated there.
+  - TagInput, FileUpload and ColorField have no `onBlur`: their box reports a blur when focus leaves
+    it (mode `onBlur` and `onTouched` work; a test fails without it). Select's own `onBlur` already
+    waits while its list is open.
+  - A single Checkbox or Switch has no error text: the rule's message goes under it
+    (`data-slot="field-error"`) and describes it (`aria-describedby`).
+  - Lint: `react-hook-form` is a layer of its own (it imports foundations and forms; nothing imports
+    it) and every other folder is refused the `react-hook-form` package. check-dist refuses
+    `react-hook-form` outside `dist/react-hook-form` and counts a module that imports it as a client
+    module.
+- **Server HTML:** the box adds no inline style; React Hook Form's `useForm` renders on the server.
+- **Checked in Chromium (Storybook):** submitting the empty form shows the seven messages and puts
+  focus in Name; filled with real typing, clicks and keys, it sends `cups: 4`, `glaze: "iron"`,
+  `town: "parnu"`, `date: "2027-03-12"`, arrays and booleans; axe clean in light and dark, at rest
+  and with every message; nothing past 320px. (The browser tool's `type` inserts text into a date
+  segment without key events and its back-to-back keys outrun the hidden pane: both tool
+  artifacts, retried with single key presses.)
+- **Sizes:** the adapter entry 112.91 / 116 kB (the twelve form parts it wires, 111.82 on their
+  own; react-hook-form is a peer and not counted). The main entry is unchanged.
+- `npm run check` green: 558 tests (8 new), check-dist 77 client and 94 server-safe modules.
