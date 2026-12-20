@@ -129,4 +129,8 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   label the name capitalised by default. ContactForm and SignupForm render it only with
   `honeypot="…"`: without it they post exactly their old fields (tested). Tab skips it; axe clean.
   2 tests. `/site` 54.56 kB.
+- **T2.3 EventList `price` and `when`:** `price` sits beside the status (a hidden dot between);
+  `when` replaces the date line and is read by screen readers in place of the hidden full date (no
+  `<time>` then); the tile still shows `start`. The status now sits in a one-line flex wrapper, the
+  same height and width as before (geometry to confirm in W3). 2 tests.
 

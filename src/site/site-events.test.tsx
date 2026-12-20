@@ -49,6 +49,37 @@ describe('EventList', () => {
     await expectNoAxeViolations(container)
   })
 
+  it('a course: your own words for when, read in place of the date; a price beside the status', async () => {
+    const course: EventItem = {
+      id: 'c1',
+      title: 'Wheel throwing for beginners',
+      start: '2027-03-02T18:00',
+      when: 'Tuesdays from 2 March, 6 weeks',
+      place: 'Kalamaja, Tallinn',
+      status: 'Two places left',
+      price: '€180',
+    }
+    const { container } = render(<EventList events={[course]} timeZone="Europe/Tallinn" />)
+    const row = rowOf(container)
+    expect(tileOf(row)).toHaveTextContent('Mar2')
+    expect(row.querySelector('time')).toBeNull()
+    expect(within(row).getByText('Tuesdays from 2 March, 6 weeks')).not.toHaveAttribute('aria-hidden')
+    expect(within(row).queryByText(/18:00/)).toBeNull()
+    expect(within(row).getByText('€180')).toHaveAttribute('data-slot', 'event-price')
+    expect(within(row).getByText('Two places left').parentElement).toContainElement(
+      within(row).getByText('€180'),
+    )
+    await expectNoAxeViolations(container)
+  })
+
+  it('a price alone, without a status', () => {
+    const { container } = render(
+      <EventList events={[{ ...day, status: undefined, price: 'Free' }]} timeZone="Europe/Tallinn" />,
+    )
+    const price = within(rowOf(container)).getByText('Free')
+    expect(price.parentElement?.querySelector('[aria-hidden="true"]')).toBeNull()
+  })
+
   it('shows a moment in the venue’s zone, far east and far west of UTC', () => {
     // 22:30 UTC on 12 March is 11:30 on the 13th in Auckland and 14:30 on the 12th in Los Angeles
     const moment: EventItem = { id: 'm', title: 'Online talk', start: '2027-03-12T22:30:00Z' }

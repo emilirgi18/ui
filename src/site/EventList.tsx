@@ -22,6 +22,13 @@ export type EventItem = {
   place?: ReactNode
   /** "Four places left", "Sold out". */
   status?: ReactNode
+  /** "€25", "Free": beside the status. */
+  price?: ReactNode
+  /**
+   * Your own words for when, in place of the date line: "Tuesdays from 3 March, 6 weeks" for a
+   * course. Screen readers read it in place of the full date; the tile still shows `start`.
+   */
+  when?: ReactNode
   /** A secondary button on the right from 768px: "Book a place". */
   action?: { label: ReactNode; href: string }
 }
@@ -40,7 +47,8 @@ export type EventListProps = {
 }
 
 /**
- * Coming events as ruled rows: a date tile, the title, the time and place, a status and an action.
+ * Coming events as ruled rows: a date tile, the title, the time and place, a status, a price and an
+ * action.
  * The tile is hidden from screen readers, which read the full date instead. The site passes the
  * events to show, in order; the list hides none by date. Server-safe.
  */
@@ -65,7 +73,9 @@ export function EventList({
         const dates = eventDates(event.start, event.end, locale, timeZone)
         // the visible line: the time (or a span across months) and the place
         const line: ReactNode[] = []
-        if (!dates) line.push(<span key="when">{event.start}</span>)
+        const own = event.when != null && event.when !== false && event.when !== ''
+        if (own) line.push(<span key="when">{event.when}</span>)
+        else if (!dates) line.push(<span key="when">{event.start}</span>)
         else if (dates.line)
           line.push(
             <span key="when" aria-hidden="true">
@@ -106,7 +116,7 @@ export function EventList({
                   event.title
                 )}
               </Heading>
-              {dates ? (
+              {dates && !own ? (
                 <time dateTime={event.start} className="sr-only">
                   {dates.full}
                 </time>
@@ -121,7 +131,17 @@ export function EventList({
                   ))}
                 </span>
               ) : null}
-              {event.status ? <span className="text-small font-medium text-ink">{event.status}</span> : null}
+              {event.status || event.price ? (
+                <span className="flex flex-wrap gap-x-2 text-small font-medium text-ink">
+                  {event.status ? <span>{event.status}</span> : null}
+                  {event.status && event.price ? (
+                    <span aria-hidden="true" className="text-muted">
+                      ·
+                    </span>
+                  ) : null}
+                  {event.price ? <span data-slot="event-price">{event.price}</span> : null}
+                </span>
+              ) : null}
             </span>
             {event.action ? (
               <span className="col-start-2 md:col-start-3">
