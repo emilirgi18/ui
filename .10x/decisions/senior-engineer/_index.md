@@ -13,3 +13,4 @@
 | wave-5 | [wave-5.md](wave-5.md) | Approach set 2026-12-14 |
 | wave-6 | [wave-6.md](wave-6.md) | Approach written 2026-12-14 |
 | wave-7 | [wave-7.md](wave-7.md) | Approach written 2026-12-20 |
+| wave-8 | [wave-8.md](wave-8.md) | Approach per part on React Aria; one drag-handle press menu; pure reorder helpers |

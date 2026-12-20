@@ -8,8 +8,8 @@ Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 `decisions/product-manager/roadmap.md`.
 
 ## Wave 8: app data and input
-**Phase:** 2 Design done 2026-12-20 (spec approved by the owner; ADR-018; role notes
-`decisions/{cto,product-manager,architect,staff-engineer}/wave-8.md`). Branch `wave-8` (from
+**Phase:** 3 Planning done 2026-12-20 (spec approved by the owner; ADR-018; role notes
+`decisions/*/wave-8.md`); 4 Implementation: W0 spikes next. Branch `wave-8` (from
 `wave-7`). Owner's answers: every part in the main entry, its line raised to the measured size, at
 most about 210 kB; a React Hook Form adapter entry with an optional peer; TagInput on stable parts;
 DataTable sorts and filters in memory or leaves it to the app; image previews and loading more rows

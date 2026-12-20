@@ -1,6 +1,21 @@
 # Handoff
 
-**From:** Design (Architect + Staff Engineer, wave 8) · **To:** Planning (EM + Senior Engineer)
+**From:** Planning (EM + Senior Engineer, wave 8) · **To:** SDE
+
+- **Build wave 8** on branch `wave-8` from `specs/2026-12-20-wave-8-design.md` (approved
+  2026-12-20) and ADR-018.
+- **Order:** `decisions/engineering-manager/wave-8.md` (W0 spikes, W1 input, W2 data, W3 overlays
+  and layout, W4 adapter, W5 release prep); approach per task in
+  `decisions/senior-engineer/wave-8.md`.
+- **Spike answers go to** `decisions/sde/wave-8.md` before W1 starts.
+- **Owner's words needed:** the `react-hook-form` dev install before W4; any size past about 210 kB;
+  merge, push and publish.
+- **Wave 7:** pushed; Version PR #9 (0.5.0) open, not published.
+- **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
+
+## History
+
+### 2026-12-20: Design (Architect + Staff Engineer, wave 8) → Planning
 
 - **Plan wave 8** from `specs/2026-12-20-wave-8-design.md` (approved 2026-12-20) and ADR-018.
 - **Boundaries and data flow:** `decisions/architect/wave-8.md`; files, slots and cross-cutting
@@ -11,8 +26,6 @@
   past about 210 kB; merge, push and publish.
 - **Wave 7:** pushed; Version PR #9 (0.5.0) open, not published (owner: "Not now").
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
-
-## History
 
 ### 2026-12-20: QA, Security, DevOps and SRE (wave 7) → the owner
 
