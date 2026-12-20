@@ -133,4 +133,21 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   `when` replaces the date line and is read by screen readers in place of the hidden full date (no
   `<time>` then); the tile still shows `start`. The status now sits in a one-line flex wrapper, the
   same height and width as before (geometry to confirm in W3). 2 tests.
+- **T2.4 ZoneNote and Schedule:** `ZoneNote` (client, exported): `useSyncExternalStore` with a
+  server snapshot of null, so it appears only after hydration; hidden when the visitor's zone keeps
+  the same clock as the venue's all year (UTC offsets compared in January and July 2027, so Helsinki
+  and Tallinn match; no clock read). `zoneCity` moved to `site/dates.ts` and `warnOnce` to
+  `lib/warn.ts`, both re-exported from `dates/values.ts`, so `site` still never imports `dates`.
+  `Schedule` (server-safe): sessions sorted by start then track, grouped by the day on the venue's
+  clock, a day heading (`titleLevel`, a `<time>`) and session titles one level below. One DOM for
+  both layouts: below 1024px (or a list day) each session is a ruled row, time then title, speakers,
+  room; from 1024px a grid day carries `data-tracks` and each part `data-row-start`, `data-row-end`
+  and `data-track`, placed by attribute rules in `site.css` (row line 1 the track names, time n line
+  n + 1; up to 48 times and 6 tracks; `'all'` spans the tracks). Not a list element: the track
+  names and time labels are hidden grid cells, which a list could not hold. A day shows as the list
+  (with one warning in development) when tracks are missing or past 6, a session has no known track
+  or no end after its start, it has past 48 times, or two sessions clash in one track. 8 tests
+  (`site-schedule.test.tsx`), incl. a New York server render hydrating with no mismatch.
+  **`/site` 55.79 kB, over 55: the owner raised the line to 58 kB** ("Raise to 58 kB
+  (Recommended)", 2026-12-20).
 

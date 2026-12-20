@@ -76,4 +76,4 @@ forms post.
 The budget in Decision 1 was an estimate (React Aria's date parts bundled alone). Measured with the
 real imports, `/dates` was 79 kB after batch 1; the owner raised its line to 90 kB and set
 DatePicker alone at 75 kB. The decision itself (a separate entry, so other pages don't pay) stands.
-
+Later the same day `/site` reached 55.79 kB with Schedule; the owner raised its line to 58 kB.

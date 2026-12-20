@@ -511,3 +511,356 @@
     opacity: 0;
   }
 }
+
+@layer components {
+  /*
+    Schedule: a day's sessions on a grid from 1024px. Rows and columns come from data attributes,
+    never inline styles (CSP): a column for the times, up to 6 tracks, and up to 48 start or end times
+    a day (row line 1 holds the track names; time n is line n + 1). Schedule shows a larger day as
+    its list.
+  */
+  @media (min-width: 64rem) {
+    [data-slot='schedule-day'][data-tracks] {
+      display: grid;
+      grid-template-columns: 4.5rem repeat(var(--schedule-tracks, 1), minmax(0, 1fr));
+      grid-auto-rows: minmax(1.5rem, auto);
+      gap: 0.5rem;
+    }
+    [data-slot='schedule-day'][data-tracks='1'] {
+      --schedule-tracks: 1;
+    }
+    [data-slot='schedule-day'][data-tracks='2'] {
+      --schedule-tracks: 2;
+    }
+    [data-slot='schedule-day'][data-tracks='3'] {
+      --schedule-tracks: 3;
+    }
+    [data-slot='schedule-day'][data-tracks='4'] {
+      --schedule-tracks: 4;
+    }
+    [data-slot='schedule-day'][data-tracks='5'] {
+      --schedule-tracks: 5;
+    }
+    [data-slot='schedule-day'][data-tracks='6'] {
+      --schedule-tracks: 6;
+    }
+    [data-slot='schedule-day'] > [data-track='1'] {
+      grid-column: 1;
+    }
+    [data-slot='schedule-day'] > [data-track='2'] {
+      grid-column: 2;
+    }
+    [data-slot='schedule-day'] > [data-track='3'] {
+      grid-column: 3;
+    }
+    [data-slot='schedule-day'] > [data-track='4'] {
+      grid-column: 4;
+    }
+    [data-slot='schedule-day'] > [data-track='5'] {
+      grid-column: 5;
+    }
+    [data-slot='schedule-day'] > [data-track='6'] {
+      grid-column: 6;
+    }
+    [data-slot='schedule-day'] > [data-track='7'] {
+      grid-column: 7;
+    }
+    [data-slot='schedule-day'] > [data-track='all'] {
+      grid-column: 2 / -1;
+    }
+    [data-slot='schedule-day'] > [data-row-start='1'] {
+      grid-row-start: 1;
+    }
+    [data-slot='schedule-day'] > [data-row-start='2'] {
+      grid-row-start: 2;
+    }
+    [data-slot='schedule-day'] > [data-row-start='3'] {
+      grid-row-start: 3;
+    }
+    [data-slot='schedule-day'] > [data-row-start='4'] {
+      grid-row-start: 4;
+    }
+    [data-slot='schedule-day'] > [data-row-start='5'] {
+      grid-row-start: 5;
+    }
+    [data-slot='schedule-day'] > [data-row-start='6'] {
+      grid-row-start: 6;
+    }
+    [data-slot='schedule-day'] > [data-row-start='7'] {
+      grid-row-start: 7;
+    }
+    [data-slot='schedule-day'] > [data-row-start='8'] {
+      grid-row-start: 8;
+    }
+    [data-slot='schedule-day'] > [data-row-start='9'] {
+      grid-row-start: 9;
+    }
+    [data-slot='schedule-day'] > [data-row-start='10'] {
+      grid-row-start: 10;
+    }
+    [data-slot='schedule-day'] > [data-row-start='11'] {
+      grid-row-start: 11;
+    }
+    [data-slot='schedule-day'] > [data-row-start='12'] {
+      grid-row-start: 12;
+    }
+    [data-slot='schedule-day'] > [data-row-start='13'] {
+      grid-row-start: 13;
+    }
+    [data-slot='schedule-day'] > [data-row-start='14'] {
+      grid-row-start: 14;
+    }
+    [data-slot='schedule-day'] > [data-row-start='15'] {
+      grid-row-start: 15;
+    }
+    [data-slot='schedule-day'] > [data-row-start='16'] {
+      grid-row-start: 16;
+    }
+    [data-slot='schedule-day'] > [data-row-start='17'] {
+      grid-row-start: 17;
+    }
+    [data-slot='schedule-day'] > [data-row-start='18'] {
+      grid-row-start: 18;
+    }
+    [data-slot='schedule-day'] > [data-row-start='19'] {
+      grid-row-start: 19;
+    }
+    [data-slot='schedule-day'] > [data-row-start='20'] {
+      grid-row-start: 20;
+    }
+    [data-slot='schedule-day'] > [data-row-start='21'] {
+      grid-row-start: 21;
+    }
+    [data-slot='schedule-day'] > [data-row-start='22'] {
+      grid-row-start: 22;
+    }
+    [data-slot='schedule-day'] > [data-row-start='23'] {
+      grid-row-start: 23;
+    }
+    [data-slot='schedule-day'] > [data-row-start='24'] {
+      grid-row-start: 24;
+    }
+    [data-slot='schedule-day'] > [data-row-start='25'] {
+      grid-row-start: 25;
+    }
+    [data-slot='schedule-day'] > [data-row-start='26'] {
+      grid-row-start: 26;
+    }
+    [data-slot='schedule-day'] > [data-row-start='27'] {
+      grid-row-start: 27;
+    }
+    [data-slot='schedule-day'] > [data-row-start='28'] {
+      grid-row-start: 28;
+    }
+    [data-slot='schedule-day'] > [data-row-start='29'] {
+      grid-row-start: 29;
+    }
+    [data-slot='schedule-day'] > [data-row-start='30'] {
+      grid-row-start: 30;
+    }
+    [data-slot='schedule-day'] > [data-row-start='31'] {
+      grid-row-start: 31;
+    }
+    [data-slot='schedule-day'] > [data-row-start='32'] {
+      grid-row-start: 32;
+    }
+    [data-slot='schedule-day'] > [data-row-start='33'] {
+      grid-row-start: 33;
+    }
+    [data-slot='schedule-day'] > [data-row-start='34'] {
+      grid-row-start: 34;
+    }
+    [data-slot='schedule-day'] > [data-row-start='35'] {
+      grid-row-start: 35;
+    }
+    [data-slot='schedule-day'] > [data-row-start='36'] {
+      grid-row-start: 36;
+    }
+    [data-slot='schedule-day'] > [data-row-start='37'] {
+      grid-row-start: 37;
+    }
+    [data-slot='schedule-day'] > [data-row-start='38'] {
+      grid-row-start: 38;
+    }
+    [data-slot='schedule-day'] > [data-row-start='39'] {
+      grid-row-start: 39;
+    }
+    [data-slot='schedule-day'] > [data-row-start='40'] {
+      grid-row-start: 40;
+    }
+    [data-slot='schedule-day'] > [data-row-start='41'] {
+      grid-row-start: 41;
+    }
+    [data-slot='schedule-day'] > [data-row-start='42'] {
+      grid-row-start: 42;
+    }
+    [data-slot='schedule-day'] > [data-row-start='43'] {
+      grid-row-start: 43;
+    }
+    [data-slot='schedule-day'] > [data-row-start='44'] {
+      grid-row-start: 44;
+    }
+    [data-slot='schedule-day'] > [data-row-start='45'] {
+      grid-row-start: 45;
+    }
+    [data-slot='schedule-day'] > [data-row-start='46'] {
+      grid-row-start: 46;
+    }
+    [data-slot='schedule-day'] > [data-row-start='47'] {
+      grid-row-start: 47;
+    }
+    [data-slot='schedule-day'] > [data-row-start='48'] {
+      grid-row-start: 48;
+    }
+    [data-slot='schedule-day'] > [data-row-start='49'] {
+      grid-row-start: 49;
+    }
+    [data-slot='schedule-day'] > [data-row-end='2'] {
+      grid-row-end: 2;
+    }
+    [data-slot='schedule-day'] > [data-row-end='3'] {
+      grid-row-end: 3;
+    }
+    [data-slot='schedule-day'] > [data-row-end='4'] {
+      grid-row-end: 4;
+    }
+    [data-slot='schedule-day'] > [data-row-end='5'] {
+      grid-row-end: 5;
+    }
+    [data-slot='schedule-day'] > [data-row-end='6'] {
+      grid-row-end: 6;
+    }
+    [data-slot='schedule-day'] > [data-row-end='7'] {
+      grid-row-end: 7;
+    }
+    [data-slot='schedule-day'] > [data-row-end='8'] {
+      grid-row-end: 8;
+    }
+    [data-slot='schedule-day'] > [data-row-end='9'] {
+      grid-row-end: 9;
+    }
+    [data-slot='schedule-day'] > [data-row-end='10'] {
+      grid-row-end: 10;
+    }
+    [data-slot='schedule-day'] > [data-row-end='11'] {
+      grid-row-end: 11;
+    }
+    [data-slot='schedule-day'] > [data-row-end='12'] {
+      grid-row-end: 12;
+    }
+    [data-slot='schedule-day'] > [data-row-end='13'] {
+      grid-row-end: 13;
+    }
+    [data-slot='schedule-day'] > [data-row-end='14'] {
+      grid-row-end: 14;
+    }
+    [data-slot='schedule-day'] > [data-row-end='15'] {
+      grid-row-end: 15;
+    }
+    [data-slot='schedule-day'] > [data-row-end='16'] {
+      grid-row-end: 16;
+    }
+    [data-slot='schedule-day'] > [data-row-end='17'] {
+      grid-row-end: 17;
+    }
+    [data-slot='schedule-day'] > [data-row-end='18'] {
+      grid-row-end: 18;
+    }
+    [data-slot='schedule-day'] > [data-row-end='19'] {
+      grid-row-end: 19;
+    }
+    [data-slot='schedule-day'] > [data-row-end='20'] {
+      grid-row-end: 20;
+    }
+    [data-slot='schedule-day'] > [data-row-end='21'] {
+      grid-row-end: 21;
+    }
+    [data-slot='schedule-day'] > [data-row-end='22'] {
+      grid-row-end: 22;
+    }
+    [data-slot='schedule-day'] > [data-row-end='23'] {
+      grid-row-end: 23;
+    }
+    [data-slot='schedule-day'] > [data-row-end='24'] {
+      grid-row-end: 24;
+    }
+    [data-slot='schedule-day'] > [data-row-end='25'] {
+      grid-row-end: 25;
+    }
+    [data-slot='schedule-day'] > [data-row-end='26'] {
+      grid-row-end: 26;
+    }
+    [data-slot='schedule-day'] > [data-row-end='27'] {
+      grid-row-end: 27;
+    }
+    [data-slot='schedule-day'] > [data-row-end='28'] {
+      grid-row-end: 28;
+    }
+    [data-slot='schedule-day'] > [data-row-end='29'] {
+      grid-row-end: 29;
+    }
+    [data-slot='schedule-day'] > [data-row-end='30'] {
+      grid-row-end: 30;
+    }
+    [data-slot='schedule-day'] > [data-row-end='31'] {
+      grid-row-end: 31;
+    }
+    [data-slot='schedule-day'] > [data-row-end='32'] {
+      grid-row-end: 32;
+    }
+    [data-slot='schedule-day'] > [data-row-end='33'] {
+      grid-row-end: 33;
+    }
+    [data-slot='schedule-day'] > [data-row-end='34'] {
+      grid-row-end: 34;
+    }
+    [data-slot='schedule-day'] > [data-row-end='35'] {
+      grid-row-end: 35;
+    }
+    [data-slot='schedule-day'] > [data-row-end='36'] {
+      grid-row-end: 36;
+    }
+    [data-slot='schedule-day'] > [data-row-end='37'] {
+      grid-row-end: 37;
+    }
+    [data-slot='schedule-day'] > [data-row-end='38'] {
+      grid-row-end: 38;
+    }
+    [data-slot='schedule-day'] > [data-row-end='39'] {
+      grid-row-end: 39;
+    }
+    [data-slot='schedule-day'] > [data-row-end='40'] {
+      grid-row-end: 40;
+    }
+    [data-slot='schedule-day'] > [data-row-end='41'] {
+      grid-row-end: 41;
+    }
+    [data-slot='schedule-day'] > [data-row-end='42'] {
+      grid-row-end: 42;
+    }
+    [data-slot='schedule-day'] > [data-row-end='43'] {
+      grid-row-end: 43;
+    }
+    [data-slot='schedule-day'] > [data-row-end='44'] {
+      grid-row-end: 44;
+    }
+    [data-slot='schedule-day'] > [data-row-end='45'] {
+      grid-row-end: 45;
+    }
+    [data-slot='schedule-day'] > [data-row-end='46'] {
+      grid-row-end: 46;
+    }
+    [data-slot='schedule-day'] > [data-row-end='47'] {
+      grid-row-end: 47;
+    }
+    [data-slot='schedule-day'] > [data-row-end='48'] {
+      grid-row-end: 48;
+    }
+    [data-slot='schedule-day'] > [data-row-end='49'] {
+      grid-row-end: 49;
+    }
+    [data-slot='schedule-day'] > [data-row-end='50'] {
+      grid-row-end: 50;
+    }
+  }
+}

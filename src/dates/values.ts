@@ -18,6 +18,7 @@ import {
   toZoned,
   today as todayOf,
 } from '@internationalized/date'
+import { warnOnce } from '../lib/warn.js'
 
 export type Granularity = 'day' | 'hour' | 'minute' | 'second'
 
@@ -26,16 +27,8 @@ const TIME = /^(\d{2}):(\d{2})(?::(\d{2}))?$/
 const WALL = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/
 const MOMENT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/
 
-const warned = new Set<string>()
-const production = () =>
-  (globalThis as { process?: { env?: { NODE_ENV?: string } } }).process?.env?.NODE_ENV === 'production'
-
-/** One console warning per message, left out in a production build. */
-export function warnOnce(message: string) {
-  if (production() || warned.has(message)) return
-  warned.add(message)
-  console.warn(`@emilirgi/ui: ${message}`)
-}
+export { warnOnce }
+export { zoneCity } from '../site/dates.js'
 
 const two = (n: number) => String(n).padStart(2, '0')
 
@@ -145,6 +138,3 @@ export const todayIn = (timeZone?: string) => todayOf(timeZone ?? getLocalTimeZo
 
 /** The zone a visitor's browser is in. Only call it after the page's script runs. */
 export const visitorZone = () => getLocalTimeZone()
-
-/** 'Europe/Tallinn' → 'Tallinn', 'America/Argentina/Buenos_Aires' → 'Buenos Aires'. */
-export const zoneCity = (timeZone: string) => (timeZone.split('/').pop() ?? timeZone).replaceAll('_', ' ')
