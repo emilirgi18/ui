@@ -48,13 +48,31 @@ export const Pickers: Story = {
   render: () => (
     <div className="grid max-w-md gap-6">
       <DatePicker label="Delivery date" today={today} minValue="2027-03-11" unavailable={isSunday} />
-      <DatePicker label="Date of birth" defaultValue="1990-04-02" pickers />
+      <DatePicker label="Date of birth" minValue="1900-01-01" maxValue={today} today={today} pickers />
       <DatePicker label="Doors open" granularity="minute" defaultValue="2027-04-17T10:00" />
       <DateRangePicker
         label="Your stay"
         today={today}
         defaultValue={{ start: '2027-06-10', end: '2027-06-13' }}
         visibleMonths={2}
+      />
+    </div>
+  ),
+}
+
+export const BirthDate: Story = {
+  name: 'DatePicker, date of birth (month and year menus)',
+  render: () => (
+    <div className="max-w-md">
+      <DatePicker
+        label="Date of birth"
+        description="Pick the year from the menu, or type it"
+        minValue="1900-01-01"
+        maxValue={today}
+        today={today}
+        defaultValue="1990-04-02"
+        pickers
+        defaultOpen
       />
     </div>
   ),
@@ -96,7 +114,13 @@ export const Calendars: Story = {
         defaultValue={['2027-03-02', '2027-03-09', '2027-03-16']}
         today={today}
       />
-      <Calendar aria-label="Date of birth" defaultValue="1990-04-02" pickers />
+      <Calendar
+        aria-label="Date of birth"
+        defaultValue="1990-04-02"
+        minValue="1900-01-01"
+        maxValue={today}
+        pickers
+      />
       <Calendar aria-label="Pick a day (en-US)" locale="en-US" defaultMonth="2027-03" today={today} />
       <div dir="rtl" lang="he">
         <Calendar aria-label="בחירת יום" locale="he-IL" defaultMonth="2027-03" today={today} />

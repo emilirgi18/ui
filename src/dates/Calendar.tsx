@@ -15,6 +15,7 @@ import {
   currentDay,
   firstMonth,
   useUnavailable,
+  yearCount,
   type CalendarBaseProps,
 } from './calendar-parts.js'
 import { useHydrated } from './hydrated.js'
@@ -133,7 +134,7 @@ export function Calendar(props: CalendarProps) {
         {...calendarProps}
         className={calendarStyles(visibleMonths, className)}
       >
-        <CalendarHeader pickers={pickers} />
+        <CalendarHeader pickers={pickers} visibleYears={yearCount(minValue, maxValue)} />
         <CalendarMonths visibleMonths={visibleMonths} current={currentDay(today, timeZone)} />
       </RACCalendar>
     </I18nProvider>
@@ -225,7 +226,7 @@ export function RangeCalendar({
         visibleDuration={{ months: visibleMonths }}
         className={calendarStyles(visibleMonths, className)}
       >
-        <CalendarHeader pickers={pickers} />
+        <CalendarHeader pickers={pickers} visibleYears={yearCount(minValue, maxValue)} />
         <CalendarMonths visibleMonths={visibleMonths} current={currentDay(today, timeZone)} range />
       </RACRangeCalendar>
     </I18nProvider>

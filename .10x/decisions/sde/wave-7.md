@@ -103,3 +103,12 @@ Storybook builds of `main` at `3df9b81` and of this branch.
   kB (Recommended)"): everything in `/dates` 90 kB, DatePicker alone 75 kB, a Booking line (about
   60 kB) once it is built; the README tells apps how to drop unused languages with React Aria's
   build plugin.
+- **Year menu for dates of birth (owner's request, 2026-12-20):** with `pickers`, the year menu
+  lists every year from `minValue` to `maxValue` (1900–2027 is 128 entries), else 200 years round
+  the shown year, stopped at the one bound given (a `maxValue` of today alone gives 1827–2027): one
+  pick reaches any year, where React Aria's default 20 years meant paging. Bug found while checking:
+  DatePicker and DateRangePicker opened their calendar on today even with a date chosen, because
+  our starting month outranked the value in React Aria; it now applies only to an empty field.
+  Story "DatePicker, date of birth". 4 tests. Menus 44px tall on touch, no sideways scroll at 390.
+  `pickers` stays opt-in: a booking calendar needs no year menu.
+

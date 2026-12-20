@@ -27,6 +27,7 @@ import {
   currentDay,
   firstMonth,
   useUnavailable,
+  yearCount,
   type FirstDayOfWeek,
   type Unavailable,
 } from './calendar-parts.js'
@@ -146,11 +147,12 @@ export function DatePicker({
             <Popover placement="bottom start" className={popoverWidth(visibleMonths)}>
               <RACCalendar
                 data-slot="calendar"
-                defaultFocusedValue={month ?? undefined}
+                // the chosen day's month when there is one (React Aria's default), else today's
+                defaultFocusedValue={state.value ? undefined : (month ?? undefined)}
                 visibleDuration={{ months: visibleMonths }}
                 className={calendarStyles(visibleMonths)}
               >
-                <CalendarHeader pickers={pickers} />
+                <CalendarHeader pickers={pickers} visibleYears={yearCount(minValue, maxValue)} />
                 <CalendarMonths visibleMonths={visibleMonths} current={currentDay(today, timeZone)} />
               </RACCalendar>
             </Popover>
@@ -270,11 +272,11 @@ export function DateRangePicker({
             <Popover placement="bottom start" className={popoverWidth(visibleMonths)}>
               <RACRangeCalendar
                 data-slot="range-calendar"
-                defaultFocusedValue={month ?? undefined}
+                defaultFocusedValue={state.value?.start ? undefined : (month ?? undefined)}
                 visibleDuration={{ months: visibleMonths }}
                 className={calendarStyles(visibleMonths)}
               >
-                <CalendarHeader pickers={pickers} />
+                <CalendarHeader pickers={pickers} visibleYears={yearCount(minValue, maxValue)} />
                 <CalendarMonths visibleMonths={visibleMonths} current={currentDay(today, timeZone)} range />
               </RACRangeCalendar>
             </Popover>

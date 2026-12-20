@@ -63,7 +63,10 @@ export type CalendarBaseProps = {
   defaultMonth?: string
   /** 1, or 2 side by side from 768px (stacked below). */
   visibleMonths?: 1 | 2
-  /** Month and year menus in the heading, for jumping far (a date of birth). */
+  /**
+    Month and year menus in the heading, for jumping far (a date of birth). The year menu lists every
+    year from `minValue` to `maxValue`, or 200 years round the shown one when a bound is missing.
+  */
   pickers?: boolean
   isDisabled?: boolean
   isReadOnly?: boolean
@@ -92,6 +95,13 @@ export function firstMonth(...candidates: (string | null | undefined)[]): Calend
     if (d) return d
   }
   return null
+}
+
+/** How many years the year menu lists: the whole span between the bounds, else 200 round the shown year. */
+export function yearCount(minValue?: string, maxValue?: string) {
+  const min = readDate(minValue)
+  const max = readDate(maxValue)
+  return min && max && max.year >= min.year ? max.year - min.year + 1 : 201
 }
 
 /** Today's date for the ring: the app's, or worked out now (only call it after hydration). */
@@ -134,7 +144,7 @@ const monthsStyles = 'flex flex-col gap-6 md:flex-row md:items-start'
   The live header: back, the month (or the two menus), next. React Aria adds its own hidden heading
   that names the calendar and the month for screen readers, and hides this visible one.
 */
-export function CalendarHeader({ pickers }: { pickers?: boolean }) {
+export function CalendarHeader({ pickers, visibleYears }: { pickers?: boolean; visibleYears?: number }) {
   return (
     <div className="flex items-center gap-1 pb-2">
       <Button slot="previous" className={navButton}>
@@ -158,7 +168,7 @@ export function CalendarHeader({ pickers }: { pickers?: boolean }) {
               </select>
             )}
           </CalendarMonthPicker>
-          <CalendarYearPicker>
+          <CalendarYearPicker visibleYears={visibleYears}>
             {({ items, value, onChange, 'aria-label': label }) => (
               <select
                 aria-label={label}

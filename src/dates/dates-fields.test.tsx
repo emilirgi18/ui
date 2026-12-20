@@ -184,6 +184,82 @@ describe('DatePicker', () => {
     expect(dayIn(grid, 7)).toHaveAttribute('data-unavailable')
   })
 
+  it('jumps to any year in the allowed span from one year menu (a date of birth)', async () => {
+    const onChange = vi.fn()
+    const user = userEvent.setup()
+    render(
+      <DatePicker
+        label="Date of birth"
+        minValue="1900-01-01"
+        maxValue="2027-03-10"
+        today="2027-03-10"
+        pickers
+        onChange={onChange}
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: /Show calendar/ }))
+    const dialog = await screen.findByRole('dialog')
+    const year = within(dialog).getByRole('combobox', { name: /year/i })
+    const years = within(year)
+      .getAllByRole('option')
+      .map((o) => o.textContent)
+    expect(years[0]).toBe('1900')
+    expect(years.at(-1)).toBe('2027')
+    expect(years).toHaveLength(128)
+    await user.selectOptions(year, '1962')
+    await user.selectOptions(within(dialog).getByRole('combobox', { name: /month/i }), 'Jul')
+    await user.click(dayIn(within(dialog).getByRole('grid'), 14))
+    expect(onChange).toHaveBeenLastCalledWith('1962-07-14')
+  })
+
+  it('opens the calendar on the chosen date, not on today', async () => {
+    const user = userEvent.setup()
+    render(<DatePicker label="Date of birth" defaultValue="1990-04-02" today="2027-03-10" pickers />)
+    await user.click(screen.getByRole('button', { name: /Show calendar/ }))
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('grid')).toHaveAccessibleName(/April 1990/)
+    expect(within(dialog).getByRole('button', { name: /, 2 April 1990/ })).toHaveAttribute('data-selected')
+  })
+
+  it('runs the year menu back 200 years from a maxValue of today (no minimum)', async () => {
+    const user = userEvent.setup()
+    render(<DatePicker label="Date of birth" maxValue="2027-03-10" today="2027-03-10" pickers />)
+    await user.click(screen.getByRole('button', { name: /Show calendar/ }))
+    const year = within(await screen.findByRole('dialog')).getByRole('combobox', { name: /year/i })
+    const years = within(year)
+      .getAllByRole('option')
+      .map((o) => o.textContent)
+    expect(years[0]).toBe('1827')
+    expect(years.at(-1)).toBe('2027')
+  })
+
+  it('opens the range calendar on the chosen first day', async () => {
+    const user = userEvent.setup()
+    render(
+      <DateRangePicker
+        label="Stay"
+        defaultValue={{ start: '2027-08-14', end: '2027-08-18' }}
+        today="2027-03-10"
+      />,
+    )
+    await user.click(screen.getByRole('button', { name: /Show calendar/ }))
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('grid')).toHaveAccessibleName(/August 2027/)
+  })
+
+  it('lists 200 years round the shown one when a bound is missing', async () => {
+    const user = userEvent.setup()
+    render(<DatePicker label="Date of birth" today="2027-03-10" pickers />)
+    await user.click(screen.getByRole('button', { name: /Show calendar/ }))
+    const year = within(await screen.findByRole('dialog')).getByRole('combobox', { name: /year/i })
+    const years = within(year)
+      .getAllByRole('option')
+      .map((o) => o.textContent)
+    expect(years).toHaveLength(201)
+    expect(years).toContain('1927')
+    expect(years).toContain('2127')
+  })
+
   it('adds a time with granularity minute', () => {
     const { container } = render(
       <form>
