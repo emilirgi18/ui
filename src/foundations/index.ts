@@ -23,6 +23,7 @@ export {
 export { ButtonRow } from './ButtonRow.js'
 export { ToggleButton, type ToggleButtonProps } from './ToggleButton.js'
 export { Toolbar, ToolbarGroup, ToolbarSeparator, type ToolbarProps } from './Toolbar.js'
+export { ToolbarAction, type ToolbarActionProps } from './ToolbarAction.js'
 export { Kbd } from './Kbd.js'
 export { TextLink, type TextLinkProps } from './TextLink.js'
 export { ArrowIcon } from './ArrowIcon.js'

@@ -21,3 +21,5 @@ export {
   type CommandItem,
   type CommandSection,
 } from './CommandPalette.js'
+export { HoverCard, HoverCardTrigger, type HoverCardProps, type HoverCardTriggerProps } from './HoverCard.js'
+export { Sheet, SheetTrigger, type SheetProps } from './Sheet.js'

@@ -37,6 +37,12 @@ import { SiteHeader } from '../site/SiteHeader.js'
 import { Kbd } from '../foundations/Kbd.js'
 import { ToggleButton } from '../foundations/ToggleButton.js'
 import { Toolbar, ToolbarGroup, ToolbarSeparator } from '../foundations/Toolbar.js'
+import { ToolbarAction } from '../foundations/ToolbarAction.js'
+import { InspectorButton } from '../navigation/Inspector.js'
+import { HoverCard, HoverCardTrigger } from '../overlays/HoverCard.js'
+import { Sheet, SheetTrigger } from '../overlays/Sheet.js'
+import { Button } from '../foundations/Button.js'
+import { TextLink } from '../foundations/TextLink.js'
 import { Checkbox } from '../forms/Checkbox.js'
 import { ComboBox, ComboBoxItem } from '../forms/ComboBox.js'
 import { NumberField } from '../forms/NumberField.js'
@@ -1296,5 +1302,86 @@ describe('wave 8 batch 2 on the server', () => {
         "width",
       ]
     `)
+  })
+})
+
+const wave8Batch3 = {
+  toolbar: renderToString(
+    <Toolbar aria-label="Text" overflow="menu">
+      <ToolbarAction id="undo" label="Undo" icon={<svg />} />
+      <ToolbarSeparator />
+      <ToolbarAction id="bold" label="Bold" icon={<svg />} isSelected={false} />
+      <ToolbarAction id="publish" label="Publish" keep />
+    </Toolbar>,
+  ),
+  hoverCard: renderToString(
+    <HoverCardTrigger>
+      <TextLink href="/people/liis">Liis Tamm</TextLink>
+      <HoverCard>Packing, Tartu</HoverCard>
+    </HoverCardTrigger>,
+  ),
+  sheet: renderToString(
+    <SheetTrigger>
+      <Button>Filters</Button>
+      <Sheet title="Filter orders">Tartu</Sheet>
+    </SheetTrigger>,
+  ),
+  openSheet: renderToString(
+    <Sheet title="Filter orders" defaultOpen>
+      Tartu
+    </Sheet>,
+  ),
+  shell: renderToString(
+    <AppShell
+      header={
+        <header>
+          <InspectorButton />
+        </header>
+      }
+      nav={<nav aria-label="Main">Menu</nav>}
+      inspector={<p>Order 1023</p>}
+      inspectorLabel="Order details"
+      defaultInspectorOpen
+      defaultInspectorWidth={400}
+    >
+      Orders
+    </AppShell>,
+  ),
+}
+
+describe('wave 8 batch 3 on the server', () => {
+  it('sends every toolbar action, the overlays only their triggers, and the open inspector column', () => {
+    for (const label of ['Undo', 'Bold', 'Publish']) expect(wave8Batch3.toolbar).toContain(label)
+    expect(wave8Batch3.toolbar).not.toContain(' hidden=')
+    expect(wave8Batch3.hoverCard).toContain('href="/people/liis"')
+    expect(wave8Batch3.hoverCard).not.toContain('Packing')
+    expect(wave8Batch3.sheet).toContain('Filters')
+    expect(wave8Batch3.sheet).not.toContain('Filter orders')
+    expect(wave8Batch3.openSheet).toBe('')
+    expect(wave8Batch3.shell).toContain('data-slot="app-inspector"')
+    expect(wave8Batch3.shell).toContain('aria-label="Resize Order details"')
+    expect(wave8Batch3.shell).toContain('aria-expanded="true"')
+  })
+
+  it('writes only the inline styles the README lists', () => {
+    const allowed = new Set([
+      // the open inspector's width
+      '--inspector-w',
+      // React Aria's hover card trigger: no long-press callout or drag on touch screens
+      '-webkit-touch-callout',
+      '-webkit-user-drag',
+    ])
+    const seen = new Set<string>()
+    for (const [name, out] of Object.entries(wave8Batch3)) {
+      const props = styleProperties(out)
+      for (const p of props) seen.add(p)
+      expect(
+        props.filter((p) => !allowed.has(p)),
+        name,
+      ).toEqual([])
+    }
+    expect(wave8Batch3.shell).toContain('--inspector-w:400px')
+    expect(wave8Batch3.hoverCard).toContain('-webkit-touch-callout:none')
+    expect([...seen].sort()).toEqual(['--inspector-w', '-webkit-touch-callout', '-webkit-user-drag'])
   })
 })

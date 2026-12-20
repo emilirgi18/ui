@@ -20,6 +20,12 @@
     opacity: 0;
   }
 }
+/* a sheet's backdrop: React Aria plays it along the sheet's position as it is swiped, not on a clock */
+@keyframes ui-sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes ui-pop-in {
   from {
     opacity: 0;

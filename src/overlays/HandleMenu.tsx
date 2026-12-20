@@ -6,6 +6,7 @@ import {
   DefaultCollectionRenderer,
   Menu,
   Popover as RACPopover,
+  type PopoverProps as RACPopoverProps,
   type PressEvent,
 } from 'react-aria-components'
 import { cn } from '../lib/cn.js'
@@ -25,13 +26,22 @@ export type HandleMenuProps = {
   /** The menu's name, e.g. "Move Bravo". */
   label: string
   actions: readonly HandleMenuAction[]
+  /** Where it opens beside the handle (below it by default). */
+  placement?: RACPopoverProps['placement']
 }
 
 /**
  * The menu a drag or resize handle opens when it is pressed without moving (WCAG 2.5.7): the same
  * moves as a drag, one press each. Internal to the package.
  */
-export function HandleMenu({ triggerRef, isOpen, onOpenChange, label, actions }: HandleMenuProps) {
+export function HandleMenu({
+  triggerRef,
+  isOpen,
+  onOpenChange,
+  label,
+  actions,
+  placement = 'bottom start',
+}: HandleMenuProps) {
   return (
     // a list's virtual renderer would reach the menu through the portal: the menu draws all its items
     <CollectionRendererContext.Provider value={DefaultCollectionRenderer}>
@@ -40,7 +50,7 @@ export function HandleMenu({ triggerRef, isOpen, onOpenChange, label, actions }:
         triggerRef={triggerRef}
         isOpen={isOpen}
         onOpenChange={onOpenChange}
-        placement="bottom start"
+        placement={placement}
         offset={6}
         className={cn(surfaceStyles, 'min-w-[min(12rem,calc(100vw-2rem))]')}
       >

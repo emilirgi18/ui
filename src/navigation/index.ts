@@ -5,6 +5,7 @@ export { NavMenu, NavMenuGroup, type NavMenuProps, type NavMenuGroupProps } from
 export { SideNav, type SideNavProps, type SideNavItem, type SideNavSection } from './SideNav.js'
 export { AppHeader, type AppHeaderProps } from './AppHeader.js'
 export { AppShell, AppShellContext, type AppShellProps, type AppShellContextValue } from './AppShell.js'
+export { InspectorButton, type InspectorButtonProps, type InspectorLabels } from './Inspector.js'
 export { BottomNav, type BottomNavProps, type BottomNavItem } from './BottomNav.js'
 export { PageHeader, type PageHeaderProps, type PageHeaderTab } from './PageHeader.js'
 export {

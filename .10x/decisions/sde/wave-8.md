@@ -178,3 +178,70 @@ checkbox, `firstRows`) and the internal press menu `HandleMenu` / `DragHandle`
   carries React Aria's collections, drag and drop, Virtualizer and Menu; together they add 24.6 kB
   to the app set). W3 is projected at about 8 kB.
 - `npm run check` green: 523 tests (33 new), check-dist 71 client and 92 server-safe modules.
+
+## W3: overlays and layout (T3.1–T3.4)
+
+Built: `HoverCard` with `HoverCardTrigger`, `Sheet` with `SheetTrigger` (`src/overlays`);
+`ToolbarAction` and Toolbar's `overflow="menu"` with a More menu (`src/foundations`); AppShell's
+inspector sidebar (`inspector`, `inspectorLabel`, `inspectorOpen` / `defaultInspectorOpen` /
+`onInspectorOpenChange`, `inspectorWidth` / `defaultInspectorWidth` / `onInspectorWidthChange`,
+`inspectorLabels`) with `InspectorButton` (`src/navigation/Inspector.tsx`). Stories
+`Overlays/HoverCard and Sheet`, `Foundations/Toolbar More menu`, `Navigation/Inspector`; tests
+`sheet` (Sheet and HoverCard), `toolbar-overflow`, `inspector`; a wave 8 batch 3 block in the
+server-render test.
+
+- **HoverCard.** React Aria's preview trigger (delay 600ms, close 200ms): it opens on pointer hover
+  and on keyboard focus after the delay, Tab moves into it, Escape closes it. The trigger must be a
+  React Aria Link or Button (our TextLink is). A Popover, no Dialog inside, so the card is a named
+  region next to its trigger; nothing in it may be the only way to an action (README, W5).
+- **Sheet.** React Aria's Sheet (1.23): bottom (default), top, start and end; `snapPoints` (the body
+  scrolls only at the last stop), swipe or scroll down to dismiss unless `isDismissable={false}`, a
+  title, a Close button (44px on touch) unless `showClose={false}`, a pinned `footer` (node or
+  `({close})`), the grab bar on the edge it is swiped from. The backdrop's fade (`ui-sheet-fade`)
+  is played by React Aria along the swipe, not on a clock.
+- **Toolbar More menu.** `<Toolbar overflow="menu">` keeps one row: the widths of the items are
+  measured in a layout effect (and on resize), and `ToolbarAction`s that don't fit leave from the
+  end (never a `keep` one) into a More menu, in order. Separators split the menu into sections; runs
+  of toggles (`isSelected`) become checkable sections. A Toolbar without `overflow` is unchanged.
+- **Inspector.** From 1280px a column at the end of the shell (280 to 560px, default 320), its
+  width in `--inspector-w`; its edge is a `separator` named "Resize {label}" that moves by keys
+  (Left widens in LTR, Right in RTL, 16px, Shift 64, Home and End), by a pointer drag, and from a
+  press without moving opens "Narrower", "Wider", "Reset width" (WCAG 2.5.7). Under 1280px the same
+  panel opens as a Sheet from the end, titled by `inspectorLabel`. `InspectorButton` (in the header)
+  says its state with `aria-expanded` and `aria-controls`. Without `inspector` AppShell renders as
+  before (no style attribute, no button).
+- **Deviations from the plan:**
+  - `surfaceStyles` and `listItemStyles` moved from `overlays/styles.ts` to `lib/surface.ts`
+    (`overlays/styles.ts` re-exports them), so the More menu in `foundations` can share them.
+  - **Lint edges added for `navigation`:** `overlays/Sheet` and `overlays/HandleMenu` (the
+    inspector's sheet and its handle's menu). `HandleMenu` took a `placement` prop (the inspector's
+    menu opens beside the handle, at the press).
+  - **`ToolbarAction` lives in its own file and carries the More menu** (`ToolbarAction.moreMenu`);
+    Toolbar finds the menu through its actions. With the menu inside `Toolbar.tsx`, a plain Toolbar
+    went from 20.33 to 57.65 kB, since React Aria's Menu and Popover came with it; now 19.80 kB.
+  - Toggles in the More menu run from their section's selection change only. React Aria sends both
+    `onAction` and the selection change for a checkable item, so a toggle flipped twice (found in
+    the browser: Italic stayed off; the test now uses an updater, which shows it).
+  - An open inspector that has no room (the window narrows under 1280px, or it was open at load on
+    a narrow screen) **hides** rather than covering the page as a sheet, and the app's open state is
+    left as it was: it comes back as a column at 1280px, and the button opens it as a sheet. (The
+    first version closed it and told the app, so a saved "open" was lost on a phone.)
+  - The Sheet's slide is React Aria's scroll, so `data-motion="off"` doesn't stop it (reduced motion
+    does: React Aria scrolls at once then).
+  - HoverCard has no Dialog inside (a preview, not a task).
+- **Server HTML (CSP list grows):** `--inspector-w` on the shell with an inspector; React Aria's
+  `-webkit-touch-callout: none` and `-webkit-user-drag: none` on a hover card's trigger. HoverCard
+  and Sheet send only their triggers; Toolbar with `overflow="menu"` sends every item, clipped to one
+  row until measured; an open inspector sends its column (CSS hides it under 1280px).
+- **Checked in Chromium (Storybook):** the More menu at 600, 360 and 240px (items move in order,
+  Escape returns focus to More, Italic turns on from the menu); a hover card opens on hover and
+  closes when the pointer leaves; the bottom sheet at its half stop and expanded, Escape and focus
+  back to Filters, all three sheets inside 320px with Close reachable; the inspector at 1440 (drag
+  360 → 420, the press menu, Escape back to the handle), hidden at 1024 and back at 1440, and as a
+  sheet at 1024 and 390 (focus inside, Escape back to the button); axe: no WCAG violations in light
+  and dark, open and at rest (the region note on the skip link is the same as wave 7's frame story).
+- **Sizes after W3:** the app set 197.41 kB, its line set to 200 kB (owner's 210). The app frame
+  (AppShell + AppHeader + SideNav) 71.19 kB from 62.94: the Sheet and the handle's menu come with
+  AppShell; the owner raised its line from 65 to 74 kB (2026-12-20). New line: Toolbar without
+  actions 19.80 / 22 kB.
+- `npm run check` green: 550 tests (27 new), check-dist 75 client and 93 server-safe modules.

@@ -24,15 +24,21 @@
     "name": "everything (app set)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "192 kB",
+    "limit": "200 kB",
     "ignore": ["react", "react-dom"]
   },
   {
     "name": "AppShell + AppHeader + SideNav (the app frame)",
     "path": "dist/index.js",
     "import": "{ AppShell, AppHeader, SideNav }",
-    "limit": "65 kB",
+    "limit": "74 kB",
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Toolbar without actions (no More menu)",
+    "path": "dist/index.js",
+    "import": "{ Toolbar, ToolbarGroup, ToolbarSeparator }",
+    "limit": "22 kB"
   },
   {
     "name": "ComboBox + NumberField + Slider",
@@ -101,7 +107,7 @@
     "name": "Ready-made cards (StatCard, ProfileCard, SettingsCard, ListCard)",
     "path": "dist/index.js",
     "import": "{ StatCard, ProfileCard, SettingsCard, ListCard }",
-    "limit": "24 kB",
+    "limit": "22 kB",
     "ignore": ["react", "react-dom"]
   },
   {

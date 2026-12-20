@@ -7,6 +7,7 @@ import {
   useMemo,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
   type ReactNode,
 } from 'react'
 import { Button as RACButton } from 'react-aria-components'
@@ -14,8 +15,19 @@ import { SkipLink } from '../foundations/SkipLink.js'
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
 import { PanelIcon } from '../lib/icons.js'
+import { useControlled } from '../lib/controlled.js'
+import { useHydrated } from '../lib/hydrated.js'
 import { Drawer } from '../overlays/Dialog.js'
+import { Sheet } from '../overlays/Sheet.js'
 import { Tooltip, TooltipTrigger } from '../overlays/Tooltip.js'
+import {
+  InspectorColumn,
+  InspectorContext,
+  clampInspector,
+  inspectorLabels,
+  type InspectorContextValue,
+  type InspectorLabels,
+} from './Inspector.js'
 
 export type AppShellContextValue = {
   /** Whether the sidebar's drawer is open (under 1024px). */
@@ -46,6 +58,7 @@ export type AppSidebarContextValue = {
 export const AppSidebarContext = createContext<AppSidebarContextValue | null>(null)
 
 const WIDE = '(min-width: 1024px)'
+const INSPECTOR_WIDE = '(min-width: 1280px)'
 const TABLET = '(min-width: 768px) and (max-width: 1023.98px)'
 
 function useMedia(query: string, enabled: boolean) {
@@ -94,6 +107,26 @@ export type AppShellProps = {
   collapseLabel?: string
   /** Its name while the strip shows. */
   expandLabel?: string
+  /**
+   * A panel for the selected thing's details. From 1280px a column on the right (on the left in
+   * right-to-left), sticky under the header, with a resize handle on its inner edge; under 1280px it
+   * opens as a Sheet from the end. `InspectorButton` opens and closes it.
+   */
+  inspector?: ReactNode
+  /** Its region's name and the sheet's title. */
+  inspectorLabel?: string
+  /** Open (controlled). */
+  inspectorOpen?: boolean
+  /** Open at first (uncontrolled). */
+  defaultInspectorOpen?: boolean
+  onInspectorOpenChange?: (open: boolean) => void
+  /** Its width from 1280px (controlled), 280 to 560. Keep it in a cookie, as `collapsed`. */
+  inspectorWidth?: number
+  /** Its width at first (uncontrolled), and the width Reset returns to. */
+  defaultInspectorWidth?: number
+  onInspectorWidthChange?: (width: number) => void
+  /** The resize handle's words. */
+  inspectorLabels?: Partial<InspectorLabels>
   className?: string
   mainClassName?: string
 }
@@ -108,6 +141,12 @@ const GRID_COLLAPSIBLE = {
     '[--side-w:64px] lg:[--side-w:256px] lg:data-[collapsed]:[--side-w:64px] md:grid md:grid-cols-[var(--side-w)_minmax(0,1fr)] md:grid-rows-[auto_1fr]',
   inset:
     '[--side-w:72px] lg:[--side-w:264px] lg:data-[collapsed]:[--side-w:72px] md:grid md:grid-cols-[var(--side-w)_minmax(0,1fr)] md:grid-rows-[auto_1fr]',
+} as const
+// a third column while the inspector is open, from 1280px
+const GRID_INSPECTOR = {
+  plain: 'xl:data-inspector-open:grid-cols-[256px_minmax(0,1fr)_var(--inspector-w)]',
+  inset: 'xl:data-inspector-open:grid-cols-[264px_minmax(0,1fr)_var(--inspector-w)]',
+  collapsible: 'xl:data-inspector-open:grid-cols-[var(--side-w)_minmax(0,1fr)_var(--inspector-w)]',
 } as const
 const SIDEBAR = {
   plain: 'top-(--app-header,64px) h-[calc(100svh-var(--app-header,64px))] border-r border-line',
@@ -136,6 +175,15 @@ export function AppShell({
   navVariant = 'plain',
   collapseLabel = 'Collapse menu',
   expandLabel = 'Expand menu',
+  inspector,
+  inspectorLabel = 'Details',
+  inspectorOpen,
+  defaultInspectorOpen = false,
+  onInspectorOpenChange,
+  inspectorWidth,
+  defaultInspectorWidth = 320,
+  onInspectorWidthChange,
+  inspectorLabels: inspectorWords,
   className,
   mainClassName,
 }: AppShellProps) {
@@ -181,24 +229,73 @@ export function AppShell({
     return () => wideList.removeEventListener('change', onChange)
   }, [navOpen])
 
+  const hasInspector = inspector !== undefined && inspector !== null
+  const [open, setOpen] = useControlled(inspectorOpen, defaultInspectorOpen, onInspectorOpenChange)
+  const [width, setWidth] = useControlled(
+    inspectorWidth === undefined ? undefined : clampInspector(inspectorWidth),
+    clampInspector(defaultInspectorWidth),
+    onInspectorWidthChange,
+  )
+  const hydrated = useHydrated()
+  const inspectorWide = useMedia(INSPECTOR_WIDE, hasInspector)
+  const inspectorId = useId()
+  // An open inspector has no column under 1280px. Open as the window narrows, or at load on a narrow
+  // screen (a saved choice), it would cover the page as a sheet: it hides instead, until asked for or
+  // until the window is wide again. The app's open state is left as it was.
+  const [seenWide, setSeenWide] = useState<boolean | null>(null)
+  const [hidden, setHidden] = useState(false)
+  if (hydrated && hasInspector && seenWide !== inspectorWide) {
+    setSeenWide(inspectorWide)
+    setHidden(!inspectorWide && open && seenWide !== false)
+  }
+  if (hidden && !open) setHidden(false)
+  const isOpen = hasInspector && open && !hidden
+  const toggle = useCallback(
+    (next: boolean) => {
+      setHidden(false)
+      setOpen(next)
+    },
+    [setOpen],
+  )
+  // the server and hydration draw the column (CSS hides it under 1280px); then the screen decides
+  const asColumn = !hydrated || inspectorWide
+  const inspectorValue = useMemo<InspectorContextValue>(
+    () => ({
+      label: inspectorLabel,
+      open: isOpen,
+      setOpen: toggle,
+      columnId: isOpen && asColumn ? inspectorId : undefined,
+    }),
+    [inspectorLabel, isOpen, toggle, asColumn, inspectorId],
+  )
   const fold = collapsed ? expandLabel : collapseLabel
-  return (
+  const shell = (
     <AppShellContext.Provider value={value}>
       <div
         data-slot="app-shell"
         data-collapsible={collapsible || undefined}
         data-collapsed={collapsed || undefined}
         data-nav-variant={navVariant}
+        data-inspector-open={isOpen || undefined}
+        style={hasInspector ? ({ '--inspector-w': `${width}px` } as CSSProperties) : undefined}
         className={cn(
           'min-h-svh bg-bg text-ink',
           collapsible ? GRID_COLLAPSIBLE[navVariant] : GRID[navVariant],
+          hasInspector && GRID_INSPECTOR[collapsible ? 'collapsible' : navVariant],
           // SaveBar and other sticky bars keep clear of the phone's tab bar
           bottomNav && 'max-md:[--bottom-nav:calc(4rem+env(safe-area-inset-bottom))]',
           className,
         )}
       >
         <SkipLink href="#main">{skipLabel}</SkipLink>
-        <div className={collapsible ? 'md:col-span-2' : 'lg:col-span-2'}>{header}</div>
+        <div
+          className={cn(
+            collapsible ? 'md:col-span-2' : 'lg:col-span-2',
+            hasInspector && 'xl:in-data-inspector-open:col-span-3',
+          )}
+        >
+          {header}
+        </div>
         <div
           id={sidebarId}
           data-slot="app-sidebar"
@@ -253,11 +350,34 @@ export function AppShell({
         >
           {children}
         </main>
+        {isOpen && asColumn ? (
+          <InspectorColumn
+            id={inspectorId}
+            label={inspectorLabel}
+            labels={{ ...inspectorLabels, ...inspectorWords }}
+            width={width}
+            defaultWidth={clampInspector(defaultInspectorWidth)}
+            setWidth={setWidth}
+            showContent
+          >
+            {inspector}
+          </InspectorColumn>
+        ) : null}
       </div>
       {bottomNav}
       <Drawer side="left" title={navLabel} isOpen={navOpen} onOpenChange={setNavOpen} className="max-w-xs">
         {nav}
       </Drawer>
+      {hasInspector ? (
+        <Sheet position="end" title={inspectorLabel} isOpen={isOpen && !asColumn} onOpenChange={toggle}>
+          {inspector}
+        </Sheet>
+      ) : null}
     </AppShellContext.Provider>
+  )
+  return hasInspector ? (
+    <InspectorContext.Provider value={inspectorValue}>{shell}</InspectorContext.Provider>
+  ) : (
+    shell
   )
 }

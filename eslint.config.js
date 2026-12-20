@@ -19,11 +19,14 @@ const EDGES = {
   ],
   // ADR-018: TagInput's tags are TagGroup's
   forms: ['../overlays/Popover.js', '../overlays/styles.js', '../data/TagGroup.js'],
+  // ADR-018: the inspector's sheet and its handle's menu
   navigation: [
     '../overlays/Popover.js',
     '../overlays/styles.js',
     '../overlays/Dialog.js',
     '../overlays/Tooltip.js',
+    '../overlays/Sheet.js',
+    '../overlays/HandleMenu.js',
   ],
 }
 const layerRule = (folder, below) => ({
