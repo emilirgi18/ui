@@ -3,6 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { CartLink } from '../site/CartLink.js'
 import { OrderSummary } from '../site/OrderSummary.js'
 import { PriceList } from '../site/PriceList.js'
+import { ProductHeader } from '../site/ProductHeader.js'
 import { Price } from '../site/prices.js'
 import { ProductGrid } from '../site/ProductCard.js'
 import { BeforeAfter } from '../site/BeforeAfter.js'
@@ -1551,5 +1552,85 @@ describe('wave 9 batch 2 on the server', () => {
     expect(styleProperties(wave9b.row)).toEqual([])
     expect(wave9b.beforeAfter).toContain('--split:50%')
     expect(wave9b.beforeAfter).toContain('touch-action:pan-y')
+  })
+})
+
+describe('wave 9 batch 3 on the server', () => {
+  const html = renderToString(
+    <ProductHeader
+      id="mug"
+      name="Stoneware mug"
+      price="€24.00"
+      was="€30.00"
+      rating={{ value: 4.8, count: 212, source: 'our customers', href: evil }}
+      photos={[
+        {
+          id: 'a',
+          src: '/a.jpg',
+          full: evil,
+          alt: 'The mug in sage',
+          width: 1200,
+          height: 1500,
+          value: 'sage',
+        },
+        {
+          id: 'b',
+          src: '/b.jpg',
+          full: '/b-large.jpg',
+          alt: 'The mug from above',
+          width: 1200,
+          height: 1500,
+        },
+      ]}
+      options={[
+        {
+          name: 'glaze',
+          label: 'Glaze',
+          kind: 'swatch',
+          values: [{ id: 'sage', label: 'Sage', color: '#8a9a5b' }],
+        },
+        {
+          name: 'size',
+          label: 'Size',
+          values: [
+            { id: 's', label: 'S' },
+            { id: 'l', label: 'L' },
+          ],
+        },
+      ]}
+      variants={[
+        { id: 'sage-s', options: { glaze: 'sage', size: 's' }, left: 2 },
+        { id: 'sage-l', options: { glaze: 'sage', size: 'l' }, soldOut: true },
+      ]}
+      action="/cart"
+      formFields={<input type="hidden" name="csrf" value="t" />}
+    />,
+  )
+
+  it('posts a working form before the script runs, never a javascript: URL that runs', () => {
+    expect(html).not.toMatch(/javascript:alert/)
+    expect(html).toMatch(/<form[^>]*action="\/cart"[^>]*method="post"/)
+    for (const field of ['name="product"', 'name="csrf"', 'name="glaze"', 'name="size"', 'name="quantity"'])
+      expect(html, field).toContain(field)
+    expect(html).not.toContain('name="variant"')
+    expect(html).toContain('Only 2 left')
+  })
+
+  it('writes only the inline styles the README lists: React Aria’s hidden radios', () => {
+    const allowed = new Set([
+      'border',
+      'clip',
+      'clip-path',
+      'height',
+      'margin',
+      'overflow',
+      'padding',
+      'position',
+      'width',
+      'white-space',
+    ])
+    expect(styleProperties(html).filter((p) => !allowed.has(p))).toEqual([])
+    // the swatch's colour is an SVG fill, not a style
+    expect(html).toContain('fill="#8a9a5b"')
   })
 })

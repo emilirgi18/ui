@@ -1,11 +1,9 @@
 'use client'
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
-import { Dialog, Modal, ModalOverlay } from 'react-aria-components'
-import { IconButton } from '../foundations/Button.js'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Photo, type PhotoProps } from '../foundations/Photo.js'
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
-import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '../lib/icons.js'
+import { PHOTO_DIALOG_LABELS, PhotoDialog } from './photo-dialog.js'
 
 export type GalleryPhoto = Omit<PhotoProps, 'frameClassName'> & {
   id: string
@@ -31,18 +29,7 @@ export type GalleryProps = {
   className?: string
 }
 
-const LABELS: Required<GalleryLabels> = {
-  dialog: 'Photos',
-  open: 'Open larger',
-  previous: 'Previous photo',
-  next: 'Next photo',
-  close: 'Close',
-  count: '{index} of {total}',
-}
-
-function fill(template: string, index: number, total: number) {
-  return template.replaceAll('{index}', String(index)).replaceAll('{total}', String(total))
-}
+const LABELS: Required<GalleryLabels> = { ...PHOTO_DIALOG_LABELS, open: 'Open larger' }
 
 function tileSizes(layout: 'grid' | 'mosaic', first: boolean) {
   if (layout === 'grid') return '(min-width: 1024px) 33vw, 50vw'
@@ -59,10 +46,8 @@ export function Gallery({ photos, layout = 'grid', labels, className }: GalleryP
   const text = { ...LABELS, ...labels }
   const [open, setOpen] = useState(false)
   const [index, setIndex] = useState(0)
-  const [moved, setMoved] = useState(false)
   const tiles = useRef<(HTMLAnchorElement | null)[]>([])
   const shownIndex = useRef(0)
-  const total = photos.length
 
   useEffect(() => {
     shownIndex.current = index
@@ -73,27 +58,8 @@ export function Gallery({ photos, layout = 'grid', labels, className }: GalleryP
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     setIndex(at)
-    setMoved(false)
     setOpen(true)
   }
-
-  function move(step: 1 | -1) {
-    setIndex((at) => (at + step + total) % total)
-    setMoved(true)
-  }
-
-  function onKeyDown(event: KeyboardEvent) {
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault()
-      move(-1)
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault()
-      move(1)
-    }
-  }
-
-  const shown = photos[index]
-  const count = fill(text.count, index + 1, total)
 
   return (
     <div data-slot="gallery" data-layout={layout} className={className}>
@@ -128,60 +94,15 @@ export function Gallery({ photos, layout = 'grid', labels, className }: GalleryP
           )
         })}
       </ul>
-      <ModalOverlay
+      <PhotoDialog
+        photos={photos}
         isOpen={open}
         onOpenChange={setOpen}
-        isDismissable
+        index={index}
+        onIndexChange={setIndex}
         restoreFocus={() => tiles.current[shownIndex.current] ?? null}
-        data-slot="gallery-overlay"
-        className="dark fixed inset-0 z-50 bg-[#0b0b0c] text-ink"
-      >
-        <Modal className="size-full">
-          {/* the arrow keys move wherever focus is in the dialog, the dialog itself included */}
-          <div className="size-full" onKeyDown={onKeyDown}>
-            <Dialog
-              aria-label={text.dialog}
-              data-slot="gallery-dialog"
-              className="flex size-full flex-col outline-none"
-            >
-              {({ close }) => (
-                <>
-                  <div className="flex justify-end p-3 sm:p-4">
-                    <IconButton label={text.close} variant="secondary" onPress={close}>
-                      <CloseIcon />
-                    </IconButton>
-                  </div>
-                  <div className="flex min-h-0 flex-1 items-center justify-center px-3 sm:px-6">
-                    {shown ? (
-                      <img
-                        key={shown.id}
-                        src={shown.full}
-                        alt={shown.alt}
-                        data-slot="gallery-image"
-                        className="size-full object-contain"
-                      />
-                    ) : null}
-                  </div>
-                  <div className="flex items-center justify-center gap-4 p-3 sm:p-4">
-                    <IconButton label={text.previous} variant="secondary" onPress={() => move(-1)}>
-                      <ChevronLeftIcon />
-                    </IconButton>
-                    <p className="min-w-20 text-center text-small text-muted tabular-nums" aria-hidden="true">
-                      {count}
-                    </p>
-                    <IconButton label={text.next} variant="secondary" onPress={() => move(1)}>
-                      <ChevronRightIcon />
-                    </IconButton>
-                  </div>
-                  <p className="sr-only" aria-live="polite" data-slot="gallery-live">
-                    {moved && shown ? `${count}: ${shown.alt}` : ''}
-                  </p>
-                </>
-              )}
-            </Dialog>
-          </div>
-        </Modal>
-      </ModalOverlay>
+        labels={text}
+      />
     </div>
   )
 }

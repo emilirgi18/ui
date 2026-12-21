@@ -102,3 +102,10 @@ export { RatingInput, type RatingInputProps, type RatingInputLabels } from './Ra
 export { ScrollRow, type ScrollRowProps } from './ScrollRow.js'
 export { BeforeAfter, type BeforeAfterProps, type BeforeAfterLabels } from './BeforeAfter.js'
 export { Locations, type LocationsProps, type LocationPlace, type LocationsLabels } from './Locations.js'
+export {
+  ProductHeader,
+  type ProductHeaderProps,
+  type ProductHeaderLabels,
+  type ProductPhoto,
+} from './ProductHeader.js'
+export type { ProductOption, ProductOptionValue, ProductVariant, ProductChoice } from './product-options.js'

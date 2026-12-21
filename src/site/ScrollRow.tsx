@@ -47,11 +47,12 @@ export function ScrollRow({ label, children, itemSize = 'photo', labels, classNa
     const el = row.current
     if (!el) return
     measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
+    // without ResizeObserver (an old browser, a test's DOM) the ends still follow the scroll
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    observer?.observe(el)
     el.addEventListener('scroll', measure, { passive: true })
     return () => {
-      observer.disconnect()
+      observer?.disconnect()
       el.removeEventListener('scroll', measure)
     }
   }, [measure])
@@ -107,7 +108,8 @@ export function ScrollRow({ label, children, itemSize = 'photo', labels, classNa
       >
         <ul className="flex gap-4">
           {Children.toArray(children).map((child, i) => (
-            <li key={i} className={cn('shrink-0 snap-start', SIZE[itemSize])}>
+            // relative: hidden words (sr-only) inside an item stay inside the row's scrolling box
+            <li key={i} className={cn('relative shrink-0 snap-start', SIZE[itemSize])}>
               {child}
             </li>
           ))}

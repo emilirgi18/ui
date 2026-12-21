@@ -229,6 +229,13 @@
     "ignore": ["react", "react-dom"]
   },
   {
+    "name": "ProductHeader",
+    "path": "dist/site/index.js",
+    "import": "{ ProductHeader }",
+    "limit": "49 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
     "name": "DatePicker alone",
     "path": "dist/index.js",
     "import": "{ DatePicker }",

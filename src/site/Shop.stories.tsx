@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CartLink } from './CartLink.js'
 import { OrderSummary } from './OrderSummary.js'
 import { ProductGrid, type ProductGridItem } from './ProductCard.js'
+import { ProductHeader, type ProductPhoto } from './ProductHeader.js'
+import type { ProductOption, ProductVariant } from './product-options.js'
 import { Rating } from './Rating.js'
 import { RatingInput } from './RatingInput.js'
 import { Section } from './Section.js'
@@ -219,6 +221,100 @@ export const ReviewForm: Story = {
         <RatingInput isRequired description="Stars only; words are welcome too." />
         <RatingInput label="The glaze" defaultValue={4} name="glaze" />
       </form>
+    </Section>
+  ),
+}
+
+const glazeOption: ProductOption = {
+  name: 'glaze',
+  label: 'Glaze',
+  kind: 'swatch',
+  values: [
+    { id: 'sage', ...glazes.sage },
+    { id: 'chalk', ...glazes.chalk },
+    { id: 'ink', ...glazes.ink },
+  ],
+}
+const sizeOption: ProductOption = {
+  name: 'size',
+  label: 'Size',
+  values: [
+    { id: '300', label: '300 ml' },
+    { id: '450', label: '450 ml' },
+  ],
+}
+// ink comes only in 450 ml; chalk 300 ml is sold out
+const mugVariants: ProductVariant[] = [
+  { id: 'mug-sage-300', options: { glaze: 'sage', size: '300' }, left: 3 },
+  { id: 'mug-sage-450', options: { glaze: 'sage', size: '450' }, price: '€28.00' },
+  { id: 'mug-chalk-300', options: { glaze: 'chalk', size: '300' }, soldOut: true },
+  { id: 'mug-chalk-450', options: { glaze: 'chalk', size: '450' }, price: '€28.00' },
+  { id: 'mug-ink-450', options: { glaze: 'ink', size: '450' }, price: '€28.00' },
+]
+const shot = (id: string, scene_: string, alt: string, value?: string): ProductPhoto => ({
+  id,
+  ...scene(scene_, alt),
+  full: `demo/scene-${scene_}.svg`,
+  value,
+})
+const mugPhotos: ProductPhoto[] = [
+  shot('sage-1', 'meadow', 'The mug in sage glaze, from the side', 'sage'),
+  shot('sage-2', 'dawn', 'The sage mug on a breakfast table', 'sage'),
+  shot('chalk-1', 'snow', 'The mug in chalk glaze, from the side', 'chalk'),
+  shot('ink-1', 'night', 'The mug in ink glaze, from the side', 'ink'),
+  shot('base', 'dusk', 'The unglazed foot with the studio stamp'),
+]
+
+/**
+ * ProductHeader: the photos follow the glaze; ink is "Not available" in 300 ml and moves the size
+ * when chosen; chalk 300 ml is "Sold out". The form posts to the app's action.
+ */
+export const ProductPage: Story = {
+  args: { products: [] },
+  render: () => (
+    <Section>
+      <ProductHeader
+        id="mug"
+        name="Stoneware mug"
+        price="€24.00"
+        was="€30.00"
+        rating={{ value: 4.8, count: 212, source: 'our customers', href: '#reviews' }}
+        photos={mugPhotos}
+        options={[glazeOption, sizeOption]}
+        variants={mugVariants}
+        action="#cart"
+        note="Free delivery in Estonia over €50. Made to order in Tartu, ships in a week."
+      >
+        <p>
+          Thrown on the wheel in our Tartu studio and glazed by hand, so no two are quite alike. Safe in the
+          dishwasher and the microwave.
+        </p>
+      </ProductHeader>
+    </Section>
+  ),
+}
+
+/** ProductHeader with no options, after a post: the app's message with a link to the cart. */
+export const ProductAdded: Story = {
+  args: { products: [] },
+  render: () => (
+    <Section>
+      <ProductHeader
+        id="plate"
+        name="Dinner plate, 27 cm"
+        price="€34.00"
+        photos={[shot('plate', 'snow', 'A dinner plate in chalk glaze, from above')]}
+        ratio="square"
+        action="#cart"
+        message={
+          <>
+            Added to your cart.{' '}
+            <a href="#cart" className="underline">
+              View cart
+            </a>
+          </>
+        }
+      />
     </Section>
   ),
 }

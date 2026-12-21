@@ -25,7 +25,7 @@ export type NumberFieldProps = Omit<RACNumberFieldProps, 'children'> &
     inputClassName?: string
   }
 
-const stepStyles = cn(
+export const stepStyles = cn(
   'grid w-11 shrink-0 cursor-pointer place-items-center text-ink',
   'hovered:bg-surface-2 is-disabled:cursor-not-allowed is-disabled:opacity-50',
   focusRing,
