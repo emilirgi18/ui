@@ -1,6 +1,22 @@
 # Handoff
 
-**From:** SDE (fix: text typed before the script) · **To:** the owner
+**From:** CTO + PM (wave 10, strategy) · **To:** Architect + Staff Engineer (design)
+
+- **Spec:** `specs/2026-12-21-wave-10-design.md`, approved ("Spec is a go"), proposed rows included.
+- **Decided:**
+  - all in `/site`, its line asked again past 120 kB;
+  - search as a page plus a dialog fed by the app;
+  - ThemeSwitch keeps a choice through `onChange`, `action` or both.
+- **For design:**
+  - Build the search dialog on the Modal and Dialog `/site` already has, with results as links.
+    CommandPalette would add about 20 kB (`decisions/cto/wave-10.md`). Record it in ADR-021 as a
+    change from the spec.
+  - Spike `data-theme="system"` against every story.
+- **Owner actions open:** publishing Version PR #9; deleting the `NPM_TOKEN` secret.
+
+## History
+
+### From: SDE (fix: text typed before the script) · To: the owner
 
 - **Fixed** on branch `fix-typed-before-script`, merged into `main` and pushed on the owner's word
   (2026-12-21): text typed while the page's script
@@ -12,7 +28,6 @@
   owner's call.
 - **Owner actions open:** publishing Version PR #9; deleting the `NPM_TOKEN` secret.
 
-## History
 
 ### From: DevOps + SRE (wave 9, delivered) · To: the owner
 

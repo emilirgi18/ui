@@ -3,6 +3,11 @@
 **Phase:** Released: 0.4.0 on npm (latest). Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-21
 
+## Wave 10: docs, help and updates (2026-12-21)
+**Phase:** 1 Strategy done; next Design (ADR-021). Spec approved by the owner (2026-12-21, "Spec is
+a go"): `specs/2026-12-21-wave-10-design.md`, branch `wave-10` from `main` at `eb416b3`. Notes:
+`decisions/*/wave-10.md`.
+
 ## Fix: text typed before the script (2026-12-21)
 Wave 9's QA found that ContactForm, SignupForm and Booking lost text typed while the page's script
 loaded (released in 0.4.0). Fixed on branch `fix-typed-before-script` (from `main` at `be516ff`),

@@ -17,4 +17,5 @@ Principles:
 | wave-7 | [wave-7.md](wave-7.md) | Scope and criteria written 2026-12-20 |
 | wave-8 | [wave-8.md](wave-8.md) | App data and input: 13 parts and a React Hook Form adapter; spec approved 2026-12-20 |
 | wave-9 | [wave-9.md](wave-9.md) | Shop and places: 13 parts and SiteHeader's `end` slot; spec approved 2026-12-21 |
+| wave-10 | [wave-10.md](wave-10.md) | Docs, help and updates: 16 parts and helpers, CookieBar's settings link, TagFilter in place; spec approved 2026-12-21 |
 | roadmap | [roadmap.md](roadmap.md) | Waves 7–11 and charts decided 2026-12-20; set-aside items placed or kept out with reasons |
