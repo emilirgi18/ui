@@ -73,3 +73,51 @@
     - Firefox: 27 views clean;
     - the only console error is Storybook's favicon 404;
     - screenshots read at 1440, in dark and at 320 with 200% text.
+
+## W2 Docs (2026-12-21)
+- **Built:**
+  - `DocsLayout`, server-safe:
+    - navigation groups with a visible title; each list is named by its title (ids prefixed per
+      copy, so the phone and column copies never share one);
+    - pages one level deeper fold in a `<details>`. Its toggle sits beside the parent's link
+      (named "Pages in {parent}"), so the parent stays a link. The fold is open when the current
+      page is the parent or one of its pages;
+    - `aria-current="page"` on the current page;
+    - layout: one column on phones with a "Docs menu" fold that names the current page; from 768px
+      a sticky 16rem column, with the aside above the page; from 1024px three columns, the aside
+      14rem.
+  - `CodeBlock`, client:
+    - `code` or `html`, `language` (`data-language`), `title` (names the figure through
+      `aria-labelledby`) and `wrap`;
+    - the `pre` becomes a focusable named region only while it overflows (a ResizeObserver);
+    - Copy appears once hydrated, in a place held by an invisible copy of the button; "Copied"
+      shows for two seconds and goes to a status region; a refused clipboard says "Could not
+      copy".
+  - `lib/copy.ts` (`copyText`), shared with Share in W4.
+  - `site.css`: Shiki's `--shiki-dark` colours win on a dark page, with the "system" twin, which
+    `test/theme-system.test.mjs` checks.
+- **Deviations from the plan:**
+  - **DocsLayout's phone fold doesn't close on Escape or an outside press** (ADR-021 #7 says so for
+    both menus). It is in the page's flow, pushing the page down, like OnThisPage's fold, so
+    closing it from outside would be surprising. Choosing a link leaves the page anyway, and
+    DocsLayout stays server-safe. The close behaviour stays with LanguageSwitch's overlay menu
+    (W4).
+  - **CodeBlock's title is a `span`, not a `figcaption`.** It sits in the header beside the button,
+    and HTML allows a figcaption only as a figure's first or last child.
+- **Checks:**
+  - `npm run check` green: 696 tests (+12). check-dist: 87 client modules (+1), 112 server-safe
+    (+2).
+  - `/site` 102.13 kB (+1.19): its line raised from 101 to 103 kB under the owner's wave 10
+    decision. The app set is unchanged at 233.87 kB.
+  - `npm run a11y`: 199 stories × 2 themes, 0 violations.
+  - Geometry: 564 views identical to the wave 9 baseline at 100% and at 200% text.
+  - The two new stories:
+    - Chromium: 10 views clean;
+    - Firefox: 6 views clean;
+    - favicon 404 only.
+  - Chromium, a real clipboard:
+    - Copy copies the plain code and the highlighted block's text, says "Copied", and is back
+      after 2 s;
+    - only overflowing blocks are regions with a tab stop, and arrow keys scroll them (80px for
+      two presses).
+  - Screenshots read at 1440, in dark (Shiki's dark colours) and at 320 with 200% text.

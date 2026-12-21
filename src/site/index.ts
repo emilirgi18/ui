@@ -114,6 +114,15 @@ export { Cart, type CartProps, type CartLine, type CartLabels } from './Cart.js'
 export { Callout, type CalloutProps, type CalloutTone } from './Callout.js'
 export { PostPager, type PostPagerProps, type PostPagerLink } from './PostPager.js'
 export {
+  DocsLayout,
+  type DocsLayoutProps,
+  type DocsLayoutLabels,
+  type DocsNavGroup,
+  type DocsNavItem,
+  type DocsNavPage,
+} from './DocsLayout.js'
+export { CodeBlock, type CodeBlockProps, type CodeBlockLabels } from './CodeBlock.js'
+export {
   Changelog,
   type ChangelogProps,
   type ChangelogEntry,

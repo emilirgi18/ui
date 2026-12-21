@@ -3,6 +3,8 @@ import { renderToString } from 'react-dom/server'
 import { CartLink } from '../site/CartLink.js'
 import { Callout } from '../site/Callout.js'
 import { Changelog } from '../site/Changelog.js'
+import { CodeBlock } from '../site/CodeBlock.js'
+import { DocsLayout } from '../site/DocsLayout.js'
 import { HelpHome } from '../site/HelpHome.js'
 import { PostPager } from '../site/PostPager.js'
 import { StatusBoard } from '../site/StatusBoard.js'
@@ -1787,5 +1789,47 @@ describe('wave 10 batch 1 on the server', () => {
     expect(wave10.status).toContain('Some systems are slow')
     expect(wave10.status).toContain('12 March 2027 at 16:10')
     expect(wave10.help).toContain('3 articles')
+  })
+})
+
+const wave10b = {
+  code: renderToString(<CodeBlock title="stock.ts" language="ts" code={'const a = "</pre><b>"'} />),
+  highlighted: renderToString(<CodeBlock html={'<span class="k">const</span> a'} />),
+  docs: renderToString(
+    <DocsLayout
+      current="/docs/npm"
+      nav={[
+        {
+          title: 'Start',
+          items: [
+            { label: 'Installing', href: '/docs/install', items: [{ label: 'npm', href: '/docs/npm' }] },
+            { label: 'Evil', href: evil },
+          ],
+        },
+      ]}
+      aside={<p>On this page</p>}
+    >
+      <h1>npm</h1>
+    </DocsLayout>,
+  ),
+}
+
+describe('wave 10 batch 2 on the server', () => {
+  it('renders every part to HTML, with no inline style and no javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave10b)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(styleProperties(out), name).toEqual([])
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+  })
+
+  it('sends the code as text, no copy button yet, and the docs folds open where the reader is', () => {
+    expect(wave10b.code).toContain('const a = &quot;&lt;/pre&gt;&lt;b&gt;&quot;')
+    expect(wave10b.code).not.toContain('<button')
+    expect(wave10b.code).toContain('data-language="ts"')
+    expect(wave10b.highlighted).toContain('<span class="k">const</span> a')
+    expect(wave10b.docs).toMatch(/<details open=""[^>]*class="group"/)
+    expect(wave10b.docs).toContain('aria-current="page"')
+    expect(wave10b.docs.match(/aria-label="Docs"/g)).toHaveLength(2)
   })
 })

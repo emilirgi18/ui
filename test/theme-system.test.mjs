@@ -54,5 +54,12 @@ describe("[data-theme='system']", () => {
     const darkFooter = block(site, /:is\(\.dark, \[data-theme='dark'\]\) :is\(\[data-slot='site-footer'\]/)
     const systemFooter = block(media(site), /\[data-theme='system'\] :is\(\[data-slot='site-footer'\]/)
     expect(Object.fromEntries(systemFooter)).toEqual(Object.fromEntries(darkFooter))
+    const darkCode = block(site, /:is\(\.dark, \[data-theme='dark'\]\) \[data-slot='code-block'\]/)
+    const systemCode = block(
+      media(site.slice(site.indexOf("[data-slot='code-block']"))),
+      /\[data-theme='system'\] \[data-slot='code-block'\]/,
+    )
+    expect(Object.fromEntries(darkCode)).toEqual({ color: 'var(--shiki-dark) !important' })
+    expect(Object.fromEntries(systemCode)).toEqual(Object.fromEntries(darkCode))
   })
 })

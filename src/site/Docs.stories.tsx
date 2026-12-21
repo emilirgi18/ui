@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Callout } from './Callout.js'
+import { CodeBlock } from './CodeBlock.js'
+import { DocsLayout, type DocsNavGroup } from './DocsLayout.js'
+import { OnThisPage } from './OnThisPage.js'
 import { PostPager } from './PostPager.js'
 import { Prose } from './Prose.js'
+import { SiteHeader } from './SiteHeader.js'
 
 const meta = {
   title: 'Site/Docs',
@@ -93,6 +97,168 @@ export const PostPagers: Story = {
           href: '#same-time',
         }}
       />
+    </div>
+  ),
+}
+
+// what Shiki writes inside <code> with two themes: the light colour inline, the dark one as --shiki-dark
+const tok = (light: string, dark: string, text: string) =>
+  `<span style="color:${light};--shiki-dark:${dark}">${text}</span>`
+const K = (t: string) => tok('#B31D28', '#F97583', t)
+const S = (t: string) => tok('#032F62', '#9ECBFF', t)
+const F = (t: string) => tok('#6F42C1', '#B392F0', t)
+const P = (t: string) => tok('#24292E', '#E1E4E8', t)
+const N = (t: string) => tok('#005CC5', '#79B8FF', t)
+const line = (...parts: string[]) => `<span class="line">${parts.join('')}</span>`
+const shiki = [
+  line(K('import'), P(' { '), F('createClient'), P(' } '), K('from'), S(" '@ladu/sdk'")),
+  line(),
+  line(
+    K('const'),
+    P(' ladu '),
+    K('='),
+    P(' '),
+    F('createClient'),
+    P('({ key: process.env.'),
+    N('LADU_KEY'),
+    P(' })'),
+  ),
+  line(
+    K('const'),
+    P(' count '),
+    K('='),
+    P(' '),
+    K('await'),
+    P(' ladu.counts.'),
+    F('get'),
+    P('('),
+    S("'mug-sage'"),
+    P(')'),
+  ),
+].join('\n')
+
+const nav: DocsNavGroup[] = [
+  {
+    title: 'Start',
+    items: [
+      { label: 'Introduction', href: '#intro' },
+      {
+        label: 'Installing',
+        href: '#install',
+        items: [
+          { label: 'With npm', href: '#npm' },
+          { label: 'With a script tag', href: '#script', badge: 'New' },
+        ],
+      },
+      { label: 'Your first count', href: '#first' },
+    ],
+  },
+  {
+    title: 'Guides',
+    items: [
+      { label: 'Counting with a phone', href: '#phone' },
+      {
+        label: 'Locations',
+        href: '#locations',
+        items: [
+          { label: 'Adding a location', href: '#add-location' },
+          { label: 'Moving items between locations', href: '#moving' },
+        ],
+      },
+      { label: 'Importing stock', href: '#import' },
+      { label: 'Exports', href: '#exports' },
+    ],
+  },
+  {
+    title: 'API',
+    items: [
+      { label: 'Keys', href: '#keys' },
+      { label: 'Counts', href: '#counts' },
+      { label: 'Webhooks', href: '#webhooks', badge: 'Beta' },
+    ],
+  },
+]
+
+const onThisPage = [
+  { id: 'install-npm', label: 'Install the package' },
+  { id: 'make-key', label: 'Make a key' },
+  { id: 'read-count', label: 'Read a count' },
+  { id: 'next-steps', label: 'Next steps' },
+]
+
+/** A docs page: the navigation, the page with code and a callout, and OnThisPage. On phones the navigation folds behind "Docs menu". */
+export const DocsPage: Story = {
+  render: () => (
+    <>
+      <SiteHeader
+        brand={{ name: 'Ladu' }}
+        items={[
+          { label: 'Product', href: '#product' },
+          { label: 'Docs', href: '#docs' },
+          { label: 'Pricing', href: '#pricing' },
+        ]}
+        action={{ label: 'Start a free trial', href: '#trial' }}
+      />
+      <main id="main" className="wrap pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))] pb-24">
+        <DocsLayout nav={nav} current="#npm" aside={<OnThisPage items={onThisPage} />}>
+          <h1 className="text-h2 text-ink">Install with npm</h1>
+          <p className="mt-4 max-w-[68ch] text-lead text-muted">
+            The SDK reads and changes counts from your own code. It runs in Node 20 or later and in the
+            browser.
+          </p>
+          <Prose className="mt-10">
+            <h2 id="install-npm">Install the package</h2>
+            <p>Add the SDK to your project:</p>
+            <CodeBlock language="sh" code="npm install @ladu/sdk" />
+            <h2 id="make-key">Make a key</h2>
+            <p>
+              Open <strong>Settings → API keys</strong> and choose <strong>New key</strong>. Keep it on your
+              server: a key can change every count in your account.
+            </p>
+            <Callout tone="warning" title="Keep keys out of the browser">
+              A key in a web page can be read by anyone who opens it. Call the API from your server.
+            </Callout>
+            <h2 id="read-count">Read a count</h2>
+            <CodeBlock title="count.ts" language="ts" html={shiki} />
+            <p>
+              A count is a number per location. <code>get</code> returns all of them, and the total.
+            </p>
+            <h2 id="next-steps">Next steps</h2>
+            <p>Change a count, or have Ladu call you when one changes.</p>
+          </Prose>
+          <PostPager
+            className="mt-16 max-w-[68ch]"
+            labels={{ nav: 'More pages' }}
+            previous={{ title: 'Introduction', href: '#intro' }}
+            next={{ title: 'With a script tag', href: '#script' }}
+          />
+        </DocsLayout>
+      </main>
+    </>
+  ),
+}
+
+/** Plain text, Shiki's two themes (switch the theme to see the dark colours), a long line that scrolls and one that wraps. */
+export const CodeBlocks: Story = {
+  render: () => (
+    <div className="wrap flex max-w-[68ch] flex-col gap-8 py-12">
+      <CodeBlock language="sh" code="npm install @ladu/sdk" />
+      <CodeBlock title="count.ts" language="ts" html={shiki} />
+      <CodeBlock
+        title="a-very-long-file-name-that-does-not-fit-in-the-header-on-a-phone.config.ts"
+        language="ts"
+        code={
+          "export const config = { key: process.env.LADU_KEY, location: 'telliskivi-workshop-back-room', retries: 3, timeoutMs: 10_000 }"
+        }
+      />
+      <CodeBlock
+        title="Wrapped"
+        wrap
+        code={
+          "export const config = { key: process.env.LADU_KEY, location: 'telliskivi-workshop-back-room', retries: 3, timeoutMs: 10_000 }"
+        }
+      />
+      <CodeBlock code={'line one\nline two'} labels={{ copy: 'Kopeeri', copied: 'Kopeeritud' }} />
     </div>
   ),
 }

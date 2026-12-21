@@ -212,6 +212,18 @@
     }
   }
 
+  /* ------------------------------------------------------------ CodeBlock: Shiki's two themes */
+  /* Shiki's dual-theme output writes the light colour inline and the dark one as --shiki-dark; on a
+     dark page the dark one wins (an inline style needs !important to lose) */
+  :is(.dark, [data-theme='dark']) [data-slot='code-block'] code span[style*='--shiki-dark'] {
+    color: var(--shiki-dark) !important;
+  }
+  @media (prefers-color-scheme: dark) {
+    [data-theme='system'] [data-slot='code-block'] code span[style*='--shiki-dark'] {
+      color: var(--shiki-dark) !important;
+    }
+  }
+
   /* ------------------------------------------------------------ the hero: exactly the first screen */
   .section.hero {
     --hero-padt: calc(var(--nav) + var(--announce, 0px) + var(--photo, 0px) + var(--hgap));

@@ -1,6 +1,25 @@
 # Handoff
 
-**From:** SDE (wave 10, W0 and W1) · **To:** SDE (W2, on the owner's word)
+**From:** SDE (wave 10, W2) · **To:** SDE (W3, on the owner's word)
+
+- **Done:**
+  - W0: `data-theme="system"`.
+  - W1: the server-safe parts.
+  - W2: DocsLayout and CodeBlock, with `lib/copy.ts`.
+  - Notes: `decisions/sde/wave-10.md`.
+- **W3 next:**
+  - `search-marks.ts`;
+  - SiteSearch (a GET form) and SearchResults;
+  - the search dialog on `/site`'s Modal and Dialog, with SearchTrigger. Newest answer wins;
+    abort on close; Ctrl/Cmd+K and `/`.
+- **Watch:**
+  - `/site` is at 102.13 kB against a 103 kB line. Raise it by what each batch adds, and ask the
+    owner before it passes 120 kB.
+  - Share (W4) reuses `copyText`.
+
+## History
+
+### From: SDE (wave 10, W0 and W1) · To: SDE (W2, on the owner's word)
 
 - **Done:**
   - W0: `data-theme="system"`.
@@ -14,7 +33,6 @@
     owner before it passes 120 kB.
   - SiteHeader's `menuEnd` lands in W4, with LanguageSwitch.
 
-## History
 
 ### From: EM + Senior Engineer (wave 10, planning) · To: SDE (W0 spike, then W1)
 
