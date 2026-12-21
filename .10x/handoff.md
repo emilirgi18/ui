@@ -1,6 +1,17 @@
 # Handoff
 
-**From:** Engineering Manager + Senior Engineer (wave 9 planning) · **To:** SDE
+**From:** SDE (wave 9, W0 and W1) · **To:** SDE (W2)
+
+- **Built:** W1's server-safe parts and the spike; notes in `decisions/sde/wave-9.md`.
+- **Quantity fields** post from the visible input (`name` on React Aria's `Input`, whole numbers, no
+  grouping); use that in ProductHeader and Cart.
+- **Next, W2:** RatingInput (own file), ScrollRow, BeforeAfter (with the touch trial, T0.2),
+  Locations. `/site` is at 81.62 of 82 kB: W2 passes it, and the owner sets the new line after seeing
+  the measured number.
+
+## History
+
+### From: Engineering Manager + Senior Engineer (wave 9 planning) · To: SDE
 
 - **Plan:** `decisions/engineering-manager/wave-9.md` (W0–W5, 29 tasks), approach per part in
   `decisions/senior-engineer/wave-9.md`. Spec, ADR-020 and design notes as listed below.
@@ -8,8 +19,6 @@
   (T0.2), the cart's timed post (T0.3), SiteHeader's `end` at 320px and first size readings (T0.4).
   Their results may switch T2.3, T3.4 and T4.1 to the spec's fallbacks.
 - `/site`'s line (82 kB) is raised only after the owner sees the measured number.
-
-## History
 
 ### From: Architect + Staff Engineer (wave 9 design) · To: Engineering Manager + Senior Engineer (planning)
 
