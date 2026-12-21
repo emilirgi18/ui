@@ -60,3 +60,58 @@ pass only a `mark` on the smallest phones.
 - `npm run a11y`: 178 stories × light and dark, 0 violations (all four guards).
 - Chromium 149: the 8 new stories at 320, 390, 1440 and 200% text, 40 views clean (one 404 for the
   test server's favicon). Firefox: 24 views clean.
+
+## W2 interactive (2026-12-21)
+Built: `RatingInput.tsx`, `ScrollRow.tsx`, `BeforeAfter.tsx`, `Locations.tsx`, all `'use client'`.
+Hours now exports `useMinute`, `HOURS_LABELS`, `timeText`, `rangeText` and `statusLine` for Locations
+(module exports only, not from `/site`); its output is unchanged (its 15 tests pass as before).
+Tests: `site-rating-input.test.tsx` (5), `site-media.test.tsx` (ScrollRow 4, BeforeAfter 5),
+Locations in `site-places.test.tsx` (4), a "wave 9 batch 2 on the server" block in
+`server-render.test.tsx` (2). Stories: ReviewForm (Shop), Branches (Places), PhotoRow, RowThatFits
+and BeforeAndAfter (Media).
+
+### T0.2 BeforeAfter's touch: works, with two holds on React Aria
+React Aria's slider track sets `touch-action: none` and starts a drag on pointerdown **and** on
+touchstart, moving the divider to where the finger lands and cancelling the touch, so the page could
+not scroll over the photos. The part:
+- sets `touch-action: pan-y` on the track (a prop style wins over React Aria's);
+- stops the touch's pointerdown and touchstart in the capture phase before React Aria sees them
+  (not on the handle, which keeps React Aria's own drag);
+- moves the divider itself once a finger has gone 8px sideways and more sideways than down, or on a
+  tap (lifted within 8px). The mouse keeps React Aria's click and drag.
+
+Chromium 149 with CDP touch input at 390px, on a page that can scroll: a vertical swipe scrolled the
+page 202px and left the value at 50; a sideways drag set 25; a tap set 80; dragging the handle set
+40; End and Home gave 100 and 0. The first build, which held only pointerdown, moved the divider to
+80 on the vertical swipe: the touchstart hold is needed. Mouse: a click set 30, a drag 70, and the
+after photo's clip followed (`inset(0 0 0 70%)`). Firefox (WebDriver BiDi touch actions): a sideways
+drag set 25 and a tap 80, and the vertical swipe left the value at 50. Its page did not scroll, but
+neither did a control swipe over the heading, so BiDi's touch does not scroll pages there and that
+part stays Chromium-only.
+
+### Deviations from the plan
+- **The directions link is named by `aria-label`** ("Get directions to Kohvik Talu Pärnu"), not a
+  sr-only tail: the test library's name calculation drops the tail's leading space. The name starts
+  with the visible words (WCAG 2.5.3).
+- **RatingInput's stars wrap:** at 390px with text at 200% five 88px stars scroll sideways (the sweep
+  caught it); `flex-wrap` puts the fifth on a second line there and changes nothing at 100%.
+- **check-dist counts any `useX(` call as a hook.** It knew only React's hook names, so Locations,
+  whose only hook is Hours' `useMinute`, read as needing no `'use client'`. Without the directive it
+  would break as a server component. On the current build the wider rule changes only Locations'
+  result.
+
+### Checks
+- `npm run check` green: 608 tests (588 + 20), check-dist 81 client and 101 server-safe modules.
+- Sizes: `/site` 87.36 kB (+5.74). The owner set its line to **100 kB for the whole wave**
+  (2026-12-21; the strategy projected about 97 kB). New lines: RatingInput 24.40 (27), ScrollRow 20.71
+  (23), BeforeAfter 21.80 (24), Locations 10.67 (13).
+- Geometry: all 510 views of the existing stories identical to `main` at `c917486`; 183 stories, none
+  sideways.
+- `npm run a11y`: 183 stories × light and dark, 0 violations.
+- Chromium: the 13 wave 9 stories, 65 views clean (the favicon 404 again). Firefox: 39 views clean.
+
+### For W5 (README)
+- CSP list: BeforeAfter writes `--split` on its photos and `touch-action` on its track; its thumb
+  writes `left`, `transform` and `touch-action` as Slider's do; RatingInput's radios are React Aria's
+  hidden inputs.
+- Locations loads no map: the app gives each place's `mapUrl`.

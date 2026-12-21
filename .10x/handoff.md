@@ -1,6 +1,20 @@
 # Handoff
 
-**From:** SDE (wave 9, W0 and W1) · **To:** SDE (W2)
+**From:** SDE (wave 9, W2) · **To:** SDE (W3)
+
+- **Built:** W2's interactive parts; notes in `decisions/sde/wave-9.md` (W2), including the touch
+  trial and what the README needs in W5.
+- **BeforeAfter** holds React Aria's pointerdown and touchstart for touches on the photos; keep both
+  holds if it changes.
+- **Size:** `/site` 87.36 kB; the owner set its line to 100 kB for the whole wave, so W3 and W4 need
+  no new ask unless it passes 100.
+- **check-dist** now counts any `useX(` call as a hook.
+- **Next, W3:** ProductHeader: the shared photo dialog, option helpers, gallery, options and form
+  (quantity `name` on the visible Input), result.
+
+## History
+
+### From: SDE (wave 9, W0 and W1) · To: SDE (W2)
 
 - **Built:** W1's server-safe parts and the spike; notes in `decisions/sde/wave-9.md`.
 - **Quantity fields** post from the visible input (`name` on React Aria's `Input`, whole numbers, no
@@ -8,8 +22,6 @@
 - **Next, W2:** RatingInput (own file), ScrollRow, BeforeAfter (with the touch trial, T0.2),
   Locations. `/site` is at 81.62 of 82 kB: W2 passes it, and the owner sets the new line after seeing
   the measured number.
-
-## History
 
 ### From: Engineering Manager + Senior Engineer (wave 9 planning) · To: SDE
 
