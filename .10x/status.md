@@ -4,7 +4,7 @@
 **Updated:** 2026-12-21
 
 ## Wave 9: shop and places (2026-12-21)
-**Phase:** Implementation complete (W0–W5); next Verification (QA and security). Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
+**Phase:** Verified (QA and security pass, 2026-12-21, review fixes `b08ca99`); ready to merge into `main` on the owner's word. Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
 branch `wave-9` from `main` at `c917486`. ADR-020 accepted. Notes: `decisions/*/wave-9.md`.
 
 | Batch | Tasks | State |
@@ -15,6 +15,7 @@ branch `wave-9` from `main` at `c917486`. ADR-020 accepted. Notes: `decisions/*/
 | W3 ProductHeader | the shared dialog, option helpers, gallery, options and form, result | done: 623 tests, a11y 185 × 2 clean, geometry unchanged; `/site` 95.75/100 kB |
 | W4 Cart | lines and form, the timed post, Remove and focus, layout | done: 634 tests, a11y 188 × 2 clean, geometry unchanged; `/site` 96.61/100 kB |
 | W5 Release prep | server render, README, changeset, size lines, geometry, sweeps | done: README "Shop and places", ADR-020 built update, minor changeset; 634 tests; geometry at 100% and 200% text unchanged |
+| 5 Verification | QA (hydration harness, no-script posts in Chromium and Firefox, 320 at 200% text) and security | done: pass; 7 bugs and 1 security finding fixed; 646 tests, a11y 188 × 2 clean, geometry against `main` unchanged; `/site` 97.2/100 kB. Open, separate: ContactForm and SignupForm lose text typed before the script (0.4.0) |
 
 ## Fix: the story sweep's resize checks (2026-12-21)
 CI failed on `main` at `9515ad6` in the accessibility sweep: its 320px guard read the Toolbar More

@@ -1,6 +1,26 @@
 # Handoff
 
-**From:** SDE (wave 9, implementation complete) · **To:** QA + Security (phase 5)
+**From:** QA + Security (wave 9, phase 5) · **To:** the owner, then DevOps (merge and release)
+
+- **Verdict:** pass after the review fixes (`b08ca99`). Reports:
+  - `reviews/2026-12-21-wave-9-qa-report.md` and `-security-review.md`;
+  - `decisions/qa/wave-9.md` and `decisions/security/wave-9.md`.
+- **Fixed in review:**
+  - choices and quantities made before the script are kept when it arrives;
+  - the look before the script follows the native radios;
+  - labels take `$` as written;
+  - swatch `url(` colours are drawn empty;
+  - the cart and stars at 320px with 200% text.
+- **Open, separate:** ContactForm and SignupForm (React Aria's text fields in `src/forms`, released
+  in 0.4.0) lose text typed before the script. Same cause; a fix of its own.
+- **Release:** branch `wave-9` (not pushed), minor changeset `wave-9-shop-and-places.md`. Merging
+  into `main` and pushing only on the owner's word. Version PR #9 (0.5.0) is still open; publishing
+  is the owner's call.
+- **Owner actions open:** publishing Version PR #9; deleting the `NPM_TOKEN` secret.
+
+## History
+
+### From: SDE (wave 9, implementation complete) · To: QA + Security (phase 5)
 
 - **Built:** every wave 9 part on branch `wave-9`; notes per batch in `decisions/sde/wave-9.md`,
   ADR-020's "built" update, README "Shop and places", changeset `wave-9-shop-and-places.md`.
@@ -19,7 +39,6 @@
 - **Owner actions open:** publishing Version PR #9 (0.5.0); deleting the `NPM_TOKEN` secret. Merging
   `wave-9` and pushing only on the owner's word.
 
-## History
 
 ### From: SDE (wave 9, W4) · To: SDE (W5, release prep)
 

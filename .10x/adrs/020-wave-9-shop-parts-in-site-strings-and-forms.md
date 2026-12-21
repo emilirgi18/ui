@@ -117,3 +117,10 @@ Built as decided on branch `wave-9`. What the build added to the decision:
 - **Sizes** (owner's decision): `/site` 100 kB for the wave (96.61 kB built); its own lines for
   ProductHeader (49), Cart with OrderSummary (37), RatingInput (27), BeforeAfter (24), ScrollRow
   (23), Locations (13) and the server-safe shop and place parts (15).
+
+## Update 2026-12-21: review
+QA found that a choice or quantity made before the page's script ran was lost when it arrived. React
+keeps it in the DOM while hydrating; the next render put React Aria's state back. ProductHeader,
+Cart and RatingInput now take their form's state once on mount (Decision 3's "works before the
+script" includes the moment the script arrives). Until then, their look follows the native radios.
+React Aria's text fields elsewhere in the package have the same gap; that is a separate fix.

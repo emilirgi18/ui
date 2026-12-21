@@ -217,3 +217,28 @@ Cart in `site-cart.test.tsx` (9), a "wave 9 batch 4 on the server" block in `ser
   - W4's runs stand: a11y 188 × 2 clean; Chromium 90 and Firefox 54 views clean; geometry at
     100% identical.
 - Implementation complete. Scratch: the `c917486` worktree in the scratchpad goes at the wave's end.
+
+## After the reviews (2026-12-21, `b08ca99`)
+- **Before the script:**
+  - ProductHeader, Cart and RatingInput read their form once in a mount layout effect, taking what
+    the visitor chose or typed before hydration (React keeps it in the DOM; the next render put it
+    back).
+  - ProductHeader applies only radios that differ from the server's choice, through `moveTo`, and
+    says what moved.
+  - With a React action, Cart posts the adopted quantities after the pause. `wholeNumber` parses
+    them.
+- **Look before the script:** while not hydrated, the options and stars use `has-checked` and
+  `has-focus-visible` (stars: `label:has(~label input:checked)`). The quantity field uses
+  `focus-within`. React Aria's data attributes take over after.
+- **`fill`** (`src/lib/fill.ts`) fills label slots in one pass for every template that takes app
+  text.
+- **`swatchFill`** draws `url(` and backslashes as empty.
+- **Cart at large text:**
+  - The photo column is in px (64, 96).
+  - The line is a container: under 16rem the quantity row spans the line and the total takes its own
+    row.
+  - The name breaks words.
+- **Rating's star row wraps.**
+- **Cart's empty state** takes focus when it has no heading.
+- **README:** server checks per post; Remove carries quantities; the swatch colour rule.
+- `npm run check` green: 646 tests; `/site` 97.2 of 100 kB.
