@@ -9,6 +9,8 @@ export type QuantityFieldProps = {
   /** Posted under this name from the visible input. */
   name?: string
   label: string
+  /** Keeps the label for screen readers only: a cart line's "Quantity for {name}". */
+  hideLabel?: boolean
   value: number
   onChange: (value: number) => void
   maxValue: number
@@ -23,6 +25,7 @@ export type QuantityFieldProps = {
 export function QuantityField({
   name = 'quantity',
   label,
+  hideLabel,
   value,
   onChange,
   maxValue,
@@ -41,7 +44,7 @@ export function QuantityField({
       onChange={(next) => onChange(Number.isNaN(next) ? 1 : next)}
       className={cn(fieldStyles, 'w-36 min-w-0', className)}
     >
-      <FieldLabel>{label}</FieldLabel>
+      <FieldLabel className={hideLabel ? 'sr-only' : undefined}>{label}</FieldLabel>
       <Group
         className={cn(
           inputStyles,

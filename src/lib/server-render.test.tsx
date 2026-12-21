@@ -7,6 +7,7 @@ import { ProductHeader } from '../site/ProductHeader.js'
 import { Price } from '../site/prices.js'
 import { ProductGrid } from '../site/ProductCard.js'
 import { BeforeAfter } from '../site/BeforeAfter.js'
+import { Cart } from '../site/Cart.js'
 import { Locations } from '../site/Locations.js'
 import { Rating } from '../site/Rating.js'
 import { RatingInput } from '../site/RatingInput.js'
@@ -1632,5 +1633,45 @@ describe('wave 9 batch 3 on the server', () => {
     expect(styleProperties(html).filter((p) => !allowed.has(p))).toEqual([])
     // the swatch's colour is an SVG fill, not a style
     expect(html).toContain('fill="#8a9a5b"')
+  })
+})
+
+describe('wave 9 batch 4 on the server', () => {
+  const html = renderToString(
+    <Cart
+      lines={[
+        {
+          id: 'l1',
+          name: 'Mug',
+          href: evil,
+          photo: shopPhoto,
+          options: ['Glaze: Sage'],
+          price: '€24.00',
+          total: '€48.00',
+          quantity: 2,
+        },
+        { id: 'l2', name: 'Jug', price: '€32.00', quantity: 1, maxQuantity: 3 },
+      ]}
+      action="/cart"
+      formFields={<input type="hidden" name="csrf" value="t" />}
+      summary={
+        <OrderSummary
+          rows={[{ label: 'Subtotal', value: '€80.00' }]}
+          total={{ label: 'Total', value: '€80.00' }}
+        />
+      }
+    />,
+  )
+
+  it('posts a working form before the script runs, never a javascript: URL that runs', () => {
+    expect(html).not.toMatch(/javascript:alert/)
+    expect(html).toMatch(/<form[^>]*action="\/cart"[^>]*method="post"/)
+    for (const field of ['name="line"', 'name="quantity"', 'name="remove"', 'name="intent"', 'name="csrf"'])
+      expect(html, field).toContain(field)
+    expect(html).toContain('Update cart')
+  })
+
+  it('writes no inline style', () => {
+    expect(styleProperties(html)).toEqual([])
   })
 })

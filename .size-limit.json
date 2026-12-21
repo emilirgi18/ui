@@ -236,6 +236,13 @@
     "ignore": ["react", "react-dom"]
   },
   {
+    "name": "Cart with OrderSummary",
+    "path": "dist/site/index.js",
+    "import": "{ Cart, OrderSummary }",
+    "limit": "37 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
     "name": "DatePicker alone",
     "path": "dist/index.js",
     "import": "{ DatePicker }",

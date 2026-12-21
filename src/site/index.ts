@@ -109,3 +109,4 @@ export {
   type ProductPhoto,
 } from './ProductHeader.js'
 export type { ProductOption, ProductOptionValue, ProductVariant, ProductChoice } from './product-options.js'
+export { Cart, type CartProps, type CartLine, type CartLabels } from './Cart.js'

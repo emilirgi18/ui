@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
+import { Cart, type CartLine } from './Cart.js'
 import { CartLink } from './CartLink.js'
 import { OrderSummary } from './OrderSummary.js'
 import { ProductGrid, type ProductGridItem } from './ProductCard.js'
@@ -315,6 +317,119 @@ export const ProductAdded: Story = {
           </>
         }
       />
+    </Section>
+  ),
+}
+
+// the app works out prices and totals; the package only shows its strings
+const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
+type Item = {
+  id: string
+  name: string
+  options: string[]
+  unit: number
+  quantity: number
+  scene: string
+  left?: number
+}
+const basket: Item[] = [
+  {
+    id: 'l1',
+    name: 'Stoneware mug',
+    options: ['Glaze: Sage', 'Size: 300 ml'],
+    unit: 24,
+    quantity: 2,
+    scene: 'meadow',
+    left: 3,
+  },
+  { id: 'l2', name: 'Milk jug', options: ['Glaze: Chalk'], unit: 32, quantity: 1, scene: 'snow' },
+  { id: 'l3', name: 'Breakfast bowl, wide', options: ['Glaze: Sand'], unit: 28, quantity: 4, scene: 'dusk' },
+]
+const toLines = (items: Item[]): CartLine[] =>
+  items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    href: `#${item.id}`,
+    photo: scene(item.scene),
+    options: item.options,
+    price: euro.format(item.unit),
+    total: euro.format(item.unit * item.quantity),
+    quantity: item.quantity,
+    maxQuantity: item.left,
+  }))
+const summaryOf = (items: Item[]) => {
+  const sum = items.reduce((total, item) => total + item.unit * item.quantity, 0)
+  return (
+    <OrderSummary
+      rows={[
+        { label: 'Subtotal', value: euro.format(sum) },
+        { label: 'Delivery', value: sum >= 50 ? 'Free' : euro.format(5.9) },
+      ]}
+      total={{ label: 'Total', value: euro.format(sum >= 50 ? sum : sum + 5.9) }}
+      note="Taxes included."
+      checkout={{ label: 'Go to checkout', href: '#checkout' }}
+      code={{ action: '#code' }}
+    />
+  )
+}
+
+/** Cart posting to a URL: "Update cart" sends the quantities; each Remove sends its line. */
+export const CartPage: Story = {
+  args: { products: [] },
+  render: () => (
+    <Section>
+      <SectionHead id="cart" title="Your cart" />
+      <Cart lines={toLines(basket)} action="#cart" summary={summaryOf(basket)} shopHref="#shop" />
+    </Section>
+  ),
+}
+
+function LiveCart() {
+  const [items, setItems] = useState(basket)
+  const [message, setMessage] = useState('')
+  async function update(data: FormData) {
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    const removed = data.get('remove')
+    const quantities = data.getAll('quantity').map(Number)
+    const ids = data.getAll('line').map(String)
+    const next = items
+      .map((item) => ({ ...item, quantity: quantities[ids.indexOf(item.id)] ?? item.quantity }))
+      .filter((item) => item.id !== removed)
+    setItems(next)
+    const gone = items.find((item) => item.id === removed)
+    setMessage(gone ? `${gone.name} removed` : 'Cart updated')
+  }
+  return (
+    <Cart
+      lines={toLines(items)}
+      action={update}
+      message={message}
+      summary={summaryOf(items)}
+      shopHref="#shop"
+    />
+  )
+}
+
+/**
+ * Cart with a React action: a quantity posts by itself 600 ms after the last change, and after
+ * Remove focus moves to the next line. Here the "app" is a stand-in that answers in 400 ms.
+ */
+export const CartWithAction: Story = {
+  args: { products: [] },
+  render: () => (
+    <Section>
+      <SectionHead id="cart" title="Your cart" />
+      <LiveCart />
+    </Section>
+  ),
+}
+
+/** The empty cart: a heading and a way back to the shop. */
+export const EmptyCart: Story = {
+  args: { products: [] },
+  render: () => (
+    <Section>
+      <Cart lines={[]} action="#cart" shopHref="#shop" />
     </Section>
   ),
 }
