@@ -72,3 +72,29 @@ export {
   type CalendarEvent,
 } from './ics.js'
 export { OpenRoles, type OpenRolesProps, type OpenRolesTeam, type OpenRole } from './OpenRoles.js'
+// wave 9 (ADR-020): shop and places; prices are the app's strings, every form posts to the app's action
+export { Price, type PriceProps, type PriceLabels } from './prices.js'
+export { Rating, type RatingProps, type RatingLabels } from './Rating.js'
+export {
+  ProductCard,
+  ProductGrid,
+  type ProductCardProps,
+  type ProductCardLabels,
+  type ProductGridProps,
+  type ProductGridItem,
+  type ProductSwatch,
+} from './ProductCard.js'
+export {
+  OrderSummary,
+  type OrderSummaryProps,
+  type OrderSummaryRow,
+  type OrderSummaryCode,
+} from './OrderSummary.js'
+export { CartLink, type CartLinkProps, type CartLinkLabels } from './CartLink.js'
+export {
+  PriceList,
+  type PriceListProps,
+  type PriceListSection,
+  type PriceListItem,
+  type PriceListMark,
+} from './PriceList.js'

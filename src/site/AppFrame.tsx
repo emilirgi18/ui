@@ -2,19 +2,41 @@ import type { ReactNode } from 'react'
 import { cn } from '../lib/cn.js'
 
 export type AppFrameProps = {
-  /** The address in the bar: "app.komune.example/invoices". Decoration only. */
+  /** The address in the bar: "app.komune.example/invoices". Decoration only; not shown on a phone. */
   url?: string
+  /** `phone`: a phone's outline around an app's screen, at most 22rem wide. */
+  device?: 'browser' | 'phone'
   /** A screenshot (a Photo with its alt text) or live HTML with its own labels. */
   children: ReactNode
   className?: string
 }
 
 /**
- * A browser window around a product screen: a bar with three dots and the address, a line under it.
+ * A browser window (or with `device="phone"`, a phone) around a product screen: a bar with three dots and the address, a line under it.
  * The bar is hidden from screen readers; the screen inside speaks for itself. It takes the child's
  * aspect ratio and shrinks with it. Server-safe.
  */
-export function AppFrame({ url, children, className }: AppFrameProps) {
+export function AppFrame({ url, device = 'browser', children, className }: AppFrameProps) {
+  if (device === 'phone') {
+    return (
+      <figure
+        data-slot="app-frame"
+        data-device="phone"
+        className={cn(
+          'mx-auto w-full max-w-[22rem] rounded-[2.25rem] border border-line bg-surface p-2 shadow-raised',
+          className,
+        )}
+      >
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-line [&>[data-slot=photo]]:rounded-none">
+          <span
+            aria-hidden="true"
+            className="absolute top-2 left-1/2 z-10 h-1.5 w-16 -translate-x-1/2 rounded-full bg-line-strong"
+          />
+          {children}
+        </div>
+      </figure>
+    )
+  }
   return (
     <figure
       data-slot="app-frame"

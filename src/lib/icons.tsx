@@ -260,3 +260,22 @@ export function MoreIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+
+export function CartIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M1.75 2.25h1.6l1.5 7.75h7.15l1.5-5.5H4.1" />
+      <circle cx="6" cy="13" r="1" />
+      <circle cx="11.5" cy="13" r="1" />
+    </svg>
+  )
+}

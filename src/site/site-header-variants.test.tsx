@@ -3,6 +3,7 @@ import { userEvent } from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
 import { AnnouncementBar } from './AnnouncementBar.js'
+import { CartLink } from './CartLink.js'
 import { SiteHeader, type NavItem } from './SiteHeader.js'
 
 const brand = { name: 'Oakline' }
@@ -29,6 +30,33 @@ describe('SiteHeader over the photo', () => {
     expect(header).not.toHaveAttribute('data-over')
     rerender(<SiteHeader brand={brand} items={items} over />)
     expect(header).toHaveAttribute('data-over')
+  })
+})
+
+describe('SiteHeader end', () => {
+  it('draws `end` in the bar after the action and before the menu button, never in the menu', async () => {
+    const { container } = render(
+      <SiteHeader
+        brand={brand}
+        items={items}
+        action={{ label: 'Book a class', href: '/book' }}
+        end={<CartLink href="/cart" count={2} />}
+      />,
+    )
+    const cart = screen.getByRole('link', { name: 'Cart, 2 items' })
+    expect(screen.getByRole('navigation').contains(cart)).toBe(false)
+    const order = [...container.querySelectorAll('a, button')]
+    const at = (el: Element) => order.indexOf(el)
+    const actions = screen.getAllByRole('link', { name: /Book a class/ })
+    const barAction = actions.find((a) => !screen.getByRole('navigation', { hidden: true }).contains(a))!
+    expect(at(barAction)).toBeLessThan(at(cart))
+    expect(at(cart)).toBeLessThan(at(screen.getByRole('button', { name: 'Menu' })))
+    await expectNoAxeViolations(container)
+  })
+
+  it('renders as before without it', () => {
+    const { container } = render(<SiteHeader brand={brand} items={items} />)
+    expect(container.querySelector('[data-slot="cart-link"]')).toBeNull()
   })
 })
 

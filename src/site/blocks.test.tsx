@@ -232,3 +232,25 @@ describe('Hours', () => {
     await expectNoAxeViolations(container)
   })
 })
+
+describe('AppFrame on a phone', () => {
+  it('draws a phone around the screen, without the address bar', async () => {
+    const { container, rerender } = render(
+      <AppFrame device="phone" url="app.komune.example">
+        <img src="/screen.png" alt="The invoice list on a phone" width={390} height={844} />
+      </AppFrame>,
+    )
+    const frame = container.querySelector('[data-slot="app-frame"]')!
+    expect(frame).toHaveAttribute('data-device', 'phone')
+    expect(frame).not.toHaveTextContent('app.komune.example')
+    expect(screen.getByRole('img', { name: 'The invoice list on a phone' })).toBeInTheDocument()
+    await expectNoAxeViolations(container)
+    rerender(
+      <AppFrame url="app.komune.example">
+        <img src="/screen.png" alt="The invoice list" width={1440} height={900} />
+      </AppFrame>,
+    )
+    expect(container.querySelector('[data-slot="app-frame"]')).not.toHaveAttribute('data-device')
+    expect(container.querySelector('[data-slot="app-frame"]')).toHaveTextContent('app.komune.example')
+  })
+})

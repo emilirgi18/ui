@@ -134,7 +134,10 @@
         }
         & :is(a, [data-hovered]):hover [data-slot='photo'] > img,
         & [data-slot='photo'][data-zoom]:hover > img,
-        & :is([data-slot='post'], [data-slot='project']):has(a:hover) [data-slot='photo'] > img {
+        &
+          :is([data-slot='post'], [data-slot='project'], [data-slot='product']):has(a:hover)
+          [data-slot='photo']
+          > img {
           scale: 1.03;
         }
       }

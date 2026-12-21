@@ -49,6 +49,11 @@ export type SiteHeaderProps = {
   items: readonly NavItem[]
   /** The one main action on the right. */
   action?: { label: ReactNode; href: string; external?: boolean }
+  /**
+   * Drawn in the bar after the action: a CartLink, a small icon link. It stays in the bar under 1024px,
+   * beside the menu button, never inside the menu.
+   */
+  end?: ReactNode
   /** `centre`: the words in the middle of the bar. `split`: the words right after the brand. */
   variant?: 'centre' | 'split'
   /**
@@ -89,6 +94,7 @@ export function SiteHeader({
   brand,
   items,
   action,
+  end,
   variant = 'centre',
   over = false,
   skipTo = '#main',
@@ -180,7 +186,7 @@ export function SiteHeader({
         <RACLink
           href={brand.href ?? '/'}
           className={cn(
-            'flex min-h-11 items-center gap-3 justify-self-start rounded-[4px] font-display text-[20px] leading-none tracking-display text-ink',
+            'flex min-h-11 min-w-0 items-center gap-3 justify-self-start rounded-[4px] font-display text-[20px] leading-[1.1] tracking-display text-ink',
             focusRing,
           )}
         >
@@ -219,6 +225,7 @@ export function SiteHeader({
               {action.label}
             </ButtonLink>
           ) : null}
+          {end}
           <IconButton
             id={toggleId}
             label={menu}

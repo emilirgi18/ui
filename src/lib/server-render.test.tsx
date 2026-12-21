@@ -1,5 +1,11 @@
 // @vitest-environment node
 import { renderToString } from 'react-dom/server'
+import { CartLink } from '../site/CartLink.js'
+import { OrderSummary } from '../site/OrderSummary.js'
+import { PriceList } from '../site/PriceList.js'
+import { Price } from '../site/prices.js'
+import { ProductGrid } from '../site/ProductCard.js'
+import { Rating } from '../site/Rating.js'
 import { ColorField } from '../forms/ColorField.js'
 import { FileUpload } from '../forms/FileUpload.js'
 import { TagInput } from '../forms/TagInput.js'
@@ -1401,5 +1407,71 @@ describe('wave 8 batch 3 on the server', () => {
     expect(wave8Batch3.shell).toContain('--inspector-w:400px')
     expect(wave8Batch3.hoverCard).toContain('-webkit-touch-callout:none')
     expect([...seen].sort()).toEqual(['--inspector-w', '-webkit-touch-callout', '-webkit-user-drag'])
+  })
+})
+
+const shopPhoto = { src: '/mug.jpg', alt: '', width: 1200, height: 1500 }
+const wave9 = {
+  price: renderToString(<Price price="€24.00" was="€30.00" />),
+  rating: renderToString(<Rating value={4.6} count={128} source="Google" href={evil} />),
+  grid: renderToString(
+    <ProductGrid
+      products={[
+        {
+          id: 'mug',
+          href: evil,
+          name: 'Mug',
+          photo: shopPhoto,
+          price: '€24.00',
+          was: '€30.00',
+          badges: ['Sale'],
+          rating: { value: 4.6, count: 128, source: 'Google' },
+          swatches: [{ color: '#8a9a5b', label: 'Sage' }],
+        },
+      ]}
+    />,
+  ),
+  summary: renderToString(
+    <OrderSummary
+      rows={[{ label: 'Subtotal', value: '€72.00' }]}
+      total={{ label: 'Total', value: '€72.00' }}
+      checkout={{ label: 'Go to checkout', href: evil }}
+      code={{ action: '/cart/code', formFields: <input type="hidden" name="csrf" value="t" /> }}
+    />,
+  ),
+  cartLink: renderToString(<CartLink href={evil} count={2} />),
+  priceList: renderToString(
+    <PriceList
+      sections={[
+        { id: 'a', title: 'Breakfast', items: [{ name: 'Porridge', price: '€6.50', marks: ['vg'] }] },
+      ]}
+      marks={[{ id: 'vg', short: 'VG', label: 'Vegan' }]}
+    />,
+  ),
+  phone: renderToString(
+    <AppFrame device="phone">
+      <img src="/s.png" alt="An app" width={390} height={844} />
+    </AppFrame>,
+  ),
+}
+
+describe('wave 9 batch 1 on the server', () => {
+  it('renders every part to HTML, with no inline style and no javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave9)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(styleProperties(out), name).toEqual([])
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+  })
+
+  it('sends the prices exactly, the rating’s sentence and a working code form', () => {
+    expect(wave9.price).toContain('€30.00')
+    expect(wave9.price).toContain('€24.00')
+    expect(wave9.rating).toContain('4.6 out of 5 from 128 reviews on Google')
+    expect(wave9.summary).toMatch(/<form[^>]*action="\/cart\/code"[^>]*method="post"/)
+    expect(wave9.summary).toContain('name="code"')
+    expect(wave9.summary).toContain('name="csrf"')
+    expect(wave9.cartLink).toContain('Cart, 2 items')
+    expect(wave9.priceList).toContain('Vegan')
   })
 })
