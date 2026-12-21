@@ -3,8 +3,8 @@ import { useId, useMemo, useState, type ReactNode } from 'react'
 import type { CalendarDate, DateValue } from '@internationalized/date'
 import { Calendar as RACCalendar, I18nProvider } from 'react-aria-components'
 import { cn } from '../lib/cn.js'
-import { readMoment } from '../site/dates.js'
-import { EventList, type EventItem } from '../site/EventList.js'
+import { readMoment } from './dates.js'
+import { EventList, type EventItem } from './EventList.js'
 import {
   CalendarHeader,
   CalendarMonths,
@@ -13,9 +13,9 @@ import {
   currentDay,
   firstMonth,
   type FirstDayOfWeek,
-} from './calendar-parts.js'
+} from '../dates/calendar-parts.js'
 import { useHydrated } from '../lib/hydrated.js'
-import { readDate, writeDate } from './values.js'
+import { readDate, writeDate } from '../dates/values.js'
 
 export type EventCalendarLabels = {
   /** "2 events": in the month's description for screen readers and in the picked day's line. */

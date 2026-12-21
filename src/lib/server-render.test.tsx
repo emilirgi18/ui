@@ -111,8 +111,8 @@ import { AddToCalendar } from '../site/AddToCalendar.js'
 import { EventHeader } from '../site/EventHeader.js'
 import { Schedule } from '../site/Schedule.js'
 import { ZoneNote } from '../site/ZoneNote.js'
-import { Booking } from '../dates/Booking.js'
-import { EventCalendar } from '../dates/EventCalendar.js'
+import { Booking } from '../site/Booking.js'
+import { EventCalendar } from '../site/EventCalendar.js'
 const evil = 'javascript:alert(1)'
 const html = {
   disclosure: renderToString(

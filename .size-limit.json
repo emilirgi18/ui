@@ -24,7 +24,7 @@
     "name": "everything (app set)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "200 kB",
+    "limit": "236 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -127,7 +127,7 @@
     "name": "site sections (everything in /site)",
     "path": "dist/site/index.js",
     "import": "*",
-    "limit": "58 kB",
+    "limit": "82 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -194,22 +194,15 @@
     "ignore": ["react", "react-dom"]
   },
   {
-    "name": "dates (everything in /dates)",
-    "path": "dist/dates/index.js",
-    "import": "*",
-    "limit": "90 kB",
-    "ignore": ["react", "react-dom"]
-  },
-  {
     "name": "DatePicker alone",
-    "path": "dist/dates/index.js",
+    "path": "dist/index.js",
     "import": "{ DatePicker }",
     "limit": "75 kB",
     "ignore": ["react", "react-dom"]
   },
   {
     "name": "Booking alone",
-    "path": "dist/dates/index.js",
+    "path": "dist/site/index.js",
     "import": "{ Booking }",
     "limit": "52 kB",
     "ignore": ["react", "react-dom"]

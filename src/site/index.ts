@@ -56,6 +56,9 @@ export { ProjectGrid, type ProjectGridProps, type Project } from './ProjectGrid.
 export { TagFilter, type TagFilterProps, type FilterTag } from './TagFilter.js'
 export { CaseHeader, type CaseHeaderProps, type CaseFact } from './CaseHeader.js'
 export { EventList, type EventListProps, type EventItem } from './EventList.js'
+// ADR-019: Booking and EventCalendar are built on these site parts; the date fields are in the main entry
+export { EventCalendar, type EventCalendarProps, type EventCalendarLabels } from './EventCalendar.js'
+export { Booking, type BookingProps, type BookingDay, type BookingLabels } from './Booking.js'
 export { Schedule, type ScheduleProps, type ScheduleSession, type ScheduleTrack } from './Schedule.js'
 export { ZoneNote, type ZoneNoteProps } from './ZoneNote.js'
 export { AddToCalendar, type AddToCalendarProps, type AddToCalendarLabels } from './AddToCalendar.js'

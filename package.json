@@ -33,10 +33,6 @@
       "types": "./dist/site/index.d.ts",
       "default": "./dist/site/index.js"
     },
-    "./dates": {
-      "types": "./dist/dates/index.d.ts",
-      "default": "./dist/dates/index.js"
-    },
     "./react-hook-form": {
       "types": "./dist/react-hook-form/index.d.ts",
       "default": "./dist/react-hook-form/index.js"

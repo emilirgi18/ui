@@ -6,9 +6,9 @@ import { Calendar as RACCalendar, I18nProvider } from 'react-aria-components'
 import { TextArea, TextField } from '../forms/TextField.js'
 import { Button } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
-import { ActionSettled } from '../site/ActionSettled.js'
-import { Honeypot } from '../site/Honeypot.js'
-import { ZoneNote } from '../site/ZoneNote.js'
+import { ActionSettled } from './ActionSettled.js'
+import { Honeypot } from './Honeypot.js'
+import { ZoneNote } from './ZoneNote.js'
 import {
   CalendarHeader,
   CalendarMonths,
@@ -17,10 +17,10 @@ import {
   currentDay,
   firstMonth,
   type FirstDayOfWeek,
-} from './calendar-parts.js'
+} from '../dates/calendar-parts.js'
 import { useHydrated } from '../lib/hydrated.js'
-import { TimeSlots, type Slot, type TimeSlotsLabels } from './TimeSlots.js'
-import { readDate, todayIn, writeDate } from './values.js'
+import { TimeSlots, type Slot, type TimeSlotsLabels } from '../dates/TimeSlots.js'
+import { readDate, todayIn, writeDate } from '../dates/values.js'
 
 type Field = 'name' | 'email' | 'note' | 'date' | 'time'
 type TextFieldName = 'name' | 'email' | 'note'

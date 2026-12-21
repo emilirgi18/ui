@@ -28,7 +28,7 @@ const WALL = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/
 const MOMENT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/
 
 export { warnOnce }
-export { zoneCity } from '../site/dates.js'
+export { zoneCity } from '../lib/zone.js'
 
 const two = (n: number) => String(n).padStart(2, '0')
 

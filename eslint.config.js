@@ -14,6 +14,7 @@ const FOLDERS = [
   'navigation',
   'feedback',
   'data',
+  'dates',
   'site',
   'react-hook-form',
 ]
@@ -27,6 +28,8 @@ const EDGES = {
     '../feedback/Skeleton.js',
     '../feedback/EmptyState.js',
   ],
+  // ADR-019: the date fields share the fields' label, help and error parts and the picker's popover
+  dates: ['../forms/Field.js', '../overlays/Popover.js'],
   // ADR-018: TagInput's tags are TagGroup's
   forms: ['../overlays/Popover.js', '../overlays/styles.js', '../data/TagGroup.js'],
   // ADR-018: the inspector's sheet and its handle's menu
@@ -69,7 +72,7 @@ const layerRule = (folder, below) => ({
     ],
   },
 })
-const APP = ['forms', 'overlays', 'navigation', 'feedback', 'data']
+const APP = ['forms', 'overlays', 'navigation', 'feedback', 'data', 'dates']
 
 export default tseslint.config(
   { ignores: ['dist', 'storybook-static', 'coverage', 'node_modules', '!.storybook'] },

@@ -138,5 +138,4 @@ export function instantOf(iso: string, timeZone = 'UTC'): { at: Date; allDay: bo
   return { at: new Date(t), allDay: false }
 }
 
-/** 'Europe/Tallinn' → 'Tallinn', 'America/Argentina/Buenos_Aires' → 'Buenos Aires'. */
-export const zoneCity = (timeZone: string) => (timeZone.split('/').pop() ?? timeZone).replaceAll('_', ' ')
+export { zoneCity } from '../lib/zone.js'

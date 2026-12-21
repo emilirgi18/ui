@@ -57,15 +57,15 @@ export default function Page() {
 
 ## What is in it
 
-| Group        | Components                                                                                                                                                                                                                                                                                                                                                    |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`, `Disclosure`, `DisclosureGroup`, `SkipLink`, `Kbd`, `ToggleButton`, `Toolbar`, `ToolbarGroup`, `ToolbarSeparator`, `ToolbarAction`                                     |
-| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`, `ComboBox`, `ComboBoxItem`, `ComboBoxSection`, `NumberField`, `Slider`, `RangeSlider`, `SegmentedControl`, `SettingsSection`, `SaveBar`, `FileUpload`, `TagInput`, `ColorField`                                |
-| Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger`, `CommandPalette`, `CommandPaletteTrigger`, `Sheet`, `SheetTrigger`, `HoverCard`, `HoverCardTrigger`                                                               |
-| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`, `BottomNav`, `PageHeader`, `InspectorButton`, `Wizard`, `WizardStepList`, `WizardStep`, `WizardPanels`, `WizardPanel`, `WizardButtons`, `ProgressList`, `ProgressListItem`                                    |
-| Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`, `EmptyState`, `Meter`                                                                                                                                                                                                                                            |
-| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `CardHeader`, `CardFooter`, `LinkCard`, `StatCard`, `ProfileCard`, `SettingsCard`, `ListCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`, `Stat`, `TagGroup`, `Tag`, `TableFooter`, `ListView`, `ListViewItem`, `Tree`, `TreeItem`, `DataTable` |
-| Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`, `reorderItems`, `moveTreeItems`, `checkFiles`, `acceptsFile`, `formatFileSize`, `normalizeHex`                                                                                                                                                                          |
+| Group        | Components                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`, `Disclosure`, `DisclosureGroup`, `SkipLink`, `Kbd`, `ToggleButton`, `Toolbar`, `ToolbarGroup`, `ToolbarSeparator`, `ToolbarAction`                                                                                                           |
+| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`, `ComboBox`, `ComboBoxItem`, `ComboBoxSection`, `NumberField`, `Slider`, `RangeSlider`, `SegmentedControl`, `SettingsSection`, `SaveBar`, `FileUpload`, `TagInput`, `ColorField`, `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`, `TimeSlots` |
+| Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger`, `CommandPalette`, `CommandPaletteTrigger`, `Sheet`, `SheetTrigger`, `HoverCard`, `HoverCardTrigger`                                                                                                                                     |
+| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`, `BottomNav`, `PageHeader`, `InspectorButton`, `Wizard`, `WizardStepList`, `WizardStep`, `WizardPanels`, `WizardPanel`, `WizardButtons`, `ProgressList`, `ProgressListItem`                                                                                                          |
+| Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`, `EmptyState`, `Meter`                                                                                                                                                                                                                                                                                                                  |
+| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `CardHeader`, `CardFooter`, `LinkCard`, `StatCard`, `ProfileCard`, `SettingsCard`, `ListCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`, `Stat`, `TagGroup`, `Tag`, `TableFooter`, `ListView`, `ListViewItem`, `Tree`, `TreeItem`, `DataTable`                                                                       |
+| Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`, `reorderItems`, `moveTreeItems`, `checkFiles`, `acceptsFile`, `formatFileSize`, `normalizeHex`                                                                                                                                                                                                                                                |
 
 ### Page sections: `@emilirgi/ui/site`
 
@@ -88,9 +88,10 @@ own headings start at h3: `FeatureGrid` (`grid`, `bento` or `list`), `FeatureRow
 `QuoteRow` (two or three quotes), `PeopleRow` (each person with an optional `bio`), `PhotoPair`,
 `PhotoBand` (edge to edge), `Gallery`, `AppFrame`, `VideoFrame`, `ActionBand`, `FAQ` (every answer
 showing, in `rows` or `columns`, with an optional `aside` beside them), `ContactDetails`,
-`ContactForm` and `Hours`. All render in a Server Component except `Hours`, which works out "Open
-now" in the venue's time zone once the page runs, so a cached page is never wrong, and
-`VideoFrame`, `SignupForm`, `ContactForm` and `Gallery`, which run in the browser.
+`ContactForm`, `Hours`, `Booking` and `EventCalendar` (see "Dates and booking"). All render in a
+Server Component except `Hours`, which works out "Open now" in the venue's time zone once the page
+runs, so a cached page is never wrong, and `VideoFrame`, `SignupForm`, `ContactForm`, `Gallery`,
+`Booking` and `EventCalendar`, which run in the browser.
 
 ### The first screen and the last
 
@@ -289,14 +290,15 @@ a post where it isn't empty:
 if (formData.get('website')) return { message: 'Thanks!' } // a bot: answer as if sent, send nothing
 ```
 
-### Dates and booking: `@emilirgi/ui/dates`
+### Dates and booking
 
-`DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`,
-`TimeSlots`, `EventCalendar` and `Booking`, from their own entry so pages without them don't load
-their code. All run in the browser.
+`DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar` and
+`TimeSlots` come from the main entry with the other fields; `Booking` and `EventCalendar` are page
+sections, from `/site`. All run in the browser.
 
 ```tsx
-import { Booking, DatePicker } from '@emilirgi/ui/dates'
+import { DatePicker } from '@emilirgi/ui'
+import { Booking } from '@emilirgi/ui/site'
 ```
 
 - **Values are ISO strings**, in and out: a date `'2027-03-12'`, a time `'10:00'`, a date and time
@@ -548,8 +550,7 @@ npm install react-hook-form
 ```tsx
 'use client'
 import { useForm } from 'react-hook-form'
-import { SelectItem } from '@emilirgi/ui'
-import { DatePicker } from '@emilirgi/ui/dates'
+import { DatePicker, SelectItem } from '@emilirgi/ui'
 import { FormField, FormSelect, FormTextField } from '@emilirgi/ui/react-hook-form'
 
 const { control, handleSubmit } = useForm<Order>({ defaultValues: { name: '', glaze: null, date: null } })
@@ -569,7 +570,7 @@ if you use the adapter. Ready-wired fields: `FormTextField`, `FormTextArea`, `Fo
 `FormTagInput`, `FormFileUpload` and `FormColorField`. Each takes the part's own props with
 `control`, `name` and `rules`, and gives the form a value of its kind: a string, a number (null while
 empty), an option's id, a boolean, a list, `File[]` or `#rrggbb`. `FormField` wires any other part,
-the `/dates` fields included (ISO strings). The rule's message shows under the field, the first
+the date fields included (ISO strings). The rule's message shows under the field, the first
 invalid field takes focus on submit, and the browser's own bubbles stay off.
 
 ## Looks
@@ -695,7 +696,7 @@ Some components write a `style` attribute:
 - React Aria's native inputs inside `Checkbox`, `Radio`, `Switch`, `Slider`, `RangeSlider` and
   `TimeSlots`, hidden from sight with `position`, `clip`, `width` and the like; `display` in a few
   collections.
-- The date and time fields (`/dates`): each segment's `caret-color` and `unicode-bidi`, and React
+- The date and time fields: each segment's `caret-color` and `unicode-bidi`, and React
   Aria's hidden input for autofill (`top`, `left` and the hiding properties). The calendars, the
   `Schedule` grid and the other site parts write none: `Schedule` places its sessions with
   attributes that `site.css` styles.
