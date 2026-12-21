@@ -3,6 +3,14 @@
 **Phase:** Released: 0.4.0 on npm (latest). Wave 7 (dates and booking): on `main` and pushed (`4f4b643`, CI and Release green); Version PR #9 (0.5.0) open; publishing waits on the owner's word. Wave 8 (app data and input): verified on `wave-8`, waiting on the owner's word to merge
 **Updated:** 2026-12-21
 
+## Fix: `/site` broken on macOS and Windows (2026-12-21)
+`dist/site/Hours.js` and `dist/site/hours.js` are one file on file systems that ignore case, so
+`@emilirgi/ui/site` failed to load there (0.4.0 has it). Fixed on branch
+`claude/awesome-poincare-ba771c`: the helpers moved to `site/opening-hours.ts` (no public name
+changes), check-dist and a test now fail on any case clash, patch changeset
+`site-installs-on-macos-and-windows.md`; `npm run check` green. **Not merged or pushed:** merging it
+into `main` before Version PR #9 lands puts it in 0.5.0. Notes: `decisions/sde/fix-site-case-clash.md`.
+
 ## Roadmap after 0.4.0 (2026-12-20)
 Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 `decisions/product-manager/roadmap.md`.

@@ -15,3 +15,4 @@ Aria's function className; colours only through role tokens; no motion outside `
 | wave-6 | [wave-6.md](wave-6.md) | Built (W0–W5), 2026-12-14 |
 | wave-7 | [wave-7.md](wave-7.md) | Building: W0 done, W1 in progress, 2026-12-20 |
 | wave-8 | [wave-8.md](wave-8.md) | W0–W5 done 2026-12-20 (input, data, overlays, the React Hook Form adapter, release prep) |
+| fix-site-case-clash | [fix-site-case-clash.md](fix-site-case-clash.md) | Fixed on its branch 2026-12-21: `site/hours.ts` → `opening-hours.ts`, case guard in check-dist; not merged |
