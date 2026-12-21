@@ -16,4 +16,5 @@ Principles:
 | wave-7 | [wave-7.md](wave-7.md) | Designed 2026-12-20, ADR-017 |
 | wave-8 | [wave-8.md](wave-8.md) | Main entry gains 13 parts; a `react-hook-form` adapter entry; ADR-018 |
 | wave-9 | [wave-9.md](wave-9.md) | 13 shop and place parts in `/site`, SiteHeader `end`, a shared photo dialog; ADR-020 |
+| wave-10 | [wave-10.md](wave-10.md) | 16 docs, help and update parts in `/site`; search dialog on `/site`'s dialog; `data-theme="system"`; ADR-021 |
 | dates-split | [dates-split.md](dates-split.md) | Date fields in the main entry, Booking and EventCalendar in `/site`, no `/dates`; ADR-019 |

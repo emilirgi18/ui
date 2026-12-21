@@ -18,3 +18,4 @@ Standards for all code here:
 | wave-7 | [wave-7.md](wave-7.md) | Patterns written 2026-12-20 |
 | wave-8 | [wave-8.md](wave-8.md) | Files, tests, stories and slots for wave 8; one shared drag-handle menu |
 | wave-9 | [wave-9.md](wave-9.md) | Files, tests, stories for wave 9; one form shape with ContactForm; `useHydrated` for after-script changes |
+| wave-10 | [wave-10.md](wave-10.md) | Files, tests, stories for wave 10; one form shape; text never HTML from search; one dark token block |

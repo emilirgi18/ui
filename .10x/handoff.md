@@ -1,6 +1,25 @@
 # Handoff
 
-**From:** CTO + PM (wave 10, strategy) · **To:** Architect + Staff Engineer (design)
+**From:** Architect + Staff Engineer (wave 10, design) · **To:** EM + Senior Engineer (planning)
+
+- **ADR-021** (accepted):
+  - all in `/site`;
+  - search as a page plus a dialog fed by `onSearch`, built on `/site`'s Modal and Dialog with link
+    results, not CommandPalette (about 18 kB saved);
+  - ThemeSwitch keeps a choice through `onChange`, `action` or both;
+  - `data-theme="system"` in CSS;
+  - CodeBlock takes the app's HTML;
+  - `<details>` menus;
+  - `jsonLd` escaping;
+  - TagFilter in place only with `onChange`.
+- **Notes:** `decisions/architect/wave-10.md` (boundaries, geometry, failure modes) and
+  `decisions/staff-engineer/wave-10.md` (files, tests, stories).
+- **Plan W0 first:** `data-theme="system"` against every story; the dialog's size; LanguageSwitch
+  in SiteHeader's `end` at 320px.
+
+## History
+
+### From: CTO + PM (wave 10, strategy) · To: Architect + Staff Engineer (design)
 
 - **Spec:** `specs/2026-12-21-wave-10-design.md`, approved ("Spec is a go"), proposed rows included.
 - **Decided:**
@@ -14,7 +33,6 @@
   - Spike `data-theme="system"` against every story.
 - **Owner actions open:** publishing Version PR #9; deleting the `NPM_TOKEN` secret.
 
-## History
 
 ### From: SDE (fix: text typed before the script) · To: the owner
 

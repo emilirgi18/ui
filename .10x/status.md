@@ -4,7 +4,7 @@
 **Updated:** 2026-12-21
 
 ## Wave 10: docs, help and updates (2026-12-21)
-**Phase:** 1 Strategy done; next Design (ADR-021). Spec approved by the owner (2026-12-21, "Spec is
+**Phase:** 2 Design done (ADR-021: search dialog on `/site`'s own dialog, `data-theme="system"`); next Planning. Spec approved by the owner (2026-12-21, "Spec is
 a go"): `specs/2026-12-21-wave-10-design.md`, branch `wave-10` from `main` at `eb416b3`. Notes:
 `decisions/*/wave-10.md`.
 
