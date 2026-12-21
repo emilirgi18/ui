@@ -4,7 +4,7 @@
 **Updated:** 2026-12-21
 
 ## Wave 9: shop and places (2026-12-21)
-**Phase:** Implementation (W2 of W0–W5 done). Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
+**Phase:** Implementation (W3 of W0–W5 done). Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
 branch `wave-9` from `main` at `c917486`. ADR-020 accepted. Notes: `decisions/*/wave-9.md`.
 
 | Batch | Tasks | State |
@@ -12,7 +12,7 @@ branch `wave-9` from `main` at `c917486`. ADR-020 accepted. Notes: `decisions/*/
 | W0 Spike | NumberField before hydration (fix: name on the visible input); the cart's timed post (works); SiteHeader at 320 (brand wraps; 320 with 200% text a known limit); BeforeAfter's touch moved to T2.3 | done |
 | W1 Server-safe | prices, Rating, ProductCard and ProductGrid, PriceList, OrderSummary, CartLink and `end`, AppFrame's phone | done: 588 tests, a11y 178 × 2 clean, geometry unchanged; `/site` 81.62/82 kB |
 | W2 Interactive | RatingInput, ScrollRow, BeforeAfter (touch trial: page scrolls, sideways drag and tap move it), Locations; check-dist counts any `useX(` call | done: 608 tests, a11y 183 × 2 clean, geometry unchanged; `/site` 87.36 kB, line 100 kB for the wave (owner) |
-| W3 ProductHeader | the shared dialog, option helpers, gallery, options and form, result | to do |
+| W3 ProductHeader | the shared dialog, option helpers, gallery, options and form, result | done: 623 tests, a11y 185 × 2 clean, geometry unchanged; `/site` 95.75/100 kB |
 | W4 Cart | lines and form, the timed post, Remove and focus, layout | to do |
 | W5 Release prep | server render, README, changeset, size lines, geometry, sweeps | to do |
 

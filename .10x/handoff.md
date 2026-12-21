@@ -1,6 +1,18 @@
 # Handoff
 
-**From:** SDE (wave 9, W2) · **To:** SDE (W3)
+**From:** SDE (wave 9, W3) · **To:** SDE (W4)
+
+- **Built:** ProductHeader, the shared photo dialog, the option helpers and the quantity field;
+  notes in `decisions/sde/wave-9.md` (W3).
+- **For Cart:** use `quantity-field.tsx` (`name` on the visible input). A React action resets the
+  form: ProductHeader cancels the reset so React Aria keeps its values; Cart's quantities instead
+  reset to the app's `lines` when they change, so decide which it needs.
+- **Size:** `/site` 95.75 of 100 kB; Cart has 4.25 kB of room. Past 100 kB, the owner sets the line.
+- **Next, W4:** Cart: lines and form, the timed post with a React action, Remove and focus, layout.
+
+## History
+
+### From: SDE (wave 9, W2) · To: SDE (W3)
 
 - **Built:** W2's interactive parts; notes in `decisions/sde/wave-9.md` (W2), including the touch
   trial and what the README needs in W5.
@@ -12,7 +24,6 @@
 - **Next, W3:** ProductHeader: the shared photo dialog, option helpers, gallery, options and form
   (quantity `name` on the visible Input), result.
 
-## History
 
 ### From: SDE (wave 9, W0 and W1) · To: SDE (W2)
 

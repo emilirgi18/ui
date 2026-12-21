@@ -115,3 +115,52 @@ part stays Chromium-only.
   writes `left`, `transform` and `touch-action` as Slider's do; RatingInput's radios are React Aria's
   hidden inputs.
 - Locations loads no map: the app gives each place's `mapUrl`.
+
+## W3 ProductHeader (2026-12-21)
+Built: `ProductHeader.tsx`, `photo-dialog.tsx` (Gallery's dialog, moved; Gallery imports it),
+`product-options.ts` (`chosenVariant`, `valueState`, `moveTo`, `firstChoice`, `photosFor`),
+`quantity-field.tsx` (internal, for ProductHeader and Cart). `/site` exports ProductHeader and the
+option and variant types. Tests: `product-options.test.ts` (5), `site-product-header.test.tsx` (8),
+a "wave 9 batch 3 on the server" block in `server-render.test.tsx` (2). Stories: ProductPage and
+ProductAdded (Shop).
+
+### Deviations from the plan
+- **The form's reset is cancelled** (`onResetCapture` → `preventDefault`). React resets a form after
+  its action runs. React Aria's radios and number field then go back to their first values, and
+  skip that only when the reset event is cancelled. Without this, the visitor's colour and size
+  would jump back after Add to cart. The test proves the choice stays.
+- **Thumbnails sit beside the main photo, not under it.** At 1440×900 a 4:5 main photo is 916px
+  tall, so thumbnails under it fall below the fold. A sticky column taller than the screen never
+  shows its bottom. The main photo's width is capped (`--room`, the screen under the header minus
+  48px, times the ratio), so photo and thumbnails fit the screen. The thumbnails scroll if there
+  are many.
+- **One photo alone** isn't put in a ScrollRow on phones (an 88% item left an empty strip).
+- **ScrollRow items are `relative`.** The tiles' sr-only "Open larger" is absolutely positioned. It
+  was placed against the Section (the nearest positioned box), outside the row's scrolling box,
+  which does not clip it, and the page scrolled sideways at 320px and 390px. The sweep caught it.
+- **Add to cart uses a flexible basis** (`flex-[1_1_12rem]`), not `min-w-48`: a rem minimum doubled
+  with 200% text and ran past a 390px screen.
+- **"Adding…"** is the button's name while a React action runs; it shows the package's spinner at
+  the same width (Button's `isPending`), as ContactForm does.
+- **Swatches** draw their colour as an SVG `fill` (no inline style), with a `line-strong` edge for
+  pale colours, an `ink` ring when chosen, and a diagonal line when sold out or not available.
+  Button values are struck through and muted then. The words ("Sold out", "Not available") are in
+  each radio's name.
+- **NumberField exports `stepStyles`** for the quantity field (module export only, not in `/forms`).
+
+### Checks
+- `npm run check` green: 623 tests (608 + 15), check-dist 84 client and 102 server-safe modules.
+- Sizes: `/site` 95.75 of 100 kB (+8.39: NumberField's parsing, the radios, the dialog's module).
+  ProductHeader 46.24 kB, line 49 kB. Gallery 31.45 → 31.48 (the dialog in its own module). Cart
+  (W4) has 4.25 kB of room under `/site`'s line; it reuses the quantity field and OrderSummary.
+- Geometry: all 510 views of the existing stories identical to `main` at `c917486` (Gallery
+  included); 185 stories, none sideways.
+- `npm run a11y`: 185 stories × light and dark, 0 violations.
+- Chromium: the 15 wave 9 stories, 75 views clean (the favicon 404). Firefox: 45 views clean.
+- In Chromium at 1440 and 390:
+  - Ink moved the size and said "Size changed to 450 ml."; the photos followed the glaze.
+  - Chalk 300 ml gave "Sold out".
+  - The dialog opened at the main photo and moved with the arrow keys. Escape returned focus to the
+    photo that opened it.
+  - A typed 9 with 3 left became 3.
+  - At 1440 the column is sticky at 96px and the main photo 780px tall.
