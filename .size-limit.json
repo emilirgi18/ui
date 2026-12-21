@@ -127,7 +127,7 @@
     "name": "site sections (everything in /site)",
     "path": "dist/site/index.js",
     "import": "*",
-    "limit": "100 kB",
+    "limit": "101 kB",
     "ignore": ["react", "react-dom"]
   },
   {

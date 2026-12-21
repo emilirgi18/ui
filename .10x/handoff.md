@@ -1,6 +1,22 @@
 # Handoff
 
-**From:** EM + Senior Engineer (wave 10, planning) · **To:** SDE (W0 spike, then W1)
+**From:** SDE (wave 10, W0 and W1) · **To:** SDE (W2, on the owner's word)
+
+- **Done:**
+  - W0: `data-theme="system"`.
+  - W1: the server-safe parts and helpers.
+  - Notes: `decisions/sde/wave-10.md`.
+- **W2 next:** DocsLayout and CodeBlock (`lib/copy.ts` with it). The senior engineer's approach
+  stands: the phone fold and nested groups are `<details>`; CodeBlock's region takes focus only
+  when it overflows.
+- **Watch:**
+  - `/site` is at 100.94 kB against a 101 kB line. Raise it by what each batch adds, and ask the
+    owner before it passes 120 kB.
+  - SiteHeader's `menuEnd` lands in W4, with LanguageSwitch.
+
+## History
+
+### From: EM + Senior Engineer (wave 10, planning) · To: SDE (W0 spike, then W1)
 
 - **Plan:** `decisions/engineering-manager/wave-10.md` (W0–W5, 30 tasks); approach per part in
   `decisions/senior-engineer/wave-10.md`.
@@ -12,7 +28,6 @@
 - **Rules:** `/site` under 120 kB (ask the owner before); every form ContactForm's shape; text,
   never HTML, from search and status data; merges and pushes only on the owner's word.
 
-## History
 
 ### From: Architect + Staff Engineer (wave 10, design) · To: EM + Senior Engineer (planning)
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { eventDates, longDate, readMoment } from './dates.js'
+import { dateTimeText, eventDates, longDate, readMoment } from './dates.js'
 
 // ICU puts thin or no-break spaces around range dashes, and versions differ: compare words, not spaces
 const words = (text: string | null | undefined) => text?.replace(/\s+/g, ' ').replace(/ ?– ?/g, '–')
@@ -93,5 +93,16 @@ describe('the machine’s own zone', () => {
       expect(eventDates('2027-03-12', '2027-03-14')?.day).toBe('12–14')
       expect(eventDates('2027-03-12T22:30:00Z', undefined, 'en-GB', 'Pacific/Auckland')?.day).toBe('13')
     }
+  })
+})
+
+describe('dateTimeText', () => {
+  it('shows a date alone, or a date and time in the venue’s zone', () => {
+    expect(dateTimeText('2027-03-12')).toBe('12 March 2027')
+    expect(dateTimeText('2027-03-12T14:05:00Z')).toBe('12 March 2027 at 14:05')
+    expect(dateTimeText('2027-03-12T14:05:00Z', 'en-GB', 'Europe/Tallinn')).toBe('12 March 2027 at 16:05')
+    // a time without an offset is the venue's own, as written
+    expect(dateTimeText('2027-03-12T14:05', 'en-GB', 'Europe/Tallinn')).toBe('12 March 2027 at 14:05')
+    expect(dateTimeText('soon')).toBe('soon')
   })
 })

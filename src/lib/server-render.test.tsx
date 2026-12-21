@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { renderToString } from 'react-dom/server'
 import { CartLink } from '../site/CartLink.js'
+import { Callout } from '../site/Callout.js'
+import { Changelog } from '../site/Changelog.js'
+import { HelpHome } from '../site/HelpHome.js'
+import { PostPager } from '../site/PostPager.js'
+import { StatusBoard } from '../site/StatusBoard.js'
 import { OrderSummary } from '../site/OrderSummary.js'
 import { PriceList } from '../site/PriceList.js'
 import { ProductHeader } from '../site/ProductHeader.js'
@@ -1731,5 +1736,56 @@ describe('wave 9 batch 4 on the server', () => {
 
   it('writes no inline style', () => {
     expect(styleProperties(html)).toEqual([])
+  })
+})
+
+const wave10 = {
+  callout: renderToString(<Callout tone="warning">The kiln is hot.</Callout>),
+  pager: renderToString(
+    <PostPager previous={{ title: 'Glazes', href: evil }} next={{ title: 'Kilns', href: '/blog/kilns' }} />,
+  ),
+  changelog: renderToString(
+    <Changelog
+      entries={[{ version: '1.4.0', date: '2027-03-12', changes: [{ kind: 'added', text: 'Calendars.' }] }]}
+    />,
+  ),
+  status: renderToString(
+    <StatusBoard
+      systems={[{ id: 'a', name: 'Booking', status: 'slow' }]}
+      updated="2027-03-12T14:10:00Z"
+      timeZone="Europe/Tallinn"
+      incidents={[
+        {
+          id: 'i',
+          title: 'Slow payments',
+          status: 'monitoring',
+          updates: [{ time: '2027-03-12T14:05:00Z', status: 'monitoring', text: 'Watching.' }],
+        },
+      ]}
+      pastHref={evil}
+    />,
+  ),
+  help: renderToString(
+    <HelpHome title="How can we help?" topics={[{ id: 't', title: 'Paying', href: evil, count: 3 }]} />,
+  ),
+}
+
+describe('wave 10 batch 1 on the server', () => {
+  it('renders every part to HTML, with no inline style and no javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave10)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(styleProperties(out), name).toEqual([])
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+  })
+
+  it('sends the words, the dates in the venue’s zone and the ids', () => {
+    expect(wave10.callout).toContain('role="note"')
+    expect(wave10.pager).toContain('rel="next"')
+    expect(wave10.changelog).toContain('id="v1.4.0"')
+    expect(wave10.changelog).toContain('12 March 2027')
+    expect(wave10.status).toContain('Some systems are slow')
+    expect(wave10.status).toContain('12 March 2027 at 16:10')
+    expect(wave10.help).toContain('3 articles')
   })
 })

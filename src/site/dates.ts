@@ -66,6 +66,17 @@ export function longDate(iso: string, locale = 'en-GB'): string {
   return moment ? format(locale, LONG).format(moment.at) : iso
 }
 
+/**
+ * A date, or a date and time: "12 March 2027" or "12 March 2027 at 14:05" in en-GB. An instant
+ * (with `Z` or an offset) is shown in `timeZone`; a value without one as written. The value as
+ * written when it is not a date.
+ */
+export function dateTimeText(iso: string, locale = 'en-GB', timeZone = 'UTC'): string {
+  const moment = readMoment(iso, timeZone)
+  if (!moment) return iso
+  return format(locale, moment.hasTime ? { ...LONG, ...TIME } : LONG).format(moment.at)
+}
+
 const sameDay = (a: Date, b: Date) => a.toISOString().slice(0, 10) === b.toISOString().slice(0, 10)
 const sameMonth = (a: Date, b: Date) => a.toISOString().slice(0, 7) === b.toISOString().slice(0, 7)
 

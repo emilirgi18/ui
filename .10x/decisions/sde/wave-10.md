@@ -37,3 +37,39 @@
       from 768px (`className="max-md:hidden"`).
     - On phones the open panel is placed within the screen (`fixed`, 1rem from each side).
     - ADR-021's update records it.
+
+## W1 Server-safe (2026-12-21)
+- **Built:**
+  - `Callout`: tones note, tip, warning, danger; titles by tone.
+  - Prose's `.markdown-alert` styles: note, tip, important (the action colour), warning, caution.
+  - `PostPager`.
+  - `Changelog`: ids `v{version}`, else the date with `-2` for a repeat; kinds grouped in a fixed
+    order under a heading one level down.
+  - `StatusBoard`: summary from the worst status (down, slow, maintenance, up); groups; open
+    incidents, then past ones; `pastHref`.
+  - `HelpHome`.
+  - `share-links.ts`.
+  - `structured-data.ts`: `jsonLd` plus seven helpers, and `openingHoursData`, which groups days
+    with the same times.
+  - All exported from `/site`; all server-safe (check-dist: 110 server-safe modules, +7).
+- **Deviations from the plan:**
+  - **Callout is `<aside role="note">`**, not a bare `aside`. A bare one is a complementary
+    landmark, and a page with several would trip axe's `landmark-unique`; a note is what it is.
+  - **No `iso-dates.ts`.** `dates.ts` already reads ISO values in a zone (`readMoment`); it gains
+    `dateTimeText(iso, locale, timeZone)`, "12 March 2027 at 16:10".
+  - **HelpHome's cards** use PostList's stretched link (a plain `<a>` in the heading), not
+    LinkCard, which is a client part. HelpHome gains `titleLevel` (1 or 2) for a help home under
+    the page's own h1.
+- **Checks:**
+  - `npm run check` green: 684 tests (+30: site-docs, site-help, site-updates, share-links,
+    structured-data, dates, the server-render "wave 10" block).
+  - `/site` 100.94 kB: its line raised from 100 to 101 kB, under the owner's wave 10 decision
+    ("In /site, raise its line"). The app set is unchanged at 233.87 kB.
+  - `npm run a11y`: 197 stories × 2 themes, 0 violations. One finding was in a story (two pagers
+    with one name on one page), fixed by naming each.
+  - Geometry: 564 views identical to wave 9's QA baseline at 100% and at 200% text.
+  - The 9 new stories:
+    - Chromium at 320, 390 and 1440, 390 and 1440 at 200%: 45 views clean;
+    - Firefox: 27 views clean;
+    - the only console error is Storybook's favicon 404;
+    - screenshots read at 1440, in dark and at 320 with 200% text.

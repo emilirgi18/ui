@@ -472,6 +472,44 @@
   :where([data-slot='prose']) > :where(figure, pre, table, img, video, iframe) {
     margin-block: 2em;
   }
+  /* the alerts a Markdown tool writes for `> [!NOTE]` (GitHub's markup: .markdown-alert, its type
+     and a .markdown-alert-title), drawn as Callout draws its tones (ADR-021) */
+  :where([data-slot='prose']) :where(.markdown-alert) {
+    --alert: var(--color-info);
+    border: 1px solid color-mix(in oklab, var(--alert) 35%, transparent);
+    border-radius: var(--radius-box);
+    background-color: color-mix(in oklab, var(--alert) 8%, transparent);
+    padding: 1rem;
+  }
+  :where([data-slot='prose']) :where(.markdown-alert-tip) {
+    --alert: var(--color-success);
+  }
+  :where([data-slot='prose']) :where(.markdown-alert-important) {
+    --alert: var(--color-action);
+  }
+  :where([data-slot='prose']) :where(.markdown-alert-warning) {
+    --alert: var(--color-warning);
+    border-color: color-mix(in oklab, var(--alert) 40%, transparent);
+    background-color: color-mix(in oklab, var(--alert) 10%, transparent);
+  }
+  :where([data-slot='prose']) :where(.markdown-alert-caution) {
+    --alert: var(--color-danger);
+  }
+  :where([data-slot='prose']) :where(.markdown-alert) > :where(* + *) {
+    margin-top: 0.5em;
+  }
+  :where([data-slot='prose']) :where(.markdown-alert-title) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  :where([data-slot='prose']) :where(.markdown-alert-title svg) {
+    flex-shrink: 0;
+    fill: currentColor;
+    color: var(--alert);
+  }
   :where([data-slot='prose']) > :where(:first-child) {
     margin-top: 0;
   }

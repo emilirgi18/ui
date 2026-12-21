@@ -110,3 +110,53 @@ export {
 } from './ProductHeader.js'
 export type { ProductOption, ProductOptionValue, ProductVariant, ProductChoice } from './product-options.js'
 export { Cart, type CartProps, type CartLine, type CartLabels } from './Cart.js'
+// wave 10 (ADR-021): docs, help, updates, settings and sharing
+export { Callout, type CalloutProps, type CalloutTone } from './Callout.js'
+export { PostPager, type PostPagerProps, type PostPagerLink } from './PostPager.js'
+export {
+  Changelog,
+  type ChangelogProps,
+  type ChangelogEntry,
+  type ChangelogChange,
+  type ChangelogLabels,
+  type ChangeKind,
+} from './Changelog.js'
+export {
+  StatusBoard,
+  type StatusBoardProps,
+  type StatusBoardLabels,
+  type StatusSystem,
+  type StatusGroup,
+  type StatusIncident,
+  type IncidentUpdate,
+  type SystemStatus,
+  type IncidentStatus,
+} from './StatusBoard.js'
+export {
+  HelpHome,
+  type HelpHomeProps,
+  type HelpHomeLabels,
+  type HelpTopic,
+  type HelpLink,
+} from './HelpHome.js'
+export { shareLinks, type ShareLink, type ShareLinksInput, type ShareNetwork } from './share-links.js'
+export {
+  jsonLd,
+  articleData,
+  breadcrumbData,
+  faqData,
+  organizationData,
+  localBusinessData,
+  openingHoursData,
+  productData,
+  eventData,
+  type StructuredData,
+  type DataPerson,
+  type DataAddress,
+  type DataAvailability,
+  type ArticleDataInput,
+  type OrganizationDataInput,
+  type LocalBusinessDataInput,
+  type ProductDataInput,
+  type EventDataInput,
+} from './structured-data.js'
