@@ -1,7 +1,17 @@
 # Handoff
 
-**From:** Architect + Staff Engineer (wave 9 design) · **To:** Engineering Manager + Senior
-Engineer (planning)
+**From:** Engineering Manager + Senior Engineer (wave 9 planning) · **To:** SDE
+
+- **Plan:** `decisions/engineering-manager/wave-9.md` (W0–W5, 29 tasks), approach per part in
+  `decisions/senior-engineer/wave-9.md`. Spec, ADR-020 and design notes as listed below.
+- **Start with W0 (the spike):** NumberField before hydration (T0.1), BeforeAfter's touch scroll
+  (T0.2), the cart's timed post (T0.3), SiteHeader's `end` at 320px and first size readings (T0.4).
+  Their results may switch T2.3, T3.4 and T4.1 to the spec's fallbacks.
+- `/site`'s line (82 kB) is raised only after the owner sees the measured number.
+
+## History
+
+### From: Architect + Staff Engineer (wave 9 design) · To: Engineering Manager + Senior Engineer (planning)
 
 - **Spec approved** (owner, 2026-12-21): `specs/2026-12-21-wave-9-design.md`, branch `wave-9`.
 - **ADR-020** (`adrs/020-wave-9-shop-parts-in-site-strings-and-forms.md`): all in `/site`; prices as
@@ -15,11 +25,7 @@ Engineer (planning)
 - Planning next: the spike first (NumberField before hydration, BeforeAfter's touch scroll, the
   cart's timed post, SiteHeader at 320px).
 
-## History
-
-### From: Product Manager + Architect (wave 9 brainstorm) · To: the owner (spec review), then
-
-Strategy and Design
+### From: Product Manager + Architect (wave 9 brainstorm) · To: the owner (spec review), then Strategy and Design
 
 - **Wave 9 (shop and places)** spec for review: `specs/2026-12-21-wave-9-design.md`, branch `wave-9`.
   ProductGrid and ProductCard, ProductHeader, Cart, OrderSummary, CartLink (with a new `end` slot in

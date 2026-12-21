@@ -4,9 +4,17 @@
 **Updated:** 2026-12-21
 
 ## Wave 9: shop and places (2026-12-21)
-**Phase:** Design complete. Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
-branch `wave-9` from `main` at `c917486`. ADR-020 accepted. Notes: `decisions/{cto,product-manager,architect,staff-engineer}/wave-9.md`.
-Next: planning. No code yet.
+**Phase:** Planning complete. Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
+branch `wave-9` from `main` at `c917486`. ADR-020 accepted. Notes: `decisions/*/wave-9.md`.
+
+| Batch | Tasks | State |
+|---|---|---|
+| W0 Spike | NumberField before hydration; BeforeAfter's touch; the cart's timed post; SiteHeader at 320 | to do |
+| W1 Server-safe | prices, Rating, ProductCard and ProductGrid, PriceList, OrderSummary, CartLink and `end`, AppFrame's phone | to do |
+| W2 Interactive | RatingInput, ScrollRow, BeforeAfter, Locations | to do |
+| W3 ProductHeader | the shared dialog, option helpers, gallery, options and form, result | to do |
+| W4 Cart | lines and form, the timed post, Remove and focus, layout | to do |
+| W5 Release prep | server render, README, changeset, size lines (owner), geometry, sweeps | to do |
 
 ## Fix: the story sweep's resize checks (2026-12-21)
 CI failed on `main` at `9515ad6` in the accessibility sweep: its 320px guard read the Toolbar More
