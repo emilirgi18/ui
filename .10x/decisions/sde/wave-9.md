@@ -164,3 +164,42 @@ ProductAdded (Shop).
     photo that opened it.
   - A typed 9 with 3 left became 3.
   - At 1440 the column is sticky at 96px and the main photo 780px tall.
+
+## W4 Cart (2026-12-21)
+Built: `Cart.tsx` (exported with `CartLine`, `CartLabels`); the quantity field's `hideLabel`. Tests:
+Cart in `site-cart.test.tsx` (9), a "wave 9 batch 4 on the server" block in `server-render.test.tsx`
+(2). Stories: CartPage (a URL), CartWithAction (a stand-in app answering in 400 ms), EmptyCart.
+
+### Deviations from the plan
+- **A hidden update button comes first in the form.** The first submit button is the form's
+  default, and Enter in a quantity would have clicked the first line's Remove. The hidden
+  `intent=update` button is the default and the timed post's submitter.
+- **The form's reset is cancelled**, as in ProductHeader. React resets a form after its action,
+  and React Aria would then put each quantity back and fire `onChange`. That would start the timer
+  and post again. The app's new `lines` reset the quantities instead.
+- **Any post drops a waiting timed one** (`onSubmitCapture`): Enter, Remove or "Update cart" posts
+  once.
+- **Remove keeps its button while removing.** It reads "Removing…" and is `aria-disabled`, not
+  swapped for text, so focus stays on it if the app keeps the line. `ActionSettled` clears it.
+- **The summary is outside the form** (OrderSummary has its own code form) and isn't shown when the
+  cart is empty.
+- **The empty state's heading** gets `tabindex="-1"` only when focus moves to it after the last
+  Remove. With the app's own `empty`, focus goes to its first heading.
+- **A line's total stays at its top right** at every width (a grid, not a wrapping row): at 320px it
+  wrapped under the unit price and the two prices read alike.
+- **Before the script runs with a client function as `action`**, React renders the form with its
+  `javascript:throw` placeholder action. Posting before the script needs a URL or a server action
+  (React's own rule; the README will say so for every form part).
+
+### Checks
+- `npm run check` green: 634 tests (623 + 11), check-dist 85 client and 102 server-safe modules.
+- Sizes: `/site` 96.61 of 100 kB (+0.86). "Cart with OrderSummary" 34.05 kB, line 37 kB.
+- Geometry: all 510 views of the existing stories identical to `main` at `c917486`; 188 stories,
+  none sideways.
+- `npm run a11y`: 188 stories × light and dark, 0 violations.
+- Chromium: the 18 wave 9 stories, 90 views clean (the favicon 404). Firefox: 54 views clean.
+- In Chromium at 390 with the React action:
+  - Two presses on + gave one post, answered about 1.1 s later (600 ms pause, 400 ms app).
+  - Remove read "Removing…" with focus kept. After the new lines arrived, focus was on the next
+    line's quantity.
+  - Enter posted at once.

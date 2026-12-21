@@ -1,6 +1,20 @@
 # Handoff
 
-**From:** SDE (wave 9, W3) · **To:** SDE (W4)
+**From:** SDE (wave 9, W4) · **To:** SDE (W5, release prep)
+
+- **Built:** every wave 9 part; W4's Cart notes in `decisions/sde/wave-9.md` (W4).
+- **Next, W5:**
+  - The README: the shop and places, every form's field names, an `Intl.NumberFormat` example, the
+    CSP list (BeforeAfter's `--split` and track), SiteHeader's 320px note, and that posting before
+    the script needs a URL or a server action.
+  - ADR-020 final; a minor changeset.
+  - The last geometry and sweeps against `c917486`.
+- **Size:** `/site` 96.61 of 100 kB; every new part has its own line.
+- Then QA and security (phase 5); merging and pushing only on the owner's word.
+
+## History
+
+### From: SDE (wave 9, W3) · To: SDE (W4)
 
 - **Built:** ProductHeader, the shared photo dialog, the option helpers and the quantity field;
   notes in `decisions/sde/wave-9.md` (W3).
@@ -10,7 +24,6 @@
 - **Size:** `/site` 95.75 of 100 kB; Cart has 4.25 kB of room. Past 100 kB, the owner sets the line.
 - **Next, W4:** Cart: lines and form, the timed post with a React action, Remove and focus, layout.
 
-## History
 
 ### From: SDE (wave 9, W2) · To: SDE (W3)
 
