@@ -87,3 +87,33 @@ RadioGroup 0.65, Badge 0.40, shared code counted once).
   may import every app folder).
 - Constrains W10 and W11: forms there post to the app's action with fixed names and `formFields`,
   and options are never disabled.
+
+## Update 2026-12-21: built
+Built as decided on branch `wave-9`. What the build added to the decision:
+- **Quantities post from the visible input** (`name` on React Aria's `Input`, whole numbers, no
+  grouping). React Aria's own `name` posts from a hidden input that typing doesn't change until the
+  script runs (spike T0.1).
+- **React's form reset is cancelled** in ProductHeader and Cart. After a React action React resets
+  the form, and React Aria then puts each radio and quantity back to its first value. In the cart
+  that would also post again. React Aria skips a cancelled reset, so the choice stays, and the
+  cart's quantities come from the app's new `lines`.
+- **The cart's first submit button is a hidden `intent=update`**, so Enter in a quantity updates
+  instead of pressing the first line's Remove. It is also the timed post's submitter. Any post
+  drops a waiting timed one.
+- **Posting before the script needs a URL or a server function:** React renders a browser-only
+  function `action` with a placeholder that posts nothing. The README says so for every form part.
+- **BeforeAfter on touch** (spike T0.2, Chromium and Firefox): React Aria starts a drag on its
+  track's pointerdown and touchstart and cancels the touch. The part holds both back for touches on
+  the photos and moves the divider itself on a sideways drag or a tap; the track is `pan-y`.
+  Vertical swipes scroll the page.
+- **ProductHeader's photos from 1024px** sit beside the thumbnails, with the main photo's width
+  capped so its height fits the screen under the header: a sticky column taller than the screen
+  never shows its bottom.
+- **SiteHeader at 320px with text at 200%** can't hold a long name, a CartLink and the menu (spike
+  T0.4). The brand now wraps (`min-w-0`), which also fixed a long name running under the menu
+  button before `end`. The README advises a short name or a `mark` there.
+- **check-dist** counts any `useX(` call as a hook, so a module whose only hook is the package's own
+  (Locations' `useMinute`) still gets `'use client'`.
+- **Sizes** (owner's decision): `/site` 100 kB for the wave (96.61 kB built); its own lines for
+  ProductHeader (49), Cart with OrderSummary (37), RatingInput (27), BeforeAfter (24), ScrollRow
+  (23), Locations (13) and the server-safe shop and place parts (15).

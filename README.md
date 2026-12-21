@@ -71,11 +71,10 @@ export default function Page() {
 
 `Section`, `SectionGroup`, `SectionFill`, `SectionHead` (on the left edge or `align="centre"`),
 `RuledList`, `RuledRow`, `TimelineList`, `SiteHeader` (`centre` or `split`; a word with a `menu`
-opens a panel of links and `cards`), `AnnouncementBar`, `MediaCard`, `SiteFooter` (`columns`,
-`dark`, `visit` or `minimal`), `Closing` (the close above a `SiteFooter`) and `NotFound` (a missing
-page). Each section is one or
-two screens tall, and all of them share the same left and right edges. They need one more
-stylesheet, after the others:
+opens a panel of links and `cards`; `end` holds a `CartLink`), `AnnouncementBar`, `MediaCard`,
+`SiteFooter` (`columns`, `dark`, `visit` or `minimal`), `Closing` (the close above a `SiteFooter`)
+and `NotFound` (a missing page). Each section is one or two screens tall, and all of them share the
+same left and right edges. They need one more stylesheet, after the others:
 
 ```css
 @import '@emilirgi/ui/site.css';
@@ -86,12 +85,14 @@ own headings start at h3: `FeatureGrid` (`grid`, `bento` or `list`), `FeatureRow
 `LogoRow` (a `row` of boxes, or a `wall` of up to 24 split by hairlines), `Steps` (`numbers` or
 `line`), `Pricing`, `ComparisonTable`, `Quote` (`default` or `pull`, with a portrait or a `logo`),
 `QuoteRow` (two or three quotes), `PeopleRow` (each person with an optional `bio`), `PhotoPair`,
-`PhotoBand` (edge to edge), `Gallery`, `AppFrame`, `VideoFrame`, `ActionBand`, `FAQ` (every answer
-showing, in `rows` or `columns`, with an optional `aside` beside them), `ContactDetails`,
-`ContactForm`, `Hours`, `Booking` and `EventCalendar` (see "Dates and booking"). All render in a
-Server Component except `Hours`, which works out "Open now" in the venue's time zone once the page
+`PhotoBand` (edge to edge), `Gallery`, `AppFrame` (a `browser` or a `phone`), `VideoFrame`,
+`ActionBand`, `FAQ` (every answer showing, in `rows` or `columns`, with an optional `aside` beside
+them), `ContactDetails`, `ContactForm`, `Hours`, `Booking` and `EventCalendar` (see "Dates and
+booking"), and the shop and place parts (see "Shop and places"). All render in a Server Component
+except `Hours` and `Locations`, which work out "Open now" in the venue's time zone once the page
 runs, so a cached page is never wrong, and `VideoFrame`, `SignupForm`, `ContactForm`, `Gallery`,
-`Booking` and `EventCalendar`, which run in the browser.
+`Booking`, `EventCalendar`, `ProductHeader`, `Cart`, `RatingInput`, `ScrollRow` and `BeforeAfter`,
+which run in the browser.
 
 ### The first screen and the last
 
@@ -332,6 +333,83 @@ export default {
   plugins: [{ ...optimizeLocales.vite({ locales: ['en-GB', 'et-EE'] }), enforce: 'pre' }],
 }
 ```
+
+### Shop and places
+
+The shop's parts show what your server works out and post back to it. The package keeps no cart,
+counts no stock and never adds up money.
+
+- `ProductGrid` and `ProductCard`: products two across, three from 768px, four from 1280px, each
+  with its photo, name (the only link), price, a small `Rating`, badges and up to four colour dots.
+- `ProductHeader`: one product's first screen: photos, name, rating, price, options and "Add to
+  cart". From 1024px the photos stay in view beside the details, and "Open larger" opens them in
+  `Gallery`'s dialog.
+- `Cart`: one form of lines (photo, name, options, price, quantity, Remove, total) with your
+  `OrderSummary` beside it.
+- `OrderSummary`: your rows, the total, a note, a discount code field and the way to checkout.
+- `CartLink`: the cart icon and its count, for `SiteHeader`'s `end`.
+- `Price` and `Rating`: a reduced price reads "Was €30.00, now €24.00". A rating needs its `count`
+  and `source` ("4.6 out of 5 from 128 reviews on Google"), because a score alone says nothing.
+- `RatingInput`: five stars that are radios, for a review form.
+- `PriceList`: a menu or a price list by section, with marks ("V", "GF") and their key.
+- `Locations`: your places with today's hours, "Open now" in each place's zone and a link for
+  directions to your own map address. No map is loaded.
+- `ScrollRow`: photos or cards side by side that the visitor scrolls, with Previous and Next once
+  the page runs. Nothing moves by itself.
+- `BeforeAfter`: two photos split by a divider that the visitor drags, moves with the arrow keys, or
+  clicks. On a phone the page still scrolls up and down over it; a sideways drag or a tap moves it.
+
+**Prices are your strings.** Format them on your server, in your currency and language, and pass
+the totals too:
+
+```ts
+const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
+euro.format(24) // "€24.00"
+```
+
+**Each form posts fixed names** to its `action`, with your `formFields` (a CSRF token) inside:
+
+| Part                  | Posts                                                                                     |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| `ProductHeader`       | `product`, each option by its `name`, `quantity`, `variant` once the page runs            |
+| `Cart`                | `line` and `quantity` in pairs (`getAll` both), then `intent=update` or `remove` (a line) |
+| `OrderSummary`'s code | `code`                                                                                    |
+| `RatingInput`         | `rating` (or its `name`), a number from 1 to 5                                            |
+
+The forms work before the page's script runs when `action` is a URL or a server function (`'use
+server'`, or `useActionState` around one). A function that runs only in the browser posts nothing
+until the page has run. Before then, `ProductHeader` posts the chosen options without `variant`:
+work the variant out from them. **Check every post on your server:** that the product and variant
+exist and match the options, and that the quantity is in stock. A post can carry any values.
+
+```tsx
+'use client'
+import { useActionState } from 'react'
+import { ProductHeader } from '@emilirgi/ui/site'
+import { addToCart } from './actions' // 'use server': checks the post, returns { message, tone }
+
+export function Product({ product }: { product: ShopProduct }) {
+  const [answer, add] = useActionState(addToCart, {})
+  return <ProductHeader {...product} action={add} formFields={<CsrfField />} {...answer} />
+}
+```
+
+- **Options are never disabled.** A value that the other choices don't make is marked "Not
+  available" and stays choosable; choosing it moves them to the first combination that has it, and
+  a status line says "Size changed to M". A sold-out combination turns the button into "Sold out".
+  Disabled radios would be skipped by the keyboard.
+- **Photos follow the options:** give a photo the option value it shows (`value: 'sage'`) and it
+  shows while that value is chosen, with the photos that have none.
+- **The cart posts by itself only with a function `action`:** a changed quantity posts 600 ms after
+  the last change, and "Update cart" hides. With a URL it would load a new page mid-change, so
+  "Update cart" stays. Pass back the new `lines`, and `message` ("Cart updated") to announce. After
+  a Remove, focus moves to the next line once the new lines arrive.
+
+`SiteHeader`'s `end` stays in the bar beside the menu button on a phone. On a 320px screen with
+text at 200% a long name, a cart and the menu don't fit in one bar: keep the name short there, or
+pass only a `mark`.
+
+`AppFrame device="phone"` shows a phone screen: an app's screen at a phone's width.
 
 ## An app's frame
 
@@ -693,9 +771,10 @@ Some components write a `style` attribute:
   and a table row's level.
 - Positions: `ProgressBar` and `Meter` their fill's width; `Slider` and `RangeSlider` their fill and
   thumbs (`left`, `width`, `transform`, `touch-action`).
-- React Aria's native inputs inside `Checkbox`, `Radio`, `Switch`, `Slider`, `RangeSlider` and
-  `TimeSlots`, hidden from sight with `position`, `clip`, `width` and the like; `display` in a few
-  collections.
+- `BeforeAfter` its photos' split (`--split`) and its track's `touch-action`.
+- React Aria's native inputs inside `Checkbox`, `Radio`, `Switch`, `Slider`, `RangeSlider`,
+  `TimeSlots`, `RatingInput` and `ProductHeader`'s options, hidden from sight with `position`,
+  `clip`, `width` and the like; `display` in a few collections.
 - The date and time fields: each segment's `caret-color` and `unicode-bidi`, and React
   Aria's hidden input for autofill (`top`, `left` and the hiding properties). The calendars, the
   `Schedule` grid and the other site parts write none: `Schedule` places its sessions with
