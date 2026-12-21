@@ -83,6 +83,14 @@ const stories = Object.values(index.entries).filter(
 
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] })
 const page = await browser.newPage({ viewport: { width: 1024, height: 768 } })
+// Parts that fit themselves to their box (Toolbar's More menu, the long lists) answer a resize a frame
+// or a task later, through a ResizeObserver and a React update; reflow is about the page once settled.
+// One frame was not enough on CI's runners (the More menu read as sideways at 320px).
+const settle = () =>
+  page.evaluate(
+    () =>
+      new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done, 50)))),
+  )
 let failures = 0
 for (const story of stories) {
   for (const theme of ['light', 'dark']) {
@@ -157,6 +165,7 @@ for (const story of stories) {
     // then text at 200%
     if (theme === 'light') {
       await page.setViewportSize({ width: 320, height: 640 })
+      await settle()
       const past = await page.evaluate(
         () =>
           new Promise((done) =>
@@ -183,11 +192,13 @@ for (const story of stories) {
       // screen no section's content runs past its box onto the next
       const large = await page.addStyleTag({ content: 'html { font-size: 200% !important }' })
       await page.setViewportSize({ width: 390, height: 844 })
+      await settle()
       const wide = await page.evaluate(() => {
         const page = document.documentElement
         return page.scrollWidth > page.clientWidth
       })
       await page.setViewportSize({ width: 1440, height: 900 })
+      await settle()
       const spilt = await page.evaluate(() =>
         [...document.querySelectorAll('.section, .closing')]
           .filter((box) => box.scrollHeight > box.clientHeight + 1)

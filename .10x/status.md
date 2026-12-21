@@ -3,6 +3,15 @@
 **Phase:** Released: 0.4.0 on npm (latest). Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-21
 
+## Fix: the story sweep's resize checks (2026-12-21)
+CI failed on `main` at `9515ad6` in the accessibility sweep: its 320px guard read the Toolbar More
+menu story as sideways. The same story passed CI on `4216c1c` with no change between: a timing race.
+The guard checked one frame after resizing, before the toolbar's ResizeObserver and React update had
+folded it (a resize-then-one-frame check sees it unfolded 5 times in 8; settled, 0). Loaded at 320px
+it never overflows. Fix on branch `fix-a11y-settle`: the sweep waits two frames and 50 ms after each
+resize (320px, and 390 and 1440 with 200% text); full sweep 170 × 2, 0 violations. Waiting on the
+owner's word to merge and push.
+
 ## Fix: `/site` broken on macOS and Windows (2026-12-21)
 `dist/site/Hours.js` and `dist/site/hours.js` are one file on file systems that ignore case, so
 `@emilirgi/ui/site` failed to load there (0.4.0 has it). Fixed on branch
