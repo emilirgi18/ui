@@ -10,7 +10,7 @@ import {
   type SpecialDay,
   type TimeRange,
   type Week,
-} from './hours.js'
+} from './opening-hours.js'
 
 export type HoursLabels = {
   /** The table's caption, for screen readers. */

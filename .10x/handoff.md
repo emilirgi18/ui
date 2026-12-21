@@ -7,10 +7,10 @@
 - **The dates split** (ADR-019) is built on `dates-split` (`342ac73`, plus a state commit): the date
   fields in the main entry, Booking and EventCalendar in `/site`, no `/dates`. `npm run check`
   green; layouts unchanged. Notes: `decisions/architect/dates-split.md`, `decisions/sde/dates-split.md`.
-- **Order before publishing:** merge `dates-split` (a fast-forward while `main` hasn't moved) and
-  the hours file-name fix (a separate session's branch) before Version PR #9, or `/dates` ships once
-  and `/site` stays broken on macOS and Windows.
-- **Owner's word needed:** merging and pushing each branch; publishing.
+- **Merged into `main`** on the owner's word (2026-12-21): `dates-split` (a fast-forward) and the
+  `/site` case fix (`df689b2`, a merge commit), so Version PR #9 (0.5.0) ships waves 7 and 8, the
+  date fields in the main entry and `/site` working on macOS and Windows.
+- **Owner's word needed:** publishing (merging Version PR #9).
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
 
 ## History

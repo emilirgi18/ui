@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, dayRows, statusAt, upcomingSpecial, weekdayOf, zonedNow, type Week } from './hours.js'
+import {
+  addDays,
+  dayRows,
+  statusAt,
+  upcomingSpecial,
+  weekdayOf,
+  zonedNow,
+  type Week,
+} from './opening-hours.js'
 
 const week: Week = {
   mon: [['08:00', '18:00']],

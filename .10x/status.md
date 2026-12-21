@@ -1,7 +1,14 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.4.0 on npm (latest). Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. The dates split (ADR-019) is built on `dates-split`, waiting on the owner's word to merge, and must land before #9
+**Phase:** Released: 0.4.0 on npm (latest). Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-21
+
+## Fix: `/site` broken on macOS and Windows (2026-12-21)
+`dist/site/Hours.js` and `dist/site/hours.js` are one file on file systems that ignore case, so
+`@emilirgi/ui/site` failed to load there (0.4.0 has it). Fixed on branch
+`claude/awesome-poincare-ba771c`, merged into `main` on the owner's word (2026-12-21): the helpers moved to `site/opening-hours.ts` (no public name
+changes), check-dist and a test now fail on any case clash, patch changeset
+`site-installs-on-macos-and-windows.md`; `npm run check` green. It ships in 0.5.0. Notes: `decisions/sde/fix-site-case-clash.md`.
 
 ## Roadmap after 0.4.0 (2026-12-20)
 Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
@@ -9,8 +16,8 @@ Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 
 ## Dates split (ADR-019)
 **Phase:** built and checked 2026-12-21 on branch `dates-split` (from `main` at `4216c1c`; commit
-`342ac73`). **Waiting on the owner's word to merge and push; it must land before Version PR #9 is
-merged**, or `/dates` ships once. The owner asked to merge the dates into the main package and
+`342ac73`); **merged into `main` on the owner's word** ("Yes, merge and push", 2026-12-21), with the
+case fix, before Version PR #9, so `/dates` never ships. The owner asked to merge the dates into the main package and
 chose the split, and raised the app set line to 236 kB and `/site` to 82 kB.
 
 - The date fields (DateField, TimeField, DatePicker, DateRangePicker, Calendar, RangeCalendar,
@@ -18,9 +25,8 @@ chose the split, and raised the app set line to 236 kB and `/site` to 82 kB.
 - `npm run check` green (560 tests); app set 233.84 of 236, `/site` 79.17 of 82; story layouts
   identical to `4f4b643` (471 views). Notes: `decisions/architect/dates-split.md`,
   `decisions/sde/dates-split.md`.
-- **In a separate session:** renaming `src/site/hours.ts`, whose built `hours.js` clashes with
-  `Hours.js` on macOS and Windows (in 0.4.0 too), with a check-dist guard and a patch changeset.
-  It should also land before #9.
+- **The case fix** (a separate session) merged beside it: see "Fix: `/site` broken on macOS and
+  Windows" above.
 
 ## Wave 8: app data and input
 **Phase:** 6 Delivered 2026-12-21: **merged and pushed** on the owner's word ("Yes, merge and

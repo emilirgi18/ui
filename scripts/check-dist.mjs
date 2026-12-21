@@ -1,9 +1,11 @@
 /*
   After the build (ADR-002): every module that uses React Aria, a hook or context starts with
-  "use client"; no other module and no entry barrel does; every export path exists.
+  "use client"; no other module and no entry barrel does; every export path exists; no two paths
+  differ only in case.
 */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { allPaths, caseClashes } from './case-clashes.mjs'
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 const problems = []
@@ -37,6 +39,10 @@ for (const file of walk('dist').filter((f) => f.endsWith('.js'))) {
   if (needs) client++
   else server++
 }
+
+// macOS and Windows ignore case: two such paths install as one file and an entry breaks
+for (const [a, b] of caseClashes(allPaths('dist')))
+  problems.push(`${a} and ${b} differ only in case: they are one file on macOS and Windows`)
 
 for (const [path, target] of Object.entries(pkg.exports)) {
   const targets = typeof target === 'string' ? [target] : Object.values(target)

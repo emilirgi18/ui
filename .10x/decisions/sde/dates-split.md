@@ -23,3 +23,10 @@
 - Story layouts against `4f4b643`, both measured the same minute: 471 shared views identical
   (Hours' "Open now" line follows the clock, so it only matches when measured together).
 - No name clashes between the date exports and the main entry.
+
+## Merged (2026-12-21)
+Fast-forwarded into `main` with the `/site` case fix merged beside it (owner's word). The merged tree:
+`npm run check` green, 563 tests, no case clashes in `dist`. One full run failed
+`site-contact.test.tsx` "a success: announced" (the status was still empty); it passed alone three
+times and on the rerun, and never failed before in this project's logs: a timing flake under load,
+watched.
