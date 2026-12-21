@@ -1,6 +1,20 @@
 # Handoff
 
-**From:** Architect + Staff Engineer (wave 10, design) · **To:** EM + Senior Engineer (planning)
+**From:** EM + Senior Engineer (wave 10, planning) · **To:** SDE (W0 spike, then W1)
+
+- **Plan:** `decisions/engineering-manager/wave-10.md` (W0–W5, 30 tasks); approach per part in
+  `decisions/senior-engineer/wave-10.md`.
+- **W0 first:**
+  - T0.1: `data-theme="system"` against every story's geometry and contrast.
+  - T0.2: the search dialog's keyboard and size.
+  - T0.3: a `<details>` LanguageSwitch in the 320px header.
+  Each has a fallback in the plan's risks.
+- **Rules:** `/site` under 120 kB (ask the owner before); every form ContactForm's shape; text,
+  never HTML, from search and status data; merges and pushes only on the owner's word.
+
+## History
+
+### From: Architect + Staff Engineer (wave 10, design) · To: EM + Senior Engineer (planning)
 
 - **ADR-021** (accepted):
   - all in `/site`;
@@ -17,7 +31,6 @@
 - **Plan W0 first:** `data-theme="system"` against every story; the dialog's size; LanguageSwitch
   in SiteHeader's `end` at 320px.
 
-## History
 
 ### From: CTO + PM (wave 10, strategy) · To: Architect + Staff Engineer (design)
 

@@ -15,3 +15,4 @@
 | wave-7 | [wave-7.md](wave-7.md) | Approach written 2026-12-20 |
 | wave-8 | [wave-8.md](wave-8.md) | Approach per part on React Aria; one drag-handle press menu; pure reorder helpers |
 | wave-9 | [wave-9.md](wave-9.md) | Approach per part; pure option helpers; one form shape with ContactForm |
+| wave-10 | [wave-10.md](wave-10.md) | Approach per part; pure helpers (marks, structured data, share links, dates, theme); one form shape |

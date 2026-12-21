@@ -4,9 +4,18 @@
 **Updated:** 2026-12-21
 
 ## Wave 10: docs, help and updates (2026-12-21)
-**Phase:** 2 Design done (ADR-021: search dialog on `/site`'s own dialog, `data-theme="system"`); next Planning. Spec approved by the owner (2026-12-21, "Spec is
+**Phase:** 3 Planning done (W0–W5, 30 tasks); next W0 spike. ADR-021: search dialog on `/site`'s own dialog, `data-theme="system"`. Spec approved by the owner (2026-12-21, "Spec is
 a go"): `specs/2026-12-21-wave-10-design.md`, branch `wave-10` from `main` at `eb416b3`. Notes:
 `decisions/*/wave-10.md`.
+
+| Batch | Tasks | State |
+|---|---|---|
+| W0 Spike | `data-theme="system"` against every story; the search dialog and its size; LanguageSwitch in the 320px header | next |
+| W1 Server-safe | Callout and Markdown alerts, PostPager, Changelog, StatusBoard, HelpHome, structured data, share links | — |
+| W2 Docs | DocsLayout, CodeBlock | — |
+| W3 Search | SiteSearch, SearchResults, the dialog, SearchTrigger | — |
+| W4 Settings and sharing | ThemeSwitch, LanguageSwitch, CookieSettings, Share, Helpful, TagFilter in place | — |
+| W5 Release prep | server render, README, changeset, size lines, geometry, sweeps | — |
 
 ## Fix: text typed before the script (2026-12-21)
 Wave 9's QA found that ContactForm, SignupForm and Booking lost text typed while the page's script

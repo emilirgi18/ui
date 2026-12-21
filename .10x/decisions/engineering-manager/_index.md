@@ -15,3 +15,4 @@
 | wave-7 | [wave-7.md](wave-7.md) | Planned 2026-12-20: W0–W3, 20 tasks |
 | wave-8 | [wave-8.md](wave-8.md) | W0–W5, 27 tasks; spikes first; the adapter waits on the owner's download word |
 | wave-9 | [wave-9.md](wave-9.md) | W0–W5, 29 tasks; spikes first; `/site`'s line after the owner sees it |
+| wave-10 | [wave-10.md](wave-10.md) | W0–W5, 30 tasks; spikes first (`system` theme, the dialog, a `<details>` menu at 320px); `/site` under 120 kB |
