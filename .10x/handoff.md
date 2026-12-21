@@ -2,13 +2,14 @@
 
 **From:** SDE (fix: text typed before the script) · **To:** the owner
 
-- **Fixed** on branch `fix-typed-before-script` (not pushed): text typed while the page's script
+- **Fixed** on branch `fix-typed-before-script`, merged into `main` and pushed on the owner's word
+  (2026-12-21): text typed while the page's script
   loads stays in every text, search, number and colour field, in ContactForm, SignupForm and
   Booking, and through the React Hook Form adapter. Notes: `decisions/sde/fix-typed-before-script.md`.
 - **Limits** (README): a TextArea that starts with text gets it back as React hydrates. NumberField
   and ColorField post their starting value until the script runs.
-- **Release:** patch changeset; it joins Version PR #9 (still 0.5.0). Merging into `main` and
-  pushing only on the owner's word.
+- **Release:** patch changeset; it joins Version PR #9 (still 0.5.0). Publishing is merging #9: the
+  owner's call.
 - **Owner actions open:** publishing Version PR #9; deleting the `NPM_TOKEN` secret.
 
 ## History
