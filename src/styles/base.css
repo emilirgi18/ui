@@ -28,6 +28,11 @@
   [data-theme='dark'] {
     color-scheme: dark;
   }
+  @media (prefers-color-scheme: dark) {
+    [data-theme='system'] {
+      color-scheme: dark;
+    }
+  }
 
   body {
     background-color: var(--color-bg);

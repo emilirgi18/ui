@@ -116,3 +116,11 @@ did:
   (`lib/typed.ts`).
 - Constrains W11: its forms keep this shape; a theme or language in an account page uses these
   parts.
+
+## Update 2026-12-21: spike
+- `data-theme="system"` is built as decided. The dark tokens are written twice, one copy under the
+  media query, and a test keeps them equal (decision 5's "build step or test": a test). All 188
+  stories render identically to dark on a dark device and to light on a light one.
+- Two items in SiteHeader's `end` (LanguageSwitch and CartLink) push its menu button past the edge
+  at 390px with 200% text. SiteHeader gains `menuEnd`, content at the end of its phone menu (default
+  none, so nothing changes for an app that doesn't pass it). On phones the language links go there.
