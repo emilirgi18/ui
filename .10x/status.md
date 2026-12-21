@@ -4,9 +4,9 @@
 **Updated:** 2026-12-21
 
 ## Wave 9: shop and places (2026-12-21)
-**Phase:** Strategy complete. Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
-branch `wave-9` from `main` at `c917486`. Strategy: `decisions/cto/wave-9.md`,
-`decisions/product-manager/wave-9.md`. Next: ADR-020 and the design notes. No code yet.
+**Phase:** Design complete. Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
+branch `wave-9` from `main` at `c917486`. ADR-020 accepted. Notes: `decisions/{cto,product-manager,architect,staff-engineer}/wave-9.md`.
+Next: planning. No code yet.
 
 ## Fix: the story sweep's resize checks (2026-12-21)
 CI failed on `main` at `9515ad6` in the accessibility sweep: its 320px guard read the Toolbar More

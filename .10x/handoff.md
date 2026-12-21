@@ -1,6 +1,24 @@
 # Handoff
 
-**From:** Product Manager + Architect (wave 9 brainstorm) · **To:** the owner (spec review), then
+**From:** Architect + Staff Engineer (wave 9 design) · **To:** Engineering Manager + Senior
+Engineer (planning)
+
+- **Spec approved** (owner, 2026-12-21): `specs/2026-12-21-wave-9-design.md`, branch `wave-9`.
+- **ADR-020** (`adrs/020-wave-9-shop-parts-in-site-strings-and-forms.md`): all in `/site`; prices as
+  the app's strings; forms to the app's action with fixed names; the cart auto-posts only with a
+  React action; options never disabled; still states before the script; SiteHeader `end`; Gallery's
+  dialog shared.
+- **Design:** `decisions/architect/wave-9.md` (parts, geometry, data flow, failure modes),
+  `decisions/staff-engineer/wave-9.md` (files, tests, stories, cross-cutting).
+- **Size:** `/site` 79.17 kB on its 82 kB line; the app parts wave 9 needs add about 12.5 kB
+  (esbuild); expected near 100 kB with wave 9's code. The owner sets the line after seeing it.
+- Planning next: the spike first (NumberField before hydration, BeforeAfter's touch scroll, the
+  cart's timed post, SiteHeader at 320px).
+
+## History
+
+### From: Product Manager + Architect (wave 9 brainstorm) · To: the owner (spec review), then
+
 Strategy and Design
 
 - **Wave 9 (shop and places)** spec for review: `specs/2026-12-21-wave-9-design.md`, branch `wave-9`.
@@ -11,8 +29,6 @@ Strategy and Design
   then planning. The spike comes first (NumberField before hydration, BeforeAfter's touch scrolling,
   the cart's timed post, SiteHeader at 320px).
 - `main` is at `c917486` (the sweep's resize fix); Version PR #9 (0.5.0) still open, unpublished.
-
-## History
 
 ### From: Architect + SDE (dates split) · To: the owner, then DevOps
 
