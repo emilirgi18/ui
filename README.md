@@ -196,6 +196,13 @@ export function Contact() {
 }
 ```
 
+Text a visitor types before the page's script runs stays when it arrives, in these forms and in
+every `TextField`, `TextArea`, `SearchField`, `NumberField` and `ColorField` (a field you control
+gets it through `onChange`; the React Hook Form adapter passes it to the form). Two limits remain.
+A `TextArea` that starts with text, such as a message filled in again after a failed send, gets that
+text back as React hydrates it. `NumberField` and `ColorField` post the value they started with until
+the script has run, because they post through a hidden input.
+
 A newsletter band is an `ActionBand` with a `SignupForm` in its `actions`. `NotFound` fills one
 screen under the header for a missing page: the code, an h1, a way home, your search and a few
 links.

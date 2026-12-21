@@ -7,6 +7,7 @@ import {
 } from 'react-aria-components'
 import { cn } from '../lib/cn.js'
 import { composeClass } from '../lib/compose.js'
+import { useTypedText } from '../lib/typed.js'
 import {
   FieldDescription,
   FieldError,
@@ -23,7 +24,10 @@ export type TextFieldProps = Omit<RACTextFieldProps, 'children'> &
     inputClassName?: string
   }
 
-/** A labelled text input with optional help and error text, all linked for screen readers. */
+/**
+  A labelled text input with optional help and error text, all linked for screen readers. Text typed
+  before the page's script runs stays when it arrives.
+*/
 export function TextField({
   label,
   description,
@@ -31,12 +35,26 @@ export function TextField({
   placeholder,
   inputClassName,
   className,
+  value,
+  defaultValue,
+  onChange,
   ...props
 }: TextFieldProps) {
+  const { field, input } = useTypedText(value, defaultValue, onChange)
   return (
-    <RACTextField data-slot="text-field" {...props} className={composeClass(className, fieldStyles)}>
+    <RACTextField
+      data-slot="text-field"
+      {...props}
+      {...field}
+      className={composeClass(className, fieldStyles)}
+    >
       {label ? <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel> : null}
-      <Input data-slot="input" placeholder={placeholder} className={cn(inputStyles, inputClassName)} />
+      <Input
+        ref={input}
+        data-slot="input"
+        placeholder={placeholder}
+        className={cn(inputStyles, inputClassName)}
+      />
       {description ? <FieldDescription>{description}</FieldDescription> : null}
       <FieldError>{errorMessage}</FieldError>
     </RACTextField>
@@ -48,7 +66,7 @@ export type TextAreaProps = TextFieldProps & {
   rows?: number
 }
 
-/** A labelled multi-line input that the reader can make taller. */
+/** A labelled multi-line input that the reader can make taller. Keeps text typed before the script. */
 export function TextArea({
   label,
   description,
@@ -57,12 +75,22 @@ export function TextArea({
   rows = 4,
   inputClassName,
   className,
+  value,
+  defaultValue,
+  onChange,
   ...props
 }: TextAreaProps) {
+  const { field, input } = useTypedText<HTMLTextAreaElement>(value, defaultValue, onChange)
   return (
-    <RACTextField data-slot="text-field" {...props} className={composeClass(className, fieldStyles)}>
+    <RACTextField
+      data-slot="text-field"
+      {...props}
+      {...field}
+      className={composeClass(className, fieldStyles)}
+    >
       {label ? <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel> : null}
       <RACTextArea
+        ref={input}
         data-slot="input"
         rows={rows}
         placeholder={placeholder}

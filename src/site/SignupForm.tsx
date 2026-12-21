@@ -5,6 +5,7 @@ import { Input, TextField as RACTextField } from 'react-aria-components'
 import { FieldDescription, FieldError, FieldLabel, inputStyles } from '../forms/Field.js'
 import { Button } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
+import { useTypedText } from '../lib/typed.js'
 import { ActionSettled } from './ActionSettled.js'
 import { Honeypot } from './Honeypot.js'
 
@@ -66,6 +67,8 @@ export function SignupForm({
   const [edited, setEdited] = useState(false)
   const clearEdit = useCallback(() => setEdited(false), [])
   const shown = invalid && !edited
+  // an address typed before the page's script stays when it arrives (and counts as an edit)
+  const { field, input } = useTypedText(undefined, defaultValue, shown ? () => setEdited(true) : undefined)
   return (
     <form
       data-slot="signup-form"
@@ -75,18 +78,17 @@ export function SignupForm({
     >
       <RACTextField
         name={name}
-        defaultValue={defaultValue}
+        {...field}
         type="email"
         autoComplete="email"
         isRequired
         isInvalid={shown || undefined}
-        onChange={shown ? () => setEdited(true) : undefined}
         aria-label={labelHidden ? label : undefined}
         className="group flex flex-col gap-1.5"
       >
         {labelHidden ? null : <FieldLabel>{label}</FieldLabel>}
         <div className="flex gap-3 max-sm:flex-col">
-          <Input data-slot="input" className={cn(inputStyles, 'flex-1')} />
+          <Input ref={input} data-slot="input" className={cn(inputStyles, 'flex-1')} />
           <SendButton>{buttonLabel}</SendButton>
         </div>
         {note ? <FieldDescription>{note}</FieldDescription> : null}

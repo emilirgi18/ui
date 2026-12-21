@@ -1,14 +1,17 @@
 'use client'
+import { useContext, useRef, type RefObject } from 'react'
 import {
   Button as RACButton,
   Group,
   Input,
   NumberField as RACNumberField,
+  NumberFieldStateContext,
   type NumberFieldProps as RACNumberFieldProps,
 } from 'react-aria-components'
 import { cn } from '../lib/cn.js'
 import { composeClass, focusRing } from '../lib/compose.js'
 import { MinusIcon, PlusIcon } from '../lib/icons.js'
+import { useTypedBeforeScript } from '../lib/typed.js'
 import {
   FieldDescription,
   FieldError,
@@ -46,6 +49,7 @@ export function NumberField({
   className,
   ...props
 }: NumberFieldProps) {
+  const input = useRef<HTMLInputElement>(null)
   return (
     <RACNumberField
       data-slot="number-field"
@@ -71,6 +75,7 @@ export function NumberField({
           <MinusIcon className="size-4" />
         </RACButton>
         <Input
+          ref={input}
           data-slot="input"
           placeholder={placeholder}
           className={cn(
@@ -88,6 +93,22 @@ export function NumberField({
       </Group>
       {description ? <FieldDescription>{description}</FieldDescription> : null}
       <FieldError>{errorMessage}</FieldError>
+      <TypedNumber input={input} />
     </RACNumberField>
   )
+}
+
+/**
+  Hands the field what was typed before the page's script ran (see `useTypedBeforeScript`): kept as
+  it is while the visitor is still in the field, else settled as leaving it would (parsed, clamped,
+  posted). Until the script runs, the field posts the number it started with, from React Aria's
+  hidden input.
+*/
+function TypedNumber({ input }: { input: RefObject<HTMLInputElement | null> }) {
+  const state = useContext(NumberFieldStateContext)
+  useTypedBeforeScript(input, state?.inputValue ?? '', (typed, focused) => {
+    if (focused) state?.setInputValue(typed)
+    else state?.commit(typed)
+  })
+  return null
 }

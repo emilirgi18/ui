@@ -1,5 +1,5 @@
 'use client'
-import { useCallback, type FocusEvent, type ReactNode } from 'react'
+import { useCallback, useLayoutEffect, useRef, type FocusEvent, type ReactNode } from 'react'
 import {
   useController,
   type ControllerFieldState,
@@ -106,7 +106,27 @@ export function FieldBox({
 export function useFormField<TValues extends FieldValues, TName extends FieldPath<TValues>>(
   props: FormControlProps<TValues, TName>,
 ) {
-  const { field, fieldState } = useController(props)
+  const { field: controlled, fieldState } = useController(props)
+  // A part can hand over a value while it mounts: text typed before the page's script ran. The
+  // form keeps it, but the controller starts listening for changes only after its part's effects,
+  // so it would go on showing the old value. Hand it over once more when it listens.
+  const handed = useRef<{ value: unknown } | null>(null)
+  const mounted = useRef(false)
+  const { onChange: change } = controlled
+  const onChange = useCallback<ControllerRenderProps<TValues, TName>['onChange']>(
+    (...event) => {
+      if (!mounted.current) handed.current = { value: event[0] }
+      change(...event)
+    },
+    [change],
+  )
+  useLayoutEffect(() => {
+    mounted.current = true
+    if (handed.current) change(handed.current.value)
+    handed.current = null
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as the field mounts
+  }, [])
+  const field: ControllerRenderProps<TValues, TName> = { ...controlled, onChange }
   const shared = {
     name: field.name,
     onBlur: field.onBlur,

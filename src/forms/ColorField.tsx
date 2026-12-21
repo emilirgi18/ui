@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   ColorSwatch,
   ColorSwatchPicker,
@@ -9,6 +9,7 @@ import {
 } from 'react-aria-components'
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
+import { useTypedBeforeScript } from '../lib/typed.js'
 import {
   FieldDescription,
   FieldError,
@@ -89,11 +90,20 @@ export function ColorField({
     if (value === undefined) setOwn(next)
     onChange?.(next)
   }
-  const leave = () => {
-    if (text.trim() === '') commit('')
-    else if (current) commit(current)
+  const settle = (typed: string) => {
+    const hex = normalizeHex(typed)
+    if (typed.trim() === '') commit('')
+    else if (hex) commit(hex)
     else setBad(true)
   }
+  const leave = () => settle(text)
+  // what was typed before the page's script stays; settled as leaving the field would, unless the
+  // visitor is still in it
+  const input = useRef<HTMLInputElement>(null)
+  useTypedBeforeScript(input, text, (typed, focused) => {
+    setText(typed)
+    if (!focused) settle(typed)
+  })
 
   return (
     <div data-slot="color-field" className={cn(fieldStyles, className)}>
@@ -131,6 +141,7 @@ export function ColorField({
             />
           )}
           <Input
+            ref={input}
             data-slot="input"
             placeholder={placeholder}
             spellCheck={false}

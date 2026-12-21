@@ -1,40 +1,12 @@
 import { act, render } from '@testing-library/react'
-import type { ReactNode } from 'react'
-import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { hydrate, type } from '../test/hydrate.js'
 import { Cart, type CartLine } from './Cart.js'
 import { ProductHeader } from './ProductHeader.js'
 import type { ProductOption, ProductVariant } from './product-options.js'
 import { RatingInput } from './RatingInput.js'
 
-// What a visitor chooses and types between the server's HTML and the page's script. React keeps it
-// in the DOM while it hydrates; each part takes it then, or the next render would put it back.
-
-const mounted: HTMLElement[] = []
-afterEach(() => {
-  for (const el of mounted.splice(0)) el.remove()
-})
-
-/** The server's HTML, changed by `visitor` before the script runs, then hydrated. */
-async function hydrate(ui: ReactNode, visitor: (page: HTMLElement) => void) {
-  const page = document.createElement('div')
-  page.innerHTML = renderToString(ui)
-  document.body.append(page)
-  mounted.push(page)
-  visitor(page)
-  await act(async () => {
-    hydrateRoot(page, ui)
-  })
-  // the render after hydration, which would put every input back
-  await act(async () => {})
-  return page
-}
-
-const type = (input: HTMLInputElement | null | undefined, text: string) => {
-  if (!input) throw new Error('no input')
-  input.value = text
-}
 const radio = (page: HTMLElement, name: string, value: string) => {
   const input = page.querySelector<HTMLInputElement>(`input[type="radio"][name="${name}"][value="${value}"]`)
   if (!input) throw new Error(`no ${name}=${value}`)

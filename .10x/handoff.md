@@ -1,6 +1,19 @@
 # Handoff
 
-**From:** DevOps + SRE (wave 9, delivered) · **To:** the owner
+**From:** SDE (fix: text typed before the script) · **To:** the owner
+
+- **Fixed** on branch `fix-typed-before-script` (not pushed): text typed while the page's script
+  loads stays in every text, search, number and colour field, in ContactForm, SignupForm and
+  Booking, and through the React Hook Form adapter. Notes: `decisions/sde/fix-typed-before-script.md`.
+- **Limits** (README): a TextArea that starts with text gets it back as React hydrates. NumberField
+  and ColorField post their starting value until the script runs.
+- **Release:** patch changeset; it joins Version PR #9 (still 0.5.0). Merging into `main` and
+  pushing only on the owner's word.
+- **Owner actions open:** publishing Version PR #9; deleting the `NPM_TOKEN` secret.
+
+## History
+
+### From: DevOps + SRE (wave 9, delivered) · To: the owner
 
 - **Delivered:** wave 9 merged into `main` (a fast-forward from `c917486`) and pushed on the owner's
   word, 2026-12-21. Notes: `decisions/devops/wave-9.md` (release, rollback) and
@@ -11,7 +24,6 @@
   Aria's text fields in `src/forms`, released in 0.4.0).
 - **Owner actions open:** publishing Version PR #9; deleting the `NPM_TOKEN` secret.
 
-## History
 
 ### From: QA + Security (wave 9, phase 5) · To: the owner, then DevOps (merge and release)
 
