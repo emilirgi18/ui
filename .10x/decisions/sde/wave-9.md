@@ -203,3 +203,17 @@ Cart in `site-cart.test.tsx` (9), a "wave 9 batch 4 on the server" block in `ser
   - Remove read "Removing…" with focus kept. After the new lines arrived, focus was on the next
     line's quantity.
   - Enter posted at once.
+
+## W5 release prep (2026-12-21)
+- **README:** a "Shop and places" section (each part; prices as strings with `Intl.NumberFormat`;
+  the forms' field names; posting before the script needs a URL or a server function; check every
+  post on the server; options never disabled; photos that follow options; the cart's timed post;
+  SiteHeader's `end` at 320px with 200% text; AppFrame's phone). The Page sections list now names
+  the new parts and which run in the browser. The CSP list adds BeforeAfter and the new radios.
+- **ADR-020** has a "built" update; **changeset** `wave-9-shop-and-places.md` (minor).
+- **Checks** (code unchanged since W4's sweeps):
+  - `npm run check` green: 634 tests, check-dist, size lines, publint and attw.
+  - Geometry with text at 200%: all 510 existing views identical to `main` at `c917486`.
+  - W4's runs stand: a11y 188 × 2 clean; Chromium 90 and Firefox 54 views clean; geometry at
+    100% identical.
+- Implementation complete. Scratch: the `c917486` worktree in the scratchpad goes at the wave's end.

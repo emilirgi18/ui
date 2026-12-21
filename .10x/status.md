@@ -4,7 +4,7 @@
 **Updated:** 2026-12-21
 
 ## Wave 9: shop and places (2026-12-21)
-**Phase:** Implementation (W4 of W0–W5 done). Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
+**Phase:** Implementation complete (W0–W5); next Verification (QA and security). Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
 branch `wave-9` from `main` at `c917486`. ADR-020 accepted. Notes: `decisions/*/wave-9.md`.
 
 | Batch | Tasks | State |
@@ -14,7 +14,7 @@ branch `wave-9` from `main` at `c917486`. ADR-020 accepted. Notes: `decisions/*/
 | W2 Interactive | RatingInput, ScrollRow, BeforeAfter (touch trial: page scrolls, sideways drag and tap move it), Locations; check-dist counts any `useX(` call | done: 608 tests, a11y 183 × 2 clean, geometry unchanged; `/site` 87.36 kB, line 100 kB for the wave (owner) |
 | W3 ProductHeader | the shared dialog, option helpers, gallery, options and form, result | done: 623 tests, a11y 185 × 2 clean, geometry unchanged; `/site` 95.75/100 kB |
 | W4 Cart | lines and form, the timed post, Remove and focus, layout | done: 634 tests, a11y 188 × 2 clean, geometry unchanged; `/site` 96.61/100 kB |
-| W5 Release prep | server render, README, changeset, size lines, geometry, sweeps | to do |
+| W5 Release prep | server render, README, changeset, size lines, geometry, sweeps | done: README "Shop and places", ADR-020 built update, minor changeset; 634 tests; geometry at 100% and 200% text unchanged |
 
 ## Fix: the story sweep's resize checks (2026-12-21)
 CI failed on `main` at `9515ad6` in the accessibility sweep: its 320px guard read the Toolbar More

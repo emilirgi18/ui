@@ -17,4 +17,4 @@ Aria's function className; colours only through role tokens; no motion outside `
 | wave-8 | [wave-8.md](wave-8.md) | W0–W5 done 2026-12-20 (input, data, overlays, the React Hook Form adapter, release prep); merged and pushed 2026-12-21 |
 | dates-split | [dates-split.md](dates-split.md) | Built 2026-12-21; merged into `main` on the owner's word, 2026-12-21 |
 | fix-site-case-clash | [fix-site-case-clash.md](fix-site-case-clash.md) | Fixed 2026-12-21: `site/hours.ts` → `opening-hours.ts`, case guard in check-dist; merged into `main` on the owner's word, 2026-12-21 |
-| wave-9 | [wave-9.md](wave-9.md) | W0–W4 built: quantity posts from the visible input; shop and place parts without script; RatingInput, ScrollRow, BeforeAfter (touch trialled), Locations; ProductHeader with the shared photo dialog; Cart with the timed post |
+| wave-9 | [wave-9.md](wave-9.md) | W0–W5 built (implementation complete): quantity posts from the visible input; shop and place parts without script; RatingInput, ScrollRow, BeforeAfter (touch trialled), Locations; ProductHeader with the shared photo dialog; Cart with the timed post |

@@ -1,6 +1,27 @@
 # Handoff
 
-**From:** SDE (wave 9, W4) · **To:** SDE (W5, release prep)
+**From:** SDE (wave 9, implementation complete) · **To:** QA + Security (phase 5)
+
+- **Built:** every wave 9 part on branch `wave-9`; notes per batch in `decisions/sde/wave-9.md`,
+  ADR-020's "built" update, README "Shop and places", changeset `wave-9-shop-and-places.md`.
+- **Test hardest:**
+  - The forms' posts: names and pairs, `formFields`, before the script and with a React action.
+  - The cancelled form resets in ProductHeader and Cart; the cart's timed post (once per pause, and
+    never with a URL); Enter in a quantity; focus after Remove.
+  - Option moves ("Not available") with three options; photos that follow the options.
+  - BeforeAfter on touch; ScrollRow's items at 320px.
+  - SiteHeader `end` at 320px (200% text is a known limit).
+- **Security:**
+  - Every URL the parts render (`href`, `full`, `mapUrl`, `checkout.href`) is a plain `<a href>`,
+    relying on React's block of `javascript:`.
+  - Swatch colours are SVG `fill` attributes from the app.
+  - Posted values are the app's to check (README).
+- **Owner actions open:** publishing Version PR #9 (0.5.0); deleting the `NPM_TOKEN` secret. Merging
+  `wave-9` and pushing only on the owner's word.
+
+## History
+
+### From: SDE (wave 9, W4) · To: SDE (W5, release prep)
 
 - **Built:** every wave 9 part; W4's Cart notes in `decisions/sde/wave-9.md` (W4).
 - **Next, W5:**
@@ -12,7 +33,6 @@
 - **Size:** `/site` 96.61 of 100 kB; every new part has its own line.
 - Then QA and security (phase 5); merging and pushing only on the owner's word.
 
-## History
 
 ### From: SDE (wave 9, W3) · To: SDE (W4)
 

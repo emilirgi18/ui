@@ -9,3 +9,4 @@
 | wave-4 | [wave-4.md](wave-4.md) | Not applicable |
 | wave-5 | [wave-5.md](wave-5.md) | Not applicable |
 | wave-6 | [wave-6.md](wave-6.md) | Not applicable |
+| wave-9 | [wave-9.md](wave-9.md) | Not applicable |
