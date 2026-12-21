@@ -1,18 +1,33 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.4.0 on npm (latest). Wave 7 (dates and booking): on `main` and pushed (`4f4b643`, CI and Release green); Version PR #9 (0.5.0) open; publishing waits on the owner's word. Wave 8 (app data and input): verified on `wave-8`, waiting on the owner's word to merge
+**Phase:** Released: 0.4.0 on npm (latest). Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. The dates split (ADR-019) is built on `dates-split`, waiting on the owner's word to merge, and must land before #9
 **Updated:** 2026-12-21
 
 ## Roadmap after 0.4.0 (2026-12-20)
 Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 `decisions/product-manager/roadmap.md`.
 
+## Dates split (ADR-019)
+**Phase:** built and checked 2026-12-21 on branch `dates-split` (from `main` at `4216c1c`; commit
+`342ac73`). **Waiting on the owner's word to merge and push; it must land before Version PR #9 is
+merged**, or `/dates` ships once. The owner asked to merge the dates into the main package and
+chose the split, and raised the app set line to 236 kB and `/site` to 82 kB.
+
+- The date fields (DateField, TimeField, DatePicker, DateRangePicker, Calendar, RangeCalendar,
+  TimeSlots) export from the main entry; Booking and EventCalendar from `/site`; no `/dates` entry.
+- `npm run check` green (560 tests); app set 233.84 of 236, `/site` 79.17 of 82; story layouts
+  identical to `4f4b643` (471 views). Notes: `decisions/architect/dates-split.md`,
+  `decisions/sde/dates-split.md`.
+- **In a separate session:** renaming `src/site/hours.ts`, whose built `hours.js` clashes with
+  `Hours.js` on macOS and Windows (in 0.4.0 too), with a check-dist guard and a patch changeset.
+  It should also land before #9.
+
 ## Wave 8: app data and input
-**Phase:** 5 Verification done 2026-12-21: **ready to merge, waiting on the owner's word.** Spec
+**Phase:** 6 Delivered 2026-12-21: **merged and pushed** on the owner's word ("Yes, merge and
+push"): `main` fast-forwarded to `wave-8` (`4f4b643..4216c1c`); CI and Release green; Release
+updated Version PR #9, which now ships waves 7 and 8 as 0.5.0. **Not published.** Spec
 approved; ADR-018 (closed with a "built" update); role notes `decisions/*/wave-8.md`. Branch
 `wave-8` (from `wave-7`; it contains `origin/main`, so merging is a fast-forward).
-Not merged, pushed or published.
-
 - **Built:** FileUpload, TagInput, ColorField, Wizard, ProgressList (W1); ListView, Tree,
   DataTable, `reorderItems`, `moveTreeItems` (W2); HoverCard, Sheet, Toolbar's More menu with
   `ToolbarAction`, AppShell's inspector with `InspectorButton` (W3); the `@emilirgi/ui/react-hook-form`

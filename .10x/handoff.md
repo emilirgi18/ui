@@ -1,6 +1,21 @@
 # Handoff
 
-**From:** QA + Security (wave 8) · **To:** the owner, then DevOps
+**From:** Architect + SDE (dates split) · **To:** the owner, then DevOps
+
+- **Wave 8 is on `main` and pushed** (`4216c1c`; CI and Release green). Version PR #9 now ships
+  waves 7 and 8 as 0.5.0; not published.
+- **The dates split** (ADR-019) is built on `dates-split` (`342ac73`, plus a state commit): the date
+  fields in the main entry, Booking and EventCalendar in `/site`, no `/dates`. `npm run check`
+  green; layouts unchanged. Notes: `decisions/architect/dates-split.md`, `decisions/sde/dates-split.md`.
+- **Order before publishing:** merge `dates-split` (a fast-forward while `main` hasn't moved) and
+  the hours file-name fix (a separate session's branch) before Version PR #9, or `/dates` ships once
+  and `/site` stays broken on macOS and Windows.
+- **Owner's word needed:** merging and pushing each branch; publishing.
+- **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
+
+## History
+
+### 2026-12-21: QA + Security (wave 8) → the owner
 
 - **Wave 8 is verified** on branch `wave-8`: QA pass (`decisions/qa/wave-8.md`,
   `reviews/2026-12-21-wave-8-qa-report.md`), security pass with two findings fixed
@@ -14,7 +29,6 @@
   right-to-left, a real upload endpoint.
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
 
-## History
 
 ### 2026-12-20: Planning (EM + Senior Engineer, wave 8) → SDE
 
