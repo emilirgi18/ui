@@ -1,7 +1,7 @@
 # Wave 9: shop and places — design spec
 
-**Date:** 2026-12-21 · **Status:** Spec for the owner's review (design presented 2026-12-21; the
-owner asked for the spec)
+**Date:** 2026-12-21 · **Status:** Approved by the owner 2026-12-21 ("Spec is a go"), with the
+proposed rows of section 2
 **Feature slug:** `wave-9` · **Follows:** `2026-12-20-wave-8-design.md`, ADR-019 and
 `decisions/product-manager/roadmap.md` · **Release:** with waves 7 and 8 as 0.5.0 if Version PR #9
 is still open when wave 9 reaches `main`; otherwise 0.6.0

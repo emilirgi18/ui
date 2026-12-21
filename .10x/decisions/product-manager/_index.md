@@ -16,4 +16,5 @@ Principles:
 | wave-6 | [wave-6.md](wave-6.md) | Scope and criteria written 2026-12-14 |
 | wave-7 | [wave-7.md](wave-7.md) | Scope and criteria written 2026-12-20 |
 | wave-8 | [wave-8.md](wave-8.md) | App data and input: 13 parts and a React Hook Form adapter; spec approved 2026-12-20 |
+| wave-9 | [wave-9.md](wave-9.md) | Shop and places: 13 parts and SiteHeader's `end` slot; spec approved 2026-12-21 |
 | roadmap | [roadmap.md](roadmap.md) | Waves 7–11 and charts decided 2026-12-20; set-aside items placed or kept out with reasons |

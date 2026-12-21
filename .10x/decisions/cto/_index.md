@@ -17,3 +17,4 @@ Principles for everything in this repo:
 | wave-6 | [wave-6.md](wave-6.md) | Strategy written 2026-12-14 |
 | wave-7 | [wave-7.md](wave-7.md) | Strategy written 2026-12-20 |
 | wave-8 | [wave-8.md](wave-8.md) | React Aria's parts in the house look, all in the main entry (owner); React Hook Form adapter entry |
+| wave-9 | [wave-9.md](wave-9.md) | Shop and place parts in `/site` (owner); no money maths, no cart state; no new dependency |
