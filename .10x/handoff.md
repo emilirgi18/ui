@@ -1,6 +1,22 @@
 # Handoff
 
-**From:** Planning (EM + Senior Engineer, wave 8) · **To:** SDE
+**From:** QA + Security (wave 8) · **To:** the owner, then DevOps
+
+- **Wave 8 is verified** on branch `wave-8`: QA pass (`decisions/qa/wave-8.md`,
+  `reviews/2026-12-21-wave-8-qa-report.md`), security pass with two findings fixed
+  (`decisions/security/wave-8.md`, `reviews/2026-12-21-wave-8-security-review.md`). 560 tests,
+  `npm run check` green, sizes within the owner's lines.
+- **Owner's word needed:** merging `wave-8` into `main` (a fast-forward) and pushing; publishing.
+- **Release order:** Version PR #9 (0.5.0, wave 7) is open. Merge `wave-8` before publishing #9 and
+  the Release workflow folds both minor changesets into 0.5.0; publish #9 first and wave 8 becomes
+  0.6.0.
+- **Not covered by QA:** Safari and iOS, real touch, files dragged from the desktop, screen readers,
+  right-to-left, a real upload endpoint.
+- **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
+
+## History
+
+### 2026-12-20: Planning (EM + Senior Engineer, wave 8) → SDE
 
 - **Build wave 8** on branch `wave-8` from `specs/2026-12-20-wave-8-design.md` (approved
   2026-12-20) and ADR-018.
@@ -12,8 +28,6 @@
   merge, push and publish.
 - **Wave 7:** pushed; Version PR #9 (0.5.0) open, not published.
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
-
-## History
 
 ### 2026-12-20: Design (Architect + Staff Engineer, wave 8) → Planning
 

@@ -14,6 +14,7 @@ build and the real-browser axe sweep, light and dark). A release runs `check` be
 | wave-6 | [wave-6.md](wave-6.md) | Verified 2026-12-14 |
 | release-0-4-0 | [release-0-4-0.md](release-0-4-0.md) | Release QA 2026-12-15: pass after fixes (13 fixed, 1 release-blocking); the six design notes done; nothing known open |
 | wave-7 | [wave-7.md](wave-7.md) | Verified 2026-12-20: pass (8 fixed, one from the security review) |
+| wave-8 | [wave-8.md](wave-8.md) | Verified 2026-12-21: pass (11 fixed, two from the security review) |
 
 ## Browser guards in the story sweep
 Besides axe, `scripts/a11y-stories.mjs` fails a story when a hidden element still paints

@@ -1,25 +1,37 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.4.0 on npm (latest). Wave 7 (dates and booking): on `main` and pushed (`4f4b643`, CI and Release green); Version PR #9 (0.5.0) open; publishing waits on the owner's word
-**Updated:** 2026-12-20
+**Phase:** Released: 0.4.0 on npm (latest). Wave 7 (dates and booking): on `main` and pushed (`4f4b643`, CI and Release green); Version PR #9 (0.5.0) open; publishing waits on the owner's word. Wave 8 (app data and input): verified on `wave-8`, waiting on the owner's word to merge
+**Updated:** 2026-12-21
 
 ## Roadmap after 0.4.0 (2026-12-20)
 Waves 7–11 and a charts wave, with the set-aside items placed or kept out:
 `decisions/product-manager/roadmap.md`.
 
 ## Wave 8: app data and input
-**Phase:** 3 Planning done 2026-12-20 (spec approved by the owner; ADR-018; role notes
-`decisions/*/wave-8.md`); 4 Implementation: W0 spikes, W1 input (FileUpload, TagInput, ColorField, Wizard,
-ProgressList), W2 data (ListView, Tree, DataTable, reordering) and W3 overlays and layout
-(HoverCard, Sheet, Toolbar's More menu, the inspector sidebar) done; `check` green, 550 tests;
-app set 197.41 kB of the owner's 210; the owner raised the app frame line to 74 kB (71.19). W4 the
-React Hook Form adapter (`@emilirgi/ui/react-hook-form`, react-hook-form an optional peer) done;
-558 tests. W5 release prep done (README, ADR-018 "built", a minor changeset; geometry against
-`main` identical; Chromium, Firefox and axe sweeps clean). Phase 5 verification next. Branch `wave-8` (from
-`wave-7`). Owner's answers: every part in the main entry, its line raised to the measured size, at
-most about 210 kB; a React Hook Form adapter entry with an optional peer; TagInput on stable parts;
-DataTable sorts and filters in memory or leaves it to the app; image previews and loading more rows
-in this wave.
+**Phase:** 5 Verification done 2026-12-21: **ready to merge, waiting on the owner's word.** Spec
+approved; ADR-018 (closed with a "built" update); role notes `decisions/*/wave-8.md`. Branch
+`wave-8` (from `wave-7`; it contains `origin/main`, so merging is a fast-forward).
+Not merged, pushed or published.
+
+- **Built:** FileUpload, TagInput, ColorField, Wizard, ProgressList (W1); ListView, Tree,
+  DataTable, `reorderItems`, `moveTreeItems` (W2); HoverCard, Sheet, Toolbar's More menu with
+  `ToolbarAction`, AppShell's inspector with `InspectorButton` (W3); the `@emilirgi/ui/react-hook-form`
+  adapter, react-hook-form an optional peer (W4); README, ADR-018, a minor changeset (W5).
+- **QA:** pass (`decisions/qa/wave-8.md`, `reviews/2026-12-21-wave-8-qa-report.md`). 560 tests (118
+  new; existing tests only gained lines); `npm run check` green; geometry against `main`
+  (`4f4b643`) identical over 471 views; Chromium and Firefox sweeps of the 13 new stories clean;
+  170 stories × light and dark, 0 axe violations; 1,000 rows keep at most 18 in the page.
+- **Security:** pass, two findings fixed (row-link test, the inspector width;
+  `reviews/2026-12-21-wave-8-security-review.md`).
+- **Sizes:** app set 197.52 of 200 (inside the owner's 210); app frame 71.15 of 74 (owner); every
+  new part within its own line; the adapter 112.91 of 116.
+- **Owner's answers:** every part in the main entry, its line raised to the measured size, at most
+  about 210 kB; a React Hook Form adapter entry with an optional peer; TagInput on stable parts;
+  DataTable sorts and filters in memory or leaves it to the app; image previews and loading more
+  rows in this wave; the react-hook-form download; the app frame line at 74 kB.
+- **Release note:** Version PR #9 (0.5.0, wave 7) is still open. Merging `wave-8` into `main` first
+  folds both changesets into that one release (0.5.0); publishing #9 first makes wave 8 its own
+  0.6.0.
 
 ## Wave 7: dates and booking
 **Phase:** 6 Delivery ready (2026-12-20). Spec approved; ADR-017 (closed with a "built" update);

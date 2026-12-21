@@ -325,3 +325,11 @@ word (registry.npmjs.org, 1.86 MB unpacked; the lockfile gained only that packag
     fired.
 - `npm run check` green: 558 tests; check-dist 77 client and 94 server-safe modules; every size line
   holds (app set 197.41 / 200, app frame 71.19 / 74, adapter 112.91 / 116).
+
+## After the reviews (2026-12-21, `9433321`)
+- `clampInspector` falls back to 320px (`INSPECTOR_DEFAULT`) for a width that isn't a finite number;
+  AppShell's default uses the same constant. Test: a width of `Number('wide')` or `Infinity`.
+- The server-render test feeds `javascript:` to ListViewItem, TreeItem and DataTable's `rowHref`
+  (plain and virtual); it fails without `safeHref`.
+- README: check files (type by content, size, count) and every wizard step again on the server.
+- `npm run check` green: 560 tests; app set 197.52 of 200, app frame 71.15 of 74.
