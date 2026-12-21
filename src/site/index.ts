@@ -98,3 +98,7 @@ export {
   type PriceListItem,
   type PriceListMark,
 } from './PriceList.js'
+export { RatingInput, type RatingInputProps, type RatingInputLabels } from './RatingInput.js'
+export { ScrollRow, type ScrollRowProps } from './ScrollRow.js'
+export { BeforeAfter, type BeforeAfterProps, type BeforeAfterLabels } from './BeforeAfter.js'
+export { Locations, type LocationsProps, type LocationPlace, type LocationsLabels } from './Locations.js'

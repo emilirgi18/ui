@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Locations, type LocationPlace } from './Locations.js'
+import type { Week } from './opening-hours.js'
 import { PriceList, type PriceListMark, type PriceListSection } from './PriceList.js'
 import { Section } from './Section.js'
 import { SectionHead } from './SectionHead.js'
@@ -119,6 +121,74 @@ export const SalonPrices: Story = {
     <Section>
       <SectionHead id="prices" title="Prices at Juuksur Lumi, Viljandi" />
       <PriceList {...args} />
+    </Section>
+  ),
+}
+
+const cafe: Week = {
+  mon: [['08:00', '18:00']],
+  tue: [['08:00', '18:00']],
+  wed: [['08:00', '18:00']],
+  thu: [['08:00', '18:00']],
+  fri: [['08:00', '20:00']],
+  sat: [['09:00', '20:00']],
+  sun: [['10:00', '16:00']],
+}
+const late: Week = {
+  mon: 'closed',
+  tue: [['16:00', '23:00']],
+  wed: [['16:00', '23:00']],
+  thu: [['16:00', '23:00']],
+  fri: [['16:00', '01:00']],
+  sat: [['14:00', '01:00']],
+  sun: [['14:00', '21:00']],
+}
+const scene = (id: string) => ({ src: `demo/scene-${id}.svg`, alt: '', width: 1600, height: 1200 })
+const places: LocationPlace[] = [
+  {
+    id: 'parnu',
+    name: 'Kohvik Talu Pärnu',
+    street: 'Rüütli',
+    district: 'Old Town, Pärnu',
+    photo: scene('meadow'),
+    href: '#parnu',
+    mapUrl: '#map-parnu',
+    week: cafe,
+    timeZone: 'Europe/Tallinn',
+  },
+  {
+    id: 'tartu',
+    name: 'Kohvik Talu Tartu',
+    street: 'Rüütli',
+    district: 'Supilinn, Tartu',
+    photo: scene('dawn'),
+    href: '#tartu',
+    mapUrl: '#map-tartu',
+    week: cafe,
+    timeZone: 'Europe/Tallinn',
+  },
+  {
+    id: 'cellar',
+    name: 'The Cellar Bar',
+    street: 'Vana-Posti',
+    district: 'Old Town, Tallinn',
+    photo: scene('night'),
+    mapUrl: '#map-cellar',
+    week: late,
+    timeZone: 'Europe/Tallinn',
+  },
+]
+
+/**
+ * Locations: today's hours and "Open now" in each place's own zone once the page runs (never in the
+ * server's HTML), and directions to the app's own map link. No map is loaded.
+ */
+export const Branches: Story = {
+  args: { sections: [] },
+  render: () => (
+    <Section>
+      <SectionHead id="where" title="Three places to find us" />
+      <Locations places={places} />
     </Section>
   ),
 }

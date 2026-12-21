@@ -3,6 +3,7 @@ import { CartLink } from './CartLink.js'
 import { OrderSummary } from './OrderSummary.js'
 import { ProductGrid, type ProductGridItem } from './ProductCard.js'
 import { Rating } from './Rating.js'
+import { RatingInput } from './RatingInput.js'
 import { Section } from './Section.js'
 import { SectionHead } from './SectionHead.js'
 import { SiteHeader, type NavItem } from './SiteHeader.js'
@@ -204,6 +205,20 @@ export const Ratings: Story = {
           <CartLink href="#cart" count={140} />
         </div>
       </div>
+    </Section>
+  ),
+}
+
+/** RatingInput: five stars that are radios, posted as `rating`; required here. */
+export const ReviewForm: Story = {
+  args: { products: [] },
+  render: () => (
+    <Section>
+      <SectionHead id="review" title="How was your mug?" />
+      <form action="#review" className="flex flex-col gap-6">
+        <RatingInput isRequired description="Stars only; words are welcome too." />
+        <RatingInput label="The glaze" defaultValue={4} name="glaze" />
+      </form>
     </Section>
   ),
 }

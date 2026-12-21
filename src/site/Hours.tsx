@@ -59,12 +59,30 @@ function subscribeMinute(onChange: () => void) {
 const currentMinute = () => Math.floor(Date.now() / 60_000)
 const noMinute = () => null
 
+/** The current minute, updated on the minute; null on the server and while hydrating. Shared with Locations. */
+export function useMinute(): Date | null {
+  const minute = useSyncExternalStore(subscribeMinute, currentMinute, noMinute)
+  return minute === null ? null : new Date(minute * 60_000)
+}
+
+export const HOURS_LABELS = {
+  caption: 'Opening hours',
+  closed: 'Closed',
+  openNow: 'Open now',
+  closedNow: 'Closed',
+  closesAt: (time: string) => `closes at ${time}`,
+  opensAt: (day: string, time: string) => `opens ${day} at ${time}`,
+  today: 'today',
+  tomorrow: 'tomorrow',
+  special: 'Special days',
+}
+
 const MONDAY = Date.UTC(2024, 0, 1) // a Monday, for naming the days
 function dayName(day: DayKey, locale: string, weekday: 'long' | 'short' = 'long') {
   const index = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].indexOf(day)
   return new Intl.DateTimeFormat(locale, { weekday, timeZone: 'UTC' }).format(MONDAY + index * 86_400_000)
 }
-function timeText(time: string, locale: string) {
+export function timeText(time: string, locale: string) {
   const [h = 0, m = 0] = time.split(':').map(Number)
   // a 24-hour clock reads 08:00; a 12-hour one 8:00 AM
   const cycle = new Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions().hourCycle
@@ -73,7 +91,7 @@ function timeText(time: string, locale: string) {
     Date.UTC(2024, 0, 1, h, m),
   )
 }
-function rangeText(ranges: TimeRange[], locale: string, closed: string) {
+export function rangeText(ranges: TimeRange[], locale: string, closed: string) {
   return ranges.length
     ? ranges.map(([from, to]) => `${timeText(from, locale)}–${timeText(to, locale)}`).join(', ')
     : closed
@@ -95,21 +113,9 @@ export function Hours({
   labels,
   className,
 }: HoursProps) {
-  const minute = useSyncExternalStore(subscribeMinute, currentMinute, noMinute)
-  const l = {
-    caption: 'Opening hours',
-    closed: 'Closed',
-    openNow: 'Open now',
-    closedNow: 'Closed',
-    closesAt: (time: string) => `closes at ${time}`,
-    opensAt: (day: string, time: string) => `opens ${day} at ${time}`,
-    today: 'today',
-    tomorrow: 'tomorrow',
-    special: 'Special days',
-    ...labels,
-  }
+  const now = useMinute()
+  const l = { ...HOURS_LABELS, ...labels }
 
-  const now = minute === null ? null : new Date(minute * 60_000)
   let here: ReturnType<typeof zonedNow> | null = null
   if (now) {
     try {
@@ -121,30 +127,7 @@ export function Hours({
   const status = now && here ? statusAt(now, week, special, timeZone) : null
   const soon = here ? upcomingSpecial(special, here.date) : []
 
-  let line: ReactNode = null
-  if (status?.open) {
-    line = (
-      <>
-        <span className="font-medium text-success">{l.openNow}</span> ·{' '}
-        {l.closesAt(timeText(status.closesAt, locale))}
-      </>
-    )
-  } else if (status) {
-    const opens = status.opensAt
-    const day = opens
-      ? opens.inDays === 0
-        ? l.today
-        : opens.inDays === 1
-          ? l.tomorrow
-          : dayName(opens.day, locale)
-      : null
-    line = (
-      <>
-        <span className="font-medium text-ink">{l.closedNow}</span>
-        {opens && day ? <> · {l.opensAt(day, timeText(opens.time, locale))}</> : null}
-      </>
-    )
-  }
+  const line = statusLine(status, l, locale)
 
   return (
     <div data-slot="hours" className={cn('flex flex-col gap-4', className)}>
@@ -204,5 +187,36 @@ export function Hours({
         </div>
       ) : null}
     </div>
+  )
+}
+
+/** "Open now · closes at 18:00" or "Closed · opens tomorrow at 08:00"; nothing without a status. */
+export function statusLine(
+  status: ReturnType<typeof statusAt>,
+  l: typeof HOURS_LABELS,
+  locale: string,
+): ReactNode {
+  if (status?.open) {
+    return (
+      <>
+        <span className="font-medium text-success">{l.openNow}</span> ·{' '}
+        {l.closesAt(timeText(status.closesAt, locale))}
+      </>
+    )
+  }
+  if (!status) return null
+  const opens = status.opensAt
+  const day = opens
+    ? opens.inDays === 0
+      ? l.today
+      : opens.inDays === 1
+        ? l.tomorrow
+        : dayName(opens.day, locale)
+    : null
+  return (
+    <>
+      <span className="font-medium text-ink">{l.closedNow}</span>
+      {opens && day ? <> · {l.opensAt(day, timeText(opens.time, locale))}</> : null}
+    </>
   )
 }

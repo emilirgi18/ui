@@ -127,7 +127,7 @@
     "name": "site sections (everything in /site)",
     "path": "dist/site/index.js",
     "import": "*",
-    "limit": "82 kB",
+    "limit": "100 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -198,6 +198,34 @@
     "path": "dist/site/index.js",
     "import": "{ Price, Rating, ProductGrid, ProductCard, OrderSummary, CartLink, PriceList }",
     "limit": "15 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "RatingInput",
+    "path": "dist/site/index.js",
+    "import": "{ RatingInput }",
+    "limit": "27 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "ScrollRow",
+    "path": "dist/site/index.js",
+    "import": "{ ScrollRow }",
+    "limit": "23 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "BeforeAfter",
+    "path": "dist/site/index.js",
+    "import": "{ BeforeAfter }",
+    "limit": "24 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Locations",
+    "path": "dist/site/index.js",
+    "import": "{ Locations }",
+    "limit": "13 kB",
     "ignore": ["react", "react-dom"]
   },
   {

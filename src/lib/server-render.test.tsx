@@ -5,7 +5,11 @@ import { OrderSummary } from '../site/OrderSummary.js'
 import { PriceList } from '../site/PriceList.js'
 import { Price } from '../site/prices.js'
 import { ProductGrid } from '../site/ProductCard.js'
+import { BeforeAfter } from '../site/BeforeAfter.js'
+import { Locations } from '../site/Locations.js'
 import { Rating } from '../site/Rating.js'
+import { RatingInput } from '../site/RatingInput.js'
+import { ScrollRow } from '../site/ScrollRow.js'
 import { ColorField } from '../forms/ColorField.js'
 import { FileUpload } from '../forms/FileUpload.js'
 import { TagInput } from '../forms/TagInput.js'
@@ -1473,5 +1477,79 @@ describe('wave 9 batch 1 on the server', () => {
     expect(wave9.summary).toContain('name="csrf"')
     expect(wave9.cartLink).toContain('Cart, 2 items')
     expect(wave9.priceList).toContain('Vegan')
+  })
+})
+
+const wave9b = {
+  ratingInput: renderToString(<RatingInput defaultValue={4} />),
+  row: renderToString(
+    <ScrollRow label="Photos">
+      <img src="/a.jpg" alt="A" />
+      <img src="/b.jpg" alt="B" />
+    </ScrollRow>,
+  ),
+  beforeAfter: renderToString(
+    <BeforeAfter label="Kitchen" before={shopPhoto} after={{ ...shopPhoto, alt: 'After' }} />,
+  ),
+  locations: renderToString(
+    <Locations
+      places={[
+        {
+          id: 'a',
+          name: 'Kohvik',
+          street: 'Rüütli',
+          district: 'Pärnu',
+          href: evil,
+          mapUrl: evil,
+          week: { mon: [['08:00', '18:00']] },
+          timeZone: 'Europe/Tallinn',
+        },
+      ]}
+    />,
+  ),
+}
+
+describe('wave 9 batch 2 on the server', () => {
+  it('renders every part, never a javascript: URL that runs, and no status or buttons that need the page to run', () => {
+    for (const [name, out] of Object.entries(wave9b)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+    expect(wave9b.locations).not.toContain('Open now')
+    expect(wave9b.row).not.toContain('<button')
+    expect(wave9b.ratingInput.match(/type="radio"/g)).toHaveLength(5)
+  })
+
+  it('writes only the inline styles the README lists', () => {
+    const allowed = new Set([
+      // React Aria's hidden native inputs (radios, the slider's range input)
+      ...[
+        'border',
+        'clip',
+        'clip-path',
+        'height',
+        'margin',
+        'overflow',
+        'padding',
+        'position',
+        'width',
+        'white-space',
+      ],
+      // the slider's track and thumb, and BeforeAfter's cut
+      ...['left', 'transform', 'touch-action', '--split'],
+    ])
+    const seen = new Set<string>()
+    for (const [name, out] of Object.entries(wave9b)) {
+      const props = styleProperties(out)
+      for (const p of props) seen.add(p)
+      expect(
+        props.filter((p) => !allowed.has(p)),
+        name,
+      ).toEqual([])
+    }
+    expect(styleProperties(wave9b.locations)).toEqual([])
+    expect(styleProperties(wave9b.row)).toEqual([])
+    expect(wave9b.beforeAfter).toContain('--split:50%')
+    expect(wave9b.beforeAfter).toContain('touch-action:pan-y')
   })
 })

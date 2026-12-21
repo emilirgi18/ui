@@ -16,8 +16,10 @@ const walk = (dir) =>
     return statSync(p).isDirectory() ? walk(p) : [p]
   })
 
+// React's hooks by name, and any other call to a hook by React's naming rule (`useMinute(`, `useHydrated(`):
+// a module that calls only the package's own hooks still runs them, so it needs the directive too
 const CLIENT =
-  /from ['"](react-aria-components|react-hook-form)['"]|\buse(State|Effect|LayoutEffect|Context|Ref|Reducer|Id|Callback|Memo|SyncExternalStore|Transition|Optimistic|ActionState|ImperativeHandle)\b|\bcreateContext\b/
+  /from ['"](react-aria-components|react-hook-form)['"]|\buse(State|Effect|LayoutEffect|Context|Ref|Reducer|Id|Callback|Memo|SyncExternalStore|Transition|Optimistic|ActionState|ImperativeHandle)\b|(?<![.\w])use[A-Z]\w*\(|\bcreateContext\b/
 const DIRECTIVE = /^(['"])use client\1;?/
 
 let client = 0
