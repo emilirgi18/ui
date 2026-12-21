@@ -1,6 +1,21 @@
 # Handoff
 
-**From:** Architect + SDE (dates split) · **To:** the owner, then DevOps
+**From:** Product Manager + Architect (wave 9 brainstorm) · **To:** the owner (spec review), then
+Strategy and Design
+
+- **Wave 9 (shop and places)** spec for review: `specs/2026-12-21-wave-9-design.md`, branch `wave-9`.
+  ProductGrid and ProductCard, ProductHeader, Cart, OrderSummary, CartLink (with a new `end` slot in
+  SiteHeader), PriceList, Locations, Rating, RatingInput, ScrollRow, BeforeAfter, AppFrame's phone.
+- Owner's answers are in the spec's section 2; the "proposed" rows wait for the review.
+- After approval: ADR-020, `decisions/{cto,product-manager,architect,staff-engineer}/wave-9.md`,
+  then planning. The spike comes first (NumberField before hydration, BeforeAfter's touch scrolling,
+  the cart's timed post, SiteHeader at 320px).
+- `main` is at `c917486` (the sweep's resize fix); Version PR #9 (0.5.0) still open, unpublished.
+
+## History
+
+### From: Architect + SDE (dates split) · To: the owner, then DevOps
+
 
 - **Wave 8 is on `main` and pushed** (`4216c1c`; CI and Release green). Version PR #9 now ships
   waves 7 and 8 as 0.5.0; not published.
@@ -12,8 +27,6 @@
   date fields in the main entry and `/site` working on macOS and Windows.
 - **Owner's word needed:** publishing (merging Version PR #9).
 - **Still open (owner):** delete the `NPM_TOKEN` secret and its npm token.
-
-## History
 
 ### 2026-12-21: QA + Security (wave 8) → the owner
 

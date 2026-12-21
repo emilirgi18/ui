@@ -3,14 +3,21 @@
 **Phase:** Released: 0.4.0 on npm (latest). Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-21
 
+## Wave 9: shop and places (2026-12-21)
+**Phase:** Brainstorming. Spec written for the owner's review: `specs/2026-12-21-wave-9-design.md`,
+on branch `wave-9` from `main` at `c917486`. Owner's answers: BeforeAfter included; prices as the
+app's strings; forms posted to the app's action; the parts in `/site`, its size line raised to the
+measured size after the owner sees it. Next, after approval: ADR-020, then the strategy, design and
+planning notes. No code yet.
+
 ## Fix: the story sweep's resize checks (2026-12-21)
 CI failed on `main` at `9515ad6` in the accessibility sweep: its 320px guard read the Toolbar More
 menu story as sideways. The same story passed CI on `4216c1c` with no change between: a timing race.
 The guard checked one frame after resizing, before the toolbar's ResizeObserver and React update had
 folded it (a resize-then-one-frame check sees it unfolded 5 times in 8; settled, 0). Loaded at 320px
 it never overflows. Fix on branch `fix-a11y-settle`: the sweep waits two frames and 50 ms after each
-resize (320px, and 390 and 1440 with 200% text); full sweep 170 × 2, 0 violations. Waiting on the
-owner's word to merge and push.
+resize (320px, and 390 and 1440 with 200% text); full sweep 170 × 2, 0 violations. Merged into `main` and pushed on the
+owner's word (`9515ad6..c917486`, a fast-forward).
 
 ## Fix: `/site` broken on macOS and Windows (2026-12-21)
 `dist/site/Hours.js` and `dist/site/hours.js` are one file on file systems that ignore case, so
