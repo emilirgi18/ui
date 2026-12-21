@@ -1,6 +1,19 @@
 # Handoff
 
-**From:** QA + Security (wave 9, phase 5) · **To:** the owner, then DevOps (merge and release)
+**From:** DevOps + SRE (wave 9, delivered) · **To:** the owner
+
+- **Delivered:** wave 9 merged into `main` (a fast-forward from `c917486`) and pushed on the owner's
+  word, 2026-12-21. Notes: `decisions/devops/wave-9.md` (release, rollback) and
+  `decisions/sre/wave-9.md` (budgets, runbook).
+- **Release:** Version PR #9 now ships waves 7, 8 and 9 as 0.5.0. Publishing is merging it: the
+  owner's call.
+- **Open, separate:** ContactForm and SignupForm lose text typed before the page's script (React
+  Aria's text fields in `src/forms`, released in 0.4.0).
+- **Owner actions open:** publishing Version PR #9; deleting the `NPM_TOKEN` secret.
+
+## History
+
+### From: QA + Security (wave 9, phase 5) · To: the owner, then DevOps (merge and release)
 
 - **Verdict:** pass after the review fixes (`b08ca99`). Reports:
   - `reviews/2026-12-21-wave-9-qa-report.md` and `-security-review.md`;
@@ -18,7 +31,6 @@
   is the owner's call.
 - **Owner actions open:** publishing Version PR #9; deleting the `NPM_TOKEN` secret.
 
-## History
 
 ### From: SDE (wave 9, implementation complete) · To: QA + Security (phase 5)
 

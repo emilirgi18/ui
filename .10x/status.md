@@ -1,10 +1,10 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.4.0 on npm (latest). Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
+**Phase:** Released: 0.4.0 on npm (latest). Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21); PR #9 then covers waves 7–9. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-21
 
 ## Wave 9: shop and places (2026-12-21)
-**Phase:** Verified (QA and security pass, 2026-12-21, review fixes `b08ca99`); ready to merge into `main` on the owner's word. Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
+**Phase:** 6 Delivered 2026-12-21: verified (QA and security pass, review fixes `b08ca99`), **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `c917486`). Ships in 0.5.0 with waves 7 and 8 when the owner publishes Version PR #9. Spec approved by the owner (2026-12-21): `specs/2026-12-21-wave-9-design.md`,
 branch `wave-9` from `main` at `c917486`. ADR-020 accepted. Notes: `decisions/*/wave-9.md`.
 
 | Batch | Tasks | State |
