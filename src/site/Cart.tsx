@@ -1,14 +1,15 @@
 'use client'
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '../foundations/Button.js'
 import { Photo, type PhotoProps } from '../foundations/Photo.js'
 import { Heading } from '../foundations/Typography.js'
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
+import { fill } from '../lib/fill.js'
 import { useHydrated } from '../lib/hydrated.js'
 import { ActionSettled } from './ActionSettled.js'
 import { Price, type PriceLabels } from './prices.js'
-import { QuantityField } from './quantity-field.js'
+import { QuantityField, wholeNumber } from './quantity-field.js'
 
 export type CartLine = {
   /** Posted as `line` beside its `quantity`, and as `remove` from its Remove button. */
@@ -122,6 +123,12 @@ export function Cart({
     setRemoving(null)
   }
 
+  // a line's quantity input, found by its id as written (no selector built from it)
+  const quantityOf = (id: string) =>
+    [...(root.current?.querySelectorAll<HTMLElement>('[data-slot="cart-line"]') ?? [])]
+      .find((el) => el.dataset.line === id)
+      ?.querySelector<HTMLInputElement>('input[name="quantity"]')
+
   // after a Remove: which line went, and where it was
   const removed = useRef<{ id: string; index: number } | null>(null)
   useEffect(() => {
@@ -129,15 +136,38 @@ export function Cart({
     if (!gone || lines.some((line) => line.id === gone.id)) return
     removed.current = null
     const next = lines[Math.min(gone.index, lines.length - 1)]
-    const line = [...(root.current?.querySelectorAll<HTMLElement>('[data-slot="cart-line"]') ?? [])].find(
-      (el) => el.dataset.line === next?.id,
-    )
+    // the next line's quantity, or the empty cart's heading (or the empty cart itself, without one)
+    const empty = root.current?.querySelector<HTMLElement>('[data-slot="cart-empty"]')
     const target = next
-      ? line?.querySelector<HTMLElement>('input[name="quantity"]')
-      : root.current?.querySelector<HTMLElement>('[data-slot="cart-empty"] :is(h1, h2, h3, h4, h5, h6)')
+      ? quantityOf(next.id)
+      : (empty?.querySelector<HTMLElement>(':is(h1, h2, h3, h4, h5, h6)') ?? empty)
     if (target && !next && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
     target?.focus()
   }, [lines])
+
+  function schedule() {
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => {
+      if (update.current) form.current?.requestSubmit(update.current)
+    }, PAUSE)
+  }
+
+  // What the visitor typed before the page's script ran. React keeps it in the fields while it
+  // hydrates, but the next render would put each back to the app's quantity, so it is taken once,
+  // here; with a React action it then posts after the pause, as a change would.
+  useLayoutEffect(() => {
+    const typed: Record<string, number> = {}
+    for (const line of lines) {
+      const n = wholeNumber(quantityOf(line.id)?.value)
+      if (n !== null && n !== Math.min(line.quantity, line.maxQuantity ?? 99)) typed[line.id] = n
+    }
+    if (!Object.keys(typed).length) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the DOM: what was typed before the script
+    setQuantities((was) => ({ ...was, ...typed }))
+    if (typeof action === 'function') schedule()
+    // once, as the page's script takes over; after that every change comes through the fields
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
@@ -145,15 +175,11 @@ export function Cart({
 
   function change(id: string, quantity: number) {
     setQuantities((was) => ({ ...was, [id]: quantity }))
-    if (!auto) return
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => {
-      if (update.current) form.current?.requestSubmit(update.current)
-    }, PAUSE)
+    if (auto) schedule()
   }
 
   const failed = tone === 'danger' && message != null && message !== ''
-  const name = (template: string, line: CartLine) => template.replaceAll('{name}', line.name)
+  const name = (template: string, line: CartLine) => fill(template, { name: line.name })
 
   if (!lines.length) {
     return (
@@ -214,16 +240,18 @@ export function Cart({
               key={line.id}
               data-slot="cart-line"
               data-line={line.id}
-              className="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-line py-6 sm:grid-cols-[6rem_minmax(0,1fr)]"
+              // the photo's column is in px: it needn't grow with the text. A line under 16rem wide (large
+              // text on a small phone) gives the quantity row the whole width and the total its own row
+              className="@container grid grid-cols-[64px_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-line py-6 sm:grid-cols-[96px_minmax(0,1fr)]"
             >
-              <div className="row-span-2">
+              <div className="row-span-2 @max-[16rem]:row-span-1">
                 {line.photo ? (
                   <Photo sizes="96px" {...line.photo} frameClassName="aspect-square rounded-[8px]" />
                 ) : null}
               </div>
-              <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4">
+              <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4 @max-[16rem]:grid-cols-1">
                 <div className="flex min-w-0 flex-col gap-1">
-                  <p className="text-body font-medium text-ink">
+                  <p className="text-body font-medium break-words text-ink">
                     {line.href ? (
                       <a href={line.href} className={cn('link-underline rounded-[2px]', focusRing)}>
                         {line.name}
@@ -238,12 +266,15 @@ export function Cart({
                   <Price price={line.price} was={line.was} labels={l} className="text-small" />
                 </div>
                 {line.total !== undefined ? (
-                  <p data-slot="cart-line-total" className="text-body font-medium text-ink tabular-nums">
+                  <p
+                    data-slot="cart-line-total"
+                    className="text-body font-medium text-ink tabular-nums @max-[16rem]:mt-1"
+                  >
                     {line.total}
                   </p>
                 ) : null}
               </div>
-              <div className="col-start-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="col-start-2 flex flex-wrap items-center gap-x-4 gap-y-2 @max-[16rem]:col-span-2 @max-[16rem]:col-start-1">
                 {/* `line` just before its `quantity`, so the two lists pair up in the post */}
                 <input type="hidden" name="line" value={line.id} />
                 <QuantityField

@@ -24,5 +24,9 @@ changes nothing looks and works the same.
 - `AppFrame` takes `device="phone"`.
 - `/site` grows from about 79 kB to 97 kB (brotli): the shop parts use the form fields' number
   parsing and the radios. Pages that import only the parts they use pay for those.
+- What a visitor chooses or types before the page's script runs is kept when it arrives
+  (ProductHeader's options and quantity, Cart's quantities, RatingInput's stars), and the choice and
+  the focus ring show before then. A swatch colour with `url(` is drawn empty, so it fetches nothing.
+  Names with `$` go into labels as written, the inspector's resize handle included.
 - Content security policy: `BeforeAfter` writes `--split` and `touch-action`, and the new radios
   have React Aria's hidden inputs (the README lists them).

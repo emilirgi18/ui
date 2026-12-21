@@ -4,6 +4,7 @@ import { Photo, type PhotoProps } from '../foundations/Photo.js'
 import { Heading } from '../foundations/Typography.js'
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
+import { fill } from '../lib/fill.js'
 import { HOURS_LABELS, rangeText, statusLine, useMinute } from './Hours.js'
 import { rangesOn, statusAt, zonedNow, type SpecialDay, type Week } from './opening-hours.js'
 
@@ -134,7 +135,7 @@ export function Locations({
                 href={place.mapUrl}
                 data-slot="location-directions"
                 // the name starts with the visible words (WCAG 2.5.3) and says which place
-                aria-label={named ? `${l.directions} ${l.directionsTo.replace('{name}', named)}` : undefined}
+                aria-label={named ? `${l.directions} ${fill(l.directionsTo, { name: named })}` : undefined}
                 className={cn(
                   'inline-flex min-h-11 items-center self-start rounded-[2px] text-body font-medium text-ink',
                   focusRing,

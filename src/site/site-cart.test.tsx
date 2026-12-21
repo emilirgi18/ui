@@ -271,6 +271,22 @@ describe('Cart', () => {
     expect(document.querySelector('[data-slot="order-summary"]')).toBeNull()
   })
 
+  it('names its controls with the line’s name as written, dollar signs included', () => {
+    render(cart({ lines: [{ ...cartLines[1]!, name: 'Gift card $$ & $& more' }] }))
+    expect(screen.getByRole('button', { name: 'Remove Gift card $$ & $& more' })).toBeInTheDocument()
+    expect(quantityOf('Gift card $$ & $& more')).toBeInTheDocument()
+  })
+
+  it('moves focus to your own empty state when it has no heading', async () => {
+    const action = vi.fn()
+    const empty = <p>Nothing here yet.</p>
+    const { rerender } = render(cart({ action, lines: [cartLines[1]!], empty }))
+    await userEvent.click(screen.getByRole('button', { name: 'Remove Milk jug' }))
+    await waitFor(() => expect(action).toHaveBeenCalled())
+    rerender(cart({ action, lines: [], empty }))
+    await waitFor(() => expect(document.querySelector('[data-slot="cart-empty"]')).toHaveFocus())
+  })
+
   it('takes your own empty state, link and words, and shows an error as an alert', () => {
     const { rerender } = render(cart({ lines: [], empty: <p>Nothing here yet.</p> }))
     expect(screen.getByText('Nothing here yet.')).toBeInTheDocument()

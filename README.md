@@ -379,8 +379,14 @@ euro.format(24) // "€24.00"
 The forms work before the page's script runs when `action` is a URL or a server function (`'use
 server'`, or `useActionState` around one). A function that runs only in the browser posts nothing
 until the page has run. Before then, `ProductHeader` posts the chosen options without `variant`:
-work the variant out from them. **Check every post on your server:** that the product and variant
-exist and match the options, and that the quantity is in stock. A post can carry any values.
+work the variant out from them. What a visitor chooses or types before the script arrives is kept
+when it does. **Check every post on your server**, since a post can carry any values:
+
+- the product and variant exist and match the options;
+- each quantity is a whole number from 1, and in stock;
+- each `line` and `remove` is a line of this visitor's own cart, never found by its id alone;
+- a discount code can be tried only a few times a minute;
+- a rating is a whole number from 1 to 5, one per person.
 
 ```tsx
 'use client'
@@ -400,10 +406,13 @@ export function Product({ product }: { product: ShopProduct }) {
   Disabled radios would be skipped by the keyboard.
 - **Photos follow the options:** give a photo the option value it shows (`value: 'sage'`) and it
   shows while that value is chosen, with the photos that have none.
+- **A swatch's `color`** is a CSS colour. One with `url(` (or a backslash) is drawn empty: in a fill,
+  Chromium fetches the file it names, from any site.
 - **The cart posts by itself only with a function `action`:** a changed quantity posts 600 ms after
   the last change, and "Update cart" hides. With a URL it would load a new page mid-change, so
-  "Update cart" stays. Pass back the new `lines`, and `message` ("Cart updated") to announce. After
-  a Remove, focus moves to the next line once the new lines arrive.
+  "Update cart" stays. Pass back the new `lines`, and `message` ("Cart updated") to announce. A
+  Remove posts every line's quantity too: apply them as an update does. After a Remove, focus moves
+  to the next line once the new lines arrive.
 
 `SiteHeader`'s `end` stays in the bar beside the menu button on a phone. On a 320px screen with
 text at 200% a long name, a cart and the menu don't fit in one bar: keep the name short there, or

@@ -4,9 +4,18 @@ export type ProductOptionValue = {
   /** Posted under the option's `name`, and matched against variants and photos: `sage`. */
   id: string
   label: string
-  /** A swatch's colour: any CSS colour. */
+  /** A swatch's colour: any CSS colour. Anything with `url(` or a backslash is drawn empty. */
   color?: string
 }
+
+/**
+ * A swatch's colour as an SVG fill. A colour never needs `url(`: in a fill it makes Chromium fetch the
+ * file it names, from any site, so a colour from a catalogue other people write (a marketplace's
+ * sellers) could call a tracker on every visit. Backslashes are refused too, since CSS escapes can
+ * spell `url(`. Such a value is drawn as an empty swatch, its name still shown.
+ */
+export const swatchFill = (color: string | undefined) =>
+  color && !/url\s*\(|\\/i.test(color) ? color : 'transparent'
 
 export type ProductOption = {
   /** The field's name in the post: `colour`. */

@@ -3,6 +3,7 @@ import { Button as RACButton, Group, Input, NumberField as RACNumberField } from
 import { FieldLabel, fieldStyles, inputStyles } from '../forms/Field.js'
 import { stepStyles } from '../forms/NumberField.js'
 import { cn } from '../lib/cn.js'
+import { useHydrated } from '../lib/hydrated.js'
 import { MinusIcon, PlusIcon } from '../lib/icons.js'
 
 export type QuantityFieldProps = {
@@ -15,6 +16,13 @@ export type QuantityFieldProps = {
   onChange: (value: number) => void
   maxValue: number
   className?: string
+}
+
+/** A typed quantity as a whole number from 1, or null for anything else. */
+export function wholeNumber(text: string | undefined): number | null {
+  const trimmed = text?.trim()
+  const n = Number(trimmed)
+  return trimmed && Number.isInteger(n) && n >= 1 ? n : null
 }
 
 /**
@@ -31,6 +39,7 @@ export function QuantityField({
   maxValue,
   className,
 }: QuantityFieldProps) {
+  const hydrated = useHydrated()
   return (
     <RACNumberField
       data-slot="quantity-field"
@@ -42,14 +51,17 @@ export function QuantityField({
       value={Math.min(value, maxValue)}
       // an emptied field goes back to 1 when it loses focus
       onChange={(next) => onChange(Number.isNaN(next) ? 1 : next)}
-      className={cn(fieldStyles, 'w-36 min-w-0', className)}
+      className={cn(fieldStyles, 'w-36 max-w-full min-w-0', className)}
     >
       <FieldLabel className={hideLabel ? 'sr-only' : undefined}>{label}</FieldLabel>
       <Group
         className={cn(
           inputStyles,
           'flex items-stretch overflow-hidden p-0',
-          'data-focus-within:outline-solid data-focus-within:outline-2 data-focus-within:outline-offset-2 data-focus-within:outline-focus',
+          // React Aria's data-focus-within comes with the page's script; until then, the native state
+          hydrated
+            ? 'data-focus-within:outline-solid data-focus-within:outline-2 data-focus-within:outline-offset-2 data-focus-within:outline-focus'
+            : 'focus-within:outline-solid focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus',
         )}
       >
         <RACButton

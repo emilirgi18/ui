@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { useFormStatus } from 'react-dom'
 import { Radio, RadioGroup } from 'react-aria-components'
 import { FieldLabel } from '../forms/Field.js'
@@ -8,6 +8,7 @@ import { Photo } from '../foundations/Photo.js'
 import { Heading } from '../foundations/Typography.js'
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
+import { fill } from '../lib/fill.js'
 import { useHydrated } from '../lib/hydrated.js'
 import type { GalleryPhoto } from './Gallery.js'
 import { PHOTO_DIALOG_LABELS, PhotoDialog, type PhotoDialogLabels } from './photo-dialog.js'
@@ -17,6 +18,7 @@ import {
   firstChoice,
   moveTo,
   photosFor,
+  swatchFill,
   valueState,
   type ProductChoice,
   type ProductOption,
@@ -24,7 +26,7 @@ import {
   type ProductVariant,
   type ValueState,
 } from './product-options.js'
-import { QuantityField } from './quantity-field.js'
+import { QuantityField, wholeNumber } from './quantity-field.js'
 import { Rating, type RatingProps } from './Rating.js'
 import { ScrollRow } from './ScrollRow.js'
 
@@ -152,20 +154,55 @@ export function ProductHeader({
   const soldOut = variant?.soldOut === true
   const max = Math.max(1, Math.min(maxQuantity, variant?.left ?? maxQuantity))
 
+  // the status line: "Size changed to L. Fit changed to Loose."
+  const movedWords = (next: ProductChoice, keys: readonly string[]) =>
+    [...new Set(keys)]
+      .map((key) => {
+        const o = options.find((x) => x.name === key)
+        const v = o?.values.find((x) => x.id === next[key])
+        return o && v ? fill(l.changed, { option: o.label, value: v.label }) : ''
+      })
+      .filter(Boolean)
+      .join('. ')
+
   function choose(option: string, value: string) {
     const next = moveTo(variants, chosen, option, value)
     setChosen(next.chosen)
-    setMoved(
-      next.moved
-        .map((key) => {
-          const o = options.find((x) => x.name === key)
-          const v = o?.values.find((x) => x.id === next.chosen[key])
-          return o && v ? l.changed.replace('{option}', o.label).replace('{value}', v.label) : ''
-        })
-        .filter(Boolean)
-        .join('. '),
-    )
+    setMoved(movedWords(next.chosen, next.moved))
   }
+
+  // What the visitor chose and typed before the page's script ran. React keeps it in the form while
+  // it hydrates, but the next render would put every input back to this state, so it is taken once,
+  // here, as though chosen now (a value the others don't make moves them, and the line says so).
+  const form = useRef<HTMLFormElement>(null)
+  useLayoutEffect(() => {
+    const el = form.current
+    if (!el) return
+    let next = chosen
+    const keys: string[] = []
+    // only what the visitor changed: a radio still on the server's choice moves nothing back
+    for (const input of el.querySelectorAll<HTMLInputElement>('input[type="radio"]:checked')) {
+      const option = options.find((o) => o.name === input.name)
+      if (
+        !option ||
+        chosen[option.name] === input.value ||
+        !option.values.some((v) => v.id === input.value)
+      ) {
+        continue
+      }
+      const step = moveTo(variants, next, option.name, input.value)
+      next = step.chosen
+      keys.push(...step.moved)
+    }
+    if (next !== chosen) {
+      setChosen(next)
+      setMoved(movedWords(next, keys))
+    }
+    const typed = wholeNumber(el.querySelector<HTMLInputElement>('input[name="quantity"]')?.value)
+    if (typed !== null && typed !== quantity) setQuantity(typed)
+    // once, as the page's script takes over; after that every change comes through the inputs
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const shown = photosFor(photos, chosen)
   const failed = tone === 'danger' && message != null && message !== ''
@@ -199,6 +236,7 @@ export function ProductHeader({
           />
         </div>
         <form
+          ref={form}
           data-slot="product-form"
           action={action}
           method={typeof action === 'string' ? method : undefined}
@@ -218,6 +256,7 @@ export function ProductHeader({
               value={chosen[option.name]}
               stateOf={(value) => valueState(variants, chosen, option.name, value)}
               onChange={(value) => choose(option.name, value)}
+              beforeScript={!hydrated}
               labels={l}
             />
           ))}
@@ -284,10 +323,22 @@ type OptionGroupProps = {
   value: string | undefined
   stateOf: (value: string) => ValueState
   onChange: (value: string) => void
+  /** Until the page's script runs, the look follows the native radios (see `BEFORE_SCRIPT`). */
+  beforeScript: boolean
   labels: typeof LABELS
 }
 
-function OptionGroup({ option, value, stateOf, onChange, labels }: OptionGroupProps) {
+// Before the page's script runs, React Aria's `data-selected` and `data-focus-visible` stay where the
+// server put them: the choice and the focus ring follow the native radio instead.
+const BEFORE_SCRIPT = {
+  button:
+    'has-checked:border-ink has-checked:shadow-[inset_0_0_0_1px_var(--color-ink)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus has-focus-visible:outline-solid',
+  swatch:
+    'has-focus-visible:outline-2 has-focus-visible:outline-offset-0 has-focus-visible:outline-focus has-focus-visible:outline-solid',
+  ring: 'group-has-checked/swatch:stroke-ink',
+}
+
+function OptionGroup({ option, value, stateOf, onChange, beforeScript, labels }: OptionGroupProps) {
   const swatch = option.kind === 'swatch'
   const current = option.values.find((v) => v.id === value)
   const mark = (state: ValueState) =>
@@ -315,7 +366,7 @@ function OptionGroup({ option, value, stateOf, onChange, labels }: OptionGroupPr
           const state = stateOf(v.id)
           const said = mark(state)
           return swatch ? (
-            <Swatch key={v.id} value={v} state={state} said={said} />
+            <Swatch key={v.id} value={v} state={state} said={said} beforeScript={beforeScript} />
           ) : (
             <Radio
               key={v.id}
@@ -323,8 +374,10 @@ function OptionGroup({ option, value, stateOf, onChange, labels }: OptionGroupPr
               data-state={state}
               className={cn(
                 'grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-[8px] border border-line-strong bg-bg px-4 text-body text-ink',
-                'hovered:border-ink data-selected:border-ink data-selected:shadow-[inset_0_0_0_1px_var(--color-ink)]',
-                'outline-none data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus data-focus-visible:outline-solid',
+                'outline-none hovered:border-ink',
+                beforeScript
+                  ? BEFORE_SCRIPT.button
+                  : 'data-selected:border-ink data-selected:shadow-[inset_0_0_0_1px_var(--color-ink)] data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus data-focus-visible:outline-solid',
                 state !== 'available' && 'text-muted line-through decoration-1',
               )}
             >
@@ -339,14 +392,26 @@ function OptionGroup({ option, value, stateOf, onChange, labels }: OptionGroupPr
 }
 
 /** A round colour with a ring, crossed out when it can't be bought with the other choices. */
-function Swatch({ value, state, said }: { value: ProductOptionValue; state: ValueState; said: string }) {
+function Swatch({
+  value,
+  state,
+  said,
+  beforeScript,
+}: {
+  value: ProductOptionValue
+  state: ValueState
+  said: string
+  beforeScript: boolean
+}) {
   return (
     <Radio
       value={value.id}
       data-state={state}
       className={cn(
-        'group/swatch grid size-11 cursor-pointer place-items-center rounded-full',
-        'outline-none data-focus-visible:outline-2 data-focus-visible:outline-offset-0 data-focus-visible:outline-focus data-focus-visible:outline-solid',
+        'group/swatch grid size-11 cursor-pointer place-items-center rounded-full outline-none',
+        beforeScript
+          ? BEFORE_SCRIPT.swatch
+          : 'data-focus-visible:outline-2 data-focus-visible:outline-offset-0 data-focus-visible:outline-focus data-focus-visible:outline-solid',
       )}
     >
       <span className="sr-only">
@@ -360,9 +425,12 @@ function Swatch({ value, state, said }: { value: ProductOptionValue; state: Valu
           cx="20"
           cy="20"
           r="18.5"
-          className="fill-none stroke-transparent stroke-2 group-data-hovered/swatch:stroke-line-strong group-data-selected/swatch:stroke-ink"
+          className={cn(
+            'fill-none stroke-transparent stroke-2 group-data-hovered/swatch:stroke-line-strong',
+            beforeScript ? BEFORE_SCRIPT.ring : 'group-data-selected/swatch:stroke-ink',
+          )}
         />
-        <circle cx="20" cy="20" r="14" fill={value.color ?? 'transparent'} className="stroke-line-strong" />
+        <circle cx="20" cy="20" r="14" fill={swatchFill(value.color)} className="stroke-line-strong" />
         {state !== 'available' ? (
           <line x1="10" y1="30" x2="30" y2="10" className="stroke-ink stroke-[1.5]" strokeLinecap="round" />
         ) : null}
@@ -443,7 +511,7 @@ function ProductPhotos({ photos, name, ratio, labels }: PhotosProps) {
       <div className="lg:hidden">
         {photos.length > 1 ? (
           <ScrollRow
-            label={labels.photos.replace('{name}', name)}
+            label={fill(labels.photos, { name })}
             itemSize="wide"
             labels={{ previous: labels.previous, next: labels.next }}
           >

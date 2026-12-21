@@ -203,7 +203,7 @@ export const Ratings: Story = {
         <Rating value={4.8} count={212} source="our customers" href="#reviews" />
         <Rating value={4.3} count={1} source="Google" />
         <Rating value={3.5} count={46} source="Google" size="sm" />
-        <div className="flex gap-6">
+        <div className="flex flex-wrap gap-6">
           <CartLink href="#cart" count={0} />
           <CartLink href="#cart" count={1} />
           <CartLink href="#cart" count={140} />

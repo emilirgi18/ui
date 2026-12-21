@@ -4,8 +4,10 @@ import { Photo, type PhotoProps } from '../foundations/Photo.js'
 import { Heading } from '../foundations/Typography.js'
 import { cn } from '../lib/cn.js'
 import { Price, type PriceLabels } from './prices.js'
+import { swatchFill } from './product-options.js'
 import { Rating, type RatingProps } from './Rating.js'
 
+/** `color`: any CSS colour; anything with `url(` or a backslash is drawn empty. */
 export type ProductSwatch = { color: string; label: string }
 
 export type ProductCardLabels = PriceLabels & {
@@ -83,7 +85,13 @@ export function ProductCard({
           <span aria-hidden="true" className="flex gap-1">
             {swatches.slice(0, 4).map((swatch) => (
               <svg key={swatch.label} viewBox="0 0 12 12" className="size-3 shrink-0">
-                <circle cx="6" cy="6" r="5.5" fill={swatch.color} className="stroke-line-strong" />
+                <circle
+                  cx="6"
+                  cy="6"
+                  r="5.5"
+                  fill={swatchFill(swatch.color)}
+                  className="stroke-line-strong"
+                />
               </svg>
             ))}
           </span>

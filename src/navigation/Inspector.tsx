@@ -11,6 +11,7 @@ import {
 import { useLocale } from 'react-aria-components'
 import { IconButton } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
+import { fill } from '../lib/fill.js'
 import { PanelIcon } from '../lib/icons.js'
 import { HandleMenu } from '../overlays/HandleMenu.js'
 
@@ -164,7 +165,7 @@ export function InspectorColumn({
         handle.current?.focus()
     })
   }
-  const name = labels.resize.replace('{label}', label)
+  const name = fill(labels.resize, { label })
   return (
     <aside
       id={id}

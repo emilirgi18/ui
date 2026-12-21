@@ -1,5 +1,6 @@
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
+import { fill } from '../lib/fill.js'
 
 /** `{value}`, `{count}` and `{source}` are filled in; `one` and `other` follow the count. */
 export type RatingLabels = {
@@ -60,10 +61,11 @@ export function Rating({ value, count, source, href, size = 'md', locale, labels
   )
   const counted = new Intl.NumberFormat(locale).format(count)
   const forms = labels?.sentence ?? SENTENCE
-  const sentence = (new Intl.PluralRules(locale).select(count) === 'one' ? forms.one : forms.other)
-    .replace('{value}', shown)
-    .replace('{count}', counted)
-    .replace('{source}', source)
+  const sentence = fill(new Intl.PluralRules(locale).select(count) === 'one' ? forms.one : forms.other, {
+    value: shown,
+    count: counted,
+    source,
+  })
   const small = size === 'sm'
   const words = small ? (
     <>
@@ -85,7 +87,8 @@ export function Rating({ value, count, source, href, size = 'md', locale, labels
         className,
       )}
     >
-      <span className="flex gap-0.5">
+      {/* wraps only when a card is narrower than five stars, as with large text on a small phone */}
+      <span className="flex flex-wrap gap-0.5">
         {starFills(score).map((fill, i) => (
           <Star key={i} fill={fill} className={small ? 'size-4' : 'size-5'} />
         ))}

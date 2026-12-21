@@ -1636,6 +1636,64 @@ describe('wave 9 batch 3 on the server', () => {
   })
 })
 
+describe('wave 9 review on the server', () => {
+  const tracker = 'url(https://tracker.example/t.svg#g)'
+  const swatches = [
+    renderToString(
+      <ProductGrid
+        products={[
+          {
+            id: 'mug',
+            href: '/mug',
+            name: 'Mug',
+            photo: shopPhoto,
+            price: '€24.00',
+            swatches: [
+              { color: '#8a9a5b', label: 'Sage' },
+              { color: tracker, label: 'Ink' },
+              { color: 'u\\72 l(//tracker.example/t.svg#g)', label: 'Rust' },
+            ],
+          },
+        ]}
+      />,
+    ),
+    renderToString(
+      <ProductHeader
+        id="mug"
+        name="Mug"
+        price="€24.00"
+        photos={[{ ...shopPhoto, id: 'a', full: '/a.jpg' }]}
+        options={[
+          {
+            name: 'glaze',
+            label: 'Glaze',
+            kind: 'swatch',
+            values: [
+              { id: 'sage', label: 'Sage', color: '#8a9a5b' },
+              { id: 'ink', label: 'Ink', color: tracker },
+            ],
+          },
+        ]}
+        action="/cart"
+      />,
+    ),
+  ]
+
+  it('draws a swatch colour that names a file (url) as an empty swatch, so nothing is fetched', () => {
+    for (const html of swatches) {
+      expect(html).toContain('fill="#8a9a5b"')
+      expect(html).not.toMatch(/tracker\.example/)
+      expect(html).toContain('fill="transparent"')
+    }
+  })
+
+  it('never writes a javascript: URL that runs in the empty cart’s link', () => {
+    const html = renderToString(<Cart lines={[]} action="/cart" shopHref={evil} />)
+    expect(html).toContain('Back to the shop')
+    expect(html).not.toMatch(/javascript:alert/)
+  })
+})
+
 describe('wave 9 batch 4 on the server', () => {
   const html = renderToString(
     <Cart
