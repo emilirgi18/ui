@@ -4,7 +4,7 @@
 **Updated:** 2026-12-22
 
 ## Wave 10: docs, help and updates (2026-12-21)
-**Phase:** 4 Implementation: W0–W3 done; W4 next, on the owner's word. ADR-021: search dialog on `/site`'s own dialog, `data-theme="system"`. Spec approved by the owner (2026-12-21, "Spec is
+**Phase:** 4 Implementation: W0–W4 done; W5 next, on the owner's word. ADR-021: search dialog on `/site`'s own dialog, `data-theme="system"`. Spec approved by the owner (2026-12-21, "Spec is
 a go"): `specs/2026-12-21-wave-10-design.md`, branch `wave-10` from `main` at `eb416b3`. Notes:
 `decisions/*/wave-10.md`.
 
@@ -14,8 +14,8 @@ a go"): `specs/2026-12-21-wave-10-design.md`, branch `wave-10` from `main` at `e
 | W1 Server-safe | Callout and Markdown alerts, PostPager, Changelog, StatusBoard, HelpHome, structured data, share links | done: 684 tests; a11y 197×2 clean; geometry unchanged (564 views, 100% and 200%); `/site` 100.94 kB, line 101 kB |
 | W2 Docs | DocsLayout, CodeBlock | done: 696 tests; a11y 199×2 clean; geometry unchanged; `/site` 102.13 kB, line 103 kB |
 | W3 Search | SiteSearch, SearchResults, the dialog, SearchTrigger | done: 719 tests; a11y 202×2 clean, the open dialog clean in both themes; geometry unchanged (the clock-driven Places line aside); keys checked in Chromium and Firefox; `/site` 105.67 kB, line 106 kB |
-| W4 Settings and sharing | ThemeSwitch, LanguageSwitch, CookieSettings, Share, Helpful, TagFilter in place | next, on the owner's word |
-| W5 Release prep | server render, README, changeset, size lines, geometry, sweeps | — |
+| W4 Settings and sharing | ThemeSwitch, LanguageSwitch, CookieSettings, Share, Helpful, TagFilter in place | done: 745 tests; a11y 210×2 clean (one wrap fixed); geometry unchanged (clock-driven lines aside); menus, theme, switches and in-place filtering driven in Chromium, the menu in Firefox; `/site` 108.22 kB, line 109 kB |
+| W5 Release prep | server render, README, changeset, size lines, geometry, sweeps | next, on the owner's word |
 
 ## Fix: text typed before the script (2026-12-21)
 Wave 9's QA found that ContactForm, SignupForm and Booking lost text typed while the page's script

@@ -173,3 +173,71 @@
   - Found and fixed in the screenshots: at 320px with 200% text the field had about 10px for text
     beside Close; with the wrapping row it has 110px.
 
+## W4 Settings and sharing (2026-12-22)
+- **Built:**
+  - `theme.ts`, server-safe: `Theme`, `applyTheme(theme, el?)` (exported), `isTheme`, `THEMES`.
+  - `ThemeSwitch`, client:
+    - System, Light and Dark as three buttons in a group named "Theme", the current one
+      `aria-pressed`; `compact` keeps the words for screen readers only;
+    - a choice shows at once (`data-theme` on `<html>`, or on the `target` selector), then goes to
+      `onChange`, `action` or both. With `action` the group sits in a form and the buttons are
+      submit buttons named `theme`, so a URL action works before the script;
+    - `value` is applied whenever it changes. With neither `value` nor `defaultValue` the switch
+      starts from the page's own `data-theme` (from the app's cookie).
+  - `LanguageSwitch`, client:
+    - `menu`: a native `<details>`; Escape closes it (focus back on its button, the key kept from
+      a header's sheet) and so does a press outside. Phones: the panel spans the screen 1rem from
+      each side; from 640px it sits under the button on the right;
+    - `list`: the links in a row;
+    - each link has `hrefLang` and `lang`; the current one `aria-current="page"`.
+  - `SiteHeader` `menuEnd`: drawn at the end of the menu under 1024px, never in the bar.
+  - `CookieSettings`, server-safe: each kind with its words; required kinds say "Always on"; the
+    others are switches posting `cookies`; three submit buttons post `intent` (`save`, `accept`,
+    `reject`); the app's answer in a status (an alert when `tone="danger"`).
+  - `CookieBar` `settings`: a link after the buttons. Without it the markup is unchanged.
+  - `Share`, client: the app's links (`shareLinks()` or its own) work before the script; then
+    Copy link (announced, "Link copied" for two seconds) and Share… where the browser has a share
+    sheet (a closed sheet says nothing).
+  - `Helpful`, client: Yes and No post `helpful` with `page`. With `answered` a thanks, announced;
+    with `comment` a field posting `comment` with `helpful` again.
+  - `TagFilter` `onChange` and `resultsLabel`, now client: a plain click filters in place.
+  - Icons: sun, moon, screen, globe, link, share.
+- **Deviations from the plan:**
+  - **CookieSettings' switches are native `role="switch"` checkboxes with our Switch's look**, not
+    React Aria's Switch. The look follows `checked` in CSS, so a switch turned before the script
+    shows turned and stays turned. Nothing has to cross hydration, and the part stays server-safe.
+  - **ThemeSwitch uses no `matchMedia`:** "System" follows the device in CSS (ADR-021 #5, W0).
+    `target` is a selector, so a server component can pass it.
+  - **LanguageSwitch's `list` is a named list, not a `nav` landmark.** A header's menu and a
+    footer's list can be on one page without two landmarks of the same name.
+  - **Share's links look like the small secondary buttons beside them**, not pills: one shape in
+    one row. Web links open a new tab; each link is named "Share on {name}" ("Share by email").
+  - **Helpful moves focus after the answer** to the comment field, or to the thanks: the button
+    that had focus is gone.
+  - **TagFilter keeps its tag in `history.state.tagFilter`, merged with the app's state.** The
+    page's own entry gets its tag with `replaceState`, so Back to it filters again. `onChange`
+    gets `undefined` for All, as `current` does.
+- **Checks:**
+  - `npm run check` green: 745 tests (+26). check-dist: 94 client modules (+5), 115 server-safe
+    (+1: CookieSettings and theme.ts in, TagFilter out).
+  - `/site` 108.22 kB (+2.55): its line raised from 106 to 109 kB under the owner's wave 10
+    decision. The app set is unchanged at 233.87 kB.
+  - `npm run a11y`: 210 stories × 2 themes, 0 violations. It found one on the way: the ThemeSwitch
+    with words scrolled sideways at 390px with 200% text. Its buttons now wrap, with a radius that
+    is a pill on one line.
+  - Geometry against the wave 9 baseline, 564 views at 100% and 200% text: identical apart from
+    two lines that follow the clock (`location-status` on Places, `hours-status` on the contact
+    page). No story scrolls sideways.
+  - The eight new stories: Chromium 40 views clean, Firefox 24 views clean, the favicon 404 only.
+  - Driven in Chromium:
+    - the header from 320 to 1440 at 100% and 200% text: nothing past the edge, the language
+      panel within the screen;
+    - the phone menu holds the language list;
+    - the theme buttons switch the page;
+    - a cookie switch's look follows a click and Space;
+    - TagFilter filters in place, and Back and Forward restore the tag.
+  - Driven in Firefox: the language menu's Escape and outside press.
+  - Screenshots reviewed. Two fixes: Share's mixed shapes, and the story's title inside Prose.
+- **For W5:** the size line "wave 6 blocks (server-safe)" includes TagFilter, which is now a client
+  part (23.98 of 26 kB): rename or split it with the other size lines.
+

@@ -1,6 +1,32 @@
 # Handoff
 
-**From:** SDE (wave 10, W3) · **To:** SDE (W4, on the owner's word)
+**From:** SDE (wave 10, W4) · **To:** SDE (W5 release prep, on the owner's word)
+
+- **Done:** W0–W4, every part in the spec. Notes: `decisions/sde/wave-10.md`.
+- **W5 next:**
+  - The server-render block for the whole wave, with the `evil` links (batches 1–4 each have one;
+    merge or keep). check-dist. `npm run check`.
+  - README:
+    - the new parts and their form field names (`theme`, `cookies`, `intent`, `helpful`,
+      `comment`, `page`);
+    - `<html data-theme>` from the app's cookie (no flash), and that a choice in `localStorage`
+      shows the device's theme until the script runs;
+    - the header recipe: LanguageSwitch `menu` in `end` with `max-md:hidden`, and `list` in
+      `menuEnd`;
+    - Shiki's inline styles and CSP.
+  - A minor changeset. ADR-021's built update.
+  - Size lines:
+    - new lines for the search dialog, ThemeSwitch, CookieSettings, CodeBlock, Share, and the
+      server-safe docs and updates parts;
+    - the "wave 6 blocks (server-safe)" line holds TagFilter, now a client part: rename or split.
+  - Geometry against `main` at 100% and 200% text; the sweeps.
+- **Watch:**
+  - `/site` is at 108.22 kB against a 109 kB line. Ask the owner before it passes 120 kB.
+  - Two geometry lines follow the clock: `location-status` (Places) and `hours-status` (contact).
+
+## History
+
+### From: SDE (wave 10, W3) · To: SDE (W4, on the owner's word)
 
 - **Done:**
   - W0: `data-theme="system"`.
@@ -26,7 +52,6 @@
     `menuEnd`.
   - The geometry baseline's `site-places--branches` line follows the clock; ignore that one span.
 
-## History
 
 ### From: SDE (wave 10, W2) · To: SDE (W3, on the owner's word)
 

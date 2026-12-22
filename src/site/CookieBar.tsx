@@ -8,6 +8,8 @@ export type CookieBarProps = {
   children: ReactNode
   /** The cookie policy. */
   policy?: { label: ReactNode; href: string }
+  /** The page with CookieSettings, after the buttons: "Choose cookies". */
+  settings?: { label: ReactNode; href: string }
   /**
    * Where the choice goes: a URL, a server function or a browser function. It receives `consent`,
    * `accepted` or `rejected`. Keep the choice, then stop rendering the bar.
@@ -31,6 +33,7 @@ export type CookieBarProps = {
 export function CookieBar({
   children,
   policy,
+  settings,
   action,
   method = 'post',
   acceptLabel = 'Accept',
@@ -39,6 +42,20 @@ export function CookieBar({
   className,
 }: CookieBarProps) {
   const button = buttonProps({ variant: 'secondary', className: 'max-sm:flex-1' })
+  const form = (
+    <form
+      action={action}
+      method={typeof action === 'string' ? method : undefined}
+      className="flex shrink-0 gap-3"
+    >
+      <button type="submit" name="consent" value="accepted" {...button}>
+        {acceptLabel}
+      </button>
+      <button type="submit" name="consent" value="rejected" {...button}>
+        {rejectLabel}
+      </button>
+    </form>
+  )
   return (
     <section
       data-slot="cookie-bar"
@@ -58,18 +75,16 @@ export function CookieBar({
             </>
           ) : null}
         </p>
-        <form
-          action={action}
-          method={typeof action === 'string' ? method : undefined}
-          className="flex shrink-0 gap-3"
-        >
-          <button type="submit" name="consent" value="accepted" {...button}>
-            {acceptLabel}
-          </button>
-          <button type="submit" name="consent" value="rejected" {...button}>
-            {rejectLabel}
-          </button>
-        </form>
+        {settings ? (
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+            {form}
+            <TextLink href={settings.href} className="self-start text-small sm:self-auto">
+              {settings.label}
+            </TextLink>
+          </div>
+        ) : (
+          form
+        )}
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+'use client'
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
 
@@ -17,6 +18,14 @@ export type TagFilterProps = {
   all: { label: ReactNode; href: string; count?: number }
   /** The `id` of the tag whose page this is; none means "All". */
   current?: string
+  /**
+   * Filter in place: a plain click calls it with the tag's id (`undefined` for All), puts the tag's
+   * `href` in the address bar and marks the tag; Back and Forward call it again. The app filters its
+   * own list. Without it, the links load each tag's page.
+   */
+  onChange?: (tag: string | undefined) => void
+  /** What the list shows now, "8 projects": shown under the tags and announced when it changes. */
+  resultsLabel?: ReactNode
   /** The navigation's name. */
   label?: string
   className?: string
@@ -30,21 +39,74 @@ const PILL = cn(
   focusRing,
 )
 
+/** What TagFilter keeps in the browser's history entry, beside the app's own state. */
+type Entry = { tagFilter?: string }
+
 /**
  * Links to the filtered pages of a list (work by kind, posts by topic): "All" first, then each tag. The
- * current page's link is filled and marked `aria-current="page"`. No script and no state: the site serves
- * each page and passes `current`. Server-safe.
+ * current page's link is filled and marked `aria-current="page"`. Without `onChange` the site serves
+ * each page and passes `current`; with it, the tags filter in place.
  */
-export function TagFilter({ tags, all, current, label = 'Filter by tag', className }: TagFilterProps) {
+export function TagFilter({
+  tags,
+  all,
+  current,
+  onChange,
+  resultsLabel,
+  label = 'Filter by tag',
+  className,
+}: TagFilterProps) {
   const links = [{ id: '', ...all }, ...tags]
+  // the tag clicked here, until the app passes another `current`
+  const [picked, setPicked] = useState({ from: current, id: current })
+  if (picked.from !== current) setPicked({ from: current, id: current })
+  const shown = picked.id
+  const change = useRef(onChange)
+  useEffect(() => {
+    change.current = onChange
+  })
+
+  const filters = !!onChange
+  useEffect(() => {
+    if (!filters) return
+    // this page's own entry learns its tag, so Back to it filters again
+    const state = (history.state ?? {}) as Entry
+    if (state.tagFilter === undefined) history.replaceState({ ...state, tagFilter: current ?? '' }, '')
+    const onPop = (event: PopStateEvent) => {
+      const tag = (event.state as Entry | null)?.tagFilter
+      if (typeof tag !== 'string') return
+      setPicked((was) => ({ ...was, id: tag || undefined }))
+      change.current?.(tag || undefined)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the entry is the page's, from its first `current`
+  }, [filters])
+
+  const onClick = (event: MouseEvent<HTMLAnchorElement>, id: string, href: string) => {
+    if (!onChange || event.defaultPrevented || event.button !== 0) return
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const tag = id || undefined
+    if (tag === shown) return
+    history.pushState({ ...((history.state ?? {}) as object), tagFilter: id }, '', href)
+    setPicked((was) => ({ ...was, id: tag }))
+    onChange(tag)
+  }
+
   return (
     <nav data-slot="tag-filter" aria-label={label} className={className}>
       <ul className="flex flex-wrap gap-2">
         {links.map((tag) => {
-          const isCurrent = tag.id === '' ? !current : tag.id === current
+          const isCurrent = tag.id === '' ? !shown : tag.id === shown
           return (
             <li key={tag.id || 'all'}>
-              <a href={tag.href} aria-current={isCurrent ? 'page' : undefined} className={PILL}>
+              <a
+                href={tag.href}
+                aria-current={isCurrent ? 'page' : undefined}
+                className={PILL}
+                onClick={filters ? (event) => onClick(event, tag.id, tag.href) : undefined}
+              >
                 {tag.label}
                 {tag.count !== undefined ? (
                   <>
@@ -59,6 +121,11 @@ export function TagFilter({ tags, all, current, label = 'Filter by tag', classNa
           )
         })}
       </ul>
+      {filters || resultsLabel != null ? (
+        <p role="status" className="mt-4 text-small text-muted empty:sr-only">
+          {resultsLabel}
+        </p>
+      ) : null}
     </nav>
   )
 }

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
 import { Col, Grid } from '../foundations/Grid.js'
 import { Mark } from '../foundations/Mark.js'
 import { Heading } from '../foundations/Typography.js'
@@ -223,4 +224,40 @@ export const CaseWithoutCover: Story = {
       </main>
     </>
   ),
+}
+
+function FilterInPlacePage() {
+  const [tag, setTag] = useState<string | undefined>()
+  const label = tags.find((t) => t.id === tag)?.label
+  const list = tag ? projects.filter((p) => p.tags?.includes(String(label))) : projects
+  return (
+    <>
+      {header}
+      <main id="main" className="pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))] pb-24">
+        <div className="wrap">
+          <h1 className="text-h1 tracking-display-xl text-ink">Work</h1>
+          <TagFilter
+            className="mt-10"
+            all={{ label: 'All work', href: '#work', count: projects.length }}
+            tags={tags}
+            current={undefined}
+            onChange={setTag}
+            resultsLabel={`${list.length} ${list.length === 1 ? 'project' : 'projects'}`}
+          />
+          <ProjectGrid
+            className="mt-6"
+            projects={list}
+            titleLevel={2}
+            empty="No projects with this tag yet."
+          />
+        </div>
+      </main>
+    </>
+  )
+}
+
+/** Filtering in place: a tag filters the list here, the address follows, and Back goes to the last tag. */
+export const FilterInPlace: Story = {
+  args: { projects },
+  render: () => <FilterInPlacePage />,
 }

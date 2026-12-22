@@ -54,6 +54,11 @@ export type SiteHeaderProps = {
    * beside the menu button, never inside the menu.
    */
   end?: ReactNode
+  /**
+   * Drawn at the end of the menu under 1024px, never in the bar: a LanguageSwitch `list`, so the
+   * bar keeps room for its menu button with large text.
+   */
+  menuEnd?: ReactNode
   /** `centre`: the words in the middle of the bar. `split`: the words right after the brand. */
   variant?: 'centre' | 'split'
   /**
@@ -95,6 +100,7 @@ export function SiteHeader({
   items,
   action,
   end,
+  menuEnd,
   variant = 'centre',
   over = false,
   skipTo = '#main',
@@ -216,6 +222,11 @@ export function SiteHeader({
             >
               {action.label}
             </ButtonLink>
+          ) : null}
+          {menuEnd ? (
+            <div data-slot="menu-end" className="mt-6 shrink-0 lg:hidden">
+              {menuEnd}
+            </div>
           ) : null}
         </nav>
 

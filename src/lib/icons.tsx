@@ -279,3 +279,68 @@ export function CartIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+
+const line = {
+  viewBox: '0 0 16 16',
+  'aria-hidden': true,
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.5,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+} as const
+
+export function SunIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <circle cx="8" cy="8" r="2.75" />
+      <path d="M8 1.25v1.5M8 13.25v1.5M1.25 8h1.5M13.25 8h1.5M3.25 3.25l1.05 1.05M11.7 11.7l1.05 1.05M3.25 12.75l1.05-1.05M11.7 4.3l1.05-1.05" />
+    </svg>
+  )
+}
+
+export function MoonIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <path d="M13.5 9.75A5.75 5.75 0 0 1 6.25 2.5a5.75 5.75 0 1 0 7.25 7.25Z" />
+    </svg>
+  )
+}
+
+/** A screen: the device's own setting. */
+export function ScreenIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <rect x="1.75" y="2.25" width="12.5" height="8.5" rx="1.5" />
+      <path d="M5.5 13.75h5M8 10.75v3" />
+    </svg>
+  )
+}
+
+export function GlobeIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <circle cx="8" cy="8" r="6.25" />
+      <path d="M1.75 8h12.5M8 1.75c1.7 1.75 2.55 3.85 2.55 6.25S9.7 12.5 8 14.25C6.3 12.5 5.45 10.4 5.45 8S6.3 3.5 8 1.75Z" />
+    </svg>
+  )
+}
+
+export function LinkIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <path d="M6.75 9.25a3 3 0 0 0 4.25 0l2-2a3 3 0 0 0-4.25-4.25l-.75.75" />
+      <path d="M9.25 6.75a3 3 0 0 0-4.25 0l-2 2a3 3 0 0 0 4.25 4.25l.75-.75" />
+    </svg>
+  )
+}
+
+/** An arrow out of a box: the device's share sheet. */
+export function ShareIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <path d="M8 9.75v-7.5M5.25 5 8 2.25 10.75 5" />
+      <path d="M4.75 7.25h-1v6.5h8.5v-6.5h-1" />
+    </svg>
+  )
+}

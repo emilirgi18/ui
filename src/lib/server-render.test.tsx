@@ -7,6 +7,11 @@ import { CodeBlock } from '../site/CodeBlock.js'
 import { DocsLayout } from '../site/DocsLayout.js'
 import { SearchResults } from '../site/SearchResults.js'
 import { SearchTrigger, SiteSearch } from '../site/SiteSearch.js'
+import { CookieSettings } from '../site/CookieSettings.js'
+import { Helpful } from '../site/Helpful.js'
+import { LanguageSwitch } from '../site/LanguageSwitch.js'
+import { Share } from '../site/Share.js'
+import { ThemeSwitch } from '../site/ThemeSwitch.js'
 import { HelpHome } from '../site/HelpHome.js'
 import { PostPager } from '../site/PostPager.js'
 import { StatusBoard } from '../site/StatusBoard.js'
@@ -1871,5 +1876,72 @@ describe('wave 10 batch 3 on the server', () => {
     expect(wave10c.results).toContain(
       '<mark class="rounded-[2px] bg-warning/30 text-ink">Glaze</mark>s &lt;b&gt;for&lt;/b&gt;',
     )
+  })
+})
+
+const langs = [
+  { label: 'Eesti', lang: 'et', href: '/et' },
+  { label: 'English', lang: 'en', href: evil, current: true },
+]
+const wave10d = {
+  theme: renderToString(<ThemeSwitch action="/theme" />),
+  themeApp: renderToString(<ThemeSwitch onChange={() => {}} compact />),
+  menu: renderToString(<LanguageSwitch languages={langs} />),
+  list: renderToString(<LanguageSwitch variant="list" languages={langs} />),
+  cookies: renderToString(
+    <CookieSettings
+      categories={[
+        { id: 'needed', label: 'Needed', required: true },
+        { id: 'analytics', label: 'Analytics' },
+      ]}
+      value={['analytics']}
+      action="/cookies"
+    />,
+  ),
+  bar: renderToString(
+    <CookieBar action="/c" settings={{ label: 'Choose cookies', href: evil }}>
+      We use cookies.
+    </CookieBar>,
+  ),
+  share: renderToString(
+    <Share url="https://savi.example/a" title="A" links={[{ label: 'Evil', href: evil }]} />,
+  ),
+  helpful: renderToString(<Helpful page="a" action="/helpful" />),
+  tags: renderToString(
+    <TagFilter
+      tags={[{ id: 'web', label: 'Web', href: evil }]}
+      all={{ label: 'All', href: '/work' }}
+      onChange={() => {}}
+      resultsLabel="3 projects"
+    />,
+  ),
+}
+
+describe('wave 10 batch 4 on the server', () => {
+  it('renders every part to HTML, with no inline style and no javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave10d)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(styleProperties(out), name).toEqual([])
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+  })
+
+  it('sends forms and links that work before the script', () => {
+    expect(wave10d.theme).toMatch(/<form[^>]* action="\/theme"[^>]* method="post"/)
+    expect(wave10d.theme.match(/type="submit"/g)).toHaveLength(3)
+    expect(wave10d.themeApp).not.toContain('<form')
+    expect(wave10d.menu).toMatch(/^<details/)
+    expect(wave10d.menu).toContain('hrefLang="et"')
+    expect(wave10d.list).toMatch(/^<ul aria-label="Language"/)
+    expect(wave10d.cookies).toContain('role="switch"')
+    expect(wave10d.cookies).toMatch(/value="analytics" checked=""|checked="" [^>]*value="analytics"/)
+    expect(wave10d.cookies.match(/name="intent"/g)).toHaveLength(3)
+    expect(wave10d.bar).toContain('Choose cookies')
+    // Copy link and Share… need the script
+    expect(wave10d.share).not.toContain('<button')
+    expect(wave10d.helpful).toContain('name="page"')
+    expect(wave10d.helpful.match(/name="helpful"/g)).toHaveLength(2)
+    expect(wave10d.tags).toContain('role="status"')
+    expect(wave10d.tags).toContain('3 projects')
   })
 })

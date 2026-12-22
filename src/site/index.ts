@@ -136,6 +136,17 @@ export {
   type SearchResultsLabels,
   type SearchHit,
 } from './SearchResults.js'
+export { ThemeSwitch, type ThemeSwitchProps, type ThemeSwitchLabels } from './ThemeSwitch.js'
+export { applyTheme, type Theme } from './theme.js'
+export { LanguageSwitch, type LanguageSwitchProps, type Language } from './LanguageSwitch.js'
+export {
+  CookieSettings,
+  type CookieSettingsProps,
+  type CookieSettingsLabels,
+  type CookieCategory,
+} from './CookieSettings.js'
+export { Share, type ShareProps, type ShareLabels } from './Share.js'
+export { Helpful, type HelpfulProps, type HelpfulLabels } from './Helpful.js'
 export {
   Changelog,
   type ChangelogProps,
