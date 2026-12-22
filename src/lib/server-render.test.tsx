@@ -5,6 +5,8 @@ import { Callout } from '../site/Callout.js'
 import { Changelog } from '../site/Changelog.js'
 import { CodeBlock } from '../site/CodeBlock.js'
 import { DocsLayout } from '../site/DocsLayout.js'
+import { SearchResults } from '../site/SearchResults.js'
+import { SearchTrigger, SiteSearch } from '../site/SiteSearch.js'
 import { HelpHome } from '../site/HelpHome.js'
 import { PostPager } from '../site/PostPager.js'
 import { StatusBoard } from '../site/StatusBoard.js'
@@ -1831,5 +1833,43 @@ describe('wave 10 batch 2 on the server', () => {
     expect(wave10b.docs).toMatch(/<details open=""[^>]*class="group"/)
     expect(wave10b.docs).toContain('aria-current="page"')
     expect(wave10b.docs.match(/aria-label="Docs"/g)).toHaveLength(2)
+  })
+})
+
+const noSearch = () => Promise.resolve([])
+const wave10c = {
+  box: renderToString(<SiteSearch action="/search" defaultValue="glaze" onSearch={noSearch} />),
+  trigger: renderToString(<SearchTrigger action="/search" onSearch={noSearch} />),
+  results: renderToString(
+    <SearchResults
+      query="glaze"
+      hits={[
+        { title: 'Glazes <b>for</b> beginners', href: '/help/glazes', excerpt: 'A glaze.' },
+        { title: 'Evil', href: evil },
+      ]}
+    />,
+  ),
+}
+
+describe('wave 10 batch 3 on the server', () => {
+  it('renders every part to HTML, with no inline style and no javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave10c)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(styleProperties(out), name).toEqual([])
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+  })
+
+  it('sends a GET form, a link for the trigger, and marked results as text', () => {
+    expect(wave10c.box).toMatch(/<form[^>]*role="search"[^>]*action="\/search"[^>]*method="get"/)
+    expect(wave10c.box).toMatch(/<input[^>]*name="q"/)
+    expect(wave10c.box).toContain('value="glaze"')
+    expect(wave10c.box).not.toContain('role="dialog"')
+    expect(wave10c.trigger).toMatch(/^<a href="\/search"/)
+    expect(wave10c.trigger).not.toContain('<button')
+    expect(wave10c.results).toContain('2 results for “glaze”')
+    expect(wave10c.results).toContain(
+      '<mark class="rounded-[2px] bg-warning/30 text-ink">Glaze</mark>s &lt;b&gt;for&lt;/b&gt;',
+    )
   })
 })

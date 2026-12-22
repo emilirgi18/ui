@@ -123,6 +123,20 @@ export {
 } from './DocsLayout.js'
 export { CodeBlock, type CodeBlockProps, type CodeBlockLabels } from './CodeBlock.js'
 export {
+  SiteSearch,
+  SearchTrigger,
+  type SiteSearchProps,
+  type SearchTriggerProps,
+  type SearchFn,
+  type SearchLabels,
+} from './SiteSearch.js'
+export {
+  SearchResults,
+  type SearchResultsProps,
+  type SearchResultsLabels,
+  type SearchHit,
+} from './SearchResults.js'
+export {
   Changelog,
   type ChangelogProps,
   type ChangelogEntry,

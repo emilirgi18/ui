@@ -1,10 +1,10 @@
 # Status: @emilirgi/ui
 
 **Phase:** Released: 0.4.0 on npm (latest). Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
-**Updated:** 2026-12-21
+**Updated:** 2026-12-22
 
 ## Wave 10: docs, help and updates (2026-12-21)
-**Phase:** 4 Implementation: W0–W2 done; W3 next, on the owner's word. ADR-021: search dialog on `/site`'s own dialog, `data-theme="system"`. Spec approved by the owner (2026-12-21, "Spec is
+**Phase:** 4 Implementation: W0–W3 done; W4 next, on the owner's word. ADR-021: search dialog on `/site`'s own dialog, `data-theme="system"`. Spec approved by the owner (2026-12-21, "Spec is
 a go"): `specs/2026-12-21-wave-10-design.md`, branch `wave-10` from `main` at `eb416b3`. Notes:
 `decisions/*/wave-10.md`.
 
@@ -13,8 +13,8 @@ a go"): `specs/2026-12-21-wave-10-design.md`, branch `wave-10` from `main` at `e
 | W0 Spike | `data-theme="system"` against every story; the search dialog and its size; LanguageSwitch in the 320px header | done: `system` built (188 stories identical to dark and light), 654 tests; dialog adds 0 kB; SiteHeader gets `menuEnd` (two `end` items crowd 390 at 200%) |
 | W1 Server-safe | Callout and Markdown alerts, PostPager, Changelog, StatusBoard, HelpHome, structured data, share links | done: 684 tests; a11y 197×2 clean; geometry unchanged (564 views, 100% and 200%); `/site` 100.94 kB, line 101 kB |
 | W2 Docs | DocsLayout, CodeBlock | done: 696 tests; a11y 199×2 clean; geometry unchanged; `/site` 102.13 kB, line 103 kB |
-| W3 Search | SiteSearch, SearchResults, the dialog, SearchTrigger | next, on the owner's word |
-| W4 Settings and sharing | ThemeSwitch, LanguageSwitch, CookieSettings, Share, Helpful, TagFilter in place | — |
+| W3 Search | SiteSearch, SearchResults, the dialog, SearchTrigger | done: 719 tests; a11y 202×2 clean, the open dialog clean in both themes; geometry unchanged (the clock-driven Places line aside); keys checked in Chromium and Firefox; `/site` 105.67 kB, line 106 kB |
+| W4 Settings and sharing | ThemeSwitch, LanguageSwitch, CookieSettings, Share, Helpful, TagFilter in place | next, on the owner's word |
 | W5 Release prep | server render, README, changeset, size lines, geometry, sweeps | — |
 
 ## Fix: text typed before the script (2026-12-21)

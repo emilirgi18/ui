@@ -1,6 +1,34 @@
 # Handoff
 
-**From:** SDE (wave 10, W2) · **To:** SDE (W3, on the owner's word)
+**From:** SDE (wave 10, W3) · **To:** SDE (W4, on the owner's word)
+
+- **Done:**
+  - W0: `data-theme="system"`.
+  - W1: the server-safe parts.
+  - W2: DocsLayout and CodeBlock.
+  - W3: search. SiteSearch (a GET form), SearchResults (server-safe), the dialog on `/site`'s
+    Modal with the shared shortcut, and SearchTrigger.
+  - Notes: `decisions/sde/wave-10.md`.
+- **W4 next:**
+  - ThemeSwitch: `onChange`, `action` or both; `compact`.
+  - LanguageSwitch: `menu`, a `<details>` that closes on Escape and an outside press once
+    hydrated; `list`.
+  - SiteHeader `menuEnd`.
+  - CookieSettings, with CookieBar's `settings`.
+  - Share, reusing `copyText`.
+  - Helpful.
+  - TagFilter `onChange`.
+  - The before-script cases.
+- **Watch:**
+  - `/site` is at 105.67 kB against a 106 kB line. Raise it by what each batch adds, and ask the
+    owner before it passes 120 kB.
+  - A header with SearchTrigger and LanguageSwitch in `end` crowds 390px at 200% text. Put one in
+    `menuEnd`.
+  - The geometry baseline's `site-places--branches` line follows the clock; ignore that one span.
+
+## History
+
+### From: SDE (wave 10, W2) · To: SDE (W3, on the owner's word)
 
 - **Done:**
   - W0: `data-theme="system"`.
@@ -17,7 +45,6 @@
     owner before it passes 120 kB.
   - Share (W4) reuses `copyText`.
 
-## History
 
 ### From: SDE (wave 10, W0 and W1) · To: SDE (W2, on the owner's word)
 

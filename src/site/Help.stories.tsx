@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SearchField } from '../forms/SearchField.js'
+import { Pagination } from '../navigation/Pagination.js'
 import { HelpHome, type HelpTopic } from './HelpHome.js'
+import { SearchDialog } from './search-dialog.js'
+import { searchWords } from './search-marks.js'
+import { SearchResults, type SearchHit } from './SearchResults.js'
+import { SiteHeader } from './SiteHeader.js'
+import { SearchTrigger, SiteSearch } from './SiteSearch.js'
 
 const meta = {
   title: 'Site/Help centre',
@@ -114,5 +120,148 @@ export const LongWords: Story = {
     <main id="main" className="wrap py-16">
       <HelpHome {...args} />
     </main>
+  ),
+}
+
+const articles: SearchHit[] = [
+  {
+    title: 'Glazes for beginners',
+    href: '#glazes',
+    path: 'Firing your pieces',
+    excerpt:
+      'A glaze is a thin coat of glass. We keep twelve glazes in the studio; ask before you bring your own.',
+  },
+  {
+    title: 'When will my glazed pieces be ready?',
+    href: '#ready',
+    path: 'Firing your pieces',
+    excerpt: 'Glazed pieces go into the second firing on Thursdays and are ready to collect a week later.',
+  },
+  {
+    title: 'Can I glaze at home?',
+    href: '#home',
+    path: 'Classes',
+    excerpt:
+      'You can, with a glaze that suits our kiln. Bring the piece back dry and we fire it with the next load.',
+  },
+  {
+    title: 'Crème, sage and slate: our glaze colours',
+    href: '#colours',
+    path: 'Shop › Glazes',
+    excerpt: 'Each colour looks different on red and on white clay. The tiles by the door show both.',
+  },
+  {
+    title: 'Moving or cancelling a class',
+    href: '#move',
+    path: 'Booking a class',
+    excerpt:
+      'Move a class up to a day before it starts. Later than that, we keep your place for the next one.',
+  },
+]
+
+/** The story's search: the articles whose words hold every word of the query, after a short wait. */
+const fold = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+const searchArticles = (query: string, signal: AbortSignal) =>
+  new Promise<SearchHit[]>((resolve, reject) => {
+    const words = searchWords(query)
+    const timer = setTimeout(
+      () =>
+        resolve(
+          articles.filter((a) =>
+            words.every((w) => fold(`${a.title} ${a.excerpt ?? ''} ${a.path ?? ''}`).includes(w)),
+          ),
+        ),
+      250,
+    )
+    signal.addEventListener('abort', () => {
+      clearTimeout(timer)
+      reject(new DOMException('Aborted', 'AbortError'))
+    })
+  })
+
+const helpHeader = (
+  <SiteHeader
+    brand={{ name: 'Savi Studio' }}
+    items={[
+      { label: 'Classes', href: '#classes' },
+      { label: 'Shop', href: '#shop' },
+      { label: 'Help', href: '#help' },
+    ]}
+    end={<SearchTrigger action="#search" onSearch={searchArticles} compact="phone" />}
+  />
+)
+
+const pageTop = 'pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))]'
+
+/** The search page: the box with the query, the count, the marked results and the pages. Press Ctrl+K or / for the dialog. */
+export const SearchPage: Story = {
+  args: { title: 'Search', topics },
+  render: () => (
+    <>
+      {helpHeader}
+      <main id="main" className={`wrap ${pageTop} pb-24`}>
+        <h1 className="text-h2 text-ink">Search</h1>
+        <SiteSearch
+          action="#search"
+          defaultValue="glaze"
+          onSearch={searchArticles}
+          className="mt-6 max-w-xl"
+          aria-label="Help articles"
+        />
+        <SearchResults
+          className="mt-10 max-w-[68ch]"
+          query="glaze"
+          hits={articles.slice(0, 4)}
+          total={23}
+          pagination={<Pagination page={1} totalPages={6} href={(p) => `#page-${p}`} />}
+        />
+      </main>
+    </>
+  ),
+}
+
+/** Nothing found: the line, then the app's suggestions. */
+export const SearchNothingFound: Story = {
+  args: { title: 'Search', topics },
+  render: () => (
+    <main id="main" className="wrap py-16">
+      <h1 className="text-h2 text-ink">Search</h1>
+      <SiteSearch action="#search" defaultValue="raku firing" className="mt-6 max-w-xl" />
+      <SearchResults
+        className="mt-10 max-w-[68ch]"
+        query="raku firing"
+        hits={[]}
+        empty={
+          <p>
+            Try a shorter word, or start from a topic:{' '}
+            <a className="underline underline-offset-4" href="#kiln">
+              Firing your pieces
+            </a>
+            .
+          </p>
+        }
+      />
+    </main>
+  ),
+}
+
+/** The dialog open on a query: results as the visitor types, arrow keys to move, the last item to the search page. */
+export const SearchDialogOpen: Story = {
+  args: { title: 'Search', topics },
+  render: () => (
+    <>
+      {helpHeader}
+      <main id="main" className={`wrap ${pageTop} pb-24`}>
+        <h1 className="text-h2 text-ink">How can we help?</h1>
+      </main>
+      <SearchDialog
+        isOpen
+        onOpenChange={() => {}}
+        onSearch={searchArticles}
+        action="#search"
+        name="q"
+        initialQuery="glaze"
+      />
+    </>
   ),
 }

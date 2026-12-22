@@ -121,3 +121,55 @@
     - only overflowing blocks are regions with a tab stop, and arrow keys scroll them (80px for
       two presses).
   - Screenshots read at 1440, in dark (Shiki's dark colours) and at 320 with 200% text.
+
+## W3 Search (2026-12-22)
+- **Built:**
+  - `search-marks.ts`, server-safe: `markRuns(text, query)` folds each character (NFD, marks
+    stripped, lower case), maps the matches back to the original text and merges overlaps, so
+    "creme" marks "Crème". It returns runs for React, never HTML. One-letter words mark only when
+    they are the whole query.
+  - `SearchResults`, server-safe: a status line with the count ("23 results for “glaze”",
+    plural forms and the number in `locale`) or "No results for …" with the app's `empty` node; an
+    `ol` of hits, each with its path, a linked title (h2, or h3 with `titleLevel`) and an excerpt,
+    the query's words in `<mark>`; a `pagination` slot. Hrefs go through `safeHref`.
+  - `search-dialog.tsx`, internal:
+    - `SearchDialog` on RAC's ModalOverlay, Modal and Dialog: full screen under 640px, a 40rem panel
+      12vh from the top above;
+    - asks `onSearch` after a 150 ms pause, one AbortController per query: a newer query or closing
+      aborts the last, and its answer is dropped. "Searching…" after 400 ms; "Search isn’t working
+      right now" on a rejection; "No results for …"; the last item "See all results for …" links to
+      the search page (`searchUrl` keeps the action's query string and hash);
+    - keys: Down from the field to the first result, Up and Down between results, Up from the first
+      back to the field, a typed letter or Backspace back to the field (the key types there),
+      Escape closes, Enter in the field opens the search page. A plain click on a result closes; a
+      click for a new tab leaves it open;
+    - the field row wraps: the field keeps 12rem, so with large text on a phone Close moves under it.
+  - `useSearchShortcut`: one document listener, a stack of openers (the one mounted last opens), so
+    SiteSearch and SearchTrigger on one page open one dialog. Ctrl+K, ⌘K (with the `event.code`
+    fallback for other layouts) and `/` outside a field; nothing while focus is in a dialog.
+  - `SiteSearch`, client: a GET `form role="search"` with SearchField `name="q"`, working before the
+    script. With `onSearch` the shortcuts open the dialog holding the box's text.
+  - `SearchTrigger`, client: a link to the search page before the script runs and without
+    `onSearch`; then a button with `aria-keyshortcuts` and the keys shown from 640px (⌘K on Apple,
+    Ctrl K elsewhere). `compact`: `true` for the icon alone, `'phone'` for the icon alone under 640px.
+  - Exported: SiteSearch, SearchTrigger, SearchResults and their types. SearchDialog, `markRuns` and
+    `searchUrl` stay internal.
+- **Deviations from the plan:**
+  - **SearchTrigger is a native `<button>`**, not RAC's Button, which drops `aria-keyshortcuts`. The
+    shared `focusRing` classes still apply (the `focus-ring` variant's `:focus-visible` branch).
+  - **`compact: 'phone'` added** for a header that is narrow only on phones; the Help stories use it.
+- **Checks:**
+  - `npm run check` green: 719 tests (+23); the search tests repeated five times, all passing.
+    check-dist: 89 client modules (+2), 114 server-safe (+2).
+  - `/site` 105.67 kB (+3.54: SearchField, the dialog, the marks): its line raised from 103 to 106 kB
+    under the owner's wave 10 decision. The app set is unchanged at 233.87 kB.
+  - `npm run a11y`: 202 stories × 2 themes, 0 violations. The open dialog with its results loaded:
+    axe clean in light and dark at 1440, 390 and 320.
+  - Geometry against the wave 9 baseline, 564 views at 100% and at 200% text: identical except
+    `site-places--branches`, whose "Open now" line follows the clock (not this batch).
+  - The three new stories: Chromium 15 views clean, Firefox 9 views clean, the favicon 404 only.
+  - Keys driven in Chromium and Firefox: `/` and Ctrl+K open with the box's text; Down, a typed
+    letter back into the field, Up back to the field, Escape.
+  - Found and fixed in the screenshots: at 320px with 200% text the field had about 10px for text
+    beside Close; with the wrapping row it has 110px.
+
