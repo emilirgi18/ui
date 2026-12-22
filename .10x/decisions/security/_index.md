@@ -16,3 +16,4 @@ repo or the package.
 | wave-7 | [wave-7.md](wave-7.md) | Reviewed 2026-12-20, pass (one finding fixed: calendar file lines) |
 | wave-8 | [wave-8.md](wave-8.md) | Reviewed 2026-12-21, pass (two findings fixed: row-link test, inspector width) |
 | wave-9 | [wave-9.md](wave-9.md) | Reviewed 2026-12-21, pass (one finding fixed: swatch `url(`; README server checks) |
+| wave-10 | [wave-10.md](wave-10.md) | Reviewed 2026-12-22, pass (no findings; README: what to pass back after a React action) |

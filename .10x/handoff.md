@@ -1,6 +1,22 @@
 # Handoff
 
-**From:** SDE (wave 10, W5) · **To:** QA and Security (wave 10 verification, on the owner's word)
+**From:** QA and Security (wave 10) · **To:** DevOps (merge, on the owner's word)
+
+- **Verdict:** pass after the review fixes. Reports: `reviews/2026-12-22-wave-10-qa-report.md`
+  and `reviews/2026-12-22-wave-10-security-review.md`; notes in `decisions/qa/wave-10.md` and
+  `decisions/security/wave-10.md`.
+- **Release readiness:** `npm run check:full` green (751 tests, a11y 210 × 2 clean), geometry
+  unchanged against wave 9, a minor changeset (`wave-10-docs-help-and-updates.md`). `/site` is
+  108.13 kB against the owner's 109 kB line.
+- **Next, on the owner's word only:** merge `wave-10` into `main` (a fast-forward from `eb416b3`
+  if `main` hasn't moved) and push. Merging adds wave 10 to the open Version PR #9; publishing
+  waits on the owner's word.
+- **Open:** SearchField's Clear is 36px on a touch screen (since wave 1). Deleting the
+  `NPM_TOKEN` secret is still the owner's.
+
+## History
+
+### From: SDE (wave 10, W5) · To: QA and Security (wave 10 verification, on the owner's word)
 
 - **Done:** W0–W5, every part in the spec, with the README, a minor changeset, ADR-021's built
   update and the size lines. Notes: `decisions/sde/wave-10.md`; spec
@@ -21,8 +37,6 @@
   - `/site` is at 108.22 kB against a 109 kB line. Ask the owner before it passes 120 kB.
   - Two geometry lines follow the clock: `location-status` (Places) and `hours-status` (contact).
 - **Then:** merging `wave-10` into `main` and pushing need the owner's word.
-
-## History
 
 ### From: SDE (wave 10, W4) · To: SDE (W5 release prep, on the owner's word)
 
