@@ -47,6 +47,15 @@ type Entry = { tagFilter?: string }
  * current page's link is filled and marked `aria-current="page"`. Without `onChange` the site serves
  * each page and passes `current`; with it, the tags filter in place.
  */
+/** A page of this site: only those go in the address bar (another site's URL throws there). */
+function sameSite(href: string) {
+  try {
+    return new URL(href, location.href).origin === location.origin
+  } catch {
+    return false
+  }
+}
+
 export function TagFilter({
   tags,
   all,
@@ -86,6 +95,8 @@ export function TagFilter({
   const onClick = (event: MouseEvent<HTMLAnchorElement>, id: string, href: string) => {
     if (!onChange || event.defaultPrevented || event.button !== 0) return
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    // the address bar takes only this site's pages: a tag on another site stays a plain link
+    if (!sameSite(href)) return
     event.preventDefault()
     const tag = id || undefined
     if (tag === shown) return

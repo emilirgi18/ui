@@ -1,5 +1,6 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
+import { useState } from 'react'
 import { renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
@@ -174,6 +175,49 @@ const categories: CookieCategory[] = [
 ]
 
 describe('CookieSettings', () => {
+  // An app with a React action: React resets the form after it, to the `value` it passes back.
+  function CookiePage({ fails = false }: { fails?: boolean }) {
+    const [value, setValue] = useState<string[]>([])
+    const [message, setMessage] = useState<string>()
+    return (
+      <CookieSettings
+        categories={categories}
+        value={value}
+        message={message}
+        action={async (data: FormData) => {
+          const intent = data.get('intent')
+          const chosen = data.getAll('cookies') as string[]
+          // saved or not, the README's recipe passes back what the visitor chose
+          setValue(intent === 'accept' ? ['analytics', 'ads'] : intent === 'reject' ? [] : chosen)
+          setMessage(fails ? 'Could not save' : 'Saved')
+        }}
+      />
+    )
+  }
+  const switches = () =>
+    (screen.getAllByRole('switch') as HTMLInputElement[]).map((s) => `${s.value}:${s.checked}`).join(' ')
+
+  it('shows what a React action saved: Accept all, a Save, Reject all', async () => {
+    const user = userEvent.setup()
+    render(<CookiePage />)
+    await user.click(screen.getByRole('button', { name: 'Accept all' }))
+    await waitFor(() => expect(switches()).toBe('analytics:true ads:true'))
+    await user.click(screen.getByRole('switch', { name: /Advertising/ }))
+    await user.click(screen.getByRole('button', { name: 'Save choices' }))
+    await waitFor(() => expect(switches()).toBe('analytics:true ads:false'))
+    await user.click(screen.getByRole('button', { name: 'Reject all' }))
+    await waitFor(() => expect(switches()).toBe('analytics:false ads:false'))
+  })
+
+  it("keeps the visitor's switches when saving fails and the app passes them back", async () => {
+    const user = userEvent.setup()
+    render(<CookiePage fails />)
+    await user.click(screen.getByRole('switch', { name: /Analytics/ }))
+    await user.click(screen.getByRole('button', { name: 'Save choices' }))
+    await screen.findByText('Could not save')
+    expect(switches()).toBe('analytics:true ads:false')
+  })
+
   it('shows each kind, a switch for the optional ones, and the saved choice', async () => {
     const { container } = render(
       <CookieSettings categories={categories} value={['analytics']} action="/cookies" />,
@@ -290,6 +334,17 @@ describe('Share', () => {
 })
 
 describe('Helpful', () => {
+  it("posts the app's formFields with the answer and with the comment", () => {
+    const token = <input type="hidden" name="csrf" value="t" />
+    for (const ui of [
+      <Helpful key="ask" page="glazes" action="/helpful" formFields={token} />,
+      <Helpful key="comment" page="glazes" action="/helpful" formFields={token} answered="no" comment />,
+    ]) {
+      const out = renderToString(ui)
+      expect(out).toMatch(/<form[^>]*>[\s\S]*name="csrf"[\s\S]*<\/form>/)
+    }
+  })
+
   it('asks, and posts the answer with the page', async () => {
     const user = userEvent.setup()
     const posted = vi.fn<(data: FormData) => void>()
@@ -394,5 +449,18 @@ describe('TagFilter onChange', () => {
     expect(opened).toBe(true)
     expect(changed).not.toHaveBeenCalled()
     expect(location.pathname).toBe('/')
+  })
+  it("leaves a tag on another site as a plain link: the address bar can't take it", () => {
+    const changed = vi.fn()
+    render(
+      <TagFilter
+        tags={[{ id: 'away', label: 'Elsewhere', href: 'https://other.example/tags/away' }]}
+        all={all}
+        onChange={changed}
+      />,
+    )
+    const opened = fireEvent.click(screen.getByRole('link', { name: 'Elsewhere' }))
+    expect(opened).toBe(true)
+    expect(changed).not.toHaveBeenCalled()
   })
 })

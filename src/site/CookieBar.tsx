@@ -48,7 +48,8 @@ export function CookieBar({
     <form
       action={action}
       method={typeof action === 'string' ? method : undefined}
-      className="flex shrink-0 gap-3"
+      // at 320px with large text the two buttons don't fit side by side: Reject goes under Accept
+      className="flex shrink-0 flex-wrap gap-3"
     >
       <button type="submit" name="consent" value="accepted" {...button}>
         {acceptLabel}

@@ -27,7 +27,8 @@ app that upgrades and changes nothing looks and works the same.
   `faqData`, `organizationData`, `localBusinessData`, `productData`, `eventData`, and `jsonLd` for the
   tag's text, escaped so nothing can end the tag).
 - `SiteHeader` takes `menuEnd`, content at the end of the phone menu. `CookieBar` takes `settings`,
-  a link to your cookie settings page. `TagFilter` takes `onChange` to filter in place, with the
+  a link to your cookie settings page, and its buttons now wrap instead of running past the edge
+  on a 320px screen with large text. `TagFilter` takes `onChange` to filter in place, with the
   address bar, Back and Forward, and `resultsLabel`; it now runs in the browser.
 - `/site` grows from about 97 kB to 108 kB (brotli), with its own lines for the new parts. Pages that
   import only the parts they use pay for those.

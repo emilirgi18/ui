@@ -1,15 +1,19 @@
 import { act } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { hydrateRoot } from 'react-dom/client'
+import { hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach } from 'vitest'
 
 // What a visitor chooses and types between the server's HTML and the page's script. React keeps it
 // in the DOM while it hydrates; a part takes it then, or its next render puts each input back.
 
-const mounted: HTMLElement[] = []
+const mounted: { page: HTMLElement; root?: Root }[] = []
 afterEach(() => {
-  for (const el of mounted.splice(0)) el.remove()
+  // unmounted too, so a dialog a test left open (and React Aria hiding the rest) goes with it
+  for (const { page, root } of mounted.splice(0)) {
+    act(() => root?.unmount())
+    page.remove()
+  }
 })
 
 /** The server's HTML, changed by `visitor` before the script runs, then hydrated. */
@@ -17,10 +21,11 @@ export async function hydrate(ui: ReactNode, visitor: (page: HTMLElement) => voi
   const page = document.createElement('div')
   page.innerHTML = renderToString(ui)
   document.body.append(page)
-  mounted.push(page)
+  const entry: { page: HTMLElement; root?: Root } = { page }
+  mounted.push(entry)
   visitor(page)
   await act(async () => {
-    hydrateRoot(page, ui)
+    entry.root = hydrateRoot(page, ui)
   })
   // the render after hydration, which would put every input back
   await act(async () => {})

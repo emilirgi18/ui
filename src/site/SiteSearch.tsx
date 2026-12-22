@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Kbd } from '../foundations/Kbd.js'
 import { SearchField } from '../forms/SearchField.js'
 import { cn } from '../lib/cn.js'
@@ -127,6 +127,20 @@ export function SearchTrigger({
   const [open, setOpen] = useState(false)
   const bound = !!onSearch && shortcut
   useSearchShortcut(() => setOpen(true), bound)
+  // The link becomes a button once the page's script runs. A visitor who tabbed to it while the
+  // page loaded keeps their place: React detaches the link's ref before it removes the link.
+  const hadFocus = useRef(false)
+  const linkRef = (node: HTMLAnchorElement | null) => {
+    if (!node) return
+    return () => {
+      hadFocus.current = document.activeElement === node
+    }
+  }
+  const buttonRef = (node: HTMLButtonElement | null) => {
+    if (!node || !hadFocus.current) return
+    hadFocus.current = false
+    node.focus({ preventScroll: true })
+  }
   const words = labels?.search ?? SEARCH_LABELS.search
   const look = cn(
     'inline-flex h-10 min-w-0 cursor-pointer items-center gap-2 rounded-control border border-line-strong bg-surface text-body text-muted transition-colors hover:border-ink/60 hover:text-ink pointer-coarse:h-11',
@@ -158,13 +172,14 @@ export function SearchTrigger({
   )
   if (!onSearch || !hydrated)
     return (
-      <a href={safeHref(action)} data-slot="search-trigger" className={look}>
+      <a ref={linkRef} href={safeHref(action)} data-slot="search-trigger" className={look}>
         {inside}
       </a>
     )
   return (
     <>
       <button
+        ref={buttonRef}
         type="button"
         data-slot="search-trigger"
         onClick={() => setOpen(true)}

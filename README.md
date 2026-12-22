@@ -560,7 +560,8 @@ export function PostData({ post }: { post: Post }) {
 - `TagFilter` with `onChange` filters in place. A plain click calls it with the tag's `id`
   (`undefined` for All), puts the tag's `href` in the address bar and marks the tag; Back and
   Forward call it again. A Ctrl, ⌘, Shift or middle click opens the tag's page as a link does, so
-  serve those pages too. `resultsLabel` ("8 projects") shows under the tags and is announced.
+  serve those pages too. A tag on another site stays a plain link. `resultsLabel` ("8 projects")
+  shows under the tags and is announced.
 
 A header with search and languages. `menuEnd` sits at the end of the menu under 1024px, never in the
 bar: on a 390px phone with large text the bar has room for one more button beside the menu button.
@@ -594,6 +595,8 @@ forms do. Pass the answer back as `answered` (`Helpful`), `value` (`CookieSettin
 each post on your server: `theme` and `intent` are one of their words, each `cookies` is one of
 your kinds, and `helpful` is `yes` or `no`, at most once per page and visitor. `accept` and
 `reject` mean every kind or none, whatever is ticked; the kinds the site needs are never posted.
+After a React action (a server function or your own), React resets the form to the `value` you pass
+back: pass what the visitor chose even when saving fails, or their switches go back.
 
 ## An app's frame
 
@@ -890,7 +893,8 @@ export async function saveTheme(formData: FormData) {
 }
 ```
 
-Then `<ThemeSwitch action={saveTheme} />` in the footer.
+Then `<ThemeSwitch action={saveTheme} defaultValue={theme} />` in the footer, with the theme you
+rendered on `<html>`, so the right button is pressed before the page's script runs, and without it.
 
 With a server function (or a URL) as `action` the switch works before the page's script runs.
 Kept in the browser instead (`onChange={(t) => localStorage.setItem('theme', t)}`), the server

@@ -308,4 +308,23 @@ describe('before the script', () => {
     expect(errors).not.toHaveBeenCalled()
     errors.mockRestore()
   })
+
+  it('keeps the focus of a visitor who tabbed to the trigger while the page loaded', async () => {
+    const { onSearch } = controlled()
+    const page = await hydrate(<SearchTrigger action="/search" onSearch={onSearch} />, (p) => {
+      p.querySelector<HTMLAnchorElement>('a[data-slot=search-trigger]')!.focus()
+    })
+    const button = within(page).getByRole('button', { name: 'Search' })
+    expect(button).toHaveFocus()
+  })
+
+  it('leaves the focus where it was when the trigger did not have it', async () => {
+    const { onSearch } = controlled()
+    const before = document.createElement('input')
+    document.body.append(before)
+    const page = await hydrate(<SearchTrigger action="/search" onSearch={onSearch} />, () => before.focus())
+    expect(within(page).getByRole('button', { name: 'Search' })).not.toHaveFocus()
+    expect(before).toHaveFocus()
+    before.remove()
+  })
 })
