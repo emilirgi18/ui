@@ -1,6 +1,17 @@
 # Handoff
 
-**From:** QA and Security (wave 10) · **To:** DevOps (merge, on the owner's word)
+**From:** DevOps (wave 10 merge) · **To:** the owner (publish, when they choose)
+
+- **Done:** wave 10 merged into `main` (a fast-forward from `eb416b3` to the verified branch) and
+  pushed on the owner's word ("Yes, merge and push", 2026-12-22). The push updates Version PR #9,
+  which then covers waves 7–10 and the fixes.
+- **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
+- **Open:** SearchField's Clear is 36px on a touch screen (since wave 1), for the next forms work.
+- **Next wave:** the roadmap's wave 11, after a brainstorm with the owner.
+
+## History
+
+### From: QA and Security (wave 10) · To: DevOps (merge, on the owner's word)
 
 - **Verdict:** pass after the review fixes. Reports: `reviews/2026-12-22-wave-10-qa-report.md`
   and `reviews/2026-12-22-wave-10-security-review.md`; notes in `decisions/qa/wave-10.md` and
@@ -13,8 +24,6 @@
   waits on the owner's word.
 - **Open:** SearchField's Clear is 36px on a touch screen (since wave 1). Deleting the
   `NPM_TOKEN` secret is still the owner's.
-
-## History
 
 ### From: SDE (wave 10, W5) · To: QA and Security (wave 10 verification, on the owner's word)
 
