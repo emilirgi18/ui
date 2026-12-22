@@ -238,7 +238,10 @@ describe('CookieBar settings', () => {
         We use cookies.
       </CookieBar>,
     )
-    expect(screen.getByRole('link', { name: 'Choose cookies' })).toHaveAttribute('href', '/cookies')
+    const link = screen.getByRole('link', { name: 'Choose cookies' })
+    expect(link).toHaveAttribute('href', '/cookies')
+    // a touch target beside the buttons, not a link in running text
+    expect(link).toHaveClass('pointer-coarse:min-h-11')
   })
 })
 

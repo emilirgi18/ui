@@ -71,7 +71,8 @@ export default function Page() {
 
 `Section`, `SectionGroup`, `SectionFill`, `SectionHead` (on the left edge or `align="centre"`),
 `RuledList`, `RuledRow`, `TimelineList`, `SiteHeader` (`centre` or `split`; a word with a `menu`
-opens a panel of links and `cards`; `end` holds a `CartLink`), `AnnouncementBar`, `MediaCard`,
+opens a panel of links and `cards`; `end` holds a `CartLink` or a `SearchTrigger`, and `menuEnd`
+the end of the phone menu), `AnnouncementBar`, `MediaCard`,
 `SiteFooter` (`columns`, `dark`, `visit` or `minimal`), `Closing` (the close above a `SiteFooter`)
 and `NotFound` (a missing page). Each section is one or two screens tall, and all of them share the
 same left and right edges. They need one more stylesheet, after the others:
@@ -92,7 +93,8 @@ booking"), and the shop and place parts (see "Shop and places"). All render in a
 except `Hours` and `Locations`, which work out "Open now" in the venue's time zone once the page
 runs, so a cached page is never wrong, and `VideoFrame`, `SignupForm`, `ContactForm`, `Gallery`,
 `Booking`, `EventCalendar`, `ProductHeader`, `Cart`, `RatingInput`, `ScrollRow` and `BeforeAfter`,
-which run in the browser.
+which run in the browser. The docs, help, update and settings parts are in "Docs, help and updates"
+and "Theme, languages and cookies".
 
 ### The first screen and the last
 
@@ -209,8 +211,8 @@ links.
 
 ### Posts, work, events and the small print
 
-These parts make a site's other pages. All render in a Server Component except `OnThisPage` and
-`ZoneNote`.
+These parts make a site's other pages. All render in a Server Component except `OnThisPage`,
+`ZoneNote` and `TagFilter`.
 
 - `PostList`: posts as cards (`grid`, the first one large with `featured`) or as dated `rows`.
 - `ArticleHeader`: a post's first screen: its tag, the h1, the lead, a byline, and a cover the
@@ -220,8 +222,9 @@ These parts make a site's other pages. All render in a Server Component except `
 - `OnThisPage`: the post's contents. It marks the heading being read and stays in view beside the
   text from 1024px; on a phone it is a folded list above the text. It runs in the browser.
 - `ProjectGrid`, `TagFilter` and `CaseHeader`: a portfolio two across, links to each tag's own page
-  (your server renders that page's list, so filtering needs no script), and a case study's first
-  screen with its facts and results.
+  (your server renders that page's list, so filtering needs no script; with `onChange` it filters in
+  place, see "Theme, languages and cookies"), and a case study's first screen with its facts and
+  results.
 - `EventList`: coming events with a date tile, the time, the place and a booking link. `timeZone`
   is the venue's. A date with `Z` or an offset is a moment, shown in that zone; one without is the
   venue's own time as written. Pass the events to show: the list hides none by date.
@@ -243,7 +246,8 @@ These parts make a site's other pages. All render in a Server Component except `
   language). A team with no roles is left out.
 - `CookieBar`: a cookie notice with Accept and Reject of the same look, a form that posts
   `consent=accepted` or `consent=rejected` to your URL or server function. The package sets no
-  cookie: your server keeps the choice and stops rendering the bar.
+  cookie: your server keeps the choice and stops rendering the bar. `settings` adds a link after the
+  buttons to your page with `CookieSettings`.
 
 The lists' titles are h3, for a list under a section's h2. On an index page, where they sit right
 under the page's h1, pass `titleLevel={2}`.
@@ -426,6 +430,170 @@ text at 200% a long name, a cart and the menu don't fit in one bar: keep the nam
 pass only a `mark`.
 
 `AppFrame device="phone"` shows a phone screen: an app's screen at a phone's width.
+
+### Docs, help and updates
+
+These parts make a product's documentation, help centre, release notes and status page. All render
+in a Server Component except `CodeBlock`, `SiteSearch`, `SearchTrigger`, `Helpful` and `Share`,
+which run in the browser.
+
+- `DocsLayout`: the docs' frame. Your navigation in groups on the left from 768px, the page in the
+  middle, and an `aside` (an `OnThisPage`) on the right from 1024px. A page's own pages fold under
+  it. The page being read (`current`, its href) is marked, and its group stays open. On a phone the
+  navigation is a folded "Docs menu" above the page, naming the page being read.
+- `CodeBlock`: code with a title, its language and a Copy button that appears once the page runs.
+  It scrolls sideways (or `wrap`s its lines) and takes keyboard focus only when it scrolls. Pass
+  `code` as plain text, or `html` from your highlighter too (below).
+- `Callout`: a `note`, `tip`, `warning` or `danger` box with its icon and title. `Prose` draws the
+  alerts a Markdown tool writes for `> [!NOTE]` (GitHub's `.markdown-alert` markup) the same way.
+- `PostPager`: Previous and Next at the end of a docs page or a post.
+- `HelpHome`: a help centre's first screen: the h1, your search, topic cards with their article
+  counts, the most read articles, and a way to write to you.
+- `Helpful`: "Was this helpful?" with Yes and No; then a thanks and, with `comment`, a box for a
+  few words.
+- `SiteSearch`, `SearchTrigger` and `SearchResults`: search (below).
+- `Changelog`: release notes, newest first. Each version has its date, a title, your own words and
+  its changes under Added, Changed, Fixed, Removed and Security, and an id to link to (`v1.4.0`).
+- `StatusBoard`: a status page. One sentence for the worst status now, each system with its status
+  as an icon and a word, current incidents with their updates, then past ones. Your app checks the
+  systems; the package draws what it is given.
+- `Share`: your share links, then Copy link and the device's share sheet once the page runs.
+  `shareLinks({ url, title })` makes plain links for email, LinkedIn, X, Bluesky, Facebook and
+  WhatsApp: pass all of them or a few. Nothing loads from those sites.
+
+**Highlighted code** is HTML your build makes from your own code, as with `Prose`: never HTML a
+visitor wrote. With Shiki's two themes the dark colours follow the page's theme:
+
+```ts
+import { codeToHtml } from 'shiki'
+
+const html = await codeToHtml(code, {
+  lang: 'ts',
+  themes: { light: 'github-light', dark: 'github-dark' },
+  structure: 'inline',
+})
+// <CodeBlock code={code} html={html} language="ts" title="count.ts" />
+```
+
+Copy copies `code`, or the block's text without it. Shiki writes its colours in `style`
+attributes: see "Content security policy".
+
+**Search is yours; the package draws it.**
+
+- `SiteSearch` is a form that sends `q` to your search page with GET, so it works before the page's
+  script runs. `SearchResults` is that page's list: the count, then each hit with where it is and a
+  sentence around the match, your `empty` words when nothing matched, and your `pagination`.
+- Give it `onSearch` and Ctrl+K, ⌘K and `/` open a search dialog that shows results as the visitor
+  types. Your function gets the query and an `AbortSignal` after a 150 ms pause. A newer query
+  aborts the last, and only the newest answer shows. The last item, "See all results", opens your
+  search page.
+- `SearchTrigger` is a header button for the dialog, showing its shortcut. Before the script runs,
+  and without `onSearch`, it links to the search page.
+- A hit is plain text: `title`, `href`, `path` ("Glazes › Firing") and `excerpt`. The package marks
+  the query's words itself, ignoring case and accents ("creme" marks "Crème"), and never renders
+  HTML from a hit.
+
+```tsx
+'use client'
+import { SiteSearch, type SearchHit } from '@emilirgi/ui/site'
+
+async function search(query: string, signal: AbortSignal): Promise<SearchHit[]> {
+  const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal })
+  if (!res.ok) throw new Error('search failed') // the dialog says "Search isn't working right now"
+  return res.json()
+}
+
+export function HeaderSearch() {
+  return <SiteSearch action="/search" onSearch={search} />
+}
+```
+
+```tsx
+// app/search/page.tsx, a Server Component
+export default async function Search({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const { q = '' } = await searchParams
+  const { hits, total } = await searchIndex(q) // yours
+  return (
+    <main id="main" className="wrap py-16">
+      <h1 className="text-h2 text-ink">Search</h1>
+      <SiteSearch action="/search" defaultValue={q} className="mt-6 max-w-xl" />
+      <SearchResults
+        className="mt-10"
+        query={q}
+        hits={hits}
+        total={total}
+        empty={<p>Try a shorter word.</p>}
+      />
+    </main>
+  )
+}
+```
+
+**Structured data** for search engines: each helper returns a schema.org object (`articleData`,
+`breadcrumbData`, `faqData`, `organizationData`, `localBusinessData` with `Hours`' week,
+`productData`, `eventData`), and `jsonLd` turns one or a list into the text of the tag, escaped so
+that nothing in it can end the tag. The package renders no script; you write the tag:
+
+```tsx
+import { articleData, jsonLd } from '@emilirgi/ui/site'
+
+export function PostData({ post }: { post: Post }) {
+  const data = articleData({ headline: post.title, url: post.url, datePublished: post.date })
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
+}
+```
+
+### Theme, languages and cookies
+
+- `ThemeSwitch`: System, Light and Dark. A choice shows at once (`data-theme` on `<html>`); then
+  `onChange` gets it, `action` posts it as `theme`, or both. See "Dark mode" for keeping it. With
+  `compact` it shows the icons alone.
+- `LanguageSwitch`: this page in your other languages, each named in its own language
+  (`label: 'Eesti'`), with `hrefLang` and `lang`. A `menu` (for a header) is a native `<details>`,
+  so it opens before the page's script runs; once it runs, Escape and a press outside close it. A
+  `list` (for a footer or the phone menu) shows the links in a row. The package detects no language
+  and redirects nowhere.
+- `CookieSettings`: the cookie settings page's form. Each kind of cookie with what it does, "Always
+  on" for the ones the site needs, a switch for each of the others, and Save choices, Accept all and
+  Reject all. The switches are native checkboxes, so the form works the same before the page's
+  script runs. `CookieBar`'s `settings` links to it.
+- `TagFilter` with `onChange` filters in place. A plain click calls it with the tag's `id`
+  (`undefined` for All), puts the tag's `href` in the address bar and marks the tag; Back and
+  Forward call it again. A Ctrl, ⌘, Shift or middle click opens the tag's page as a link does, so
+  serve those pages too. `resultsLabel` ("8 projects") shows under the tags and is announced.
+
+A header with search and languages. `menuEnd` sits at the end of the menu under 1024px, never in the
+bar: on a 390px phone with large text the bar has room for one more button beside the menu button.
+
+```tsx
+<SiteHeader
+  brand={{ name: 'Savi Studio' }}
+  items={items}
+  end={
+    <>
+      <SearchTrigger action="/search" onSearch={search} compact="phone" />
+      <LanguageSwitch languages={languages} className="max-md:hidden" />
+    </>
+  }
+  menuEnd={<LanguageSwitch variant="list" languages={languages} />}
+/>
+```
+
+**These forms post fixed names** too, with your `formFields`:
+
+| Part             | Posts                                                                                  |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| `SiteSearch`     | `q` (or its `name`), with GET                                                          |
+| `Helpful`        | `page` and `helpful` (`yes` or `no`); after the answer, `comment` with `helpful` again |
+| `ThemeSwitch`    | `theme`: `system`, `light` or `dark`                                                   |
+| `CookieSettings` | `intent` (`save`, `accept` or `reject`) and each ticked kind as `cookies`              |
+| `CookieBar`      | `consent`: `accepted` or `rejected`                                                    |
+
+They work before the page's script runs when `action` is a URL or a server function, as the shop's
+forms do. Pass the answer back as `answered` (`Helpful`), `value` (`CookieSettings`) and `message`. Check
+each post on your server: `theme` and `intent` are one of their words, each `cookies` is one of
+your kinds, and `helpful` is `yes` or `no`, at most once per page and visitor. `accept` and
+`reject` mean every kind or none, whatever is ticked; the kinds the site needs are never posted.
 
 ## An app's frame
 
@@ -688,7 +856,46 @@ The ready-made cards put parts together: `StatCard` (a `Stat` with an icon and a
 ## Dark mode
 
 Put `class="dark"` (or `data-theme="dark"`) on `<html>`, or on any element. Everything inside it
-switches. Your app decides when to set it: a toggle, the system setting or a cookie.
+switches. `data-theme="system"` follows the device's setting in CSS alone: it needs no script and
+changes when the device does. `data-theme="light"`, or nothing, is light.
+
+To let visitors choose, keep the choice in a cookie and render `<html data-theme>` from it, so the
+first paint is already right. `ThemeSwitch` starts from that attribute and posts each choice:
+
+```tsx
+// app/layout.tsx
+import { cookies } from 'next/headers'
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const saved = (await cookies()).get('theme')?.value
+  const theme = saved === 'light' || saved === 'dark' ? saved : 'system'
+  return (
+    <html lang="en" data-theme={theme}>
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+```ts
+// app/actions.ts
+'use server'
+import { cookies } from 'next/headers'
+
+export async function saveTheme(formData: FormData) {
+  const theme = formData.get('theme')
+  if (theme !== 'system' && theme !== 'light' && theme !== 'dark') return
+  const jar = await cookies()
+  jar.set('theme', theme, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+}
+```
+
+Then `<ThemeSwitch action={saveTheme} />` in the footer.
+
+With a server function (or a URL) as `action` the switch works before the page's script runs.
+Kept in the browser instead (`onChange={(t) => localStorage.setItem('theme', t)}`), the server
+can't know the choice: the page shows the device's theme until your script calls
+`applyTheme(saved)`.
 
 ## Your brand
 
@@ -699,11 +906,21 @@ Re-point a few role colours in your own CSS, after the package's stylesheet. Set
   --color-action: var(--color-sky-700);
   --color-action-ink: #ffffff;
 }
-.dark {
+.dark,
+[data-theme='dark'] {
   --color-action: var(--color-sky-400);
   --color-action-ink: #0f172a;
 }
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] {
+    --color-action: var(--color-sky-400);
+    --color-action-ink: #0f172a;
+  }
+}
 ```
+
+The last block is for `data-theme="system"` on a dark device; leave it out if you don't use
+`system`.
 
 A brand ground (`Closing ground="brand"`, `ActionBand ground="brand"`, the `AnnouncementBar`, or
 the `ground-brand` class on any box) paints the box in `--color-action` and its words in
@@ -800,6 +1017,7 @@ Some components write a `style` attribute:
   `table-layout`, column widths and its handles' `touch-action`, the selection checkboxes' hidden
   inputs, `Wizard` its panel's size (`--tab-panel-width`, `--tab-panel-height`), and `AppShell`
   the open inspector's width (`--inspector-w`).
+- `CodeBlock`'s `html` from Shiki: its colours (`color`, `--shiki-dark`).
 - `FileUpload` its file input (`display: none`) and the drop zone's hidden button; `ColorField` each
   swatch's `background-color` and `forced-color-adjust`; a `HoverCardTrigger`'s link or button
   `-webkit-touch-callout` and `-webkit-user-drag`. Long lists place their rows after the page runs,
@@ -809,14 +1027,16 @@ In server-rendered HTML a policy needs `style-src-attr 'unsafe-inline'` (or `sty
 'unsafe-inline'`) for those to apply; without it the hidden inputs show beside their controls.
 Styles set after the page runs go through the DOM, which a policy doesn't block. The package loads
 nothing from the network and runs no inline scripts. `FileUpload`'s `previews` show images from
-`blob:` URLs: allow `img-src blob:` to use them.
+`blob:` URLs: allow `img-src blob:` to use them. A `<script type="application/ld+json">` with
+`jsonLd`'s text is data the browser never runs.
 
 ## Links from data
 
 React replaces a `javascript:` URL in a link's `href` with one that does nothing. `toIcs` and the
 calendar links leave out an event `url` that isn't `http(s)` or a path. React Aria's rows
 (`SideNav` items, and `Table` rows and `Tag`s with `href`) open their link themselves, so the package
-does the same for them, and `Quote` drops such a `cite`. Other schemes pass through: check links that come from your users before you render them.
+does the same for them, and `Quote` drops such a `cite`. Other schemes pass through: check links that come from your users before you render them. Search hits, status updates and change notes are text: the package
+never renders HTML from them.
 
 ## Develop
 

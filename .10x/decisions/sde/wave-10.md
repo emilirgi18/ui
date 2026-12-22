@@ -241,3 +241,60 @@
 - **For W5:** the size line "wave 6 blocks (server-safe)" includes TagFilter, which is now a client
   part (23.98 of 26 kB): rename or split it with the other size lines.
 
+
+## W5 Release prep (2026-12-22)
+- **Built:**
+  - README:
+    - "Docs, help and updates": the parts, Shiki's two themes, search (the GET form, `onSearch`
+      and its `AbortSignal`, the search page), and structured data with the app's own script tag;
+    - "Theme, languages and cookies": the parts, `TagFilter`'s `onChange`, the header recipe
+      (`menu` in `end`, `list` in `menuEnd`) and the fixed field names of every new form, with
+      what the server checks;
+    - "Dark mode": `data-theme="system"`, the theme kept in a cookie and rendered on `<html>`
+      (no flash), and what a `localStorage` choice costs;
+    - "Your brand": the dark block for `[data-theme='dark']` and the `system` media block (the
+      contrast tool reads both; a bad `system` block fails it);
+    - CSP: Shiki's `style` attributes and the `ld+json` tag; search hits, status updates and
+      change notes render as text.
+  - Size lines (owner's wave 10 decision): the search dialog 40 kB (37.25 built), Helpful 27
+    (24.28), CodeBlock 24 (21.13), Share 24 (21.31), ThemeSwitch 12 (9.54), LanguageSwitch 12
+    (9.62), CookieSettings 12 (9.8), the server-safe docs and updates parts 17 (14.43). "wave 6
+    blocks (server-safe)" is now "wave 6 blocks (TagFilter runs in the browser)".
+  - The minor changeset `wave-10-docs-help-and-updates.md`; ADR-021's built update.
+  - **Fix from the gate probe:** CookieBar's `settings` link was 22px tall on a touch screen. It is
+    now a 36px box, 44px under a coarse pointer, with the underline on its words, as the footer's
+    links are. A test checks the class.
+- **Gates (spec §5):**
+  - Before the script, Chromium with JavaScript off and Firefox on script-free server HTML:
+    Helpful posts `page`, `helpful` and the app's `formFields`, then `comment`; CookieSettings
+    posts each ticked `cookies` and `intent` (a switch turned before the script shows turned);
+    ThemeSwitch posts `theme`; SiteSearch goes to `?q=` with the accent kept; CookieBar posts
+    `consent` and its settings link goes; LanguageSwitch's menu and the docs menu open
+    (`<details>`), the menu's panel within a 390px screen; TagFilter's and the list's links go;
+    Share shows its links and no buttons.
+  - ThemeSwitch "System" follows the device both ways without a reload; Light holds on a dark
+    device.
+  - Touch screen (390px, coarse pointer), every control outside running text in the 22 stories:
+    44px or more, apart from SearchField's Clear (36px inside the field, since wave 1: not
+    changed here, noted for QA) and the CookieBar link (fixed).
+  - Focus: the Tab key reaches every stop in the 22 stories with a ring; HelpHome's topic links
+    draw theirs on the card (checked on the card).
+  - TagFilter in place: a Ctrl click opens the tag's page in a new tab and leaves this page as it
+    was.
+- **Checks:**
+  - `npm run check:full` green twice (before and after the CookieBar fix): 745 tests; check-dist
+    94 client modules, 115 server-safe; every size line within its limit, `/site` 108.22 kB (line
+    109); `npm run a11y` 210 stories × 2 themes, 0 violations.
+  - Geometry against the wave 9 baseline, 564 views at 100% and at 200% text: identical apart from
+    the two lines that follow the clock (`location-status` on Places, `hours-status` on the contact
+    page).
+  - The 22 wave 10 stories: Chromium 110 views and Firefox 66, no sideways scroll or spill; one
+    console error, the Storybook server's `/favicon.ico` 404.
+  - Every wave 10 part renders on the server with the `evil` links (the four "wave 10 batch N"
+    blocks).
+- **For verification (QA and security):**
+  - SearchField's Clear is 36px inside the field under a coarse pointer (a main-entry part since
+    wave 1; SiteSearch uses it). Decide whether it grows to 44px, which moves every search field's
+    padding.
+  - CookieSettings posts the ticked `cookies` with `accept` and `reject` too; the README says the
+    server ignores them there. Check that the app recipe reads it that way.

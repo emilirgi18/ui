@@ -1,6 +1,30 @@
 # Handoff
 
-**From:** SDE (wave 10, W4) · **To:** SDE (W5 release prep, on the owner's word)
+**From:** SDE (wave 10, W5) · **To:** QA and Security (wave 10 verification, on the owner's word)
+
+- **Done:** W0–W5, every part in the spec, with the README, a minor changeset, ADR-021's built
+  update and the size lines. Notes: `decisions/sde/wave-10.md`; spec
+  `specs/2026-12-21-wave-10-design.md`.
+- **To test:**
+  - Hydration: what a visitor does before the script (a switch turned, a theme chosen, text typed
+    in the search box or the comment) stays when it arrives.
+  - The search dialog: the shortcuts with a page holding SiteSearch and SearchTrigger, slow and
+    failing `onSearch`, aborts, the phone layout at 320 with 200% text.
+  - ThemeSwitch with `action` and `onChange` together; LanguageSwitch inside SiteHeader's sheet
+    (Escape closes the menu, not the sheet).
+  - TagFilter in place with the app's own `history.state`.
+- **To review (security):** links from data through `safeHref` (every part, the `evil` cases);
+  `CodeBlock`'s `html` (the app's own build only); `jsonLd`'s escaping; the forms' fixed names and
+  what the README tells the server to check; Share's new-tab links (`noopener noreferrer`).
+- **Open:**
+  - SearchField's Clear is 36px inside the field on a touch screen (since wave 1).
+  - `/site` is at 108.22 kB against a 109 kB line. Ask the owner before it passes 120 kB.
+  - Two geometry lines follow the clock: `location-status` (Places) and `hours-status` (contact).
+- **Then:** merging `wave-10` into `main` and pushing need the owner's word.
+
+## History
+
+### From: SDE (wave 10, W4) · To: SDE (W5 release prep, on the owner's word)
 
 - **Done:** W0–W4, every part in the spec. Notes: `decisions/sde/wave-10.md`.
 - **W5 next:**
@@ -23,8 +47,6 @@
 - **Watch:**
   - `/site` is at 108.22 kB against a 109 kB line. Ask the owner before it passes 120 kB.
   - Two geometry lines follow the clock: `location-status` (Places) and `hours-status` (contact).
-
-## History
 
 ### From: SDE (wave 10, W3) · To: SDE (W4, on the owner's word)
 

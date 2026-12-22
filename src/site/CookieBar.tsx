@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import { buttonProps } from '../foundations/buttonStyles.js'
 import { TextLink } from '../foundations/TextLink.js'
 import { cn } from '../lib/cn.js'
+import { focusRing } from '../lib/compose.js'
+import { safeHref } from '../lib/safe-href.js'
 
 export type CookieBarProps = {
   /** One or two sentences: what the cookies are for. */
@@ -78,9 +80,16 @@ export function CookieBar({
         {settings ? (
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
             {form}
-            <TextLink href={settings.href} className="self-start text-small sm:self-auto">
-              {settings.label}
-            </TextLink>
+            {/* 44px tall on a touch screen, beside the buttons; the underline stays under the words */}
+            <a
+              href={safeHref(settings.href)}
+              className={cn(
+                'inline-flex min-h-9 cursor-pointer items-center self-start rounded-[2px] text-small text-ink sm:self-auto pointer-coarse:min-h-11',
+                focusRing,
+              )}
+            >
+              <span className="link-underline">{settings.label}</span>
+            </a>
           </div>
         ) : (
           form

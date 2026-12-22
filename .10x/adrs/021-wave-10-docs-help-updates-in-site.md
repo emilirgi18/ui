@@ -124,3 +124,25 @@ did:
 - Two items in SiteHeader's `end` (LanguageSwitch and CartLink) push its menu button past the edge
   at 390px with 200% text. SiteHeader gains `menuEnd`, content at the end of its phone menu (default
   none, so nothing changes for an app that doesn't pass it). On phones the language links go there.
+
+## Update 2026-12-22: built
+Built as decided on branch `wave-10`. What the build added to the decision:
+- **The search dialog** is RAC's Modal with link results (decision 3), and one shortcut for the
+  page: SiteSearch and SearchTrigger register with a shared stack, so a page with both opens one
+  dialog. The field row wraps so the field keeps 12rem with large text on a phone.
+- **SearchTrigger is a native button**: React Aria's Button drops `aria-keyshortcuts`.
+- **CookieSettings uses native `role="switch"` checkboxes** with our Switch's look, not React
+  Aria's Switch. The look follows `checked` in CSS, so a switch turned before the script shows and
+  stays turned, and the part is server-safe.
+- **ThemeSwitch uses no `matchMedia`** (decision 5: "System" is CSS). With neither `value` nor
+  `defaultValue` it starts from the page's `data-theme`; `target` is a selector, so a server
+  component can pass it. Its buttons wrap with large text on a phone.
+- **LanguageSwitch's `list` is a named list, not a landmark**, so a header menu and a footer list
+  can share a page. The `menu`'s Escape is kept from a header's sheet.
+- **TagFilter keeps its tag in `history.state.tagFilter`**, merged with the app's state, and the
+  page's own entry learns its tag with `replaceState`, so Back to it filters again.
+- **Share's links look like the small secondary buttons** beside them; web links open a new tab.
+- **Sizes** (owner's decision): `/site` 109 kB for the wave (108.22 kB built); its own lines for the
+  search dialog (40), Helpful (27), CodeBlock (24), Share (24), ThemeSwitch (12), LanguageSwitch
+  (12), CookieSettings (12) and the server-safe docs and updates parts (17). The wave 6 line's name
+  no longer says server-safe: TagFilter runs in the browser.

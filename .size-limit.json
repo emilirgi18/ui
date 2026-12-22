@@ -187,7 +187,7 @@
     "ignore": ["react", "react-dom"]
   },
   {
-    "name": "wave 6 blocks (server-safe)",
+    "name": "wave 6 blocks (TagFilter runs in the browser)",
     "path": "dist/site/index.js",
     "import": "{ PostList, ArticleHeader, Prose, CookieBar, ProjectGrid, TagFilter, CaseHeader, EventList, OpenRoles }",
     "limit": "26 kB",
@@ -254,6 +254,62 @@
     "path": "dist/site/index.js",
     "import": "{ Booking }",
     "limit": "52 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "docs, help and updates parts (server-safe)",
+    "path": "dist/site/index.js",
+    "import": "{ DocsLayout, Callout, PostPager, Changelog, StatusBoard, HelpHome, SearchResults }",
+    "limit": "17 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "CodeBlock",
+    "path": "dist/site/index.js",
+    "import": "{ CodeBlock }",
+    "limit": "24 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "SiteSearch and SearchTrigger with the search dialog",
+    "path": "dist/site/index.js",
+    "import": "{ SiteSearch, SearchTrigger }",
+    "limit": "40 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "ThemeSwitch",
+    "path": "dist/site/index.js",
+    "import": "{ ThemeSwitch }",
+    "limit": "12 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "LanguageSwitch",
+    "path": "dist/site/index.js",
+    "import": "{ LanguageSwitch }",
+    "limit": "12 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "CookieSettings (server-safe)",
+    "path": "dist/site/index.js",
+    "import": "{ CookieSettings }",
+    "limit": "12 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Share",
+    "path": "dist/site/index.js",
+    "import": "{ Share }",
+    "limit": "24 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "Helpful",
+    "path": "dist/site/index.js",
+    "import": "{ Helpful }",
+    "limit": "27 kB",
     "ignore": ["react", "react-dom"]
   }
 ]
