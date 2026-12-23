@@ -78,3 +78,13 @@ export function dateTimeText(iso: string, locale = 'en-GB', timeZone = 'UTC'): s
   if (!moment) return iso
   return format(locale, moment.hasTime ? { ...LONG, ...TIME } : LONG).format(moment.at)
 }
+
+/**
+ * The day alone: "12 March 2027" in en-GB, for a trial's end, an invoice or an invite. An instant
+ * (with `Z` or an offset) is the day it falls on in `timeZone`. The value as written when it is not
+ * a date.
+ */
+export function dayText(iso: string, locale = 'en-GB', timeZone = 'UTC'): string {
+  const moment = readMoment(iso, timeZone)
+  return moment ? format(locale, LONG).format(moment.at) : iso
+}

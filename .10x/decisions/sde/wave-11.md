@@ -150,3 +150,58 @@ text at 100% and 200%.
   and 125 server-safe modules. App set 239.88 kB (line raised 238 → 240, the owner's rule); the
   three server-safe parts 12.03 (line 13); account and security parts 29.48 (line 31). a11y 229
   stories × 2 themes, 0 violations.
+
+## W4 Billing and team (2026-12-23)
+- **T4.1 `role-select.tsx`** (server-safe): a native `<select>` drawn like Select (chevron, 44px
+  on touch), shared by MemberList and InviteForm, so a role posts with its form before the script.
+- **T4.2 PlanCard** (server-safe): the name as a heading (level 2 by default), the app's price
+  text, a status badge with a dot and a word (Active, Trial ends {date}, Past due, Cancels {date};
+  it wraps when narrow), the features with a check each, the app's links (`safeHref`; the first
+  outlined, the rest ghost).
+- **T4.3 PaymentMethod** (server-safe): "{brand} ending {last4}", "Expires {date}" as the app
+  writes it, an Expired badge, the app's Update link. Text only: no card field, ever.
+- **T4.4 InvoiceList** (server-safe): a table with a hidden caption; date, number (under the date
+  on a phone), amount, status badge with a word, and a View link named "View invoice {number}";
+  "No invoices yet." when empty. It scrolls inside its box when the screen is too narrow (a data
+  table may: WCAG 1.4.10).
+- **T4.5 PlanPicker** (server-safe): native radio cards (`plan`, required, each named by its plan
+  and described by its price, words and features), "Current plan" and the app's badge; with two to
+  four `intervals`, a segmented switch (`interval`) whose choice shows each plan's price through
+  `:has` in `account.css`; one interval is posted hidden. Clicking Yearly checked in Chromium and
+  Firefox.
+- **T4.6 UsageMeters** (server-safe, not client as planned: it uses no hook, and check-dist says
+  so): a Meter each, "{used} of {limit} {unit}" in the visitor's number format, "Resets {date}".
+- **T4.7 MemberList:** avatar, name, email, "You" on the visitor's row (never removable here); the
+  role a RoleSelect with Save, and Remove a ConfirmPanel (`intent=remove`, no word to type).
+  **Deviation from the spec:** the spec had a role change post at once once the page runs. A select
+  that posts on change posts each role a keyboard passes through on some systems and changes the
+  page on input (WCAG 3.2.2), so Save shows before the script and, after it, once the role has
+  changed; the form's reset (React's, after the post) takes it away again. `canEdit` (list or
+  member) shows the roles as words only.
+- **T4.8 InviteForm:** `emails` (`type="email" multiple`, one field, "Separate addresses with
+  commas."; the browser drops the spaces round the commas, so the app splits on commas) and `role`
+  (RoleSelect with its own error line); errors focus the first field. **InviteList**
+  (server-safe): the address, the role, "Sent {date}" or Expired, and a small form per invite with
+  Resend and Revoke (`intent`, `invite`), each named with the address.
+- **`dayText`** in `lib/iso-dates.ts`: the day alone, an instant read in the visitor's zone, for
+  the trial's end, invoices, resets and invites (sessions keep the time).
+- **Found and fixed:**
+  - The invoice table's hidden "View" header escaped its scroll box (an absolute element whose
+    containing block was outside it) and widened the page at 320 and 200%: the box is now
+    `relative`.
+  - Prices: the `block` utility beat the switch's `display: none` (utilities come in a later layer
+    than components), so every price showed: the prices now stack from their parent and carry no
+    display utility (noted in `account.css`).
+  - The plan status badge did not wrap and a 160px role select overflowed at 320 and 200%; Remove
+    took a whole line on phones (now only when open).
+- **T4.9:** `account-team.test.tsx` (13 tests), `lib/iso-dates.test.ts` (2), the "wave 11 batch 4"
+  server-render block (2: no runnable `javascript:` URL, no inline style but Meter's width, the
+  picker's checked inputs, Save in the server HTML, the multiple email field, the invite forms).
+  Stories: "Account/Billing and team" (5: billing page, plan statuses, choose a plan, team page,
+  read-only team).
+- **Browsers** (Chromium and Firefox, 320 at 100% and 200%, 390, 1440): nothing past the edge
+  after the fixes, no console errors.
+- **Checks:** `npm run check` passes after the line: 814 tests; check-dist 107 client and 132
+  server-safe modules. App set 242.62 kB (line raised 240 → 243, the owner's rule; under 260);
+  the five server-safe parts 12.66 (line 14); billing and team parts 30.58 (line 32). a11y 234
+  stories × 2 themes, 0 violations.

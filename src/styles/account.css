@@ -107,3 +107,22 @@
     opacity: 0.5;
   }
 }
+
+/*
+  PlanPicker: each plan shows its price for the chosen interval (ADR-022 §7), with no script. The
+  interval radios carry their place (`data-index`), each price the same (`data-price`). Without
+  `:has`, every price shows. No utility may set `display` on a price: utilities come in a later
+  layer and would win.
+*/
+@layer components {
+  [data-slot='plan-picker']:has(input[name='interval'][data-index='0']:checked)
+    [data-price]:not([data-price='0']),
+  [data-slot='plan-picker']:has(input[name='interval'][data-index='1']:checked)
+    [data-price]:not([data-price='1']),
+  [data-slot='plan-picker']:has(input[name='interval'][data-index='2']:checked)
+    [data-price]:not([data-price='2']),
+  [data-slot='plan-picker']:has(input[name='interval'][data-index='3']:checked)
+    [data-price]:not([data-price='3']) {
+    display: none;
+  }
+}

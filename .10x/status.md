@@ -4,7 +4,7 @@
 **Updated:** 2026-12-23
 
 ## Wave 11: accounts and onboarding (2026-12-23)
-**Phase:** 4 Implementation: W0–W3 done, W4 next. The owner asked for the whole wave
+**Phase:** 4 Implementation: W0–W4 done, W5 next. The owner asked for the whole wave
 in one go ("W11 do it the whole W"); spec approved ("Spec is a go", 2026-12-23):
 `specs/2026-12-23-wave-11-design.md`, branch `wave-11` from `main` at `fa73f06`. ADR-022. Notes:
 `decisions/*/wave-11.md`.
@@ -15,7 +15,7 @@ in one go ("W11 do it the whole W"); spec approved ("Spec is a go", 2026-12-23):
 | W1 Fields and frame | ISO dates to `lib`, the `account` layer, PasswordField, OneTimeCode, Honeypot's move, AuthLayout | done: 766 tests; a11y 217×2 clean; boxes aligned in Chromium and Firefox; app set 235.95 kB (line 237) |
 | W2 Sign-in forms | form parts, SignInForm and providers, SignUpForm, ForgotPasswordForm, ResetPasswordForm, VerifyCodeForm | done: 782 tests; a11y 225×2 clean; native checkboxes (no inline style); app set 237.3 kB (line 238) |
 | W3 Onboarding and security | OnboardingChecklist, PasswordChangeForm, SessionList, RecoveryCodes, AvatarField, ConfirmDelete | done: 797 tests; a11y 229×2 clean; app set 239.88 kB (line 240) |
-| W4 Billing and team | PlanCard, PaymentMethod, InvoiceList, PlanPicker, UsageMeters, MemberList, InviteForm, InviteList | pending |
+| W4 Billing and team | PlanCard, PaymentMethod, InvoiceList, PlanPicker, UsageMeters, MemberList, InviteForm, InviteList | done: 814 tests; a11y 234×2 clean; three narrow-screen fixes and the price switch's layer fix; app set 242.62 kB (line 243) |
 | W5 Release prep | README, ADR-022 update, changeset, size lines, checks, geometry, sweeps | pending |
 | 5 Verification | QA and security | pending |
 

@@ -3,6 +3,14 @@ import { renderToString } from 'react-dom/server'
 import { AuthLayout } from '../account/AuthLayout.js'
 import { AvatarField } from '../account/AvatarField.js'
 import { ConfirmDelete } from '../account/ConfirmDelete.js'
+import { InviteForm } from '../account/InviteForm.js'
+import { InviteList } from '../account/InviteList.js'
+import { InvoiceList } from '../account/InvoiceList.js'
+import { MemberList } from '../account/MemberList.js'
+import { PaymentMethod } from '../account/PaymentMethod.js'
+import { PlanCard } from '../account/PlanCard.js'
+import { PlanPicker } from '../account/PlanPicker.js'
+import { UsageMeters } from '../account/UsageMeters.js'
 import { OnboardingChecklist } from '../account/OnboardingChecklist.js'
 import { PasswordChangeForm } from '../account/PasswordChangeForm.js'
 import { RecoveryCodes } from '../account/RecoveryCodes.js'
@@ -2122,5 +2130,91 @@ describe('wave 11 batch 3 on the server', () => {
     expect(wave11c.confirm).not.toMatch(/<details[^>]* open/)
     expect(wave11c.confirm).toContain('pattern="Savi \\(Studio\\)"')
     expect(wave11c.confirm).toContain('value="delete"')
+  })
+})
+
+const teamRoles = [
+  { id: 'admin', label: 'Admin' },
+  { id: 'member', label: 'Member' },
+]
+const wave11d = {
+  planCard: renderToString(
+    <PlanCard
+      name="Shop"
+      status="trial"
+      statusDate="2027-04-01"
+      actions={[{ label: 'Cancel', href: evil }]}
+    />,
+  ),
+  picker: renderToString(
+    <PlanPicker
+      action="/plan"
+      current="a"
+      intervals={[
+        { id: 'm', label: 'Monthly' },
+        { id: 'y', label: 'Yearly' },
+      ]}
+      plans={[
+        { id: 'a', name: 'A', prices: { m: '€1', y: '€10' } },
+        { id: 'b', name: 'B', prices: { m: '€2', y: '€20' } },
+      ]}
+    />,
+  ),
+  usage: renderToString(
+    <UsageMeters usage={[{ id: 's', label: 'Storage', used: 7, limit: 10, unit: 'GB' }]} />,
+  ),
+  card: renderToString(<PaymentMethod brand="Visa" last4="4242" expires="04/28" updateHref={evil} />),
+  invoices: renderToString(
+    <InvoiceList
+      invoices={[{ id: 'i', number: 'INV-1', date: '2027-03-01', amount: '€24', status: 'paid', href: evil }]}
+    />,
+  ),
+  members: renderToString(
+    <MemberList
+      action="/team"
+      roles={teamRoles}
+      members={[
+        { id: 'm1', name: 'Mari', email: 'mari@ladu.example', role: 'admin', you: true },
+        { id: 'm2', name: 'Jaan', email: 'jaan@ladu.example', role: 'member' },
+      ]}
+    />,
+  ),
+  invite: renderToString(<InviteForm action="/invite" roles={teamRoles} />),
+  invites: renderToString(
+    <InviteList
+      action="/invites"
+      invites={[{ id: 'v', email: 'kai@ladu.example', role: 'Member', sent: '2027-03-10' }]}
+    />,
+  ),
+}
+
+describe('wave 11 batch 4 on the server', () => {
+  it('renders every part to HTML, with no javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave11d)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+    // RAC's Meter draws its fill with an inline width, as ProgressBar does; every other part has none
+    for (const [name, out] of Object.entries(wave11d))
+      if (name !== 'usage') expect(styleProperties(out), name).toEqual([])
+  })
+
+  it('sends forms that work before the script: radio cards, a role select with Save, small forms', () => {
+    expect(wave11d.picker.match(/name="plan"/g)).toHaveLength(2)
+    const inputs = wave11d.picker.match(/<input[^>]*>/g) ?? []
+    const tag = (name: string, value: string) =>
+      inputs.find((i) => i.includes(`name="${name}"`) && i.includes(`value="${value}"`)) ?? ''
+    expect(tag('plan', 'a')).toContain('checked=""')
+    expect(tag('plan', 'b')).not.toContain('checked')
+    expect(tag('interval', 'm')).toContain('checked=""')
+    expect(tag('interval', 'm')).toContain('data-index="0"')
+    expect(wave11d.picker.match(/data-price=/g)).toHaveLength(4)
+    expect(wave11d.card).not.toContain('<input')
+    expect(wave11d.members).toMatch(/<select[^>]* name="role"/)
+    expect(wave11d.members).toContain('value="role"')
+    expect(wave11d.members).toMatch(/<details/)
+    expect(wave11d.invite).toMatch(/type="email"[^>]* multiple=""|multiple=""[^>]* type="email"/)
+    expect(wave11d.invites).toContain('value="resend"')
+    expect(wave11d.invites).toContain('value="revoke"')
   })
 })

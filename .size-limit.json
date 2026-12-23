@@ -24,7 +24,7 @@
     "name": "everything (app set)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "240 kB",
+    "limit": "243 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -341,5 +341,17 @@
     "path": "dist/index.js",
     "import": "{ OnboardingChecklist, PasswordChangeForm, SessionList, RecoveryCodes, AvatarField, ConfirmDelete }",
     "limit": "31 kB"
+  },
+  {
+    "name": "PlanCard + PlanPicker + PaymentMethod + InvoiceList + InviteList (server-safe)",
+    "path": "dist/index.js",
+    "import": "{ PlanCard, PlanPicker, PaymentMethod, InvoiceList, InviteList }",
+    "limit": "14 kB"
+  },
+  {
+    "name": "billing and team parts",
+    "path": "dist/index.js",
+    "import": "{ PlanCard, PlanPicker, UsageMeters, PaymentMethod, InvoiceList, MemberList, InviteForm, InviteList }",
+    "limit": "32 kB"
   }
 ]
