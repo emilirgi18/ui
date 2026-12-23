@@ -6,6 +6,7 @@ import { ActionSettled } from '../lib/action-settled.js'
 import { cn } from '../lib/cn.js'
 import { fill } from '../lib/fill.js'
 import { safeHref } from '../lib/safe-href.js'
+export { FormMessage } from './message.js'
 import { CheckIcon } from '../lib/icons.js'
 
 /** Where a form posts: a URL (a plain form post, working before the script) or a React action. */
@@ -158,20 +159,6 @@ export function FormCheckbox({
       </span>
       {children}
     </label>
-  )
-}
-
-/** The app's answer for a whole form: a status, or an alert when `tone` is `danger`. */
-export function FormMessage({ message, tone }: { message?: ReactNode; tone?: 'success' | 'danger' }) {
-  const failed = tone === 'danger' && message != null && message !== ''
-  return (
-    <p
-      role={failed ? 'alert' : 'status'}
-      data-slot="form-message"
-      className={cn('text-small font-medium empty:sr-only', failed ? 'text-danger' : 'text-success')}
-    >
-      {message}
-    </p>
   )
 }
 

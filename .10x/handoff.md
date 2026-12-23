@@ -6,8 +6,8 @@
   `decisions/engineering-manager/wave-11.md`; approach per task: `decisions/senior-engineer/wave-11.md`.
 - **Run:** the owner asked for the whole wave without stops between batches. Record and commit each
   batch; ask the owner only if the app set would pass 260 kB, and for merging and pushing.
-- **Done:** W0 (spike), W1 (fields and frame), W2 (sign-in forms on `account/form-parts.tsx`). **Next:** W3, onboarding and security.
-- **Watch:** the app set is 237.3 of 238 kB after W2; nothing may import `account`; a
+- **Done:** W0 (spike), W1 (fields and frame), W2 (sign-in forms on `account/form-parts.tsx`), W3 (onboarding and security). **Next:** W4, billing and team.
+- **Watch:** the app set is 239.88 of 240 kB after W3 (owner asked again past 260); nothing may import `account`; a
   password never goes back into server HTML.
 - **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
 

@@ -107,3 +107,46 @@ text at 100% and 200%.
 - **Checks:** `npm run check` all steps pass but the app set line: 782 tests; check-dist 102 client
   and 119 server-safe modules. App set 237.3 kB (line raised 237 → 238, the owner's rule);
   sign-in forms with AuthLayout 28.88 (line 30). a11y 225 stories × 2 themes, 0 violations.
+
+## W3 Onboarding and security (2026-12-23)
+- **T3.1 OnboardingChecklist** (server-safe): "{n} of {total} done" names a native `<progress>`
+  (styled through its pseudo-elements: no inline style, no script, unlike ProgressBar's inline
+  width); each step a done mark or an open circle with "Done:" or "To do:" for screen readers; an
+  open step's link (`buttonProps`, `safeHref`) is described by its title, so five "Start" links stay
+  apart; `complete` once all are done; `dismissAction` posts `intent=dismiss`. Ids from an `id`
+  prop, as CookieSettings does (no hooks in a server-safe part).
+- **T3.2 PasswordChangeForm:** `currentPassword`, `newPassword` (rules), the hidden `username`
+  (`UsernameField`, shared with ResetPasswordForm).
+- **T3.3 SessionList** (server-safe): each other session a small form (`intent=revoke`,
+  `session`); its button reads "Sign out" and is named "Sign out on {device}"; "This device" a
+  success Badge; "Last active {date}" through `dateTimeText` in the app's `locale` and `timeZone`
+  (a value that isn't a date shows as written); "Sign out of all other devices" only when there are
+  others.
+- **T3.4 RecoveryCodes:** a monospace two-column list named "Recovery codes"; Copy all
+  (`copyText`, "Copied" or the failure in a status line) and Download (a `Blob` and an `<a
+  download>`, revoked after) once hydrated; `fileHeading` as the file's first line.
+- **T3.5 AvatarField:** a visible native file input (its own button and file name, so the chosen
+  file shows before the script too) labelled "Change photo", `accept="image/*"`, the hint as its
+  description; a `blob:` preview once hydrated, revoked on a new file, the form's reset or
+  unmount; "Remove photo" a submit button (`intent=remove-avatar`, `formNoValidate`).
+- **T3.6 `pattern.ts`, `confirm.tsx`, ConfirmDelete** (server-safe): `escapePattern` (syntax
+  characters and `/`), `ConfirmPanel` (a `<details>` whose summary looks like a danger-outline
+  button, a panel with what will be lost, the `confirm` field with `pattern`, `required`, no
+  autocomplete or spell-check, and the danger submit), ConfirmDelete posting `intent=delete`, open
+  when the app sends a message. `FormMessage` moved to `account/message.tsx` (server-safe) so the
+  server-safe parts share it.
+- **Found and fixed:** the hidden "To do: " ran into the title ("To do:Add your stock") because its
+  space sat inside the visually hidden span: the space now sits outside it.
+- **T3.7:** `account-security.test.tsx` (13 tests: counts, bar, links, dismiss; password change;
+  sessions in the visitor's zone and both sign-outs; copy and download; the avatar preview, reset
+  and remove; `escapePattern` against the `v` flag; the confirm panel, the pattern blocking a wrong
+  word, the post; axe on each); the "wave 11 batch 3" server-render block (no inline style, the
+  `<progress>`, two session forms, no buttons for the codes, a closed `<details>` with the escaped
+  pattern). Stories: "Account/Onboarding and security" (4: two checklists, a security page in
+  SettingsSections, the open confirm).
+- **Browsers** (Chromium and Firefox, 320 at 100% and 200%, 390, 1440): nothing past the edge, no
+  console errors.
+- **Checks:** `npm run check` all steps pass but the app set line: 797 tests; check-dist 105 client
+  and 125 server-safe modules. App set 239.88 kB (line raised 238 → 240, the owner's rule); the
+  three server-safe parts 12.03 (line 13); account and security parts 29.48 (line 31). a11y 229
+  stories × 2 themes, 0 violations.

@@ -1,6 +1,12 @@
 // @vitest-environment node
 import { renderToString } from 'react-dom/server'
 import { AuthLayout } from '../account/AuthLayout.js'
+import { AvatarField } from '../account/AvatarField.js'
+import { ConfirmDelete } from '../account/ConfirmDelete.js'
+import { OnboardingChecklist } from '../account/OnboardingChecklist.js'
+import { PasswordChangeForm } from '../account/PasswordChangeForm.js'
+import { RecoveryCodes } from '../account/RecoveryCodes.js'
+import { SessionList } from '../account/SessionList.js'
 import { ForgotPasswordForm } from '../account/ForgotPasswordForm.js'
 import { ResetPasswordForm } from '../account/ResetPasswordForm.js'
 import { SignInForm } from '../account/SignInForm.js'
@@ -2060,5 +2066,61 @@ describe('wave 11 batch 2 on the server', () => {
     expect(wave11b.verify).toContain('formNoValidate=""')
     for (const [name, out] of Object.entries(wave11b))
       expect(out, name).not.toMatch(/type="password"[^>]* value="[^"]/)
+  })
+})
+
+const wave11c = {
+  onboarding: renderToString(
+    <OnboardingChecklist
+      steps={[
+        { id: 'a', title: 'A', done: true, href: '/a' },
+        { id: 'b', title: 'B', done: false, href: evil },
+      ]}
+      dismissAction="/dismiss"
+    />,
+  ),
+  password: renderToString(<PasswordChangeForm action="/password" email="mari@savi.example" />),
+  sessions: renderToString(
+    <SessionList
+      action="/sessions"
+      timeZone="Europe/Tallinn"
+      sessions={[
+        { id: 's1', device: 'Firefox', lastActive: '2027-03-12T09:00:00Z', current: true },
+        { id: 's2', device: 'Safari', lastActive: '2027-03-11T22:30:00Z' },
+      ]}
+    />,
+  ),
+  codes: renderToString(<RecoveryCodes codes={['a1b2-c3d4', 'e5f6-g7h8']} />),
+  avatar: renderToString(
+    <form>
+      <AvatarField name="Mari Tamm" src={evil} removable />
+    </form>,
+  ),
+  confirm: renderToString(<ConfirmDelete action="/delete" word="Savi (Studio)" />),
+}
+
+describe('wave 11 batch 3 on the server', () => {
+  it('renders every part to HTML, with no inline style and no javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave11c)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(styleProperties(out), name).toEqual([])
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+  })
+
+  it('sends forms, a bar and a closed confirm that work before the script', () => {
+    expect(wave11c.onboarding).toMatch(/<progress[^>]* value="1" max="2"/)
+    expect(wave11c.onboarding).toContain('value="dismiss"')
+    expect(wave11c.password).toContain('name="currentPassword"')
+    expect(wave11c.password).toContain('name="newPassword"')
+    expect(wave11c.sessions).toContain('12 March 2027 at 00:30')
+    expect(wave11c.sessions.match(/<form/g)).toHaveLength(2)
+    expect(wave11c.codes).not.toContain('<button')
+    expect(wave11c.avatar).toContain('type="file"')
+    expect(wave11c.avatar).toContain('value="remove-avatar"')
+    expect(wave11c.confirm).toMatch(/^<details/)
+    expect(wave11c.confirm).not.toMatch(/<details[^>]* open/)
+    expect(wave11c.confirm).toContain('pattern="Savi \\(Studio\\)"')
+    expect(wave11c.confirm).toContain('value="delete"')
   })
 })

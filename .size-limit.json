@@ -24,7 +24,7 @@
     "name": "everything (app set)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "238 kB",
+    "limit": "240 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -329,5 +329,17 @@
     "path": "dist/index.js",
     "import": "{ AuthLayout, SignInForm, SignUpForm, ForgotPasswordForm, ResetPasswordForm, VerifyCodeForm }",
     "limit": "30 kB"
+  },
+  {
+    "name": "OnboardingChecklist + SessionList + ConfirmDelete (server-safe)",
+    "path": "dist/index.js",
+    "import": "{ OnboardingChecklist, SessionList, ConfirmDelete }",
+    "limit": "13 kB"
+  },
+  {
+    "name": "account and security parts",
+    "path": "dist/index.js",
+    "import": "{ OnboardingChecklist, PasswordChangeForm, SessionList, RecoveryCodes, AvatarField, ConfirmDelete }",
+    "limit": "31 kB"
   }
 ]
