@@ -84,3 +84,24 @@ The app set line is 236 kB, with 233.87 used.
 ## Dependencies
 - ADR-009 and ADR-012 (the layer rule), ADR-020 and ADR-021 (the forms' contract, `<details>`).
 - Constrains: later account recipes (two-step setup) use these parts; a charts wave is unaffected.
+
+## Update 2026-12-23: built
+Built as decided on branch `wave-11`. What the build added to the decision:
+- **The code boxes** are CSS as spiked (no fallback needed): one input, cells drawn behind it from
+  `ch` units and a container query for the font size, a 44px floor. Aligned within 0.1px in
+  Chromium and Firefox at 100% and 200% text, 320px included.
+- **Native checkboxes in the account forms.** React Aria's Checkbox writes a `style` attribute on
+  its hidden input and lost a tick made before the script. The account forms use a native checkbox
+  drawn the same way, so they write no `style` attribute and keep the tick.
+- **MemberList saves a role with a button, not on change.** The spec had a role change post at once
+  after the script. A select that posts on change posts every role a keyboard passes through on
+  some systems and changes the page on input (WCAG 3.2.2), so Save shows before the script and,
+  after it, once the role has changed (a choice made before the script included).
+- **UsageMeters is server-safe**, not a client part: it uses no hook, and Meter is its own client
+  part.
+- **PlanPicker's switch** hides prices from the components layer, so no utility may set `display`
+  on a price (utilities come later and would win); noted in `account.css`.
+- **Dates:** `dayText` (the day alone, an instant read in the visitor's zone) for plans, invoices,
+  resets and invites; sessions keep the time.
+- **Size:** the app set grew from 233.9 kB to 242.6 kB, line 243 kB, under the 260 kB the owner set
+  for asking again.

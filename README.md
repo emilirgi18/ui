@@ -57,15 +57,16 @@ export default function Page() {
 
 ## What is in it
 
-| Group        | Components                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`, `Disclosure`, `DisclosureGroup`, `SkipLink`, `Kbd`, `ToggleButton`, `Toolbar`, `ToolbarGroup`, `ToolbarSeparator`, `ToolbarAction`                                                                                                           |
-| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`, `ComboBox`, `ComboBoxItem`, `ComboBoxSection`, `NumberField`, `Slider`, `RangeSlider`, `SegmentedControl`, `SettingsSection`, `SaveBar`, `FileUpload`, `TagInput`, `ColorField`, `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`, `TimeSlots` |
-| Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger`, `CommandPalette`, `CommandPaletteTrigger`, `Sheet`, `SheetTrigger`, `HoverCard`, `HoverCardTrigger`                                                                                                                                     |
-| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`, `BottomNav`, `PageHeader`, `InspectorButton`, `Wizard`, `WizardStepList`, `WizardStep`, `WizardPanels`, `WizardPanel`, `WizardButtons`, `ProgressList`, `ProgressListItem`                                                                                                          |
-| Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`, `EmptyState`, `Meter`                                                                                                                                                                                                                                                                                                                  |
-| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `CardHeader`, `CardFooter`, `LinkCard`, `StatCard`, `ProfileCard`, `SettingsCard`, `ListCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`, `Stat`, `TagGroup`, `Tag`, `TableFooter`, `ListView`, `ListViewItem`, `Tree`, `TreeItem`, `DataTable`                                                                       |
-| Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`, `reorderItems`, `moveTreeItems`, `checkFiles`, `acceptsFile`, `formatFileSize`, `normalizeHex`                                                                                                                                                                                                                                                |
+| Group        | Components                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundations  | `Wrap`, `Grid`, `Col`, `Stack`, `Heading`, `Text`, `Label`, `VisuallyHidden`, `Button`, `ButtonLink`, `IconButton`, `ButtonRow`, `TextLink`, `Photo`, `IconTile`, `Mark`, `ArrowIcon`, `Disclosure`, `DisclosureGroup`, `SkipLink`, `Kbd`, `ToggleButton`, `Toolbar`, `ToolbarGroup`, `ToolbarSeparator`, `ToolbarAction`                                                                                                                                                       |
+| Forms        | `TextField`, `TextArea`, `SearchField`, `Select`, `SelectItem`, `SelectSection`, `Checkbox`, `CheckboxGroup`, `RadioGroup`, `Radio`, `Switch`, `ComboBox`, `ComboBoxItem`, `ComboBoxSection`, `NumberField`, `Slider`, `RangeSlider`, `SegmentedControl`, `SettingsSection`, `SaveBar`, `FileUpload`, `TagInput`, `ColorField`, `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`, `TimeSlots`, `PasswordField`, `OneTimeCode`, `Honeypot` |
+| Overlays     | `Dialog`, `Drawer`, `DialogTrigger`, `Popover`, `PopoverTrigger`, `Tooltip`, `TooltipTrigger`, `DropdownMenu`, `MenuItem`, `MenuSection`, `MenuSeparator`, `MenuTrigger`, `SubmenuTrigger`, `CommandPalette`, `CommandPaletteTrigger`, `Sheet`, `SheetTrigger`, `HoverCard`, `HoverCardTrigger`                                                                                                                                                                                 |
+| Navigation   | `AppShell`, `AppHeader`, `SideNav`, `NavMenu`, `NavMenuGroup`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `Breadcrumbs`, `Breadcrumb`, `Pagination`, `BottomNav`, `PageHeader`, `InspectorButton`, `Wizard`, `WizardStepList`, `WizardStep`, `WizardPanels`, `WizardPanel`, `WizardButtons`, `ProgressList`, `ProgressListItem`                                                                                                                                                      |
+| Feedback     | `Alert`, `ToastRegion` with `toast()`, `Spinner`, `Skeleton`, `SkeletonText`, `ProgressBar`, `EmptyState`, `Meter`                                                                                                                                                                                                                                                                                                                                                              |
+| Data display | `Badge`, `Avatar`, `AvatarGroup`, `Card`, `CardHeader`, `CardFooter`, `LinkCard`, `StatCard`, `ProfileCard`, `SettingsCard`, `ListCard`, `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `RowToggle`, `Cell`, `TruncatedCell`, `DescriptionList`, `Stat`, `TagGroup`, `Tag`, `TableFooter`, `ListView`, `ListViewItem`, `Tree`, `TreeItem`, `DataTable`                                                                                                                   |
+| Account      | `AuthLayout`, `SignInForm`, `SignUpForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `VerifyCodeForm`, `OnboardingChecklist`, `PasswordChangeForm`, `SessionList`, `RecoveryCodes`, `AvatarField`, `ConfirmDelete`, `PlanCard`, `PlanPicker`, `UsageMeters`, `PaymentMethod`, `InvoiceList`, `MemberList`, `InviteForm`, `InviteList`                                                                                                                                           |
+| Helpers      | `cn`, `composeClass`, `focusRing`, `buttonVariants`, `buttonProps`, `RouterProvider`, `reorderItems`, `moveTreeItems`, `checkFiles`, `acceptsFile`, `formatFileSize`, `normalizeHex`, `ruleMet`, `unmetRules`, `rulesMinLength`, `cleanCode`, `escapePattern`                                                                                                                                                                                                                   |
 
 ### Page sections: `@emilirgi/ui/site`
 
@@ -806,6 +807,83 @@ const columns: DataTableColumn<Order>[] = [
   items. It folds to the width its box gives it: in a grid or a flex row, let that box shrink
   (`min-w-0`), or it grows to fit every action. A toolbar without `overflow` wraps as before.
 
+## Accounts and onboarding
+
+The account parts are the forms and lists of your sign-in, settings, billing and team pages. They
+post to your URL or server function and show what your server answers. The package never signs
+anyone in, keeps a session, sends an email or reads a card.
+
+```tsx
+import { AuthLayout, SignInForm, TextLink } from '@emilirgi/ui'
+
+export default function SignIn({ answer }) {
+  return (
+    <AuthLayout
+      brand={{ name: 'Ladu', href: '/' }}
+      title="Sign in"
+      footer={
+        <>
+          New here? <TextLink href="/sign-up">Create an account</TextLink>
+        </>
+      }
+    >
+      <SignInForm action={signIn} forgotHref="/forgot" remember {...answer} />
+    </AuthLayout>
+  )
+}
+```
+
+Every form takes `action` (a URL with `method`, or a server function), `formFields` (your hidden
+token), `message` and `tone` (your answer, read out when it shows) and `errors` by field name (each
+under its field; the first takes focus). Links in `AuthLayout`'s `footer` are `TextLink`s: the
+action colour is too faint on the frame's fill.
+
+| Part                  | Posts                                                                    | Autocomplete                       |
+| --------------------- | ------------------------------------------------------------------------ | ---------------------------------- |
+| `SignInForm`          | `email`, `password`, `remember=yes` (with `remember`)                    | `username`, `current-password`     |
+| `SignUpForm`          | `name` (with `name`), `email`, `password`, `terms=yes` (with `terms`)    | `name`, `email`, `new-password`    |
+| `ForgotPasswordForm`  | `email`                                                                  | `email`                            |
+| `ResetPasswordForm`   | `username` (hidden, with `email`), `password`                            | `username`, `new-password`         |
+| `VerifyCodeForm`      | `code`, and `intent=verify` or `intent=resend` (with the code empty)     | `one-time-code`                    |
+| `PasswordChangeForm`  | `username` (hidden, with `email`), `currentPassword`, `newPassword`      | `current-password`, `new-password` |
+| `SessionList`         | `intent=revoke` with `session`, or `intent=revoke-others`                |                                    |
+| `OnboardingChecklist` | `intent=dismiss` (with `dismissAction`)                                  |                                    |
+| `ConfirmDelete`       | `intent=delete`, and `confirm` (with `word`)                             |                                    |
+| `AvatarField`         | `avatar` (a file) with your form, or `intent=remove-avatar`              |                                    |
+| `PlanPicker`          | `plan`, and `interval` (with `intervals`)                                |                                    |
+| `MemberList`          | `intent=role` with `member` and `role`, or `intent=remove` with `member` |                                    |
+| `InviteForm`          | `emails`, `role`                                                         |                                    |
+| `InviteList`          | `intent=resend` or `intent=revoke`, with `invite`                        |                                    |
+
+Check again on your server:
+
+- **Passwords.** `PasswordField` ticks your `rules` as the visitor types, and the browser holds
+  back a password shorter than the rules ask. Check with the same rules: `unmetRules(rules,
+password)` lists the ones a password misses. No form sends a password back after a failed post.
+- **Codes.** Once the page runs, `OneTimeCode` drops spaces and dashes ("123 456" is "123456");
+  before, the code comes as typed. Clean it on the server too: `cleanCode(code, 6)`.
+- **Addresses.** `InviteForm` posts one `emails` field. The browser checks each address and drops
+  the spaces round the commas; split on commas, trim and check each again.
+- **Who may do what.** `MemberList` shows a visitor only what they may change (`canEdit`, and never
+  their own row's Remove), and `ConfirmDelete`'s `pattern` only stops a slip. Check every change.
+- **Who has an account.** Answer a sign-in link, a reset or a sign-up the same way whether or not
+  the address has an account ("If that address has an account, we've sent a link"), so the form
+  never tells a stranger who signed up. `SignUpForm`'s `honeypot` names a field a bot fills.
+- **Photos.** `AvatarField` posts with your form: give it `encType="multipart/form-data"`, and check
+  the file's type and size.
+
+Each part works before the page's script: every action is a form with a button. Once the page runs,
+`RecoveryCodes` adds Copy all and Download (a text file made in the browser), `AvatarField` shows
+the chosen photo before it is posted, and `MemberList` shows Save once a role has changed (a select
+that posted on change would post every role a keyboard passes through). Anything typed, ticked or
+chosen before the script stays when it runs.
+
+`PlanPicker`'s interval switch shows each plan's price for the chosen interval in CSS, before the
+script too. Prices, amounts and dates are your strings, as in the shop, and `PaymentMethod` shows a
+card only as text ("Visa ending 4242"): card fields belong to your payment provider's own page or
+script. Nothing else in the package imports the account parts; their styles are in
+`@emilirgi/ui/account.css`, which `styles.css` takes in.
+
 ## Forms with React Hook Form
 
 ```bash
@@ -1006,7 +1084,7 @@ Some components write a `style` attribute:
 
 - CSS variables: `Section` its height, `Photo` its crop, and React Aria a `SideNav` item's indent
   and a table row's level.
-- Positions: `ProgressBar` and `Meter` their fill's width; `Slider` and `RangeSlider` their fill and
+- Positions: `ProgressBar` and `Meter` (so `UsageMeters`) their fill's width; `Slider` and `RangeSlider` their fill and
   thumbs (`left`, `width`, `transform`, `touch-action`).
 - `BeforeAfter` its photos' split (`--split`) and its track's `touch-action`.
 - React Aria's native inputs inside `Checkbox`, `Radio`, `Switch`, `Slider`, `RangeSlider`,
@@ -1030,8 +1108,9 @@ Some components write a `style` attribute:
 In server-rendered HTML a policy needs `style-src-attr 'unsafe-inline'` (or `style-src
 'unsafe-inline'`) for those to apply; without it the hidden inputs show beside their controls.
 Styles set after the page runs go through the DOM, which a policy doesn't block. The package loads
-nothing from the network and runs no inline scripts. `FileUpload`'s `previews` show images from
-`blob:` URLs: allow `img-src blob:` to use them. A `<script type="application/ld+json">` with
+nothing from the network and runs no inline scripts. `FileUpload`'s `previews` and `AvatarField`'s
+preview show images from `blob:` URLs: allow `img-src blob:` to use them. The account forms write no
+`style` attribute: their checkboxes are native. A `<script type="application/ld+json">` with
 `jsonLd`'s text is data the browser never runs.
 
 ## Links from data

@@ -2,14 +2,14 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { useControlled } from './controlled.js'
 
-type Typable = HTMLInputElement | HTMLTextAreaElement
+type Typable = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
 
 /**
-  Text a visitor typed into a field before the page's script ran. React keeps it in the DOM while it
-  hydrates, but the field's next render writes the field's own value back over it. This reads the
-  input once, as the field mounts and before that render, and hands the text to `take` when it
-  differs from `value`, with whether the visitor is still in the field. A field first rendered in
-  the browser hands nothing on: React has just written its value.
+  Text a visitor typed into a field, or a choice made in a select, before the page's script ran.
+  React keeps it in the DOM while it hydrates, but the field's next render writes the field's own
+  value back over it. This reads the field once, as it mounts and before that render, and hands
+  the text to `take` when it differs from `value`, with whether the visitor is still in the field.
+  A field first rendered in the browser hands nothing on: React has just written its value.
 */
 export function useTypedBeforeScript(
   input: RefObject<Typable | null>,
@@ -32,7 +32,7 @@ export function useTypedBeforeScript(
   `useTypedBeforeScript`). Spread `field` on React Aria's TextField or SearchField and put `input`
   on its input. `defaultValue` goes on too: React Aria resets the field to it when its form resets.
 */
-export function useTypedText<E extends Typable = HTMLInputElement>(
+export function useTypedText<E extends HTMLInputElement | HTMLTextAreaElement = HTMLInputElement>(
   value: string | undefined,
   defaultValue: string | undefined,
   onChange?: (value: string) => void,

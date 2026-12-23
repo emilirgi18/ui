@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
+import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
@@ -255,6 +256,25 @@ describe('MemberList', () => {
     expect(screen.queryByRole('combobox')).toBeNull()
     expect(screen.queryByText('Remove')).toBeNull()
     expect(screen.getByText('Member')).toBeInTheDocument()
+  })
+})
+
+describe('MemberList before the script', () => {
+  it('keeps Save for a role chosen before the page’s script ran', async () => {
+    const ui = <MemberList members={members} roles={roles} action="/team" />
+    const container = document.createElement('div')
+    container.innerHTML = renderToString(ui)
+    document.body.append(container)
+    const select = container.querySelector<HTMLSelectElement>('select[name="role"]')!
+    select.value = 'admin'
+    const recoverable = vi.fn()
+    await act(async () => {
+      hydrateRoot(container, ui, { onRecoverableError: recoverable })
+    })
+    expect(recoverable).not.toHaveBeenCalled()
+    expect(select).toHaveValue('admin')
+    expect(within(container).getByRole('button', { name: 'Save the role for Jaan Sepp' })).toBeInTheDocument()
+    container.remove()
   })
 })
 

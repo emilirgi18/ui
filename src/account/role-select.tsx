@@ -1,9 +1,11 @@
+import type { Ref } from 'react'
 import { cn } from '../lib/cn.js'
 import { ChevronDownIcon } from '../lib/icons.js'
 
 export type Role = { id: string; label: string }
 
 type RoleSelectProps = {
+  ref?: Ref<HTMLSelectElement>
   id: string
   name?: string
   roles: readonly Role[]
@@ -19,6 +21,7 @@ type RoleSelectProps = {
 
 /** A native select drawn like Select: it posts with its form before the script. Server-safe. */
 export function RoleSelect({
+  ref,
   id,
   name = 'role',
   roles,
@@ -33,6 +36,7 @@ export function RoleSelect({
   return (
     <span className={cn('relative inline-flex w-full min-w-0', className)}>
       <select
+        ref={ref}
         id={id}
         name={name}
         defaultValue={defaultValue}

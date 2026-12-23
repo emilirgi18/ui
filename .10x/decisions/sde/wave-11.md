@@ -205,3 +205,43 @@ text at 100% and 200%.
   server-safe modules. App set 242.62 kB (line raised 240 → 243, the owner's rule; under 260);
   the five server-safe parts 12.66 (line 14); billing and team parts 30.58 (line 32). a11y 234
   stories × 2 themes, 0 violations.
+
+## W5 Release prep (2026-12-23)
+- **README:** "Accounts and onboarding" (a sign-in page in `AuthLayout`; what every form takes; a
+  table of each part's posted fields and autocomplete tokens; what to check again on the server:
+  passwords with `unmetRules`, codes with `cleanCode`, invite addresses, who may do what, answers
+  that never tell who has an account, the avatar's `multipart/form-data`; what works before and
+  after the script; prices and cards as text; `account.css`). The table gains an Account row and
+  the new fields and helpers; the CSP section names `UsageMeters` (Meter's width), `AvatarField`'s
+  `blob:` preview and the account forms' native checkboxes.
+- **ADR-022** "Update 2026-12-23: built"; a minor changeset (`wave-11-accounts-and-onboarding.md`).
+- **Before the script** (`w11/h`: the dist's parts rendered on a small server):
+  - Chromium with JavaScript off: every form posts its listed fields; the browser holds back a short
+    password, unticked terms, an empty code and a wrong confirm word; Resend posts with the code
+    empty; the plan picker shows the right prices for Monthly and Yearly and posts both; Members
+    sends one Save in the server HTML; RecoveryCodes sends no buttons.
+  - Firefox with no script on the page: the same posts (sign-in, sign-up, code, password change,
+    sessions, confirm both ways, avatar remove, picker, member remove, invite, invite resend).
+- **The hydration harness** (the script held back 2.5s): typed, ticked and chosen before the script
+  stays in sign-in (then posts), sign-up (the rules tick for it), the code (six boxes filled), the
+  password change, the open confirm (then posts), the plan picker (prices follow), the invite (then
+  posts); RecoveryCodes gains its two buttons.
+  - **Found and fixed:** MemberList dropped Save once the script ran after a role was chosen
+    before it, so the change could not be saved. Each member's role is now its own form that reads
+    its select as it mounts (`useTypedBeforeScript`, which now takes a select); a test hydrates
+    server HTML with a changed select and fails without the fix.
+- **Touch and focus** (24 wave 11 stories): every control outside running text is 44px or more on
+  a touch screen (pointer coarse); every Tab stop shows a ring (the code field's ring is its boxes
+  in the focus colour, 2px).
+- **Geometry against `main`** (the verified wave 10 baselines, every story at 390, 820 and 1440):
+  630 existing views, 6 differ at 100% text and the same 6 at 200%, all one span: "Open now" or
+  "Closed" in the contact and places stories (the clock-driven status, known noise). Nothing
+  scrolls sideways in 702 views at either size. Existing test files only gained lines.
+- **Sweeps** of the 24 wave 11 stories: Chromium at 320, 390, 1440 and 390 and 1440 with 200% text
+  (120 views) and Firefox at 320, 390 and 1440 (72 views): no sideways scroll or spill, no console
+  errors but Storybook's favicon 404. Dark theme looked at in four stories.
+- **Checks:** `npm run check:full` exit 0: 815 tests; check-dist 107 client and 132 server-safe
+  modules; app set 242.79 kB (line 243); a11y 234 stories × 2 themes, 0 violations.
+- **Process slip:** one probe ran `npx tsx`, which fetched tsx 4.23.16 into npm's npx cache
+  (`~/.npm/_npx/fd45a72a545557e9`, a folder from July 2026, 12 MB now); nothing in the project
+  changed, and the folder was left as it is. Later probes used only what is installed.

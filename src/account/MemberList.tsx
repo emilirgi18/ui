@@ -1,11 +1,12 @@
 'use client'
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { Avatar } from '../data/Avatar.js'
 import { Badge } from '../data/Badge.js'
 import { buttonProps } from '../foundations/buttonStyles.js'
 import { cn } from '../lib/cn.js'
 import { fill } from '../lib/fill.js'
 import { useHydrated } from '../lib/hydrated.js'
+import { useTypedBeforeScript } from '../lib/typed.js'
 import { ConfirmPanel } from './confirm.js'
 import type { FormAction } from './form-parts.js'
 import { FormMessage } from './message.js'
@@ -86,9 +87,6 @@ export function MemberList({
   className,
 }: MemberListProps) {
   const text = { ...LABELS, ...labels }
-  const hydrated = useHydrated()
-  // the roles chosen but not saved yet, by member
-  const [picked, setPicked] = useState<Record<string, string>>({})
   const roleLabel = (role: string) => roles.find((r) => r.id === role)?.label ?? role
   const post = typeof action === 'string' ? method : undefined
   return (
@@ -96,7 +94,6 @@ export function MemberList({
       <ul className="flex flex-col divide-y divide-line border-y border-line">
         {members.map((m) => {
           const editable = m.canEdit ?? (canEdit && !m.you)
-          const changed = picked[m.id] !== undefined && picked[m.id] !== m.role
           return (
             <li key={m.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
               <div className="flex min-w-0 flex-1 basis-56 items-center gap-3">
@@ -110,35 +107,15 @@ export function MemberList({
                 </div>
               </div>
               {editable ? (
-                <form
+                <RoleForm
+                  member={m}
+                  roles={roles}
                   action={action}
                   method={post}
-                  onReset={() => setPicked(({ [m.id]: _, ...rest }) => rest)}
-                  className="flex max-w-full items-center gap-2"
-                >
-                  {formFields}
-                  <input type="hidden" name="member" value={m.id} />
-                  <RoleSelect
-                    id={`${id}-${m.id}-role`}
-                    roles={roles}
-                    defaultValue={m.role}
-                    label={fill(text.roleOf, { name: m.name })}
-                    size="sm"
-                    className="w-40"
-                    onChange={(role) => setPicked((was) => ({ ...was, [m.id]: role }))}
-                  />
-                  {!hydrated || changed ? (
-                    <button
-                      type="submit"
-                      name="intent"
-                      value="role"
-                      aria-label={fill(text.saveOf, { name: m.name })}
-                      {...buttonProps({ variant: 'secondary', size: 'sm' })}
-                    >
-                      {text.save}
-                    </button>
-                  ) : null}
-                </form>
+                  formFields={formFields}
+                  id={`${id}-${m.id}-role`}
+                  text={text}
+                />
               ) : (
                 <p className="text-small text-muted">{roleLabel(m.role)}</p>
               )}
@@ -174,5 +151,57 @@ export function MemberList({
       </ul>
       <FormMessage message={message} tone={tone} />
     </div>
+  )
+}
+
+type RoleFormProps = {
+  member: Member
+  roles: readonly Role[]
+  action: FormAction
+  method?: 'post' | 'get'
+  formFields?: ReactNode
+  id: string
+  text: MemberListLabels
+}
+
+/** One member's role and its Save, shown before the script and, after it, while the role has changed. */
+function RoleForm({ member, roles, action, method, formFields, id, text }: RoleFormProps) {
+  const hydrated = useHydrated()
+  const select = useRef<HTMLSelectElement>(null)
+  // the role chosen but not saved yet; one chosen before the script ran counts too
+  const [picked, setPicked] = useState<string>()
+  useTypedBeforeScript(select, member.role, (chosen) => setPicked(chosen))
+  const changed = picked !== undefined && picked !== member.role
+  return (
+    <form
+      action={action}
+      method={method}
+      onReset={() => setPicked(undefined)}
+      className="flex max-w-full items-center gap-2"
+    >
+      {formFields}
+      <input type="hidden" name="member" value={member.id} />
+      <RoleSelect
+        ref={select}
+        id={id}
+        roles={roles}
+        defaultValue={member.role}
+        label={fill(text.roleOf, { name: member.name })}
+        size="sm"
+        className="w-40"
+        onChange={setPicked}
+      />
+      {!hydrated || changed ? (
+        <button
+          type="submit"
+          name="intent"
+          value="role"
+          aria-label={fill(text.saveOf, { name: member.name })}
+          {...buttonProps({ variant: 'secondary', size: 'sm' })}
+        >
+          {text.save}
+        </button>
+      ) : null}
+    </form>
   )
 }
