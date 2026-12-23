@@ -2218,3 +2218,35 @@ describe('wave 11 batch 4 on the server', () => {
     expect(wave11d.invites).toContain('value="revoke"')
   })
 })
+
+describe('wave 11 with empty and bad data', () => {
+  it('renders every part without throwing, and words what is missing', () => {
+    const outs = {
+      checklist: renderToString(<OnboardingChecklist steps={[]} />),
+      sessions: renderToString(<SessionList sessions={[]} action="/s" />),
+      badSession: renderToString(
+        <SessionList sessions={[{ id: 'x', device: '', lastActive: '' }]} action="/s" />,
+      ),
+      invoices: renderToString(
+        <InvoiceList invoices={[{ id: 'x', date: 'soon', amount: '', status: 'odd' as 'paid' }]} />,
+      ),
+      picker: renderToString(<PlanPicker plans={[]} action="/p" intervals={[]} />),
+      usage: renderToString(<UsageMeters usage={[{ id: 'u', label: 'Seats', used: 3, limit: 0 }]} />),
+      members: renderToString(<MemberList members={[]} roles={[]} action="/m" />),
+      invites: renderToString(<InviteList invites={[]} action="/i" />),
+      codes: renderToString(<RecoveryCodes codes={[]} />),
+      trial: renderToString(<PlanCard name="Shop" status="trial" />),
+      cancels: renderToString(<PlanCard name="Shop" status="cancels" statusDate="" />),
+      confirm: renderToString(<ConfirmDelete action="/d" word="   " />),
+    }
+    for (const [name, out] of Object.entries(outs)) expect(out.length, name).toBeGreaterThan(10)
+    expect(outs.checklist).toContain('0 of 0 done')
+    expect(outs.checklist).not.toContain('onboarding-complete')
+    expect(outs.invoices).toContain('soon')
+    expect(outs.invoices).toContain('>odd<')
+    expect(outs.trial).toContain('>Trial<')
+    expect(outs.cancels).toContain('Cancels at the end of the period')
+    // a word of spaces asks for nothing to type
+    expect(outs.confirm).not.toContain('name="confirm"')
+  })
+})

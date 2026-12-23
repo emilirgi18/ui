@@ -24,7 +24,7 @@
     "name": "everything (app set)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "243 kB",
+    "limit": "244 kB",
     "ignore": ["react", "react-dom"]
   },
   {

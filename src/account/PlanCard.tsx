@@ -13,16 +13,22 @@ export type PlanCardLabels = {
   active: string
   /** `{date}` is when the trial ends. */
   trial: string
+  /** A trial with no `statusDate`. */
+  trialNoDate: string
   pastDue: string
   /** `{date}` is when the plan stops. */
   cancels: string
+  /** A plan that stops, with no `statusDate`. */
+  cancelsNoDate: string
 }
 
 const LABELS: PlanCardLabels = {
   active: 'Active',
   trial: 'Trial ends {date}',
+  trialNoDate: 'Trial',
   pastDue: 'Past due',
   cancels: 'Cancels {date}',
+  cancelsNoDate: 'Cancels at the end of the period',
 }
 
 const TONE = { active: 'success', trial: 'info', 'past-due': 'danger', cancels: 'warning' } as const
@@ -75,11 +81,15 @@ export function PlanCard({
     status === 'active'
       ? text.active
       : status === 'trial'
-        ? fill(text.trial, { date })
+        ? date
+          ? fill(text.trial, { date })
+          : text.trialNoDate
         : status === 'past-due'
           ? text.pastDue
           : status === 'cancels'
-            ? fill(text.cancels, { date })
+            ? date
+              ? fill(text.cancels, { date })
+              : text.cancelsNoDate
             : null
   return (
     <section
