@@ -8,9 +8,10 @@
 - **Branch:** `wave-11`, W0–W5 and the verification fixes committed. A fast-forward of `main`
   (`fa73f06`) when the owner says so; then push. Release: the minor changeset joins Version PR #9
   (0.5.0), published only on the owner's word.
-- **Size:** app set 243.08 kB, line 244 (the owner's rule: ask again past 260).
-- **Open, outside the wave:** React Aria's Checkbox in the main forms loses a tick made before the
-  script (since wave 1); a follow-up of its own.
+- **Size:** app set 243.13 kB, line 244 (the owner's rule: ask again past 260).
+- **Fixed after verification, on the owner's "Fix the checkbox":** a box, switch, radio or time
+  chosen before the script now shows at once and stays (`decisions/sde/fix-choices-before-script.md`,
+  patch changeset); a ContactForm test race fixed apart. Checks, a11y and geometry rerun: clean.
 - **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
 
 ## History

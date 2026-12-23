@@ -50,7 +50,9 @@ change misleads. Every other part of the package must look and work the same (ma
   the period").
 
 ## Open
-- React Aria's Checkbox in the main forms (not the account forms) loses a tick made before the
-  script and writes a `style` attribute: since wave 1, outside this wave.
+- React Aria's Checkbox in the main forms (not the account forms) writes a `style` attribute on its
+  hidden input (since wave 1; the README lists it for CSPs). The tick it lost before the script is
+  fixed, 2026-12-23, with Switch, CheckboxGroup, RadioGroup and TimeSlots
+  (`decisions/sde/fix-choices-before-script.md`).
 - Not covered: Safari and iOS, real touch devices, screen readers, right-to-left, real password
   managers' save prompts, a real server.

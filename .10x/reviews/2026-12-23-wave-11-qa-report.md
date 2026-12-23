@@ -33,6 +33,8 @@ select at 320 with 200% text) are in `decisions/qa/wave-11.md`.
 
 ## Open
 - React Aria's Checkbox in the main forms loses a tick made before the script (since wave 1).
+  **Update 2026-12-23:** fixed on `wave-11`, with Switch, CheckboxGroup, RadioGroup and TimeSlots
+  (`decisions/sde/fix-choices-before-script.md`).
 
 ## Not covered
 Safari and iOS, real touch devices, screen readers, right-to-left, password managers' save

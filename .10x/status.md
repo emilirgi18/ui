@@ -17,7 +17,8 @@ in one go ("W11 do it the whole W"); spec approved ("Spec is a go", 2026-12-23):
 | W3 Onboarding and security | OnboardingChecklist, PasswordChangeForm, SessionList, RecoveryCodes, AvatarField, ConfirmDelete | done: 797 tests; a11y 229×2 clean; app set 239.88 kB (line 240) |
 | W4 Billing and team | PlanCard, PaymentMethod, InvoiceList, PlanPicker, UsageMeters, MemberList, InviteForm, InviteList | done: 814 tests; a11y 234×2 clean; three narrow-screen fixes and the price switch's layer fix; app set 242.62 kB (line 243) |
 | W5 Release prep | README, ADR-022 update, changeset, size lines, checks, geometry, sweeps | done: README "Accounts and onboarding", ADR-022 built update, minor changeset; no-script posts in Chromium and Firefox; hydration harness (MemberList's Save fixed); 44px touch targets and focus rings; geometry unchanged at 100% and 200% (clock lines aside); `check:full` 815 tests, a11y 234×2 clean; app set 242.79 kB (line 243) |
-| 5 Verification | QA and security | pending |
+| 5 Verification | QA and security | done: QA pass, security pass, no findings open |
+| Fix: choices before the script | Checkbox, CheckboxGroup, Switch, RadioGroup, TimeSlots (the owner's "Fix the checkbox") | done: kept across hydration and drawn from the native input before it; 831 tests; a11y 234×2 clean; geometry unchanged; patch changeset (`decisions/sde/fix-choices-before-script.md`) |
 
 ## Wave 10: docs, help and updates (2026-12-21)
 **Phase:** 6 Delivered 2026-12-22: verified (QA and security pass, review fixes `581cd45`), **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `eb416b3`). Ships in 0.5.0 with waves 7–9 when the owner publishes Version PR #9. ADR-021: search dialog on `/site`'s own dialog, `data-theme="system"`. Spec approved by the owner (2026-12-21, "Spec is
