@@ -113,7 +113,8 @@ describe('ContactForm', () => {
     expect((email as HTMLInputElement).validity.valid).toBe(true)
     expect(screen.getByRole('textbox', { name: /Your name/ })).toHaveValue('Ann Kask')
     await userEvent.click(screen.getByRole('button', { name: 'Send message' }))
-    expect(await screen.findByRole('status')).toHaveTextContent('Thanks, we will write back')
+    // the status line is always there, empty until the answer comes
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, we will write back'))
   })
 
   it('the same error twice: it shows again after the second send', async () => {
@@ -138,7 +139,8 @@ describe('ContactForm', () => {
     await userEvent.type(screen.getByRole('textbox', { name: /Email address/ }), 'ann@nordhaus.example')
     await userEvent.type(screen.getByRole('textbox', { name: /Message/ }), 'Hello')
     await userEvent.click(screen.getByRole('button', { name: 'Send message' }))
-    expect(await screen.findByRole('status')).toHaveTextContent('Thanks, we will write back')
+    // the status line is always there, empty until the answer comes
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, we will write back'))
     await waitFor(() => expect(screen.getByRole('textbox', { name: /Your name/ })).toHaveValue(''))
   })
 })
