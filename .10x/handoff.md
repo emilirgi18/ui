@@ -1,6 +1,19 @@
 # Handoff
 
-**From:** DevOps (wave 10 merge) · **To:** the owner (publish, when they choose)
+**From:** EM + Senior Engineer (wave 11, planning) · **To:** SDE (W0 spike, then W1–W5 in one go)
+
+- **Spec:** `specs/2026-12-23-wave-11-design.md` (approved). **ADR:** ADR-022. Plan:
+  `decisions/engineering-manager/wave-11.md`; approach per task: `decisions/senior-engineer/wave-11.md`.
+- **Run:** the owner asked for the whole wave without stops between batches. Record and commit each
+  batch; ask the owner only if the app set would pass 260 kB, and for merging and pushing.
+- **First:** the W0 spikes (code boxes, `pattern`, interval switch, size), then W1.
+- **Watch:** the app set is 233.87 of 236 kB before the wave; nothing may import `account`; a
+  password never goes back into server HTML.
+- **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
+
+## History
+
+### From: DevOps (wave 10 merge) · To: the owner (publish, when they choose)
 
 - **Done:** wave 10 merged into `main` (a fast-forward from `eb416b3` to the verified branch) and
   pushed on the owner's word ("Yes, merge and push", 2026-12-22). The push updates Version PR #9,
@@ -8,8 +21,6 @@
 - **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
 - **Open:** SearchField's Clear is 36px on a touch screen (since wave 1), for the next forms work.
 - **Next wave:** the roadmap's wave 11, after a brainstorm with the owner.
-
-## History
 
 ### From: QA and Security (wave 10) · To: DevOps (merge, on the owner's word)
 

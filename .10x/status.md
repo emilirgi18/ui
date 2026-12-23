@@ -1,7 +1,23 @@
 # Status: @emilirgi/ui
 
 **Phase:** Released: 0.4.0 on npm (latest). Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
-**Updated:** 2026-12-22
+**Updated:** 2026-12-23
+
+## Wave 11: accounts and onboarding (2026-12-23)
+**Phase:** 3 Planning complete; 4 Implementation (W0 spike) next. The owner asked for the whole wave
+in one go ("W11 do it the whole W"); spec approved ("Spec is a go", 2026-12-23):
+`specs/2026-12-23-wave-11-design.md`, branch `wave-11` from `main` at `fa73f06`. ADR-022. Notes:
+`decisions/*/wave-11.md`.
+
+| Batch | Tasks | State |
+|---|---|---|
+| W0 Spike | the code field's CSS boxes; `pattern` with the `v` flag; the CSS interval switch; the app set's size | next |
+| W1 Fields and frame | ISO dates to `lib`, the `account` layer, PasswordField, OneTimeCode, Honeypot's move, AuthLayout | pending |
+| W2 Sign-in forms | form parts, SignInForm and providers, SignUpForm, ForgotPasswordForm, ResetPasswordForm, VerifyCodeForm | pending |
+| W3 Onboarding and security | OnboardingChecklist, PasswordChangeForm, SessionList, RecoveryCodes, AvatarField, ConfirmDelete | pending |
+| W4 Billing and team | PlanCard, PaymentMethod, InvoiceList, PlanPicker, UsageMeters, MemberList, InviteForm, InviteList | pending |
+| W5 Release prep | README, ADR-022 update, changeset, size lines, checks, geometry, sweeps | pending |
+| 5 Verification | QA and security | pending |
 
 ## Wave 10: docs, help and updates (2026-12-21)
 **Phase:** 6 Delivered 2026-12-22: verified (QA and security pass, review fixes `581cd45`), **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `eb416b3`). Ships in 0.5.0 with waves 7–9 when the owner publishes Version PR #9. ADR-021: search dialog on `/site`'s own dialog, `data-theme="system"`. Spec approved by the owner (2026-12-21, "Spec is
