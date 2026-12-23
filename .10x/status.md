@@ -4,14 +4,14 @@
 **Updated:** 2026-12-23
 
 ## Wave 11: accounts and onboarding (2026-12-23)
-**Phase:** 3 Planning complete; 4 Implementation (W0 spike) next. The owner asked for the whole wave
+**Phase:** 4 Implementation: W0 done, W1 next. The owner asked for the whole wave
 in one go ("W11 do it the whole W"); spec approved ("Spec is a go", 2026-12-23):
 `specs/2026-12-23-wave-11-design.md`, branch `wave-11` from `main` at `fa73f06`. ADR-022. Notes:
 `decisions/*/wave-11.md`.
 
 | Batch | Tasks | State |
 |---|---|---|
-| W0 Spike | the code field's CSS boxes; `pattern` with the `v` flag; the CSS interval switch; the app set's size | next |
+| W0 Spike | the code field's CSS boxes; `pattern` with the `v` flag; the CSS interval switch; the app set's size | done: boxes aligned within 0.1px in Chromium and Firefox at 100% and 200% (capped to the column at 320px); 13 words escaped for `pattern`; the interval switch works with no script; no new React Aria parts |
 | W1 Fields and frame | ISO dates to `lib`, the `account` layer, PasswordField, OneTimeCode, Honeypot's move, AuthLayout | pending |
 | W2 Sign-in forms | form parts, SignInForm and providers, SignUpForm, ForgotPasswordForm, ResetPasswordForm, VerifyCodeForm | pending |
 | W3 Onboarding and security | OnboardingChecklist, PasswordChangeForm, SessionList, RecoveryCodes, AvatarField, ConfirmDelete | pending |
