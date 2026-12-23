@@ -32,3 +32,13 @@ export {
 } from './FileUpload.js'
 export { TagInput, type TagInputProps, type TagInputLabels } from './TagInput.js'
 export { ColorField, normalizeHex, type ColorFieldProps, type ColorSwatchOption } from './ColorField.js'
+export { Honeypot, type HoneypotProps } from './Honeypot.js'
+export { PasswordField, type PasswordFieldProps, type PasswordFieldLabels } from './PasswordField.js'
+export {
+  ruleMet,
+  unmetRules,
+  rulesMinLength,
+  type PasswordRule,
+  type PasswordCharacter,
+} from './password-rules.js'
+export { OneTimeCode, cleanCode, type OneTimeCodeProps } from './OneTimeCode.js'

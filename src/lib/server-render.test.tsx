@@ -1,5 +1,8 @@
 // @vitest-environment node
 import { renderToString } from 'react-dom/server'
+import { AuthLayout } from '../account/AuthLayout.js'
+import { OneTimeCode } from '../forms/OneTimeCode.js'
+import { PasswordField } from '../forms/PasswordField.js'
 import { CartLink } from '../site/CartLink.js'
 import { Callout } from '../site/Callout.js'
 import { Changelog } from '../site/Changelog.js'
@@ -1943,5 +1946,60 @@ describe('wave 10 batch 4 on the server', () => {
     expect(wave10d.helpful.match(/name="helpful"/g)).toHaveLength(2)
     expect(wave10d.tags).toContain('role="status"')
     expect(wave10d.tags).toContain('3 projects')
+  })
+})
+
+const wave11a = {
+  password: renderToString(
+    <PasswordField
+      label="Password"
+      autoComplete="new-password"
+      defaultValue="kept"
+      rules={[
+        { label: 'At least 12 characters', minLength: 12 },
+        { label: 'A number', has: 'number' },
+      ]}
+    />,
+  ),
+  code: renderToString(<OneTimeCode label="Code" length={6} />),
+  auth: renderToString(
+    <AuthLayout
+      brand={{ name: 'Savi', href: evil }}
+      title="Sign in"
+      intro="Welcome back"
+      footer="No account?"
+    >
+      <form />
+    </AuthLayout>,
+  ),
+  split: renderToString(
+    <AuthLayout variant="split" title="Create your account" aside={<p>Aside</p>} as="div">
+      <form />
+    </AuthLayout>,
+  ),
+}
+
+describe('wave 11 batch 1 on the server', () => {
+  it('renders every part to HTML, with no inline style and no javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave11a)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(styleProperties(out), name).toEqual([])
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+  })
+
+  it('sends fields that work before the script', () => {
+    expect(wave11a.password).toContain('type="password"')
+    expect(wave11a.password).toContain('autoComplete="new-password"')
+    expect(wave11a.password).toContain('minLength="12"')
+    expect(wave11a.password).not.toContain('<button')
+    expect(wave11a.code).toContain('autoComplete="one-time-code"')
+    expect(wave11a.code).toContain('inputMode="numeric"')
+    expect(wave11a.code).toContain('name="code"')
+    expect(wave11a.code.match(/data-slot="code-cell"/g)).toHaveLength(6)
+    expect(wave11a.auth).toMatch(/^<main/)
+    expect(wave11a.auth).toContain('<h1')
+    expect(wave11a.split).toMatch(/^<div/)
+    expect(wave11a.split).toContain('data-slot="auth-aside"')
   })
 })

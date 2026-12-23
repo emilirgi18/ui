@@ -24,7 +24,7 @@
     "name": "everything (app set)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "236 kB",
+    "limit": "237 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -311,5 +311,17 @@
     "import": "{ Helpful }",
     "limit": "27 kB",
     "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "PasswordField + OneTimeCode",
+    "path": "dist/index.js",
+    "import": "{ PasswordField, OneTimeCode }",
+    "limit": "25 kB"
+  },
+  {
+    "name": "AuthLayout (server-safe)",
+    "path": "dist/index.js",
+    "import": "{ AuthLayout }",
+    "limit": "10 kB"
   }
 ]

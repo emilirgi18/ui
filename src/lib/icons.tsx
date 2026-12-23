@@ -344,3 +344,56 @@ export function ShareIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+
+export function EyeIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <path d="M1.25 8S3.75 3.25 8 3.25 14.75 8 14.75 8 12.25 12.75 8 12.75 1.25 8 1.25 8Z" />
+      <circle cx="8" cy="8" r="2.25" />
+    </svg>
+  )
+}
+
+export function EyeOffIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <path d="M6.4 3.45A6.4 6.4 0 0 1 8 3.25C12.25 3.25 14.75 8 14.75 8a11.6 11.6 0 0 1-1.6 2.2M10.2 10.25A2.25 2.25 0 0 1 5.75 8a2.2 2.2 0 0 1 .5-1.4M3.9 4.95A11.4 11.4 0 0 0 1.25 8S3.75 12.75 8 12.75a6.3 6.3 0 0 0 3.35-.95M2 2l12 12" />
+    </svg>
+  )
+}
+
+/** An open circle: a step not done yet. */
+export function CircleIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <circle cx="8" cy="8" r="6" />
+    </svg>
+  )
+}
+
+export function CopyIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <rect x="5.25" y="5.25" width="9" height="9" rx="1.5" />
+      <path d="M10.75 5.25v-2a1.5 1.5 0 0 0-1.5-1.5h-6a1.5 1.5 0 0 0-1.5 1.5v6a1.5 1.5 0 0 0 1.5 1.5h2" />
+    </svg>
+  )
+}
+
+export function DownloadIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <path d="M8 1.75v8.5M4.5 6.75 8 10.25l3.5-3.5M2 11.25v1.5a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1.5" />
+    </svg>
+  )
+}
+
+/** A payment card. */
+export function CardIcon({ className }: { className?: string }) {
+  return (
+    <svg {...line} className={className}>
+      <rect x="1.25" y="3.25" width="13.5" height="9.5" rx="1.5" />
+      <path d="M1.25 6.25h13.5M4 10h2.5" />
+    </svg>
+  )
+}

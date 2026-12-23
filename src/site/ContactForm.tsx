@@ -5,7 +5,7 @@ import { TextArea, TextField } from '../forms/TextField.js'
 import { Button } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
 import { ActionSettled } from './ActionSettled.js'
-import { Honeypot } from './Honeypot.js'
+import { Honeypot } from '../forms/Honeypot.js'
 
 type Field = 'name' | 'email' | 'message'
 

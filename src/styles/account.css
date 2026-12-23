@@ -1,0 +1,109 @@
+/*
+  @emilirgi/ui account.css: what the account parts draw in CSS (ADR-022), imported by styles.css.
+
+  OneTimeCode: one input over drawn boxes (§4). Every length is in the field's own `ch`, so each
+  character sits in its box at any text size: a box is 2.5ch, the gap 0.75ch, the input's
+  letter-spacing one step less the character, its left padding half a box less half a character.
+  The font size is capped to what fits the column (a monospace ch is at most 0.62em in the font
+  stack), so six boxes fit a 320px phone at 200% text. The input is wider than the boxes, so the
+  caret after the last character never scrolls it; the boxes' frame clips the rest.
+*/
+
+@layer components {
+  [data-slot='code-boxes'] {
+    --n: 6;
+    container-type: inline-size;
+    overflow: hidden;
+    padding-block: 2px;
+  }
+  [data-slot='code-boxes'][data-length='3'] {
+    --n: 3;
+  }
+  [data-slot='code-boxes'][data-length='4'] {
+    --n: 4;
+  }
+  [data-slot='code-boxes'][data-length='5'] {
+    --n: 5;
+  }
+  [data-slot='code-boxes'][data-length='7'] {
+    --n: 7;
+  }
+  [data-slot='code-boxes'][data-length='8'] {
+    --n: 8;
+  }
+  [data-slot='code-boxes'][data-length='9'] {
+    --n: 9;
+  }
+  [data-slot='code-boxes'][data-length='10'] {
+    --n: 10;
+  }
+  [data-slot='code-boxes'][data-length='11'] {
+    --n: 11;
+  }
+  [data-slot='code-boxes'][data-length='12'] {
+    --n: 12;
+  }
+
+  [data-slot='code-field'] {
+    --cell: 2.5ch;
+    --gap: 0.75ch;
+    --step: calc(var(--cell) + var(--gap));
+    position: relative;
+    direction: ltr;
+    font-family: var(--font-mono);
+    font-size: min(1.5rem, 100cqi / (var(--n) * 3.25 - 0.75) / 0.62);
+    line-height: 1;
+    width: calc(var(--n) * var(--step) - var(--gap));
+    height: max(2em, 44px);
+  }
+  [data-slot='code-cells'] {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: var(--gap);
+    pointer-events: none;
+  }
+  [data-slot='code-cell'] {
+    flex: none;
+    width: var(--cell);
+    height: 100%;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+  }
+  [data-slot='code-cell'][data-filled] {
+    border-color: var(--color-ink);
+  }
+  [data-slot='code-field'] > input {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: calc((var(--n) + 2) * var(--step));
+    height: 100%;
+    margin: 0;
+    border: 0;
+    padding: 0 0 0 calc((var(--cell) - 1ch) / 2);
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    letter-spacing: calc(var(--step) - 1ch);
+    outline: none;
+  }
+  /* a browser's autofill paints the input; keep the boxes showing through */
+  [data-slot='code-field'] > input:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-ink);
+    transition: background-color 600000s 0s;
+  }
+  /* focus: every box in the focus colour, 2px */
+  [data-slot='code-field']:has(> input[data-focused]) [data-slot='code-cell'] {
+    border-color: var(--color-focus);
+    box-shadow: inset 0 0 0 1px var(--color-focus);
+  }
+  [data-slot='one-time-code'][data-invalid] [data-slot='code-cell'] {
+    border-color: var(--color-danger);
+  }
+  [data-slot='one-time-code'][data-disabled] [data-slot='code-field'] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}

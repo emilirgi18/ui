@@ -7,7 +7,7 @@ import { Button } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
 import { useTypedText } from '../lib/typed.js'
 import { ActionSettled } from './ActionSettled.js'
-import { Honeypot } from './Honeypot.js'
+import { Honeypot } from '../forms/Honeypot.js'
 
 export type SignupFormProps = {
   /**

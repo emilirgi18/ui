@@ -42,6 +42,7 @@
     "./base.css": "./dist/base.css",
     "./motion.css": "./dist/motion.css",
     "./site.css": "./dist/site.css",
+    "./account.css": "./dist/account.css",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -69,7 +70,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "contrast": "node bin/ui-contrast.mjs --base src/styles/tokens.css",
-    "lint:pkg": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css base.css motion.css site.css",
+    "lint:pkg": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css tokens.css base.css motion.css site.css account.css",
     "size": "size-limit",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static --quiet",
