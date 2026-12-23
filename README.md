@@ -206,6 +206,11 @@ A `TextArea` that starts with text, such as a message filled in again after a fa
 text back as React hydrates it. `NumberField` and `ColorField` post the value they started with until
 the script has run, because they post through a hidden input.
 
+A choice made before the script stays too: a box ticked or unticked, a switch turned, a radio or a
+time picked, in every `Checkbox`, `CheckboxGroup`, `Switch`, `RadioGroup` and `TimeSlots` (as in
+`RatingInput` and `ProductHeader`). Until the script runs they are drawn from the native input, so
+the choice shows at once and the page shows what the form will post.
+
 A newsletter band is an `ActionBand` with a `SignupForm` in its `actions`. `NotFound` fills one
 screen under the header for a missing page: the code, an h1, a way home, your search and a few
 links.

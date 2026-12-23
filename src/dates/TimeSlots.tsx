@@ -3,6 +3,8 @@ import { useId, useMemo, type ReactNode } from 'react'
 import { RadioButton, RadioField, RadioGroup, type RadioGroupProps } from 'react-aria-components'
 import { FieldDescription, FieldError, FieldLabel, type FieldParts } from '../forms/Field.js'
 import { composeClass, focusRing } from '../lib/compose.js'
+import { useHydrated } from '../lib/hydrated.js'
+import { useKeptRadio } from '../lib/kept-choice.js'
 import { readTime } from './values.js'
 
 /** A time ('09:30'), or one with a label, taken, or a short note ('2 left'). */
@@ -46,6 +48,13 @@ const slotStyles = [
   'data-disabled:cursor-not-allowed data-disabled:border-line data-disabled:bg-surface-2 data-disabled:text-muted data-disabled:line-through',
   focusRing,
 ].join(' ')
+// before the page's script runs, the chosen time and the focus ring follow the native radio
+const slotBeforeScript = [
+  'flex min-h-11 cursor-pointer flex-col items-center justify-center rounded-control border border-line-strong bg-surface px-2 py-1 text-center text-body tabular-nums text-ink',
+  'has-checked:border-action has-checked:bg-action has-checked:text-action-ink',
+  'data-disabled:cursor-not-allowed data-disabled:border-line data-disabled:bg-surface-2 data-disabled:text-muted data-disabled:line-through',
+  'outline-none has-focus-visible:outline-solid has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus',
+].join(' ')
 
 const GROUPS = ['morning', 'afternoon', 'evening'] as const
 type GroupKey = (typeof GROUPS)[number]
@@ -53,6 +62,19 @@ const groupOf = (minutes: number): GroupKey =>
   minutes < 720 ? 'morning' : minutes < 1020 ? 'afternoon' : 'evening'
 
 const normalise = (s: Slot) => (typeof s === 'string' ? { time: s } : s)
+
+/** One time; picked before the page's script runs, it stays picked. */
+function TimeSlot({ time, disabled, children }: { time: string; disabled: boolean; children: ReactNode }) {
+  const ref = useKeptRadio(time)
+  const hydrated = useHydrated()
+  return (
+    <RadioField value={time} isDisabled={disabled} ref={ref} className="contents">
+      <RadioButton data-slot="time-slot" className={hydrated ? slotStyles : slotBeforeScript}>
+        {children}
+      </RadioButton>
+    </RadioField>
+  )
+}
 
 /**
   One day's times as buttons, one to choose, arrow keys between them (a radio group). A taken time is
@@ -106,13 +128,11 @@ export function TimeSlots({
   const grid = (list: typeof items) => (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">
       {list.map((s) => (
-        <RadioField key={s.time} value={s.time} isDisabled={s.taken} className="contents">
-          <RadioButton data-slot="time-slot" className={slotStyles}>
-            <span>{s.label ?? format(s.hour, s.minute)}</span>
-            {s.note ? <span className="text-small">{s.note}</span> : null}
-            {s.taken ? <span className="sr-only">, {taken}</span> : null}
-          </RadioButton>
-        </RadioField>
+        <TimeSlot key={s.time} time={s.time} disabled={s.taken === true}>
+          <span>{s.label ?? format(s.hour, s.minute)}</span>
+          {s.note ? <span className="text-small">{s.note}</span> : null}
+          {s.taken ? <span className="sr-only">, {taken}</span> : null}
+        </TimeSlot>
       ))}
     </div>
   )

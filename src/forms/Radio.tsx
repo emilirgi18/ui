@@ -9,6 +9,8 @@ import {
   type RadioProps as RACRadioProps,
 } from 'react-aria-components'
 import { composeClass } from '../lib/compose.js'
+import { useHydrated } from '../lib/hydrated.js'
+import { useKeptRadio } from '../lib/kept-choice.js'
 import { choiceRowStyles } from './Checkbox.js'
 import { FieldDescription, FieldError, FieldLabel, type FieldParts } from './Field.js'
 import { splitChoiceProps } from './choice-props.js'
@@ -42,10 +44,13 @@ export function RadioGroup({
 
 export type RadioProps = RACRadioProps
 
+/** One choice in a RadioGroup. A radio picked before the page's script runs stays picked. */
 export function Radio({ className, children, ...props }: RadioProps) {
   const [field, button] = splitChoiceProps(props)
+  const ref = useKeptRadio(props.value)
+  const hydrated = useHydrated()
   return (
-    <RadioField data-slot="radio-field" {...field} value={props.value} className="contents">
+    <RadioField data-slot="radio-field" {...field} value={props.value} ref={ref} className="contents">
       <RadioButton data-slot="radio" {...button} className={composeClass(className, choiceRowStyles)}>
         {composeRenderProps(children, (children) => (
           <>
@@ -53,10 +58,13 @@ export function Radio({ className, children, ...props }: RadioProps) {
               data-slot="radio-dot"
               className={[
                 'size-5 shrink-0 rounded-full border border-line-strong bg-surface',
-                'group-data-hovered:border-ink/60',
-                'group-data-selected:border-[6px] group-data-selected:border-action',
+                hydrated
+                  ? 'group-data-hovered:border-ink/60 group-data-selected:border-[6px] group-data-selected:border-action'
+                  : 'group-has-checked/choice:border-[6px] group-has-checked/choice:border-action',
                 'group-data-invalid:border-danger',
-                'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-focus',
+                hydrated
+                  ? 'group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-focus'
+                  : 'group-has-focus-visible/choice:outline-2 group-has-focus-visible/choice:outline-offset-2 group-has-focus-visible/choice:outline-focus',
               ].join(' ')}
             />
             {children}

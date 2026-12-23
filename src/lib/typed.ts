@@ -42,3 +42,25 @@ export function useTypedText<E extends HTMLInputElement | HTMLTextAreaElement = 
   useTypedBeforeScript(input, shown, set)
   return { field: { value: shown, defaultValue, onChange: set }, input }
 }
+
+/**
+  A box or radio ticked, unticked or picked before the page's script ran: like typed text (see
+  `useTypedBeforeScript`), React keeps it in the DOM while it hydrates and the part's next render
+  writes the part's own state back over it. `field` holds the input (React Aria's field wrapper);
+  as it mounts, the input's state goes to `take` when it differs from `checked`.
+*/
+export function useCheckedBeforeScript(
+  field: RefObject<HTMLElement | null>,
+  checked: boolean,
+  take: (checked: boolean) => void,
+) {
+  const read = useRef(false)
+  useLayoutEffect(() => {
+    // once, even when React runs mount effects twice in development
+    if (read.current) return
+    read.current = true
+    const input = field.current?.querySelector('input')
+    if (input && input.checked !== checked) take(input.checked)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as the input mounts
+  }, [])
+}
