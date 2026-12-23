@@ -19,3 +19,4 @@ Principles for everything in this repo:
 | wave-8 | [wave-8.md](wave-8.md) | React Aria's parts in the house look, all in the main entry (owner); React Hook Form adapter entry |
 | wave-9 | [wave-9.md](wave-9.md) | Shop and place parts in `/site` (owner); no money maths, no cart state; no new dependency |
 | wave-10 | [wave-10.md](wave-10.md) | Docs, help and updates in `/site` (owner); search dialog on the dialog `/site` has (CommandPalette would add 20 kB); no fetch, no storage, no new dependency |
+| wave-11 | [wave-11.md](wave-11.md) | Accounts and onboarding in the main entry (owner); own parts on React Aria, forms posting to the app; no auth, payment, strength or QR library |

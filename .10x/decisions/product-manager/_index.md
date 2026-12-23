@@ -18,4 +18,5 @@ Principles:
 | wave-8 | [wave-8.md](wave-8.md) | App data and input: 13 parts and a React Hook Form adapter; spec approved 2026-12-20 |
 | wave-9 | [wave-9.md](wave-9.md) | Shop and places: 13 parts and SiteHeader's `end` slot; spec approved 2026-12-21 |
 | wave-10 | [wave-10.md](wave-10.md) | Docs, help and updates: 16 parts and helpers, CookieBar's settings link, TagFilter in place; spec approved 2026-12-21 |
+| wave-11 | [wave-11.md](wave-11.md) | Accounts and onboarding: 22 parts in four groups (owner: all four); spec approved 2026-12-23 ("Spec is a go") |
 | roadmap | [roadmap.md](roadmap.md) | Waves 7–11 and charts decided 2026-12-20; set-aside items placed or kept out with reasons |
