@@ -24,7 +24,7 @@
     "name": "everything (app set)",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "237 kB",
+    "limit": "238 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -323,5 +323,11 @@
     "path": "dist/index.js",
     "import": "{ AuthLayout }",
     "limit": "10 kB"
+  },
+  {
+    "name": "sign-in forms with AuthLayout",
+    "path": "dist/index.js",
+    "import": "{ AuthLayout, SignInForm, SignUpForm, ForgotPasswordForm, ResetPasswordForm, VerifyCodeForm }",
+    "limit": "30 kB"
   }
 ]

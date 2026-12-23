@@ -7,7 +7,7 @@ import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
 import { fill } from '../lib/fill.js'
 import { useHydrated } from '../lib/hydrated.js'
-import { ActionSettled } from './ActionSettled.js'
+import { ActionSettled } from '../lib/action-settled.js'
 import { Price, type PriceLabels } from './prices.js'
 import { QuantityField, wholeNumber } from './quantity-field.js'
 

@@ -66,3 +66,44 @@ text at 100% and 200%.
 - **Checks:** `npm run check` exit 0: 766 tests; check-dist 96 client and 119 server-safe modules;
   a11y 217 stories × 2 themes, 0 violations. Sizes: app set 235.95 kB (line raised 236 → 237, the
   owner's rule); PasswordField + OneTimeCode 23.9 (line 25); AuthLayout 9.1 (line 10).
+
+## W2 Sign-in forms (2026-12-23)
+- **T2.1 `account/form-parts.tsx`:** `AccountFormProps` (the shared contract), `useFieldErrors`
+  (an error stands until its field is edited; a new answer shows them again), `AccountFormShell`
+  (the `<form>`, `formFields` first, the first `input`/`select` with `aria-invalid` takes focus after
+  errors arrive, `ActionSettled`), `FormMessage` (status, or alert for `danger`), `SubmitButton`
+  (full width; pending from `useFormStatus`, only on the pressed button when it has `name`/`value`),
+  `FormCheckbox`, `Providers`. `ActionSettled` moved from `site` to `lib/action-settled.tsx` so both
+  layers share it (four site imports changed, nothing else).
+- **Deviation: `FormCheckbox`, a native box drawn like Checkbox.** React Aria's Checkbox writes
+  inline styles on its hidden input (the README lists them as a CSP exception) and sets a tick made
+  before the script back on hydration. Sign-in pages are where strict CSPs are most common, so the
+  account forms use a native checkbox (`peer-checked` look, as CookieSettings' switches): no inline
+  style, `required` checked by the browser, a tick before the script kept. Found by the
+  server-render block (inline-style check) and the hydration test.
+- **T2.2 SignInForm:** `email` (`type="email"`, `autoComplete="username"`), `password`
+  (`current-password`), `remember=yes` (opt-in), "Forgot password?" (`forgotHref`, a plain link
+  through `safeHref`, 44px on touch), `password={false}` for a sign-in link ("Email me a sign-in
+  link"). Providers above in their own `<form>` (posting `provider` and `formFields` to
+  `providerAction` or `action`), so the main form's required fields don't block them; one with
+  `href` is a ButtonLink through `safeHref`; an "or" rule under them.
+- **T2.3 SignUpForm:** `name` (opt-in, `autoComplete="name"`), `email` (`autoComplete="email"`, so
+  a browser's saved address fills it), `password` (`new-password`, `rules`), `terms=yes` (required,
+  its error under it and in its description), `honeypot`.
+- **T2.4 ForgotPasswordForm** (`email`); **ResetPasswordForm** (`password`, `new-password`, rules;
+  `email` adds a hidden, read-only `username` input; the token goes in `formFields`).
+- **T2.5 VerifyCodeForm:** OneTimeCode (`code`, `sentTo` as its description), Verify
+  (`intent=verify`, the first submit button so Enter verifies), "Send a new code"
+  (`intent=resend`, `formNoValidate`, ghost).
+- **T2.6:** `account-auth.test.tsx` (14 tests: every form's posted fields with a React action and
+  hidden fields, tokens, errors and focus, the message's role, providers in their own form and
+  inert links, server HTML with no password value, before-script text and tick, axe on each form);
+  the "wave 11 batch 2" server-render block (no inline style, two forms each with the token,
+  `remember` ticked from `defaultValues`, `required` terms, the hidden `username`,
+  `formNoValidate`). jsdom ignores `formnovalidate`, so the empty resend is left to the browsers
+  (W5's no-script check). Stories: "Account/Sign-in forms" (8, each in AuthLayout).
+- **Browsers** (Chromium and Firefox, 320 at 100% and 200%, 390, 1440): nothing past the edge, no
+  console errors; the code boxes aligned.
+- **Checks:** `npm run check` all steps pass but the app set line: 782 tests; check-dist 102 client
+  and 119 server-safe modules. App set 237.3 kB (line raised 237 → 238, the owner's rule);
+  sign-in forms with AuthLayout 28.88 (line 30). a11y 225 stories × 2 themes, 0 violations.

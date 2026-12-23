@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { renderToString } from 'react-dom/server'
 import { AuthLayout } from '../account/AuthLayout.js'
+import { ForgotPasswordForm } from '../account/ForgotPasswordForm.js'
+import { ResetPasswordForm } from '../account/ResetPasswordForm.js'
+import { SignInForm } from '../account/SignInForm.js'
+import { SignUpForm } from '../account/SignUpForm.js'
+import { VerifyCodeForm } from '../account/VerifyCodeForm.js'
 import { OneTimeCode } from '../forms/OneTimeCode.js'
 import { PasswordField } from '../forms/PasswordField.js'
 import { CartLink } from '../site/CartLink.js'
@@ -2001,5 +2006,59 @@ describe('wave 11 batch 1 on the server', () => {
     expect(wave11a.auth).toContain('<h1')
     expect(wave11a.split).toMatch(/^<div/)
     expect(wave11a.split).toContain('data-slot="auth-aside"')
+  })
+})
+
+const wave11b = {
+  signIn: renderToString(
+    <SignInForm
+      action="/sign-in"
+      remember
+      forgotHref={evil}
+      formFields={<input type="hidden" name="csrf" value="t" />}
+      providers={[
+        { id: 'savi', name: 'Savi ID' },
+        { id: 'sso', name: 'SSO', href: evil },
+      ]}
+      defaultValues={{ email: 'mari@savi.example', remember: true }}
+    />,
+  ),
+  link: renderToString(<SignInForm action="/link" password={false} />),
+  signUp: renderToString(<SignUpForm action="/sign-up" name terms="I agree" honeypot="website" />),
+  forgot: renderToString(<ForgotPasswordForm action="/forgot" />),
+  reset: renderToString(<ResetPasswordForm action="/reset" email="mari@savi.example" />),
+  verify: renderToString(<VerifyCodeForm action="/verify" sentTo="mari@savi.example" />),
+}
+
+describe('wave 11 batch 2 on the server', () => {
+  it('renders every part to HTML, with no inline style and no javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave11b)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(styleProperties(out), name).toEqual([])
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+  })
+
+  it('sends forms that post before the script, with their tokens and no password', () => {
+    expect(wave11b.signIn).toMatch(/<form[^>]* action="\/sign-in"[^>]* method="post"/)
+    // the providers' own form, then the sign-in form, each with the token
+    expect(wave11b.signIn.match(/<form/g)).toHaveLength(2)
+    expect(wave11b.signIn.match(/name="csrf"/g)).toHaveLength(2)
+    expect(wave11b.signIn).toContain('autoComplete="username"')
+    expect(wave11b.signIn).toContain('autoComplete="current-password"')
+    expect(wave11b.signIn).toMatch(/name="remember"[^>]*checked=""|checked=""[^>]*name="remember"/)
+    expect(wave11b.link).not.toContain('type="password"')
+    expect(wave11b.signUp).toContain('autoComplete="new-password"')
+    expect(wave11b.signUp).toContain('name="website"')
+    expect(wave11b.signUp).toMatch(/name="terms"[^>]*required=""|required=""[^>]*name="terms"/)
+    expect(wave11b.forgot).toContain('autoComplete="email"')
+    const username = wave11b.reset.match(/<input[^>]*name="username"[^>]*>/)?.[0] ?? ''
+    expect(username).toContain('autoComplete="username"')
+    expect(username).toContain('hidden=""')
+    expect(username).toContain('value="mari@savi.example"')
+    expect(wave11b.verify).toContain('autoComplete="one-time-code"')
+    expect(wave11b.verify).toContain('formNoValidate=""')
+    for (const [name, out] of Object.entries(wave11b))
+      expect(out, name).not.toMatch(/type="password"[^>]* value="[^"]/)
   })
 })

@@ -4,7 +4,7 @@
 **Updated:** 2026-12-23
 
 ## Wave 11: accounts and onboarding (2026-12-23)
-**Phase:** 4 Implementation: W0–W1 done, W2 next. The owner asked for the whole wave
+**Phase:** 4 Implementation: W0–W2 done, W3 next. The owner asked for the whole wave
 in one go ("W11 do it the whole W"); spec approved ("Spec is a go", 2026-12-23):
 `specs/2026-12-23-wave-11-design.md`, branch `wave-11` from `main` at `fa73f06`. ADR-022. Notes:
 `decisions/*/wave-11.md`.
@@ -13,7 +13,7 @@ in one go ("W11 do it the whole W"); spec approved ("Spec is a go", 2026-12-23):
 |---|---|---|
 | W0 Spike | the code field's CSS boxes; `pattern` with the `v` flag; the CSS interval switch; the app set's size | done: boxes aligned within 0.1px in Chromium and Firefox at 100% and 200% (capped to the column at 320px); 13 words escaped for `pattern`; the interval switch works with no script; no new React Aria parts |
 | W1 Fields and frame | ISO dates to `lib`, the `account` layer, PasswordField, OneTimeCode, Honeypot's move, AuthLayout | done: 766 tests; a11y 217×2 clean; boxes aligned in Chromium and Firefox; app set 235.95 kB (line 237) |
-| W2 Sign-in forms | form parts, SignInForm and providers, SignUpForm, ForgotPasswordForm, ResetPasswordForm, VerifyCodeForm | pending |
+| W2 Sign-in forms | form parts, SignInForm and providers, SignUpForm, ForgotPasswordForm, ResetPasswordForm, VerifyCodeForm | done: 782 tests; a11y 225×2 clean; native checkboxes (no inline style); app set 237.3 kB (line 238) |
 | W3 Onboarding and security | OnboardingChecklist, PasswordChangeForm, SessionList, RecoveryCodes, AvatarField, ConfirmDelete | pending |
 | W4 Billing and team | PlanCard, PaymentMethod, InvoiceList, PlanPicker, UsageMeters, MemberList, InviteForm, InviteList | pending |
 | W5 Release prep | README, ADR-022 update, changeset, size lines, checks, geometry, sweeps | pending |

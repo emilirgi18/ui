@@ -6,7 +6,7 @@ import { FieldDescription, FieldError, FieldLabel, inputStyles } from '../forms/
 import { Button } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
 import { useTypedText } from '../lib/typed.js'
-import { ActionSettled } from './ActionSettled.js'
+import { ActionSettled } from '../lib/action-settled.js'
 import { Honeypot } from '../forms/Honeypot.js'
 
 export type SignupFormProps = {
