@@ -4,7 +4,7 @@
 **Updated:** 2026-12-23
 
 ## Wave 11: accounts and onboarding (2026-12-23)
-**Phase:** 4 Implementation complete (W0–W5); 5 Verification next. The owner asked for the whole wave
+**Phase:** 5 Verification complete (2026-12-23): QA pass (`reviews/2026-12-23-wave-11-qa-report.md`), security pass (`reviews/2026-12-23-wave-11-security-review.md`). **Ready to merge** into `main` on the owner's word; ships in 0.5.0 with waves 7–10 when the owner publishes Version PR #9. The owner asked for the whole wave
 in one go ("W11 do it the whole W"); spec approved ("Spec is a go", 2026-12-23):
 `specs/2026-12-23-wave-11-design.md`, branch `wave-11` from `main` at `fa73f06`. ADR-022. Notes:
 `decisions/*/wave-11.md`.

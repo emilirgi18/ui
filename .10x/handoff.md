@@ -1,6 +1,21 @@
 # Handoff
 
-**From:** EM + Senior Engineer (wave 11, planning) · **To:** SDE (W0 spike, then W1–W5 in one go)
+**From:** QA + Security (wave 11, verification) · **To:** the owner (merge and push), then DevOps
+
+- **Verdict:** QA pass, security pass, no findings open in the wave. Reports:
+  `reviews/2026-12-23-wave-11-qa-report.md`, `reviews/2026-12-23-wave-11-security-review.md`;
+  notes `decisions/qa/wave-11.md`, `decisions/security/wave-11.md`.
+- **Branch:** `wave-11`, W0–W5 and the verification fixes committed. A fast-forward of `main`
+  (`fa73f06`) when the owner says so; then push. Release: the minor changeset joins Version PR #9
+  (0.5.0), published only on the owner's word.
+- **Size:** app set 243.08 kB, line 244 (the owner's rule: ask again past 260).
+- **Open, outside the wave:** React Aria's Checkbox in the main forms loses a tick made before the
+  script (since wave 1); a follow-up of its own.
+- **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
+
+## History
+
+### From: SDE (wave 11, W0–W5) · To: QA + Security
 
 - **Spec:** `specs/2026-12-23-wave-11-design.md` (approved). **ADR:** ADR-022. Plan:
   `decisions/engineering-manager/wave-11.md`; approach per task: `decisions/senior-engineer/wave-11.md`.
@@ -10,8 +25,6 @@
 - **Watch:** the app set is 242.79 of 243 kB after W5 (owner asked again past 260); nothing may import `account`; a
   password never goes back into server HTML.
 - **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
-
-## History
 
 ### From: DevOps (wave 10 merge) · To: the owner (publish, when they choose)
 

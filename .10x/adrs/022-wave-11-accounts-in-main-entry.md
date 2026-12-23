@@ -103,5 +103,5 @@ Built as decided on branch `wave-11`. What the build added to the decision:
   on a price (utilities come later and would win); noted in `account.css`.
 - **Dates:** `dayText` (the day alone, an instant read in the visitor's zone) for plans, invoices,
   resets and invites; sessions keep the time.
-- **Size:** the app set grew from 233.9 kB to 242.6 kB, line 243 kB, under the 260 kB the owner set
+- **Size:** the app set grew from 233.9 kB to 243.1 kB, line 244 kB, under the 260 kB the owner set
   for asking again.
