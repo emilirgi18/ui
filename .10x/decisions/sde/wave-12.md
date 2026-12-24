@@ -1,0 +1,66 @@
+# SDE: wave-12
+
+**Date:** 2026-12-24 · **Spec:** `.10x/specs/2026-12-24-wave-12-design.md` · **ADR:** ADR-023
+
+## W0 spike (2026-12-24)
+Measured in headless Chromium (playwright, chromium-1228) and the installed Firefox (WebDriver
+BiDi), both without a GPU. Scripts in the session scratchpad (`w12/geo`, `w12/intl`, `w12/cv`).
+
+### T0.1 Colours (dataviz validator, our surfaces)
+| Token | Light | Dark |
+|---|---|---|
+| chart-1…8 | `#257de0 #eb6a26 #00a380 #ca8000 #d96c99 #008a17 #6a4ce2 #ec4647` | `#338ced #e76624 #00a888 #d28e05 #e24d8b #0aac23 #9887ef #eb6263` |
+| chart-muted | `#8490a2` (3.23:1 on white) | `#6b7788` (3.22:1 on `#1e293b`) |
+| chart-seq-1…7 | `#cce3fd #9dc8f7 #6aabf1 #338ced #2370cd #1757ac #0e3d7e` | the same, reversed (zero recedes into the dark surface) |
+| chart-neg-3…1, mid, pos-1…3 | `#a02728 #e25552 #f6afa8`, `#cbd5e1`, `#9dc8f7 #338ced #1757ac` | `#f6afa8 #e25552 #a02728`, `#475569`, `#1757ac #338ced #9dc8f7` |
+
+- **Light categorical:** the reference hues, with orange, aqua, yellow and magenta stepped darker
+  (same hue and chroma, lower lightness) until they clear 3:1 on the page ground `#f8fafc`. On
+  `#ffffff` and on `#f8fafc`, all five checks PASS: worst adjacent CVD ΔE 10.9 (protan), normal
+  vision 17.4, all ≥ 3:1. The four light hues no longer need the relief rule.
+- **Dark categorical:** the reference dark steps. On `#1e293b` and on `#0f172a`, all PASS: CVD 10.1,
+  normal vision 21.1, all ≥ 3:1.
+- **First three all-pairs** (scatter, strip): light PASS (CVD 11.4, normal 20.7); dark PASS
+  (CVD 12.8, normal 19.4).
+- **Ordered ramp** (funnel, ordinal): seq-3…7, `--ordinal` PASS in both modes (light end 2.41:1
+  light, 2.97:1 dark).
+- **Diverging:** blue and red arms at matched lightness, grey midpoint; waterfall rises and falls
+  use pos-2 and neg-2, ≥ 3:1 in both modes.
+
+### T0.2 Width-free geometry
+A hand-built bar + line chart in the ADR-023 structure at 320, 390 and 1440, and with 200% root
+text: bars in nested SVGs at a percentage sit exactly on their positions (0 px off) and keep their
+pixel width; points at `cx="…%"` sit exactly; the line in the stretched viewBox spans the plot with
+a 2px stroke at every width (non-scaling); tick text never scales; a container query (≤ 420px)
+drops every other label, with no overlap; no sideways scroll. Same in Firefox.
+**Decision:** before the script, bar thickness is chosen for a narrow box (so bars never touch at
+320); once measured, it widens to the 24px cap.
+
+### T0.3 Formats and time
+Node 22.23 (ICU 78.2) and Chromium agree on all 222 date and number cases (6 locales × 3 zones ×
+9 date styles; 7 locales × 8 number styles). Firefox differs in 12: `hour: 'numeric'` in 24-hour
+locales ("0:30" against "00:30").
+**Decision:** time labels use a 2-digit hour when the locale's hour cycle is h23 or h24 (all three
+agree); every text node from `Intl` carries `suppressHydrationWarning`, so another engine's
+difference keeps the server HTML instead of re-rendering the chart.
+
+### T0.4 Role and keys
+Decided by ADR-023 §7 (a focusable `role="application"` with `aria-roledescription`, a live
+region, the table as the equivalent); checked with axe and the accessibility tree in W1.
+
+### T0.5 Canvas against SVG
+| 50,000 marks | Chromium | Firefox |
+|---|---|---|
+| SVG circles | 312 ms | 367 ms |
+| Canvas arcs, one path | 321 ms | 271 ms |
+| Canvas squares | 62 ms | 58 ms |
+| Canvas line, every point | 10,997 ms | 10,983 ms |
+| SVG line, every point | 69 ms | 139 ms |
+| SVG line reduced per pixel column (first, min, max, last), 200,000 in | 55 ms | 36 ms |
+
+**Decision (a change from the spec, for the owner):** lines and areas stay SVG and are reduced per
+pixel column when longer than two points a pixel. That reduction draws the same pixels as every
+point, and it is faster than a canvas here. The canvas renderer is for points (scatter, bubble,
+strip) past 5,000 marks: squares past 20,000, dots below. The reduction replaces largest-triangle
+thinning for lines (it is exact, not an approximation). Before the script, points past 5,000
+draw one per occupied cell in SVG.
