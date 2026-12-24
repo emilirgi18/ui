@@ -17,3 +17,4 @@
 | wave-9 | [wave-9.md](wave-9.md) | W0–W5, 29 tasks; spikes first; `/site`'s line after the owner sees it |
 | wave-10 | [wave-10.md](wave-10.md) | W0–W5, 30 tasks; spikes first (`system` theme, the dialog, a `<details>` menu at 320px); `/site` under 120 kB |
 | wave-11 | [wave-11.md](wave-11.md) | W0–W5, 29 tasks, run in one go (owner); spikes first (code boxes, `pattern`, interval switch, size); app set under 260 kB |
+| wave-12 | [wave-12.md](wave-12.md) | W0–W6, 28 tasks; core first; ask past 60 kB; no stops between batches (owner: "Spec is a go") |

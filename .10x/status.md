@@ -4,7 +4,7 @@
 **Updated:** 2026-12-24
 
 ## Wave 12: charts (2026-12-24)
-**Phase:** 2 Design complete (ADR-023). The owner chose every extra group, pie and donut, our own SVG, live
+**Phase:** 3 Planning complete; W0 next. The owner chose every extra group, pie and donut, our own SVG, live
 and very large data, a core with layers, one wave in batches, and `index` in place of two y-axes;
 spec approved ("Spec is a go", 2026-12-24): `specs/2026-12-24-wave-12-design.md`, branch `wave-12`
 from `main` at `a06f5e0`. Notes: `decisions/*/wave-12.md`. The owner is asked before `/charts`
@@ -14,7 +14,14 @@ passes 60 kB, and for merging and pushing.
 |---|---|---|
 | 1 Strategy | CTO and product notes | done |
 | 2 Design | ADR-023, architect and staff engineer notes | done |
-| 3 Planning | Engineering manager and senior engineer notes | next |
+| 3 Planning | Engineering manager and senior engineer notes | done |
+| W0 Spike | T0.1–T0.5 colours, geometry, time ticks, keys, canvas | next |
+| W1 Core | T1.1–T1.6 core, frame, BarChart, LineChart, Sparkline | |
+| W2 Bars, lines, areas | T2.1–T2.4 | |
+| W3 Parts and spread | T3.1–T3.4 | |
+| W4 Grids and flows | T4.1–T4.4 | |
+| W5 Live and large | T5.1–T5.3 | |
+| W6 Release prep | T6.1–T6.2 | |
 
 ## Wave 11: accounts and onboarding (2026-12-23)
 **Phase:** 6 Delivered 2026-12-24: verified (QA pass `reviews/2026-12-23-wave-11-qa-report.md`, security pass `reviews/2026-12-23-wave-11-security-review.md`), the choices fix after it, **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `fa73f06`). Ships in 0.5.0 with waves 7–10 when the owner publishes Version PR #9. The owner asked for the whole wave

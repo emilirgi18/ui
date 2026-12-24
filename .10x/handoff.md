@@ -1,6 +1,15 @@
 # Handoff
 
-**From:** Architect + Staff Engineer (wave 12, design) · **To:** Engineering Manager + Senior Engineer
+**From:** Engineering Manager + Senior Engineer (wave 12, planning) · **To:** SDE
+
+- **Plan:** `decisions/engineering-manager/wave-12.md` (W0–W6, 28 tasks); approach in
+  `decisions/senior-engineer/wave-12.md`; ADR-023.
+- **Start:** W0 spike T0.1–T0.5, results in `decisions/sde/wave-12.md`.
+- **Ask the owner** only past 60 kB brotli for `/charts`, and for merging and pushing.
+
+## History
+
+### From: Architect + Staff Engineer (wave 12, design) · To: Engineering Manager + Senior Engineer
 
 - **ADR-023:** `/charts` entry; our own maths; `Chart` reads its layer children in one pass (lazy
   Server Component references resolved); server-safe ready-mades; width-free geometry (x as
@@ -9,8 +18,6 @@
 - **Notes:** `decisions/architect/wave-12.md`, `decisions/staff-engineer/wave-12.md`.
 - **Next:** the plan (W0–W6 tasks), then build without stops; ask the owner only past 60 kB and for
   merging and pushing.
-
-## History
 
 ### From: CTO + Product Manager (wave 12, strategy) · To: Architect + Staff Engineer
 
