@@ -231,7 +231,8 @@ export function assignSlots(
 ): Series[] {
   const pinned = new Map<string, number>()
   for (const s of series) {
-    const want = colors[s.key] ?? s.wanted
+    // own keys only: a series named "constructor" must not read the object's own machinery
+    const want = (Object.hasOwn(colors, s.key) ? colors[s.key] : undefined) ?? s.wanted
     if (want !== undefined && want >= 1 && want <= 8) pinned.set(s.key, Math.round(want))
   }
   const taken = new Set(pinned.values())

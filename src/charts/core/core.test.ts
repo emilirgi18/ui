@@ -259,6 +259,12 @@ describe('rows to series', () => {
     expect(assignSlots([s('a'), s('c')], { a: 1, b: 2, c: 5 }).map((x) => x.slot)).toEqual([1, 5])
     expect(assignSlots([s('a'), s('b')], {}, 'b').map((x) => x.slot)).toEqual([0, 2])
   })
+
+  it('keeps the colour a series asks for when its key is also an object method', () => {
+    const own = (key: string, wanted: number): Series => ({ key, label: key, slot: 1, wanted, points: [] })
+    const slots = assignSlots([own('constructor', 4), own('toString', 6), own('__proto__', 3)])
+    expect(slots.map((x) => x.slot)).toEqual([4, 6, 3])
+  })
 })
 
 describe('index', () => {
