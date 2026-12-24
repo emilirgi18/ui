@@ -1,11 +1,15 @@
 'use client'
+import { useMemo, useState } from 'react'
+import { useHydrated } from '../../lib/hydrated.js'
 import { paintOf } from '../colors.js'
 import { Nearest } from '../core/nearest.js'
 import { num, pct } from '../core/paths.js'
+import { perCell } from '../core/thin.js'
 import type { BandScale } from '../core/scale.js'
 import type { Accessor, NumberFormat, XValue } from '../core/types.js'
 import { useLayer } from '../frame/context.js'
 import type { Frame, Item, LayerDescriptor, LayerInput, Prepared } from '../frame/types.js'
+import { CanvasDots, drawMode, type Renderer } from './CanvasDots.js'
 import { groupSeries, readMarks } from './groups.js'
 import { spreadDots } from './spread.js'
 
@@ -30,6 +34,7 @@ interface Dot {
 interface Extra {
   dots: Dot[]
   spread: { width: number; offsets: number[]; near: Nearest | null } | null
+  renderer: Renderer
 }
 
 /** Every category's dots spread sideways, the same way every time, for the width they are drawn at. */
@@ -72,7 +77,7 @@ function prepare(props: StripProps<unknown>, input: LayerInput): Prepared {
     label: r.name,
   }))
   const dots: Dot[] = rows.map((r) => ({ key: keyOf(r), x: r.x, y: r.y }))
-  const extra: Extra = { dots, spread: null }
+  const extra: Extra = { dots, spread: null, renderer: input.renderer }
   const ys = rows.map((r) => r.y)
   const place = (frame: Frame, i: number) => {
     const d = dots[i] as Dot
@@ -116,17 +121,55 @@ function prepare(props: StripProps<unknown>, input: LayerInput): Prepared {
 /** Every value as a dot along one axis, a column per category, spread sideways so none hide another. */
 export function Strip<R>(_props: StripProps<R>) {
   const ctx = useLayer()
-  if (!ctx) return null
-  const { frame, layer } = ctx
-  const extra = layer.extra as Extra
-  const off = offsets(frame, extra)
+  const hydrated = useHydrated()
+  const [failed, setFailed] = useState(false)
+  const frame = ctx?.frame
+  const layer = ctx?.layer
+  const extra = layer?.extra as Extra | undefined
+  const mode = extra ? drawMode(extra.renderer, extra.dots.length, hydrated, failed) : 'svg'
+  const off = useMemo(() => (frame && extra ? offsets(frame, extra) : []), [frame, extra])
+  const dots = useMemo(
+    () =>
+      mode === 'canvas' && frame && extra
+        ? extra.dots.map((d, i) => ({
+            key: d.key,
+            fx: (frame.cat as BandScale).centre(d.x),
+            dx: off[i] ?? 0,
+            y: frame.val.map(d.y),
+            r: 4,
+          }))
+        : [],
+    [mode, frame, extra, off],
+  )
+  const paints = useMemo(() => (layer?.series ?? []).map((s) => [s.key, paintOf(s).fill] as const), [layer])
+  if (!frame || !layer || !extra) return null
+  if (mode === 'canvas')
+    return (
+      <g data-layer="strip">
+        <CanvasDots dots={dots} paints={paints} height={frame.height} onFail={setFailed} />
+      </g>
+    )
+  const band = frame.cat as BandScale
+  const all = extra.dots.map((_, i) => i)
+  // before the script, a dense strip sends one dot a 4px cell
+  const keep = new Set(
+    mode === 'thin'
+      ? perCell(
+          all,
+          (i) => band.centre((extra.dots[i] as Dot).x) + (off[i] ?? 0) / frame.markWidth,
+          (i) => frame.val.map((extra.dots[i] as Dot).y),
+          frame.markWidth,
+          4,
+        )
+      : all,
+  )
   const seriesOf = new Map(layer.series.map((s) => [s.key, s]))
   return (
     <g data-layer="strip">
       {frame.xs.map((x) => (
-        <svg key={String(x)} x={pct((frame.cat as BandScale).centre(x))} overflow="visible">
+        <svg key={String(x)} x={pct(band.centre(x))} overflow="visible">
           {extra.dots.map((d, i) => {
-            if (d.x !== x) return null
+            if (d.x !== x || !keep.has(i)) return null
             const s = seriesOf.get(d.key)
             return s ? (
               <circle

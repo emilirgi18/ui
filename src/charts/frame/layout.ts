@@ -57,6 +57,11 @@ export interface FrameOptions<R> {
   maxSeries?: number
   /** Name lines at their right ends when they sit apart (default true); off where a legend serves several charts. */
   endLabels?: boolean
+  /**
+   * How scatter and strip marks draw: `auto` (default) on a canvas past 5,000 marks once the script
+   * runs, else SVG; `svg` or `canvas` to choose. Lines and areas are always SVG, cut per pixel column.
+   */
+  renderer?: 'auto' | 'svg' | 'canvas'
   index?: boolean | IndexOptions
   orientation?: Orientation
   labels?: Partial<ChartLabels>
@@ -125,6 +130,8 @@ export interface Built {
   format: (value: number) => string
   /** Looks up a series' point at an x. */
   pointAt: (key: string, x: XValue) => Point | undefined
+  /** The same object while the data and settings are the same, whatever the width. */
+  dataKey: object
   empty: boolean
   summary: string
   axisTitle?: string
@@ -169,19 +176,28 @@ const unitOfGaps = (xs: number[]): TimeUnit => {
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 
 /** Lays out a chart: prepares the layers, assigns colours, builds the scales and the axes' ticks. */
-export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured: number | null): Built {
+interface FromData {
+  xs: XValue[]
+  xIdx: Map<XValue, number>
+  lookup: (key: string) => Map<XValue, Point>
+  items: Stop[]
+  order: Map<string, number[]> | null
+}
+const fromData = new WeakMap<readonly (Prepared | null)[], FromData>()
+
+/** What every layer reads: the rows and the chart's settings, never its width. */
+function layerInput<R>(options: FrameOptions<R>): LayerInput {
   const locale = options.locale ?? 'en-GB'
   const timeZone = options.timeZone ?? 'UTC'
   const labels = { ...defaultLabels, ...options.labels }
   const orientation = options.orientation ?? 'vertical'
-  const horizontal = orientation === 'horizontal'
   const data = options.data ?? []
   const x = options.x
   const xKind: XScaleKind =
     options.xScale ??
     (x === undefined ? 'linear' : detectX(data.slice(0, 50).map((row, i) => read(row, x, i))))
   const index = options.index === true ? {} : options.index || undefined
-  const input: LayerInput = {
+  return {
     data,
     x: x as Accessor<unknown> | undefined,
     xKind,
@@ -194,8 +210,26 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
     orientation,
     colors: options.colors,
     highlight: options.highlight,
+    renderer: options.renderer ?? 'auto',
   }
-  const raw = found.map((f) => (f.descriptor ? f.descriptor.prepare(f.element.props as never, input) : null))
+}
+
+/** Each layer's series, marks and words: done once per data and settings, so a resize skips it. */
+export function prepareLayers<R>(options: FrameOptions<R>, found: Found[]): (Prepared | null)[] {
+  const input = layerInput(options)
+  return found.map((f) => (f.descriptor ? f.descriptor.prepare(f.element.props as never, input) : null))
+}
+
+export function buildChart<R>(
+  options: FrameOptions<R>,
+  found: Found[],
+  measured: number | null,
+  prepared: readonly (Prepared | null)[] = prepareLayers(options, found),
+): Built {
+  const { locale, timeZone, labels, orientation, xKind, index } = layerInput(options)
+  const horizontal = orientation === 'horizontal'
+  const x = options.x
+  const raw = prepared
 
   // colours follow the series key across every layer
   const everyone = raw.flatMap((p) => (p ? [...p.series, ...p.dropped] : []))
@@ -215,10 +249,28 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
   const dropped = layers.flatMap((p) => p?.dropped ?? [])
   const table = layers.flatMap((p) => p?.table ?? [])
 
-  const xs = xValues([...series, ...dropped, ...table], xKind)
-  const xIdx = new Map(xs.map((v, i) => [v, i]))
-  const lookup = new Map<string, Map<XValue, Point>>()
-  for (const s of [...series, ...dropped, ...table]) lookup.set(s.key, new Map(s.points.map((p) => [p.x, p])))
+  // what depends on the data alone is kept with the prepared layers, so a new width reuses it
+  let kept = fromData.get(raw)
+  if (!kept) {
+    const all = [...series, ...dropped, ...table]
+    const xs = xValues(all, xKind)
+    // a series' points by x, made the first time something asks (scatters never do)
+    const made = new Map<string, Map<XValue, Point>>()
+    const lookup = (key: string) => {
+      let m = made.get(key)
+      if (!m) {
+        m = new Map((all.find((t) => t.key === key)?.points ?? []).map((p) => [p.x, p]))
+        made.set(key, m)
+      }
+      return m
+    }
+    // one mark a row: every item in layer order
+    const items: Stop[] = []
+    layers.forEach((p, li) => p?.items?.forEach((item, local) => items.push({ item, layer: li, local })))
+    kept = { xs, xIdx: new Map(xs.map((v, i) => [v, i])), lookup, items, order: null }
+    fromData.set(raw, kept)
+  }
+  const { xs, xIdx, lookup, items } = kept
 
   const band = xKind === 'band' || layers.some((p) => p?.band)
   const point = xKind === 'point' && !layers.some((p) => p?.band)
@@ -478,21 +530,25 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
             base: index?.base ?? 100,
           })
       : undefined)
-  // one mark a row: every item in layer order, and each series' items in reading order
-  const items: Stop[] = []
-  layers.forEach((p, li) => p?.items?.forEach((item, local) => items.push({ item, layer: li, local })))
-  const order = new Map<string, number[]>()
-  items.forEach((stop, i) => {
-    const list = order.get(stop.item.key)
-    if (list) list.push(i)
-    else order.set(stop.item.key, [i])
-  })
+  // each series' items in reading order: by place across, then value; every scale keeps that order
+  // at any width, so it is worked out once
   const place = items.map((stop) => at(cat, stop.item.x))
-  for (const list of order.values())
-    list.sort(
-      (a, b) =>
-        (place[a] as number) - (place[b] as number) || (items[a] as Stop).item.y - (items[b] as Stop).item.y,
-    )
+  if (!kept.order) {
+    const order = new Map<string, number[]>()
+    items.forEach((stop, i) => {
+      const list = order.get(stop.item.key)
+      if (list) list.push(i)
+      else order.set(stop.item.key, [i])
+    })
+    for (const list of order.values())
+      list.sort(
+        (a, b) =>
+          (place[a] as number) - (place[b] as number) ||
+          (items[a] as Stop).item.y - (items[b] as Stop).item.y,
+      )
+    kept.order = order
+  }
+  const order = kept.order
 
   const own = layers.find((p) => p?.summary)?.summary
   return {
@@ -524,7 +580,8 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
     xText,
     valueText,
     format: formatOf(''),
-    pointAt: (key, at) => lookup.get(key)?.get(at),
+    pointAt: (key, at) => lookup(key).get(at),
+    dataKey: kept,
     empty,
     summary: own
       ? own({ x: xText, y: formatOf('') })

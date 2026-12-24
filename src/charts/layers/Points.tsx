@@ -1,15 +1,19 @@
 'use client'
+import { useMemo, useState } from 'react'
 import { fill as fillText } from '../../lib/fill.js'
+import { useHydrated } from '../../lib/hydrated.js'
 import { paintOf } from '../colors.js'
 import { numberFormatter } from '../core/format.js'
 import { Nearest } from '../core/nearest.js'
 import { num, pct } from '../core/paths.js'
 import { leastSquares } from '../core/stats.js'
+import { perCell } from '../core/thin.js'
 import { niceDomain, niceStep } from '../core/ticks.js'
 import type { Accessor, NumberFormat } from '../core/types.js'
 import { useLayer } from '../frame/context.js'
 import { at } from '../frame/layout.js'
 import type { Frame, Item, LayerDescriptor, LayerInput, Prepared, Shape } from '../frame/types.js'
+import { CanvasDots, drawMode, type Renderer } from './CanvasDots.js'
 import { groupSeries, readMarks } from './groups.js'
 
 export interface PointsProps<R> {
@@ -44,6 +48,7 @@ interface Extra {
   marks: Mark[]
   trends: { key: string; a: number; b: number; x0: number; x1: number }[]
   near: { width: number; index: Nearest } | null
+  renderer: Renderer
 }
 
 const BIG = 20
@@ -107,7 +112,7 @@ function prepare(props: PointsProps<unknown>, input: LayerInput): Prepared {
   // a number axis rounds out to nice ends; time keeps its own
   const xExtent: [number, number] | undefined =
     xs.length && xKind === 'linear' ? niceDomain(Math.min(...xs), Math.max(...xs), 5) : undefined
-  const extra: Extra = { marks, trends, near: null }
+  const extra: Extra = { marks, trends, near: null, renderer: input.renderer }
 
   // the size key: the biggest size rounded down to 1, 2 or 5, and a quarter of it
   const step = top > 0 ? niceStep(top, 1) : 0
@@ -170,31 +175,65 @@ const W = 1000
 /** Points placed by two numbers; with `size`, bubbles; with `trend`, a least-squares line a group. */
 export function Points<R>(_props: PointsProps<R>) {
   const ctx = useLayer()
-  if (!ctx) return null
-  const { frame, layer } = ctx
-  const extra = layer.extra as Extra
-  const slotOf = new Map(layer.series.map((s) => [s.key, s]))
+  const hydrated = useHydrated()
+  const [failed, setFailed] = useState(false)
+  const frame = ctx?.frame
+  const layer = ctx?.layer
+  const extra = layer?.extra as Extra | undefined
+  const mode = extra ? drawMode(extra.renderer, extra.marks.length, hydrated, failed) : 'svg'
   // bubbles largest first, so small ones stay on top
-  const order = extra.marks
-    .map((_, i) => i)
-    .sort((a, b) => (extra.marks[b]?.r ?? 0) - (extra.marks[a]?.r ?? 0))
+  const order = useMemo(
+    () =>
+      extra
+        ? extra.marks.map((_, i) => i).sort((a, b) => (extra.marks[b]?.r ?? 0) - (extra.marks[a]?.r ?? 0))
+        : [],
+    [extra],
+  )
+  const dots = useMemo(
+    () =>
+      mode === 'canvas' && extra && frame
+        ? order.flatMap((i) => {
+            const m = extra.marks[i] as Mark
+            return m.r > 0 ? [{ key: m.key, fx: at(frame.x, m.x), dx: 0, y: frame.val.map(m.y), r: m.r }] : []
+          })
+        : [],
+    [mode, extra, frame, order],
+  )
+  const paints = useMemo(() => (layer?.series ?? []).map((s) => [s.key, paintOf(s).fill] as const), [layer])
+  if (!frame || !layer || !extra) return null
+  const slotOf = new Map(layer.series.map((s) => [s.key, s]))
+  // before the script, a dense scatter sends one dot a 4px cell
+  const shown =
+    mode === 'thin'
+      ? perCell(
+          order,
+          (i) => at(frame.x, (extra.marks[i] as Mark).x),
+          (i) => frame.val.map((extra.marks[i] as Mark).y),
+          frame.markWidth,
+          4,
+        )
+      : order
   return (
     <g data-layer="points">
-      {order.map((i) => {
-        const m = extra.marks[i] as Mark
-        const s = slotOf.get(m.key)
-        if (!s || m.r <= 0) return null
-        return (
-          <circle
-            key={i}
-            cx={pct(at(frame.x, m.x))}
-            cy={num(frame.val.map(m.y))}
-            r={num(m.r)}
-            strokeWidth="2"
-            className={`${paintOf(s).fill} stroke-surface`}
-          />
-        )
-      })}
+      {mode === 'canvas' ? (
+        <CanvasDots dots={dots} paints={paints} height={frame.height} onFail={setFailed} />
+      ) : (
+        shown.map((i) => {
+          const m = extra.marks[i] as Mark
+          const s = slotOf.get(m.key)
+          if (!s || m.r <= 0) return null
+          return (
+            <circle
+              key={i}
+              cx={pct(at(frame.x, m.x))}
+              cy={num(frame.val.map(m.y))}
+              r={num(m.r)}
+              strokeWidth="2"
+              className={`${paintOf(s).fill} stroke-surface`}
+            />
+          )
+        })
+      )}
       {extra.trends.length > 0 && (
         <svg
           viewBox={`0 0 ${W} ${frame.height}`}

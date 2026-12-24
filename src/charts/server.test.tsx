@@ -206,6 +206,18 @@ describe('charts on the server', () => {
     for (const out of [pie, donut, scatter, histogram, box, strip]) expect(out).not.toMatch(/NaN|Infinity/)
   })
 
+  it('sends a dense scatter as one dot a cell, and no canvas or Pause button, before the script', () => {
+    const cloud = Array.from({ length: 6000 }, (_, i) => ({ a: (i * 37) % 101, b: (i * 53) % 97 }))
+    const scatter = renderToString(<ScatterChart title="Pairs" data={cloud} x="a" y="b" />)
+    const dots = scatter.match(/<circle/g)?.length ?? 0
+    expect(dots).toBeGreaterThan(100)
+    expect(dots).toBeLessThan(6000)
+    expect(scatter).not.toContain('<canvas')
+    expect(scatter).not.toContain('style=')
+    const live = renderToString(<LineChart title="Load" data={pairs} x="a" y="b" live />)
+    expect(live).not.toContain('>Pause<')
+  })
+
   it('sends grids, flows and panels whole before the script', () => {
     const { heatmap, calendar, waterfall, funnel, panels } = charts()
     expect(heatmap.match(/<rect/g)?.length).toBeGreaterThan(20)

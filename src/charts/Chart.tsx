@@ -3,6 +3,7 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type FocusEvent,
@@ -21,7 +22,7 @@ import { isBand } from './core/scale.js'
 import type { Series, XValue } from './core/types.js'
 import { FrameContext, LayerSlot } from './frame/context.js'
 import { readLayers } from './frame/layers.js'
-import { at, buildChart, FONT, type Built, type FrameOptions } from './frame/layout.js'
+import { at, buildChart, FONT, prepareLayers, type Built, type FrameOptions } from './frame/layout.js'
 import {
   CategoryGutter,
   ItemTable,
@@ -47,6 +48,12 @@ export interface ChartProps<R> extends FrameOptions<R> {
   empty?: ReactNode
   /** Keeps the last drawing, dimmed, while new data loads. */
   pending?: boolean
+  /**
+   * Data that keeps arriving (`useRollingData`): shows a Pause button that holds the drawing still
+   * while rows go on arriving, and keeps the keys on the same x value as the window moves. Updates
+   * are not announced; the readout and the table give the current values.
+   */
+  live?: boolean
   className?: string
   /** The layers: `Bars`, `Line`, `Area`, `Points`, `ReferenceLine`, `Band` and the like. */
   children?: ReactNode
@@ -55,6 +62,8 @@ export interface ChartProps<R> extends FrameOptions<R> {
 interface Cursor {
   xi: number
   si: number
+  /** The x value under the cursor, so a live chart keeps it while rows come and go. */
+  x?: XValue
   /** The pointer or keys are on one series (not just an x). */
   one: boolean
 }
@@ -206,10 +215,11 @@ const fileName = (title: string) =>
  * layers inside. Draws on the server; the readout and keys come with the page's script.
  */
 export function Chart<R>(props: ChartProps<R>) {
-  const { title, description, hideTitle, legend, empty, pending, className, children } = props
-  const found = readLayers(children)
+  const { title, description, hideTitle, legend, empty, pending, className, live } = props
   const [measured, setMeasured] = useState<number | null>(null)
-  const [cursor, setCursor] = useState<Cursor | null>(null)
+  const [held, setCursor] = useState<Cursor | null>(null)
+  // paused: the props as they were, drawn while new ones arrive
+  const [frozen, setFrozen] = useState<ChartProps<R> | null>(null)
   const [announce, setAnnounce] = useState('')
   const [touch, setTouch] = useState(false)
   const plotRef = useRef<HTMLDivElement>(null)
@@ -233,23 +243,30 @@ export function Chart<R>(props: ChartProps<R>) {
   }, [])
 
   useEffect(() => {
-    if (!touch || !cursor) return
+    if (!touch || !held) return
     const away = (e: Event) => {
       if (!plotRef.current?.contains(e.target as Node)) setCursor(null)
     }
     document.addEventListener('pointerdown', away)
     return () => document.removeEventListener('pointerdown', away)
-  }, [touch, cursor])
+  }, [touch, held])
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  const built = buildChart(props, found, measured)
+  const shown = live && frozen ? frozen : props
+  // layers prepared once per data and settings, laid out once per width: the pointer and keys
+  // redraw only the readout, and a resize skips reading the rows again
+  const found = useMemo(() => readLayers(shown.children), [shown])
+  const prepared = useMemo(() => prepareLayers(shown, found), [shown, found])
+  const built = useMemo(
+    () => buildChart(shown, found, measured, prepared),
+    [shown, found, measured, prepared],
+  )
   const { frame, layers, series, labels } = built
   const horizontal = frame.orientation === 'horizontal'
   const swatchOf = new Map<string, Swatch>()
   for (const p of layers)
     for (const s of p?.series ?? []) swatchOf.set(s.key, s.swatch ?? p?.swatch ?? 'block')
-  const tableSeries = [...series, ...built.dropped, ...built.table]
   const crosshair = layers.some((p) => p?.crosshair)
 
   // items (scatter, strip): the cursor's xi is an item; else an x value and a series
@@ -301,13 +318,23 @@ export function Chart<R>(props: ChartProps<R>) {
     const name = own?.readoutLabel ?? s.label
     return `${headingOf(c)}: ${name} ${built.valueText(s, built.pointAt(s.key, x))}`
   }
+  // live: the cursor stays on its x value while rows arrive and leave (on the oldest once its own is gone)
+  const settle = (c: Cursor | null): Cursor | null => {
+    if (!c || !live) return c
+    if (items) return c.xi < items.length ? c : items.length ? { ...c, xi: items.length - 1 } : null
+    if (c.x === undefined) return c
+    const xi = frame.xIndex(c.x)
+    return xi === c.xi ? c : { ...c, xi: Math.max(0, xi) }
+  }
+  const cursor = settle(held)
   const firstStop = (): Cursor => {
     if (!items) return { xi: 0, si: 0, one: true }
     const key = series.find((s) => built.order.has(s.key))?.key
     return { xi: key === undefined ? 0 : (built.order.get(key)?.[0] ?? 0), si: 0, one: true }
   }
 
-  const move = (next: Cursor, speak: boolean) => {
+  const move = (to: Cursor, speak: boolean) => {
+    const next = items ? to : { ...to, x: frame.xs[to.xi] }
     setCursor(next)
     last.current = next
     if (speak) {
@@ -317,7 +344,7 @@ export function Chart<R>(props: ChartProps<R>) {
   }
 
   const onItemKey = (e: KeyboardEvent<HTMLDivElement>, all: NonNullable<typeof items>) => {
-    const c = cursor ?? last.current ?? firstStop()
+    const c = cursor ?? settle(last.current) ?? firstStop()
     const key = keyOf(c)
     const keys = series.map((s) => s.key).filter((k) => built.order.has(k))
     const list = built.order.get(key ?? '') ?? []
@@ -373,7 +400,7 @@ export function Chart<R>(props: ChartProps<R>) {
     const n = frame.xs.length
     const m = series.length
     if (!n || !m) return
-    const c = cursor ?? last.current ?? { xi: 0, si: 0, one: true }
+    const c = cursor ?? settle(last.current) ?? { xi: 0, si: 0, one: true }
     let { xi, si } = c
     const page = Math.max(1, Math.round(n / 10))
     // a pie: every arrow steps through its slices
@@ -448,75 +475,113 @@ export function Chart<R>(props: ChartProps<R>) {
     if (visible) move(last.current ?? firstStop(), true)
   }
 
-  const rawX = (x: XValue) =>
-    typeof x === 'number' && built.xKind === 'time' ? new Date(x).toISOString() : x
-  const itemRows: ItemRows | null = items
-    ? (() => {
-        const named = items.some((s) => s.item.label !== undefined)
-        const keys = new Set(items.map((s) => s.item.key))
-        const many = keys.size > 1
-        const more = items.find((s) => s.item.more?.length)?.item.more?.map((m) => m.label) ?? []
-        const only = series.find((s) => keys.has(s.key))
-        const nameOf = layers.find((p) => p?.itemName)?.itemName ?? labels.name
-        return {
-          header: [
-            ...(named ? [nameOf] : []),
-            ...(many ? [labels.series] : []),
-            built.xName,
-            many || !only ? labels.value : only.label,
-            ...more,
-          ],
-          numeric: [
-            ...(named ? [false] : []),
-            ...(many ? [false] : []),
-            built.xKind === 'linear' || built.xKind === 'log',
-            true,
-            ...more.map(() => true),
-          ],
-          rows: items.map((stop, i) => {
-            const s = series.find((t) => t.key === stop.item.key)
-            const label = s?.label ?? stop.item.key
-            return {
-              key: String(i),
-              text: [
-                ...(named ? [stop.item.label ?? ''] : []),
-                ...(many ? [label] : []),
-                built.xText(stop.item.x),
-                s ? built.valueText(s, stop.item) : String(stop.item.value),
-                ...more.map((_, j) => stop.item.more?.[j]?.text ?? ''),
-              ],
-              raw: [
-                ...(named ? [stop.item.label ?? null] : []),
-                ...(many ? [label] : []),
-                rawX(stop.item.x),
-                stop.item.value,
-                ...more.map((_, j) => stop.item.more?.[j]?.value ?? null),
-              ],
-            }
-          }),
-        }
-      })()
-    : null
+  // the table and its CSV are built once per chart build: a pointer move must not redraw every row
+  const tableView = useMemo(() => {
+    const tableSeries = [...built.series, ...built.dropped, ...built.table]
+    const rawX = (x: XValue) =>
+      typeof x === 'number' && built.xKind === 'time' ? new Date(x).toISOString() : x
+    const itemRows: ItemRows | null = built.items
+      ? (tableRows.get(built.dataKey) ??
+        (() => {
+          const named = built.items.some((s) => s.item.label !== undefined)
+          const keys = new Set(built.items.map((s) => s.item.key))
+          const many = keys.size > 1
+          const more = built.items.find((s) => s.item.more?.length)?.item.more?.map((m) => m.label) ?? []
+          const only = built.series.find((s) => keys.has(s.key))
+          const nameOf = built.layers.find((p) => p?.itemName)?.itemName ?? built.labels.name
+          const made: ItemRows = {
+            header: [
+              ...(named ? [nameOf] : []),
+              ...(many ? [built.labels.series] : []),
+              built.xName,
+              many || !only ? built.labels.value : only.label,
+              ...more,
+            ],
+            numeric: [
+              ...(named ? [false] : []),
+              ...(many ? [false] : []),
+              built.xKind === 'linear' || built.xKind === 'log',
+              true,
+              ...more.map(() => true),
+            ],
+            rows: built.items.map((stop, i) => {
+              const s = built.series.find((t) => t.key === stop.item.key)
+              const label = s?.label ?? stop.item.key
+              return {
+                key: String(i),
+                text: [
+                  ...(named ? [stop.item.label ?? ''] : []),
+                  ...(many ? [label] : []),
+                  built.xText(stop.item.x),
+                  s ? built.valueText(s, stop.item) : String(stop.item.value),
+                  ...more.map((_, j) => stop.item.more?.[j]?.text ?? ''),
+                ],
+                raw: [
+                  ...(named ? [stop.item.label ?? null] : []),
+                  ...(many ? [label] : []),
+                  rawX(stop.item.x),
+                  stop.item.value,
+                  ...more.map((_, j) => stop.item.more?.[j]?.value ?? null),
+                ],
+              }
+            }),
+          }
+          // kept per data: a new width must not write out every row again
+          tableRows.set(built.dataKey, made)
+          return made
+        })())
+      : null
 
-  const download = () => {
-    const rows = itemRows
-      ? [itemRows.header, ...itemRows.rows.map((r) => r.raw)]
-      : [
-          [built.xName, ...tableSeries.map((s) => s.label)],
-          ...frame.xs.map((x) => [
-            rawX(x),
-            ...tableSeries.map((s) => built.pointAt(s.key, x)?.value ?? null),
-          ]),
-        ]
-    const url = URL.createObjectURL(new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' }))
-    const a = document.createElement('a')
-    a.href = url
-    a.download = fileName(title)
-    document.body.append(a)
-    a.click()
-    a.remove()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }
+    const download = () => {
+      const rows = itemRows
+        ? [itemRows.header, ...itemRows.rows.map((r) => r.raw)]
+        : [
+            [built.xName, ...tableSeries.map((s) => s.label)],
+            ...built.frame.xs.map((x) => [
+              rawX(x),
+              ...tableSeries.map((s) => built.pointAt(s.key, x)?.value ?? null),
+            ]),
+          ]
+      const url = URL.createObjectURL(new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' }))
+      const a = document.createElement('a')
+      a.href = url
+      a.download = fileName(title)
+      document.body.append(a)
+      a.click()
+      a.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    }
+
+    const downloadButton = (
+      <button
+        type="button"
+        onClick={download}
+        className={buttonVariants({ variant: 'secondary', size: 'sm' })}
+      >
+        {built.labels.download}
+      </button>
+    )
+    return itemRows ? (
+      <ItemTable
+        title={title}
+        table={itemRows}
+        labels={built.labels}
+        after={hydrated && itemRows.rows.length > 0 ? downloadButton : undefined}
+      />
+    ) : (
+      <TableView
+        title={title}
+        xName={built.xName}
+        xs={built.frame.xs as XValue[]}
+        series={tableSeries}
+        xText={built.xText}
+        valueText={built.valueText}
+        pointAt={built.pointAt}
+        labels={built.labels}
+        after={hydrated && built.frame.xs.length > 0 ? downloadButton : undefined}
+      />
+    )
+  }, [built, hydrated, title])
 
   const legendItems: { key: string; label: string; bg: string; swatch: Swatch; text?: string }[] =
     built.legend ??
@@ -534,12 +599,6 @@ export function Chart<R>(props: ChartProps<R>) {
   const activeShape = active ? shapeOf(active) : null
   const anchor = anchorOf(activeShape, frame)
   const activeX = active && !items ? frame.xs[active.xi] : undefined
-  const downloadButton = (
-    <button type="button" onClick={download} className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
-      {labels.download}
-    </button>
-  )
-
   const activeStop = active && items ? items[active.xi] : undefined
   const activeSeries = activeStop ? series.find((s) => s.key === activeStop.item.key) : undefined
   const rows = activeStop
@@ -620,6 +679,17 @@ export function Chart<R>(props: ChartProps<R>) {
         <span className="block text-body font-semibold text-ink">{title}</span>
         {description && <span className="block text-small text-muted">{description}</span>}
       </figcaption>
+      {live && hydrated && (
+        <div className="mb-2 flex justify-end">
+          <button
+            type="button"
+            onClick={() => setFrozen(frozen ? null : props)}
+            className={buttonVariants({ variant: 'secondary', size: 'sm' })}
+          >
+            {frozen ? labels.resume : labels.pause}
+          </button>
+        </div>
+      )}
       {showLegend && !built.empty && <Legend items={legendItems} sizes={built.sizeKey ?? undefined} />}
       {!showLegend && built.sizeKey && !built.empty && <Legend items={[]} sizes={built.sizeKey} />}
       {built.axisTitle && !built.empty && <p className="mb-1 text-label text-muted">{built.axisTitle}</p>}
@@ -643,7 +713,7 @@ export function Chart<R>(props: ChartProps<R>) {
             ref={plotRef}
             role="application"
             aria-roledescription={labels.chart}
-            aria-label={built.summary}
+            aria-label={live && !frozen ? fillText(labels.live, { kind: labels.kind }) : built.summary}
             aria-describedby={built.notes.length ? `${id}-notes ${id}-keys` : `${id}-keys`}
             tabIndex={0}
             onKeyDown={onKeyDown}
@@ -749,29 +819,13 @@ export function Chart<R>(props: ChartProps<R>) {
           {fillText(labels.notIndexed, { series: built.dropped.map((s: Series) => s.label).join(', ') })}
         </p>
       )}
-      {itemRows ? (
-        <ItemTable
-          title={title}
-          table={itemRows}
-          labels={labels}
-          after={hydrated && itemRows.rows.length > 0 ? downloadButton : undefined}
-        />
-      ) : (
-        <TableView
-          title={title}
-          xName={built.xName}
-          xs={frame.xs as XValue[]}
-          series={tableSeries}
-          xText={built.xText}
-          valueText={built.valueText}
-          pointAt={built.pointAt}
-          labels={labels}
-          after={hydrated && frame.xs.length > 0 ? downloadButton : undefined}
-        />
-      )}
+      {tableView}
     </figure>
   )
 }
+
+/** Item tables by the data they were written from. */
+const tableRows = new WeakMap<object, ItemRows>()
 
 const EMPTY = {
   kind: 'none',

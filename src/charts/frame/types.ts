@@ -21,6 +21,8 @@ export interface LayerInput {
   /** The app's colour slots by key, and the highlighted key (for layers that colour parts themselves). */
   colors: Record<string, number> | undefined
   highlight: string | undefined
+  /** How point layers draw: `auto` (a canvas past 5,000 marks in the browser), `svg` or `canvas`. */
+  renderer: 'auto' | 'svg' | 'canvas'
 }
 
 /** A mark's outline for the cursor: a bar (centred on a fraction, or spanning fractions) or a point. */

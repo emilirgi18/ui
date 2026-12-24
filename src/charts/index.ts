@@ -31,6 +31,7 @@ export { CalendarHeatmap, type CalendarHeatmapProps } from './CalendarHeatmap.js
 export { WaterfallChart, type WaterfallChartProps } from './WaterfallChart.js'
 export { FunnelChart, type FunnelChartProps } from './FunnelChart.js'
 export { SmallMultiples, type SmallMultiplesProps, type SmallMultiplePanel } from './SmallMultiples.js'
+export { useRollingData, type UseRollingDataOptions } from './useRollingData.js'
 export { SegmentedBar, type SegmentedBarProps, type SegmentedBarLabels } from './SegmentedBar.js'
 export { Sparkline, type SparklineProps } from './Sparkline.js'
 export { defaultLabels as chartLabels, type ChartLabels } from './labels.js'

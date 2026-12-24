@@ -219,3 +219,59 @@ and `heat.ts` server-safe). Screenshots at 900 and 390 light and 900 dark looked
 labels colliding at 390, every other category unnamed, line names repeated in every panel, the
 diverging legend's double minus). **Size:** Heatmap 18.7 kB, WaterfallChart 18.7 kB, FunnelChart
 18.5 kB, everything in `/charts` 34.9 kB brotli (line 60).
+
+## W5 Live and large (2026-12-24)
+
+**Built:** `useRollingData({ keep, span, x, initial })` → `[rows, push]`: the app pushes rows from
+its own source; pushes within one frame land as one update (one render however fast rows come),
+the window keeps the last `keep` rows (500 by default) and none older than `span` ms before the
+newest; a waiting update is cancelled on unmount. `live` on any chart: a Pause button (after the
+script, first in tab order) holds the drawing still while rows go on arriving and Resume shows the
+newest; the cursor keeps its x value as the window moves, and sits on the oldest once its own has
+left; nothing is announced as values arrive. While it runs the plot's name says what it is and
+that Pause holds it still (the full summary, with values, would change every frame); paused, the
+full summary returns. `renderer` (`auto`, `svg`, `canvas`) on any chart: scatter and strip marks
+draw on a canvas past 5,000 marks once the script runs (or always with `canvas`), one path a
+series, 3px squares past 20,000; colours come from hidden SVG probes wearing the series' classes,
+so the tokens and the theme decide, and the canvas draws again on a resize or a theme switch
+(`.dark` or `data-theme` on any element, or the device's setting), only when a colour or the width
+changed. Before the script, and where a canvas is refused, a dense layer sends one dot a 4px cell
+in SVG. Axes, the readout and the focus outline stay SVG; the pointer finds points through the
+same grid index. Core: `rolling.ts` (the window), `nextFrame.ts`.
+
+**Frame changes, from measuring 50,000 points:** every pointer move used to prepare every layer
+from all rows and write the whole table again (66 ms a move on the scatter). Now layers are
+prepared once per props (`prepareLayers`), laid out once per width (`buildChart` takes them
+prepared), and what depends on the data alone (x values, the item order, each series' lookup,
+made on first use) is kept with the prepared layers, so a new width lays out in 8 ms instead of 80.
+The table rows are written once per data (`dataKey`). Past 20,000 marks the canvas writes its 3px
+squares straight into the pixel buffer (a few ms) instead of tracing them as paths (about 60 ms);
+reading the canvas width once per draw, not once a square, was the difference between 327 ms and
+under 10 in Chromium.
+
+| 50,000 points, production build | Chromium | Firefox |
+|---|---|---|
+| Line: a new width (prepared layers kept, laid out and drawn) | 46 ms | 52 ms |
+| Line: pointer move (readout) | 17 ms | 16 ms |
+| Scatter: a new width (canvas drawn again) | 42 ms | 44 ms |
+| Scatter: pointer move | 17 ms | 16 ms |
+
+Each figure is measured from the change to the second frame after it, so it includes up to two
+frames' wait (about 33 ms); before these changes the scatter took 227 ms and 252 ms for a new
+width and 66 ms and 72 ms a pointer move. New data of that size (a live window would not be) costs
+about 30 ms to prepare and 70 ms to lay out in Node, before drawing.
+
+**As W0 decided (a change from the spec):** lines and areas stay SVG at any length, cut per pixel
+column (first, lowest, highest, last), which draws the same pixels as every point; `renderer`
+applies to point marks only.
+
+**Checks:** `npm run check` green (957 tests: 2 core rolling-window, 11 live and canvas with a
+mocked context, 1 server-render added for W5); contrast passes in both modes; check-dist 127
+client, 179 server-safe modules. Story sweep 275 × 2 themes, 0 violations. The live story ran 300 s
+in Chromium and 60 s in Firefox: the page held 550–560 nodes throughout, Pause held the drawing
+while rows arrived and Resume showed the newest. The canvas took the dark colours when `.dark` was
+added to the page (blue 37,125,224 to 51,140,237). Screenshots of the live story (900 light, 390
+dark) and the 50,000-point line and scatter (900 and 390, light and dark) looked over (fixed: 7px
+squares that merged into solid bands, now 3px; the story's sizes rounded to whole metres, which
+drew stripes). **Size:** LineChart 20.9 kB, ScatterChart 20.84 kB, everything in `/charts`
+36.93 kB brotli (line 60).

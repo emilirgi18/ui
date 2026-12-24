@@ -6,6 +6,7 @@ import { axisFormatter, hourOptions, numberFormatter, timeTickText } from './for
 import { arcPath, linePath, num, runs } from './paths.js'
 import { Nearest } from './nearest.js'
 import { rebase } from './rebase.js'
+import { trimRows } from './rolling.js'
 import { assignSlots, detectX, foldSeries, parseTime, seriesFrom, toX, xValues } from './rows.js'
 import { bandScale, linearScale, logScale } from './scale.js'
 import { divergingTones, stack } from './stack.js'
@@ -560,5 +561,22 @@ describe('calendar weeks', () => {
     const days = daysBetween(Date.UTC(2027, 2, 27), Date.UTC(2027, 2, 30), 'Europe/Tallinn', 'en-GB')
     expect(days.map((d) => d.date.day)).toEqual([27, 28, 29, 30])
     expect((days[2]?.t ?? 0) - (days[1]?.t ?? 0)).toBe(23 * 36e5)
+  })
+})
+
+describe('rolling windows', () => {
+  const rows = [0, 1, 2, 3, 4, 5].map((i) => ({ t: Date.UTC(2027, 0, 1, 12, 0, i * 10), v: i }))
+
+  it('keeps the newest rows', () => {
+    expect(trimRows(rows, { keep: 3 }).map((r) => r.v)).toEqual([3, 4, 5])
+    expect(trimRows(rows, { keep: 10 })).toBe(rows)
+    expect(trimRows(rows, { keep: 0 })).toEqual([])
+  })
+
+  it('keeps a span of time before the newest, and the stricter of the two limits', () => {
+    expect(trimRows(rows, { span: 20_000, x: 't' }).map((r) => r.v)).toEqual([3, 4, 5])
+    expect(trimRows(rows, { span: 20_000, x: 't', keep: 2 }).map((r) => r.v)).toEqual([4, 5])
+    // a span without a time to read keeps everything the count allows
+    expect(trimRows(rows, { span: 20_000 })).toBe(rows)
   })
 })
