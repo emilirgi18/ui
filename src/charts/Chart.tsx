@@ -263,7 +263,7 @@ export function Chart<R>(props: ChartProps<R>) {
     if (!items) {
       const x = frame.xs[c.xi]
       const key = keyOf(c)
-      const own = key === undefined ? undefined : layerOf(key)?.headingAt?.(c.xi, key)
+      const own = key === undefined || x === undefined ? undefined : layerOf(key)?.headingAt?.(x, key)
       return own ?? (x === undefined ? '' : built.xText(x))
     }
     const stop = items[c.xi]
@@ -586,7 +586,7 @@ export function Chart<R>(props: ChartProps<R>) {
             .map((s, _i, all) => ({
               key: s.key,
               label: layerOf(s.key)?.readoutLabel ?? s.label,
-              bg: layerOf(s.key)?.paintAt?.(s.key, active.xi) ?? paintOf(s).bg,
+              bg: layerOf(s.key)?.paintAt?.(s.key, activeX) ?? paintOf(s).bg,
               swatch: swatchOf.get(s.key) ?? ('block' as Swatch),
               text: built.valueText(s, built.pointAt(s.key, activeX)),
               active: active.one && s.key === keyOf(active) && all.length > 1,

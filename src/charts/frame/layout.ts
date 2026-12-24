@@ -55,6 +55,8 @@ export interface FrameOptions<R> {
   colors?: Record<string, number>
   highlight?: string
   maxSeries?: number
+  /** Name lines at their right ends when they sit apart (default true); off where a legend serves several charts. */
+  endLabels?: boolean
   index?: boolean | IndexOptions
   orientation?: Orientation
   labels?: Partial<ChartLabels>
@@ -306,7 +308,7 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
   } else {
     axis = valueAxis(Math.max(2, Math.round((bottom - top) / 56)))
     left = Math.max(24, ...axis.ticks.map((v) => textWidth(axis.format(v), FONT) + GAP + 2))
-    ends = endLabels(layers, axis.scale, decideWidth)
+    ends = options.endLabels === false ? null : endLabels(layers, axis.scale, decideWidth)
     if (ends) right = Math.max(right, ...ends.map((e) => textWidth(e.text, FONT) + 22))
     plotWidth = measured ?? Math.max(120, decideWidth - left - right)
   }
@@ -354,7 +356,11 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
   } else if (isBand(cat)) {
     const stepPx = cat.step * catPx
     const widest = Math.max(0, ...catTextsFull.map((t) => textWidth(t, FONT)))
-    const every = horizontal ? 1 : Math.max(1, Math.ceil((widest + GAP) / Math.max(1, stepPx)))
+    // each its own mark (not dates): shortened while there is room for a word, then every other
+    const every =
+      horizontal || (!timeLike && stepPx - GAP >= 56)
+        ? 1
+        : Math.max(1, Math.ceil((widest + GAP) / Math.max(1, stepPx)))
     const room = horizontal ? left - GAP : Math.max(24, stepPx * every - GAP)
     let texts = catTextsFull
     if (timeLike && !horizontal) {

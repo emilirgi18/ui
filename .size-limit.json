@@ -404,6 +404,27 @@
     "ignore": ["react", "react-dom"]
   },
   {
+    "name": "Heatmap",
+    "path": "dist/charts/index.js",
+    "import": "{ Heatmap }",
+    "limit": "40 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "WaterfallChart",
+    "path": "dist/charts/index.js",
+    "import": "{ WaterfallChart }",
+    "limit": "40 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "FunnelChart",
+    "path": "dist/charts/index.js",
+    "import": "{ FunnelChart }",
+    "limit": "40 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
     "name": "everything in /charts",
     "path": "dist/charts/index.js",
     "import": "*",

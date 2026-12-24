@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { binCounts, bins } from './bins.js'
+import { dayOf, daysBetween, weekdayNames } from './calendar.js'
 import { csvCell, toCsv } from './csv.js'
 import { axisFormatter, hourOptions, numberFormatter, timeTickText } from './format.js'
 import { arcPath, linePath, num, runs } from './paths.js'
@@ -538,5 +539,26 @@ describe('formats an engine refuses', () => {
       numberFormatter('en-GB', { style: 'unit', unit: 'gigawatt-hour' } as Intl.NumberFormatOptions)(1200),
     ).toBe('1,200')
     expect(numberFormatter('not a locale!', {})(5)).toBe('5')
+  })
+})
+
+describe('calendar weeks', () => {
+  it('starts the week as the locale does, in the chart zone', () => {
+    // Sunday 3 January 2027, at 23:30 in Tallinn
+    const t = Date.UTC(2027, 0, 3, 21, 30)
+    const gb = dayOf(t, 'Europe/Tallinn', 'en-GB')
+    const us = dayOf(t, 'Europe/Tallinn', 'en-US')
+    expect(gb.weekday).toBe(6)
+    expect(us.weekday).toBe(0)
+    expect(new Date(gb.week).toISOString()).toBe('2026-12-27T22:00:00.000Z')
+    expect(new Date(us.week).toISOString()).toBe('2027-01-02T22:00:00.000Z')
+    expect(weekdayNames('en-GB', 'Europe/Tallinn', gb.week)[0]).toBe('Mon')
+    expect(weekdayNames('en-US', 'Europe/Tallinn', us.week)[0]).toBe('Sun')
+  })
+
+  it('lists every day between two moments, across a clock change', () => {
+    const days = daysBetween(Date.UTC(2027, 2, 27), Date.UTC(2027, 2, 30), 'Europe/Tallinn', 'en-GB')
+    expect(days.map((d) => d.date.day)).toEqual([27, 28, 29, 30])
+    expect((days[2]?.t ?? 0) - (days[1]?.t ?? 0)).toBe(23 * 36e5)
   })
 })

@@ -142,7 +142,7 @@ function widestValue(series: Series[], input: LayerInput): number {
   return w
 }
 
-interface Bar {
+export interface Bar {
   shape: Extract<Shape, { kind: 'vbar' | 'hbar' }>
   /** Which end is the data end, drawn round: the far end from zero, or none inside a stack. */
   round: 'end' | 'none'
@@ -213,7 +213,7 @@ function hit(frame: Frame, extra: Extra, series: Series[], fx: number, py: numbe
 }
 
 /** One bar: a rect with a 4px round data end and a square end at the baseline. */
-function BarMark({ b, className }: { b: Bar; className: string }) {
+export function BarMark({ b, className }: { b: Bar; className: string }) {
   const { shape } = b
   if (shape.kind === 'vbar') {
     const top = Math.min(shape.y0, shape.y1)

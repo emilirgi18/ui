@@ -19,6 +19,11 @@ import { Histogram } from './Histogram.js'
 import { PieChart } from './PieChart.js'
 import { ScatterChart } from './ScatterChart.js'
 import { StripPlot } from './StripPlot.js'
+import { CalendarHeatmap } from './CalendarHeatmap.js'
+import { FunnelChart } from './FunnelChart.js'
+import { Heatmap } from './Heatmap.js'
+import { SmallMultiples } from './SmallMultiples.js'
+import { WaterfallChart } from './WaterfallChart.js'
 
 const months = [
   { month: 'Jan', north: 12, south: 8 },
@@ -118,6 +123,25 @@ const charts = () => ({
   histogram: renderToString(<Histogram title="Spread" data={pairs} value="b" seriesBy="g" share />),
   box: renderToString(<BoxPlot title="Spread" data={pairs} x="g" y="b" points />),
   strip: renderToString(<StripPlot title="Spread" data={pairs} x="g" y="b" name="n" />),
+  heatmap: renderToString(<Heatmap title="Grid" data={pairs} x="a" y="g" value="b" midpoint={18} />),
+  calendar: renderToString(
+    <CalendarHeatmap
+      title="Days"
+      data={pairs.map((p, i) => ({ day: `2027-03-${String(1 + i).padStart(2, '0')}`, v: p.b }))}
+      x="day"
+      value="v"
+      timeZone="Europe/Tallinn"
+    />,
+  ),
+  waterfall: renderToString(
+    <WaterfallChart title="Steps" data={months} x="month" y="north" end="End" valueLabels />,
+  ),
+  funnel: renderToString(<FunnelChart title="Stages" data={months} x="month" y="north" />),
+  panels: renderToString(
+    <SmallMultiples title="Panels" data={pairs} by="g" y="b" series={[{ key: 'b', label: 'B' }]}>
+      {(panel) => <LineChart {...panel} x="a" y="b" />}
+    </SmallMultiples>,
+  ),
 })
 
 const styleAttributes = (out: string) => [...out.matchAll(/\sstyle="[^"]*"/g)].map((m) => m[0])
@@ -180,6 +204,18 @@ describe('charts on the server', () => {
     expect(box.match(/<circle/g)?.length).toBe(30)
     expect(strip).toContain('Row 1')
     for (const out of [pie, donut, scatter, histogram, box, strip]) expect(out).not.toMatch(/NaN|Infinity/)
+  })
+
+  it('sends grids, flows and panels whole before the script', () => {
+    const { heatmap, calendar, waterfall, funnel, panels } = charts()
+    expect(heatmap.match(/<rect/g)?.length).toBeGreaterThan(20)
+    expect(heatmap).toContain('fill-chart-mid')
+    expect(calendar).toContain('aria-label="Calendar heatmap, Mon 1 Mar 2027 to Tue 30 Mar 2027;')
+    expect(calendar).toContain('Mar 2027')
+    expect(waterfall).toContain('>End<')
+    expect(funnel).toContain('fill-chart-seq-7')
+    expect(panels.match(/data-chart=""/g)).toHaveLength(2)
+    for (const out of [heatmap, calendar, waterfall, funnel, panels]) expect(out).not.toMatch(/NaN|Infinity/)
   })
 
   it('keeps titles and names as text, never as markup', () => {

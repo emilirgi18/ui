@@ -116,7 +116,7 @@ export interface Prepared {
   /** The readout shows only the mark under the cursor, not every series at its x. */
   readoutOne?: boolean
   /** The readout's heading for one mark (a calendar day's date), in place of the x. */
-  headingAt?: (xi: number, key: string) => string
+  headingAt?: (x: XValue, key: string) => string
   /** The readout row's name in place of the series' (a calendar's value, not its weekday). */
   readoutLabel?: string
   /** A pie or donut: no axes, a square plot. */
@@ -126,7 +126,7 @@ export interface Prepared {
   /** The plot's accessible name in place of the usual summary. */
   summary?: (words: { x: (v: XValue) => string; y: (v: number) => string }) => string
   /** The readout swatch's colour at an x, when the layer colours parts itself (a pie's slices). */
-  paintAt?: (key: string, xi: number) => string | undefined
+  paintAt?: (key: string, x: XValue) => string | undefined
   /** More readout lines at an x (a box's quartiles), formatted as the chart's values. */
   rowsAt?: (xi: number) => { label: string; value: number; text?: string }[]
   /** Circles for a size key (bubbles): radius in px and the value it stands for. */

@@ -4,7 +4,7 @@
 **Updated:** 2026-12-24
 
 ## Wave 12: charts (2026-12-24)
-**Phase:** 4 Implementation; W0–W3 done, W4 next. The owner chose every extra group, pie and donut, our own SVG, live
+**Phase:** 4 Implementation; W0–W4 done, W5 next. The owner chose every extra group, pie and donut, our own SVG, live
 and very large data, a core with layers, one wave in batches, and `index` in place of two y-axes;
 spec approved ("Spec is a go", 2026-12-24): `specs/2026-12-24-wave-12-design.md`, branch `wave-12`
 from `main` at `a06f5e0`. Notes: `decisions/*/wave-12.md`. The owner is asked before `/charts`
@@ -19,7 +19,7 @@ passes 60 kB, and for merging and pushing.
 | W1 Core | T1.1–T1.6 core, frame, BarChart, LineChart, Sparkline | done: 890 tests; a11y 246×2 clean; `/charts` 19.6 kB (line 60) |
 | W2 Bars, lines, areas | T2.1–T2.4 | done: 900 tests; a11y 256×2 clean; `/charts` 23.7 kB (line 60) |
 | W3 Parts and spread | T3.1–T3.4 | done: 928 tests; a11y 265×2 clean; `/charts` 31.3 kB (line 60) |
-| W4 Grids and flows | T4.1–T4.4 | |
+| W4 Grids and flows | T4.1–T4.4 | done: 943 tests; a11y 272×2 clean; `/charts` 34.9 kB (line 60) |
 | W5 Live and large | T5.1–T5.3 | |
 | W6 Release prep | T6.1–T6.2 | |
 

@@ -195,8 +195,7 @@ function prepareArcs(props: ArcsProps<unknown>, input: LayerInput): Prepared {
     polar: true,
     swatch: null,
     extra,
-    paintAt: (_key, xi) => {
-      const x = points[xi]?.x
+    paintAt: (_key, x) => {
       const part = parts.find((p) => p.x === x)
       return part ? BG[part.slot] : undefined
     },

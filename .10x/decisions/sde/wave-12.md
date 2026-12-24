@@ -173,3 +173,49 @@ W3); contrast passes in both modes; check-dist 122 client, 170 server-safe modul
 over (fixed: size key in the chart's format, dots hiding the box, axes unnamed on scatter and
 histogram, trend ends at three decimals). **Size:** PieChart 19.4 kB, ScatterChart 18.9 kB,
 BoxPlot 18.6 kB, everything in `/charts` 31.3 kB brotli (line 60).
+
+## W4 Grids, flows and panels (2026-12-24)
+
+**Built:** `Cells` with Heatmap (rows by columns, each cell coloured by value: the sequential ramp in
+up to seven nice steps, or with `midpoint` the diverging pair, grey at the midpoint, three steps
+each side; the legend is the scale; two rows for one cell add up). `Days` with CalendarHeatmap (a
+column a week, a row a weekday in the locale's order, Monday in en-GB and Sunday in en-US; months
+named over the week their first day falls in, the year on the first and on January; every day in
+the range drawn, days without data as gaps; days counted in the chart's time zone; the readout
+heads each cell with its full date). `Steps` with WaterfallChart (each change floats from the
+running total, rises `pos-2`, falls `neg-2`, `total` rows and `end` stand on zero in grey, thin
+connectors at each running total; the table and readout add the running total; signed value
+labels, every one or none). `Stages` with FunnelChart (horizontal bars from the widest, one hue
+stepping lighter, each labelled with its count and its share of the stage before; that share is a
+table column and a readout line). `SmallMultiples` (server-safe, no hooks): one panel a group in a
+grid that wraps with the width, one shared nice y range (or `independent`, `zero`), one legend
+above with colours held per series, the render function given `{title, data, yDomain, colors,
+legend: false, endLabels: false, height, locale}`. Core: `calendar.ts` (a day's week start,
+weekday and date in a zone and locale; up to 1,100 days; short weekday names). `layers/heat.ts`
+(the cell scale and shared cell geometry; not `cells.ts`, which clashed with `Cells.tsx` on file
+systems that ignore case, as the existing guard test caught).
+
+**Frame additions:** grid mode (`Prepared.rows`): rows named in the left gutter (widest name, up to
+40% of the width), the height from the rows (`rowHeight`, 28 for a heatmap, 20 for a calendar),
+no value axis or zero line; `bandPadding` (cells touch, a 2px surface ring between them); `colTicks`
+(column labels at chosen columns, skipped when they would overlap); `readoutOne` and `readoutLabel`
+(the readout shows the one cell); `headingAt` (a layer heads the readout, by x value). `paintAt`
+now takes the x value, not the index (an index into a layer's own points would misalign once a
+layer drops a point). `endLabels: false` on any chart (panels share one legend). Category axes now
+shorten a long name before they skip every other one, while each category has 56px or more ("Wages,
+a…" beside every bar, rather than every other bar unnamed). Diverging legends write a range as
+"-2 °C to -1 °C" (`between`), not with a dash between two minus signs. New labels: `week`,
+`calendar`, `rise`, `fall`, `running`, `ofPrevious`, `between`.
+
+**Deviations:** waterfall totals are muted grey, not categorical slot 1, which sits too close to the
+rises' `pos-2` blue. Calendar and heatmap cells may be narrower than 24px on a phone (a year is 53
+columns); the pointer picks the nearest column and the keys step a cell at a time, so every cell is
+still reachable. Waterfall value labels hide below the width where every one fits its band (the
+readout and table still carry them). Heatmap and calendar have no `orientation`.
+
+**Checks:** `npm run check` green (943 tests: 12 component and 1 server-render added for W4, 2 core
+calendar); contrast passes in both modes; check-dist 125 client, 177 server-safe modules (`SmallMultiples`
+and `heat.ts` server-safe). Screenshots at 900 and 390 light and 900 dark looked over (fixed: waterfall
+labels colliding at 390, every other category unnamed, line names repeated in every panel, the
+diverging legend's double minus). **Size:** Heatmap 18.7 kB, WaterfallChart 18.7 kB, FunnelChart
+18.5 kB, everything in `/charts` 34.9 kB brotli (line 60).

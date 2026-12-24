@@ -58,6 +58,16 @@ export interface ChartLabels {
   lowest: string
   highest: string
   outliers: string
+  /** Calendars: the weeks column, and the summary. */
+  week: string
+  calendar: string
+  /** Waterfalls and funnels. */
+  rise: string
+  fall: string
+  running: string
+  ofPrevious: string
+  /** A range whose ends may be negative ("-2 °C to -1 °C"). */
+  between: string
 }
 
 export const defaultLabels: ChartLabels = {
@@ -104,4 +114,11 @@ export const defaultLabels: ChartLabels = {
   lowest: 'Lowest (within 1.5 × IQR)',
   highest: 'Highest (within 1.5 × IQR)',
   outliers: 'Outliers',
+  week: 'Week starting',
+  calendar: '{kind}, {from} to {to}; values {min} to {max}.',
+  rise: 'Rise',
+  fall: 'Fall',
+  running: 'Running total',
+  ofPrevious: 'Of the stage before',
+  between: '{from} to {to}',
 }
