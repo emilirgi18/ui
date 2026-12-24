@@ -275,3 +275,25 @@ dark) and the 50,000-point line and scatter (900 and 390, light and dark) looked
 squares that merged into solid bands, now 3px; the story's sizes rounded to whole metres, which
 drew stripes). **Size:** LineChart 20.9 kB, ScatterChart 20.84 kB, everything in `/charts`
 36.93 kB brotli (line 60).
+
+## W6 Release prep (2026-12-24)
+
+**T6.1:** README "Charts: `@emilirgi/ui/charts`" before the React Hook Form section: the table of
+ready-mades, data, no second axis (`index`), your own mix, reading without the picture, live data
+(an `EventSource` example), large data, and when not to draw a chart; a minor changeset; the
+ADR-023 built update (the W0 change to point 8, the live name, the two-step frame, the frame modes,
+the deviations). Every export the changeset names was checked against `src/charts/index.ts`; the
+README's table sentence was corrected (the table shows the first 1,000 rows; the CSV has all).
+
+**T6.2:** `npm run check` green (958 tests, with the slot fix from the security review); story sweep
+275 × 2 themes, 0 violations; geometry of the 234 stories `main` has, at 390, 820 and 1440, at
+100% and 200% text: 702 views each, identical. A page of ten charts (line, bars, pie, 8,000-point
+scatter, heatmap, calendar in Europe/Tallinn, waterfall, small multiples, a live line) server-
+rendered under `default-src 'self'; style-src 'self'; script-src 'self'`, with no script and then
+hydrated, in Chromium and Firefox: every chart, plot, mark and table there before the script, no
+`style` attribute, no CSP violation, no console error or hydration warning; after the script, the
+canvas, Pause, ten CSV buttons and the keys' readout. All 41 chart stories at 320 and at 320 with
+200% text (Chromium), and at 320, 390 and 1440 (Firefox, 123 views): no sideways scroll, no
+console error. Firefox reports an inner `<svg>`'s box as its whole viewport (the pie's centred
+`<svg x="50%">` runs past the edge, empty) or unscaled (the `preserveAspectRatio="none"` plot);
+screenshots show the marks where Chromium draws them, so these are no overflow.

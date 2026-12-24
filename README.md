@@ -889,6 +889,116 @@ card only as text ("Visa ending 4242"): card fields belong to your payment provi
 script. Nothing else in the package imports the account parts; their styles are in
 `@emilirgi/ui/account.css`, which `styles.css` takes in.
 
+## Charts: `@emilirgi/ui/charts`
+
+Charts drawn in our own SVG, with no chart library underneath: ready-made charts for the common
+jobs, and a `Chart` frame you fill with layers when a ready-made is not enough. They take your rows
+as they are, draw on the server (a cached page shows the chart before any script), and read in
+light and dark from the `chart-*` colour tokens. Nothing else in the package imports them, so an
+app that never draws a chart never loads one.
+
+```tsx
+import { LineChart } from '@emilirgi/ui/charts'
+
+export function Orders({ rows }) {
+  return (
+    <LineChart
+      title="Orders a week"
+      description="Shop and app, from the order book"
+      data={rows}
+      x="week"
+      y={['shop', 'app']}
+      format={{ maximumFractionDigits: 0 }}
+    />
+  )
+}
+```
+
+| Chart                               | For                                                                                                 |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `BarChart`                          | Amounts by category: grouped, stacked, 100% or diverging; `orientation="horizontal"` for long names |
+| `LineChart`, `AreaChart`            | Change over time or any ordered x; `band` shades a low–high range; areas stack or show shares       |
+| `PieChart`, `DonutChart`            | One whole in up to 6 parts plus "Other", each labelled with its share                               |
+| `SegmentedBar`                      | The same as a pie in one thin bar, where a card has no room (server-safe)                           |
+| `ScatterChart`                      | Two numbers a row; `size` makes bubbles, `trend` adds a least-squares line a group                  |
+| `Histogram`, `BoxPlot`, `StripPlot` | How values spread: bins, quartiles and outliers, or every value as a dot                            |
+| `Heatmap`, `CalendarHeatmap`        | A value for each row and column, or each day, by colour; `midpoint` for change either side          |
+| `WaterfallChart`                    | How a total is built from rises and falls                                                           |
+| `FunnelChart`                       | Stages in order, each with its share of the one before                                              |
+| `BulletChart`, `DumbbellChart`      | A measure against ranges and a target; two values a row and the gap between them                    |
+| `SmallMultiples`                    | One small chart a group, on one shared scale (server-safe)                                          |
+| `Sparkline`                         | A small line beside a number, with no axes (server-safe)                                            |
+
+**Data.** `data` is your rows; `x` and `y` name fields, or are functions of the row. `x` may be
+dates (ISO strings, `Date` or milliseconds), numbers or categories, found from the values or set
+with `xScale`; times are placed in `timeZone` (UTC unless you set one, so the server and the page
+agree) and words and numbers written for `locale` (`en-GB` by default). `y` takes one field,
+several (`['shop', 'app']`, one series each) or series objects (`{ key, y, label, color }`);
+`seriesBy` splits long rows (one row a series a date) into series instead, and `aggregate` adds up
+rows that share an x. A missing or non-numeric value is a gap: a line breaks (`gaps="connect"`
+joins it), a bar draws nothing and the table says "No value". Series past `maxSeries` (8) fold into
+"Other". A series keeps its colour by key across charts and filters; `colors` pins a key to a slot
+and `highlight` greys the rest.
+
+**No second axis.** Two measures with different units get two charts (`SmallMultiples`), or
+`index` sets every series to 100 at its first value (or `index={{ at, base }}`), so they share one
+scale honestly.
+
+**Your own mix.** `Chart` takes the same options and draws its layers on one set of axes:
+`Bars`, `Line`, `Area`, `Band`, `ReferenceLine`, `Points` and the rest are exported, and every
+ready-made is a few lines over them.
+
+```tsx
+import { Bars, Chart, Line, ReferenceLine } from '@emilirgi/ui/charts'
+
+;<Chart
+  title="Rainfall and the average"
+  data={months}
+  x="month"
+  format={{ style: 'unit', unit: 'millimeter' }}
+>
+  <Bars y="rain" />
+  <Line y={[{ key: 'normal', y: 'normal', label: '1991–2020 average' }]} />
+  <ReferenceLine y={50} label="Flood watch" />
+</Chart>
+```
+
+**Reading it without the picture.** Every chart has a plain summary as its name, a "Show the data as
+a table" view of every value (with a CSV download once the page runs) and a legend for two or more
+series that also names lines at their ends when they sit apart, so no series is told by colour
+alone. The plot is one stop in the tab order: the arrow keys move value to value (and series to
+series), Home and End jump to the ends, Escape hides the readout, and what the readout shows is read
+out. A pointer or a tap shows the same readout. Every word the charts write is in `labels` (all of
+them exported as `chartLabels`) for another language.
+
+**Live data.** `useRollingData` keeps a moving window of rows your app pushes from its own source
+(a socket, polling) and lands every push within a frame as one update; `live` on a chart adds a
+Pause button that holds the drawing still while rows go on arriving, and keeps the keys on the same
+x value as the window moves. Arriving values are not read out; the readout and the table give the
+current ones.
+
+```tsx
+const [rows, push] = useRollingData({ keep: 600 })
+useEffect(() => {
+  const source = new EventSource('/readings')
+  source.onmessage = (e) => push(JSON.parse(e.data))
+  return () => source.close()
+}, [push])
+return <LineChart title="Requests a second" data={rows} x="t" xScale="time" y="requests" live />
+```
+
+**Large data.** Lines and areas of any length stay SVG, cut to each pixel column's first, lowest,
+highest and last values, which draws exactly what every point would. Scatter and strip marks move to
+a canvas past 5,000 once the page runs (`renderer="svg"` or `"canvas"` to choose), coloured from
+the same tokens and drawn again when the theme changes; before the script, the server sends one dot
+a 4px cell. The table shows the first 1,000 rows and says how many there are; the CSV download has
+every row.
+
+**When not to draw one.** A single number reads best as a `Stat` or `StatCard`, with a `Sparkline`
+beside it. A whole in more than six parts, or parts close in size, reads better as ranked bars
+(`BarChart` with `orientation="horizontal"`) than as a pie; in a tight card, a `SegmentedBar`. Two
+measures that seem to need two axes are two charts. Charts never animate.
+
 ## Forms with React Hook Form
 
 ```bash

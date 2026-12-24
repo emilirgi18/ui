@@ -109,3 +109,36 @@ and line; the legend, readout and table list every series), in one render, on th
   script), ADR-021 (dark tokens and `data-theme="system"`).
 - Constrains later chart work: new layers carry a `chartLayer` descriptor; x positions stay
   fractions.
+
+## Update 2026-12-24: built
+Built on branch `wave-12` in six batches (W0 spike, then W1–W5). What the build changed or added:
+- **Point 8, changed by the W0 measurements:** lines and areas stay SVG at any length. They are cut
+  per pixel column to the first, lowest, highest and last value (M4), which draws the same pixels as
+  every point and was faster than a canvas (50,000 points: 55 ms SVG against 11 s for a canvas
+  line). This replaces largest-triangle thinning. The canvas is for scatter and strip marks only,
+  past 5,000 once the script runs or with `renderer="canvas"`: one path a series, then past 20,000
+  3px squares written straight into the pixel buffer (tracing 50,000 squares as paths took 60 ms). Before the script, and where a canvas is refused, those layers send one dot a 4px cell.
+  The canvas reads colours from hidden SVG probes wearing the series' classes, so the tokens and the
+  theme decide, and draws again on a resize or a theme switch.
+- **Point 9, added:** while a live chart runs, the plot's name says what it is and that Pause holds it
+  still, since the summary with values would change every frame; paused, the summary returns. The
+  cursor keeps its x value as the window moves (the oldest once its own has gone). Pause is first in
+  tab order, after the script.
+- **The frame is built in two steps**, measured on 50,000 points: layers are prepared once per props
+  (`prepareLayers`) and laid out once per width (`buildChart`), and what depends on the data alone
+  (x values, the order of items, each series' lookup, the table's rows) is kept for that data, so a
+  pointer or key move draws only the readout (one frame) and a new width takes about 45 ms in
+  Chromium and Firefox (230 ms before). New data of that size costs about 100 ms more to prepare.
+- **Frame modes the plan did not name:** items (scatter and strip: one mark a row, read in order),
+  polar (pie and donut: no axes, every arrow steps through the slices) and grid (heatmap and
+  calendar: rows named in the gutter, one cell in the readout). Layers supply their own legend,
+  summary, readout rows and swatches.
+- **Formats an engine refuses** (a unit it lacks) fall back to plain numbers instead of throwing.
+- **File names:** a helper first built as `layers/cells.js` beside `layers/Cells.js` was renamed
+  `heat.js`; the existing case-clash test caught it.
+- **Deviations, for the owner:** `BarChart` labels values with `valueLabels`, not `labels="end"`;
+  new `chart-on-*` tokens (text on a filled mark) joined the colour set; histogram bars are square
+  (they abut on a continuous axis); box and strip plots are vertical only; waterfall totals are
+  muted grey, not slot 1 (too near the rises' blue); heatmap and calendar cells may be under 24px
+  wide on a phone, so the pointer picks the nearest column and the keys reach every cell; waterfall
+  value labels show only when every one fits (the table and readout give them otherwise).
