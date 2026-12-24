@@ -3,6 +3,18 @@
 **Phase:** Released: 0.4.0 on npm (latest). Wave 11 and the choices fix merged into `main` and pushed on the owner's word (2026-12-24); Version PR #9 then covers waves 7–11 and the fixes. Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-24
 
+## Wave 12: charts (2026-12-24)
+**Phase:** 1 Strategy complete. The owner chose every extra group, pie and donut, our own SVG, live
+and very large data, a core with layers, one wave in batches, and `index` in place of two y-axes;
+spec approved ("Spec is a go", 2026-12-24): `specs/2026-12-24-wave-12-design.md`, branch `wave-12`
+from `main` at `a06f5e0`. Notes: `decisions/*/wave-12.md`. The owner is asked before `/charts`
+passes 60 kB, and for merging and pushing.
+
+| Batch | Tasks | State |
+|---|---|---|
+| 1 Strategy | CTO and product notes | done |
+| 2 Design | ADR-023, architect and staff engineer notes | next |
+
 ## Wave 11: accounts and onboarding (2026-12-23)
 **Phase:** 6 Delivered 2026-12-24: verified (QA pass `reviews/2026-12-23-wave-11-qa-report.md`, security pass `reviews/2026-12-23-wave-11-security-review.md`), the choices fix after it, **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `fa73f06`). Ships in 0.5.0 with waves 7–10 when the owner publishes Version PR #9. The owner asked for the whole wave
 in one go ("W11 do it the whole W"); spec approved ("Spec is a go", 2026-12-23):

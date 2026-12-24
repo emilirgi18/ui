@@ -1,6 +1,18 @@
 # Handoff
 
-**From:** DevOps (wave 11 merge) · **To:** the owner (publish, when they choose)
+**From:** CTO + Product Manager (wave 12, strategy) · **To:** Architect + Staff Engineer
+
+- **Spec:** `specs/2026-12-24-wave-12-design.md` (approved 2026-12-24). Branch `wave-12`.
+- **Decided (owner):** every extra chart group, pie and donut, our own SVG with no new dependency,
+  live and very large data, a core frame with layers and ready-mades, one wave in batches, `index`
+  in place of two y-axes. Notes: `decisions/cto/wave-12.md`, `decisions/product-manager/wave-12.md`.
+- **Next:** ADR-023 and the design notes; then planning; then W0–W6 without stops. Ask the owner only
+  if `/charts` would pass 60 kB, and for merging and pushing.
+- **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
+
+## History
+
+### From: DevOps (wave 11 merge) · To: the owner (publish, when they choose)
 
 - **Done:** wave 11 and the choices fix merged into `main` (a fast-forward from `fa73f06` to the
   verified branch) and pushed on the owner's word ("Yes, merge and push", 2026-12-24). The push
@@ -10,8 +22,6 @@
 - **Open:** SearchField's Clear is 36px on a touch screen (since wave 1); before the script, Tab
   enters a RadioGroup on the server's choice (`decisions/sde/fix-choices-before-script.md`).
 - **Next wave:** the roadmap's next, after a brainstorm with the owner.
-
-## History
 
 ### From: QA + Security (wave 11, verification) · To: the owner (merge and push), then DevOps
 
