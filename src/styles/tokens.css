@@ -129,6 +129,16 @@
   --color-chart-7: #6a4ce2;
   --color-chart-8: #ec4647;
   --color-chart-muted: #8490a2; /* the emphasis grey: "Other", series not highlighted */
+  /* text inside a chart fill (a segment's share): near-black or white, whichever reads at 4.5:1 */
+  --color-chart-on-muted: #0b0b0b;
+  --color-chart-on-1: #0b0b0b;
+  --color-chart-on-2: #0b0b0b;
+  --color-chart-on-3: #0b0b0b;
+  --color-chart-on-4: #0b0b0b;
+  --color-chart-on-5: #0b0b0b;
+  --color-chart-on-6: #ffffff;
+  --color-chart-on-7: #ffffff;
+  --color-chart-on-8: #0b0b0b;
   /* sequential (one hue, light to dark); ordered marks use steps 3–7 */
   --color-chart-seq-1: #cce3fd;
   --color-chart-seq-2: #9dc8f7;
@@ -229,6 +239,15 @@
     --color-chart-7: #9887ef;
     --color-chart-8: #eb6263;
     --color-chart-muted: #6b7788;
+    --color-chart-on-muted: #ffffff;
+    --color-chart-on-1: #0b0b0b;
+    --color-chart-on-2: #0b0b0b;
+    --color-chart-on-3: #0b0b0b;
+    --color-chart-on-4: #0b0b0b;
+    --color-chart-on-5: #0b0b0b;
+    --color-chart-on-6: #0b0b0b;
+    --color-chart-on-7: #0b0b0b;
+    --color-chart-on-8: #0b0b0b;
     --color-chart-seq-1: #0e3d7e;
     --color-chart-seq-2: #1757ac;
     --color-chart-seq-3: #2370cd;
@@ -283,6 +302,15 @@
       --color-chart-7: #9887ef;
       --color-chart-8: #eb6263;
       --color-chart-muted: #6b7788;
+      --color-chart-on-muted: #ffffff;
+      --color-chart-on-1: #0b0b0b;
+      --color-chart-on-2: #0b0b0b;
+      --color-chart-on-3: #0b0b0b;
+      --color-chart-on-4: #0b0b0b;
+      --color-chart-on-5: #0b0b0b;
+      --color-chart-on-6: #0b0b0b;
+      --color-chart-on-7: #0b0b0b;
+      --color-chart-on-8: #0b0b0b;
       --color-chart-seq-1: #0e3d7e;
       --color-chart-seq-2: #1757ac;
       --color-chart-seq-3: #2370cd;

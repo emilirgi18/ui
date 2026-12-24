@@ -1,7 +1,13 @@
 // @vitest-environment node
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
+import { AreaChart } from './AreaChart.js'
 import { BarChart } from './BarChart.js'
+import { BulletChart } from './BulletChart.js'
+import { DumbbellChart } from './DumbbellChart.js'
+import { Band } from './layers/Band.js'
+import { ReferenceLine } from './layers/ReferenceLine.js'
+import { SegmentedBar } from './SegmentedBar.js'
 import { Chart } from './Chart.js'
 import { Bars } from './layers/Bars.js'
 import { Line } from './layers/Line.js'
@@ -54,6 +60,35 @@ const charts = () => ({
     </Chart>,
   ),
   spark: renderToString(<Sparkline label="Orders" data={[3, 5, null, 4]} area />),
+  area: renderToString(
+    <AreaChart title="Mix" data={months} x="month" y={['north', 'south']} stack="percent" curve="step" />,
+  ),
+  marks: renderToString(
+    <Chart title="Marked" data={months} x="month">
+      <Band from="Feb" to="Mar" label="Sale" />
+      <Band low={10} high={14} label="Usual" />
+      <Bars y="north" />
+      <ReferenceLine y={20} label="Target" />
+      <ReferenceLine x="Mar" label="Launch" />
+    </Chart>,
+  ),
+  segmented: renderToString(
+    <SegmentedBar
+      label="Spend"
+      size="tall"
+      data={[
+        { k: 'A', v: 5 },
+        { k: 'B', v: 3 },
+        { k: 'C', v: 2 },
+      ]}
+      name="k"
+      value="v"
+    />,
+  ),
+  bullet: renderToString(
+    <BulletChart title="KPIs" data={months} x="month" value="north" target={16} ranges={[10, 15, 25]} />,
+  ),
+  dumbbell: renderToString(<DumbbellChart title="Change" data={months} x="month" from="north" to="south" />),
   empty: renderToString(<LineChart title="Nothing" data={[]} x="day" y="v" />),
 })
 
@@ -94,6 +129,14 @@ describe('charts on the server', () => {
     expect(line).not.toMatch(/NaN|Infinity/)
     expect(bars).not.toMatch(/NaN|Infinity/)
     warn.mockRestore()
+  })
+
+  it('sends a segmented bar whole: every part named, with tooltips, before any script', () => {
+    const { segmented, marks } = charts()
+    expect(segmented).toContain('role="img"')
+    expect(segmented).toContain('aria-label="Spend: A 5 (50%), B 3 (30%), C 2 (20%)"')
+    expect(segmented.match(/<title>/g)).toHaveLength(3)
+    expect(marks).toContain('Sale: Feb to Mar. Usual: 10 to 14. Target: 20. Launch: Mar.')
   })
 
   it('keeps titles and names as text, never as markup', () => {

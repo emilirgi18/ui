@@ -69,8 +69,17 @@ export function linePath(points: readonly Pt[], curve: Curve = 'linear', move = 
 export function areaPath(upper: readonly Pt[], lower: readonly Pt[], curve: Curve = 'linear'): string {
   if (upper.length === 0) return ''
   const back = [...lower].reverse()
-  const step = curve === 'step'
-  return `${linePath(upper, curve)}${linePath(back, step ? 'step' : curve === 'smooth' ? 'smooth' : 'linear', false)}Z`
+  if (curve !== 'step' || back.length === 0)
+    return `${linePath(upper, curve)}${linePath(back, curve, false)}Z`
+  // walking a step-after edge backwards: each value holds from its own x to the next one's, so go
+  // up or down first, then across
+  const [x0, y0] = back[0] as Pt
+  let d = `${linePath(upper, 'step')}L${num(x0)},${num(y0)}`
+  for (let i = 1; i < back.length; i++) {
+    const [x, y] = back[i] as Pt
+    d += `V${num(y)}H${num(x)}`
+  }
+  return `${d}Z`
 }
 
 /** Splits points at gaps (null) into runs; with `connect`, drops the gaps instead. */

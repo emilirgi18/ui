@@ -186,6 +186,14 @@ export const PAIRS = [
     ['chart-pos-2', [g], 3, 'chart rises', undefined, true],
     ['chart-neg-2', [g], 3, 'chart falls', undefined, true],
   ]),
+  ...['muted', 1, 2, 3, 4, 5, 6, 7, 8].map((n) => [
+    `chart-on-${n}`,
+    [`chart-${n}`],
+    4.5,
+    `text inside chart colour ${n}`,
+    undefined,
+    true,
+  ]),
   ...Object.entries(FILLED_BASE).flatMap(([mode, base]) =>
     ['ink', 'muted', 'action', ...STATUS].map((fg) => [
       fg,

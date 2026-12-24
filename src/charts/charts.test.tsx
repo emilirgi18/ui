@@ -2,11 +2,17 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
+import { AreaChart } from './AreaChart.js'
 import { BarChart } from './BarChart.js'
+import { BulletChart } from './BulletChart.js'
 import { Chart } from './Chart.js'
+import { DumbbellChart } from './DumbbellChart.js'
+import { Band } from './layers/Band.js'
 import { Bars } from './layers/Bars.js'
 import { Line } from './layers/Line.js'
+import { ReferenceLine } from './layers/ReferenceLine.js'
 import { LineChart } from './LineChart.js'
+import { SegmentedBar } from './SegmentedBar.js'
 import { Sparkline } from './Sparkline.js'
 
 const months = [
@@ -268,5 +274,172 @@ describe('Sparkline', () => {
     const { container } = render(<Sparkline label="Visits" data={[{ v: null }]} y="v" />)
     expect(screen.getByRole('img')).toHaveAccessibleName('Visits')
     expect(container.querySelector('circle')).toBeNull()
+  })
+})
+
+describe('AreaChart', () => {
+  const rows = [
+    { m: 'Jan', a: 10, b: 30 },
+    { m: 'Feb', a: 20, b: 20 },
+    { m: 'Mar', a: 30, b: 10 },
+  ]
+
+  it('stacks areas, with a 2px line along each edge, and reads the segment under the pointer', () => {
+    const { container } = render(<AreaChart title="Mix" data={rows} x="m" y={['a', 'b']} stack="stacked" />)
+    expect(container.querySelectorAll('[data-layer="area"] path[fill-opacity]')).toHaveLength(2)
+    expect(container.querySelectorAll('[data-layer="area"] path[stroke-width="2"]')).toHaveLength(2)
+    expect(plot()).toHaveAccessibleName(/^Area chart, 2 series: a, b/)
+    // stacked: a legend, not end names
+    expect(screen.getByRole('list')).toHaveTextContent('ab')
+  })
+
+  it('draws 100% areas as shares with the real value beside, on a percent axis', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<AreaChart title="Mix" data={rows} x="m" y={['a', 'b']} stack="percent" />)
+    expect([...container.querySelectorAll('svg text')].map((t) => t.textContent)).toContain('100%')
+    await user.tab()
+    expect(readout(container)).toHaveTextContent('25% · 10')
+    expect(readout(container)).toHaveTextContent('75% · 30')
+  })
+})
+
+describe('Bands and reference lines', () => {
+  const rows = [
+    { d: 'Mon', v: 10, lo: 8, hi: 13 },
+    { d: 'Tue', v: 12, lo: 9, hi: 15 },
+    { d: 'Wed', v: 11, lo: null, hi: 14 },
+  ]
+
+  it('shades a range around a line and lists its low and high in the table', () => {
+    const { container } = render(
+      <LineChart title="Visits" data={rows} x="d" y="v" band={{ low: 'lo', high: 'hi', label: 'Usual' }} />,
+    )
+    expect(container.querySelector('[data-layer="band"] path')?.getAttribute('class')).toContain(
+      'fill-chart-1',
+    )
+    const table = screen.getByRole('table', { hidden: true })
+    expect(within(table).getByRole('columnheader', { name: 'Usual, low', hidden: true })).toBeInTheDocument()
+    expect(within(table).getByRole('columnheader', { name: 'Usual, high', hidden: true })).toBeInTheDocument()
+    // the band widens the value axis to take it in
+    expect([...container.querySelectorAll('svg text')].map((t) => t.textContent)).toContain('15')
+  })
+
+  it('marks a target and a period, drawn and told to screen readers', () => {
+    const { container } = render(
+      <Chart title="Orders" data={months} x="month">
+        <Band from="Feb" to="Mar" label="Sale" />
+        <Bars y="north" />
+        <ReferenceLine y={30} label="Target" />
+      </Chart>,
+    )
+    expect(container.querySelector('[data-layer="reference"]')).toHaveTextContent('Target')
+    expect(container.querySelector('[data-layer="band"]')).toHaveTextContent('Sale')
+    expect(plot()).toHaveAccessibleDescription(/^Sale: Feb to Mar\. Target: 30\. Arrow keys/)
+    // the target is inside the value axis
+    expect([...container.querySelectorAll('svg text')].map((t) => t.textContent)).toContain('30')
+  })
+
+  it('shades a target range across the plot', () => {
+    render(
+      <Chart title="Temperature" data={rows} x="d">
+        <Band low={9} high={12} label="Comfort" />
+        <Line y="v" />
+      </Chart>,
+    )
+    expect(plot()).toHaveAccessibleDescription(/^Comfort: 9 to 12\./)
+  })
+})
+
+describe('SegmentedBar', () => {
+  const spend = [
+    { channel: 'Search', eur: 4200 },
+    { channel: 'Social', eur: 2600 },
+    { channel: 'Email', eur: 1300 },
+    { channel: 'Print', eur: 0 },
+    { channel: 'Radio', eur: 900 },
+    { channel: 'Events', eur: 500 },
+    { channel: 'Outdoor', eur: 300 },
+    { channel: 'Podcasts', eur: 200 },
+  ]
+
+  it('names every part with its amount and share, largest first, the rest in "Other"', () => {
+    const { container } = render(
+      <SegmentedBar
+        label="Spend by channel"
+        data={spend}
+        name="channel"
+        value="eur"
+        format={{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }}
+      />,
+    )
+    expect(screen.getByRole('img')).toHaveAccessibleName(
+      'Spend by channel: Search €4,200 (42%), Social €2,600 (26%), Email €1,300 (13%), Radio €900 (9%), Events €500 (5%), Other €500 (5%)',
+    )
+    // a part at zero draws nothing; each part has a tooltip
+    expect(container.querySelectorAll('title')).toHaveLength(6)
+    expect(container.querySelector('g:last-of-type')).toHaveClass('fill-chart-muted')
+    expect(screen.queryByRole('list')).not.toBeInTheDocument()
+  })
+
+  it('prints shares inside a tall bar where they fit, and the rest in its legend', () => {
+    const { container } = render(
+      <SegmentedBar label="Spend" size="tall" data={spend} name="channel" value="eur" />,
+    )
+    const inside = [...container.querySelectorAll('svg text')].map((t) => t.textContent)
+    expect(inside).toEqual(['42%', '26%'])
+    const legend = screen.getByRole('list')
+    expect(within(legend).getAllByRole('listitem')).toHaveLength(6)
+    expect(legend).toHaveTextContent('Email13%Radio9%')
+  })
+})
+
+describe('BulletChart and DumbbellChart', () => {
+  const kpis = [
+    { kpi: 'Revenue', value: 270, target: 250 },
+    { kpi: 'Profit', value: 22, target: 27 },
+  ]
+
+  it('draws a bar, a target and grey ranges a row, and reads them all', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <BulletChart
+        title="This quarter"
+        data={kpis}
+        x="kpi"
+        value="value"
+        target="target"
+        ranges={[150, 225, 300]}
+      />,
+    )
+    expect(container.querySelectorAll('[data-layer="bullet"] .fill-chart-1')).toHaveLength(2)
+    expect(container.querySelectorAll('[data-layer="bullet"] .fill-ink')).toHaveLength(2)
+    expect(screen.getByRole('list')).toHaveTextContent('ValueTargetPoorFairGood')
+    await user.tab()
+    expect(readout(container)).toHaveTextContent('Revenue270Value250Target150Poor225Fair300Good')
+  })
+
+  it('joins before and after, and moves between them with left and right', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <DumbbellChart
+        title="Wait in minutes"
+        data={[
+          { clinic: 'Tartu', y2026: 40, y2027: 25 },
+          { clinic: 'Pärnu', y2026: 30, y2027: 35 },
+        ]}
+        x="clinic"
+        from="y2026"
+        to="y2027"
+        fromLabel="2026"
+        toLabel="2027"
+      />,
+    )
+    expect(container.querySelectorAll('[data-layer="dumbbell"] circle')).toHaveLength(4)
+    await user.tab()
+    await user.keyboard('{ArrowRight}')
+    expect(readout(container)).toHaveTextContent('Tartu402026252027')
+    act(() => undefined)
+    await user.keyboard('{ArrowDown}')
+    expect(readout(container)).toHaveTextContent('Pärnu')
   })
 })

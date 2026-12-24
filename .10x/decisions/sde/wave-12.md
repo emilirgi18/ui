@@ -105,3 +105,28 @@ horizontal bars, one date on a short time axis at 390, a doubled diverging range
 **Size:** Sparkline 1.51 kB, BarChart 17.8 kB, LineChart 17.0 kB, everything in `/charts`
 19.6 kB brotli (line 60). Most of it is `@internationalized/date` (time axes need it); no
 tailwind-merge, no React Aria.
+
+## W2 Bars, lines and areas (2026-12-24)
+
+**Built:** `Area` and AreaChart (see-through washes from zero, stacked, 100%; linear, smooth and
+step; names at the ends when unstacked); `Band` (a range around a line from two fields, a target
+range from two numbers, a period from `from` to `to`); `ReferenceLine` (`y` or `x`, a label with a
+surface halo); LineChart's `band`; SegmentedBar (server-safe: thin 8px with round ends, tall 28px
+with shares inside where they fit and the rest in its legend, "Other" past 6, tooltips by SVG
+`<title>`, every part in its accessible name); `Bullet` and BulletChart (a thin bar over up to three
+grey ranges, a target tick, every part in the readout and table); `Dumbbell` and DumbbellChart
+(two steps of the sequential blue, joined by a line). Stacked, 100% and diverging bars and the
+combo were built in W1 and got their stories there.
+
+**Frame additions:** `Prepared.table` (columns the table adds: a band's low and high),
+`Prepared.notes` (what screen readers hear about marks with no series: "Target: 420."), read
+through the plot's `aria-describedby` before the keys; `Prepared.perRow` (a bullet or dumbbell row
+is one mark tall); `Series.swatch` (a target is a line in the legend); a series with its own paint
+takes no colour slot. Text inside a fill uses new tokens `--color-chart-on-1…8` and `-on-muted`
+(near-black or white, whichever reads at 4.5:1; contrast pairs added, all pass in both modes).
+The step area's lower edge walks back vertical-then-across (it was mirrored).
+
+**Checks:** `npm run check` green (900 tests; 9 component and 1 server-render added for W2); story
+sweep 256 × 2 themes, 0 violations; screenshots at 900 and 390, light and dark (fixed: bullet and
+dumbbell rows were sized as one bar a series). **Size:** Sparkline + SegmentedBar 2.71 kB (line 5),
+AreaChart 18.1 kB, everything in `/charts` 23.7 kB (line 60).

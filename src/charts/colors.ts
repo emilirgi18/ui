@@ -26,6 +26,19 @@ export const STROKE = [
   'stroke-chart-8',
 ] as const
 
+/** Text inside a fill: near-black or white, whichever reads at 4.5:1 on that colour. */
+export const ON = [
+  'fill-chart-on-muted',
+  'fill-chart-on-1',
+  'fill-chart-on-2',
+  'fill-chart-on-3',
+  'fill-chart-on-4',
+  'fill-chart-on-5',
+  'fill-chart-on-6',
+  'fill-chart-on-7',
+  'fill-chart-on-8',
+] as const
+
 export const BG = [
   'bg-chart-muted',
   'bg-chart-1',
@@ -86,6 +99,7 @@ const clamp = (slot: number) => (slot >= 0 && slot <= 8 ? Math.round(slot) : 0)
 export const fill = (slot: number) => FILL[clamp(slot)] as string
 export const stroke = (slot: number) => STROKE[clamp(slot)] as string
 export const bg = (slot: number) => BG[clamp(slot)] as string
+export const onFill = (slot: number) => ON[clamp(slot)] as string
 
 /** A series' fill, background and stroke classes: its own paint, or its slot's. */
 export const paintOf = (s: { slot: number; paint?: { fill: string; bg: string; stroke?: string } }) => ({

@@ -56,4 +56,6 @@ export interface Series {
   paint?: { fill: string; bg: string; stroke?: string }
   /** The drawn value's words when it differs from the value (an index, a share), shown before it. */
   yFormat?: (y: number) => string
+  /** The legend swatch, when it differs from the layer's (a bullet's target is a line). */
+  swatch?: 'block' | 'line' | 'dot'
 }

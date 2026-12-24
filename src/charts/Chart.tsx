@@ -229,8 +229,9 @@ export function Chart<R>(props: ChartProps<R>) {
   const { frame, layers, series, labels } = built
   const horizontal = frame.orientation === 'horizontal'
   const swatchOf = new Map<string, Swatch>()
-  for (const p of layers) for (const s of p?.series ?? []) swatchOf.set(s.key, p?.swatch ?? 'block')
-  const tableSeries = [...series, ...built.dropped]
+  for (const p of layers)
+    for (const s of p?.series ?? []) swatchOf.set(s.key, s.swatch ?? p?.swatch ?? 'block')
+  const tableSeries = [...series, ...built.dropped, ...built.table]
   const crosshair = layers.some((p) => p?.crosshair)
 
   const keyOf = (c: Cursor) => series[Math.min(c.si, series.length - 1)]?.key
@@ -411,7 +412,7 @@ export function Chart<R>(props: ChartProps<R>) {
             role="application"
             aria-roledescription={labels.chart}
             aria-label={built.summary}
-            aria-describedby={`${id}-keys`}
+            aria-describedby={built.notes.length ? `${id}-notes ${id}-keys` : `${id}-keys`}
             tabIndex={0}
             onKeyDown={onKeyDown}
             onPointerMove={onPointerMove}
@@ -496,6 +497,11 @@ export function Chart<R>(props: ChartProps<R>) {
             </svg>
           )}
         </div>
+      )}
+      {built.notes.length > 0 && (
+        <p id={`${id}-notes`} hidden>
+          {built.notes.map((n) => `${n}.`).join(' ')}
+        </p>
       )}
       <p id={`${id}-keys`} hidden>
         {labels.keys}

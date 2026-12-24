@@ -24,6 +24,23 @@ export interface ChartLabels {
   x: string
   /** A single series' name when it has none. */
   value: string
+  /** A band's name when it has none, and its two table columns. */
+  range: string
+  low: string
+  high: string
+  /** A reference line's name when it has none. */
+  reference: string
+  /** What screen readers hear about a reference line, a target band and a period. */
+  noteLine: string
+  noteBand: string
+  /** A bullet chart's target and its three grey ranges. */
+  target: string
+  poor: string
+  fair: string
+  good: string
+  /** A dumbbell chart's two ends. */
+  before: string
+  after: string
 }
 
 export const defaultLabels: ChartLabels = {
@@ -45,4 +62,16 @@ export const defaultLabels: ChartLabels = {
   notIndexed: "{series} can't be indexed: it starts at zero or below",
   x: 'x',
   value: 'Value',
+  range: 'Range',
+  low: '{name}, low',
+  high: '{name}, high',
+  reference: 'Reference',
+  noteLine: '{name}: {value}',
+  noteBand: '{name}: {from} to {to}',
+  target: 'Target',
+  poor: 'Poor',
+  fair: 'Fair',
+  good: 'Good',
+  before: 'Before',
+  after: 'After',
 }

@@ -62,7 +62,7 @@ export interface FrameOptions<R> {
 
 /** Bars side by side in one category: a stacked layer draws one, a grouped one a bar a series. */
 const barsPerRow = (layers: (Prepared | null)[]) =>
-  Math.max(1, ...layers.map((p) => (p?.band ? (p.stacked ? 1 : p.series.length) : 1)))
+  Math.max(1, ...layers.map((p) => (p?.band ? (p.perRow ?? (p.stacked ? 1 : p.series.length)) : 1)))
 
 export interface Tick {
   pos: number
@@ -107,6 +107,9 @@ export interface Built {
   /** Every drawn series, in layer order. */
   series: Series[]
   dropped: Series[]
+  /** Columns the table view adds after the series (bands, ranges). */
+  table: Series[]
+  notes: string[]
   labels: ChartLabels
   left: number
   right: number
@@ -167,18 +170,26 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
 
   // colours follow the series key across every layer
   const everyone = raw.flatMap((p) => (p ? [...p.series, ...p.dropped] : []))
-  const slots = new Map(assignSlots(everyone, options.colors, options.highlight).map((s) => [s.key, s.slot]))
+  // a series with its own paint (diverging tones, a target) takes no slot
+  const slots = new Map(
+    assignSlots(
+      everyone.filter((s) => !s.paint),
+      options.colors,
+      options.highlight,
+    ).map((s) => [s.key, s.slot]),
+  )
   const withSlot = (s: Series) => ({ ...s, slot: s.other ? 0 : (slots.get(s.key) ?? s.slot) })
   const layers = raw.map(
     (p) => p && { ...p, series: p.series.map(withSlot), dropped: p.dropped.map(withSlot) },
   )
   const series = layers.flatMap((p) => p?.series ?? [])
   const dropped = layers.flatMap((p) => p?.dropped ?? [])
+  const table = layers.flatMap((p) => p?.table ?? [])
 
-  const xs = xValues([...series, ...dropped], xKind)
+  const xs = xValues([...series, ...dropped, ...table], xKind)
   const xIdx = new Map(xs.map((v, i) => [v, i]))
   const lookup = new Map<string, Map<XValue, Point>>()
-  for (const s of [...series, ...dropped]) lookup.set(s.key, new Map(s.points.map((p) => [p.x, p])))
+  for (const s of [...series, ...dropped, ...table]) lookup.set(s.key, new Map(s.points.map((p) => [p.x, p])))
 
   const band = xKind === 'band' || layers.some((p) => p?.band)
   const point = xKind === 'point' && !layers.some((p) => p?.band)
@@ -345,7 +356,7 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
   const formatOf = (key: string) => {
     let f = formats.get(key)
     if (!f) {
-      const s = series.find((t) => t.key === key) ?? dropped.find((t) => t.key === key)
+      const s = [...series, ...dropped, ...table].find((t) => t.key === key)
       formats.set(key, (f = numberFormatter(locale, s?.format ?? options.format)))
     }
     return f
@@ -396,6 +407,8 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
     layers,
     series,
     dropped,
+    table,
+    notes: layers.flatMap((p) => p?.notes?.({ x: xText, y: formatOf('') }) ?? []),
     labels,
     left,
     right,

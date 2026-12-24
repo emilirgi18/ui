@@ -355,10 +355,10 @@
     "limit": "32 kB"
   },
   {
-    "name": "Sparkline (server-safe)",
+    "name": "Sparkline + SegmentedBar (server-safe)",
     "path": "dist/charts/index.js",
-    "import": "{ Sparkline }",
-    "limit": "4 kB",
+    "import": "{ Sparkline, SegmentedBar }",
+    "limit": "5 kB",
     "ignore": ["react", "react-dom"]
   },
   {
@@ -372,6 +372,13 @@
     "name": "LineChart",
     "path": "dist/charts/index.js",
     "import": "{ LineChart }",
+    "limit": "40 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "AreaChart",
+    "path": "dist/charts/index.js",
+    "import": "{ AreaChart }",
     "limit": "40 kB",
     "ignore": ["react", "react-dom"]
   },

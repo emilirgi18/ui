@@ -56,6 +56,8 @@ export interface Prepared {
   hit?: (frame: Frame, fx: number, py: number) => Hit | null
   /** The layer draws stacked values. */
   stacked?: boolean
+  /** Marks side by side in one category, when not one a series (a bullet's row is one). */
+  perRow?: number
   /** The layer would like its series named at the right edge, in place of the legend (lines). */
   ends?: boolean
   /** The pointer reads every series at the nearest x (a crosshair), as on lines and areas. */
@@ -64,6 +66,10 @@ export interface Prepared {
   axis?: { format?: NumberFormat; abs?: boolean }
   /** Room the layer's labels need beyond the plot: above it, or to its right. */
   room?: { top?: number; right?: number }
+  /** More columns for the table view (a band's low and high, a bullet's ranges): not drawn as series. */
+  table?: Series[]
+  /** Words for screen readers about marks with no series ("Target: 150"), in the chart's own words. */
+  notes?: (words: { x: (v: XValue) => string; y: (v: number) => string }) => string[]
 }
 
 export interface LayerDescriptor<P = never> {
