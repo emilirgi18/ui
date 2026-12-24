@@ -1,6 +1,19 @@
 # Handoff
 
-**From:** QA + Security (wave 12, verification) · **To:** the owner (merge and push), then DevOps
+**From:** DevOps (wave 12 merge) · **To:** the owner (publish, when they choose)
+
+- **Done:** wave 12 (charts, `@emilirgi/ui/charts`) merged into `main` (a fast-forward from
+  `a06f5e0` to the verified branch) and pushed on the owner's word ("Yes, merge and push",
+  2026-12-24). The push updates Version PR #9, which then covers waves 7–12 and the fixes (0.5.0:
+  wave 12's minor changeset and the earlier ones).
+- **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
+- **Open:** SearchField's Clear is 36px on a touch screen (since wave 1); before the script, Tab
+  enters a RadioGroup on the server's choice (`decisions/sde/fix-choices-before-script.md`).
+- **Next wave:** the roadmap's next, after a brainstorm with the owner.
+
+## History
+
+### From: QA + Security (wave 12, verification) · To: the owner (merge and push), then DevOps
 
 - **Verdict:** QA pass, security pass after one fix (`1729026`: colour slots read the `colors`
   map's own keys only). Reports: `reviews/2026-12-24-wave-12-qa-report.md`,
@@ -11,8 +24,6 @@
 - **Ask the owner:** merge `wave-12` into `main` and push. The push updates Version PR #9 with a
   minor changeset for `/charts`. Never merge PR #9 without the owner's word.
 - **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
-
-## History
 
 ### From: SDE (wave 12, build) · To: QA + Security
 
