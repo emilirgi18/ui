@@ -130,3 +130,46 @@ The step area's lower edge walks back vertical-then-across (it was mirrored).
 sweep 256 × 2 themes, 0 violations; screenshots at 900 and 390, light and dark (fixed: bullet and
 dumbbell rows were sized as one bar a series). **Size:** Sparkline + SegmentedBar 2.71 kB (line 5),
 AreaChart 18.1 kB, everything in `/charts` 23.7 kB (line 60).
+
+## W3 Parts and spread (2026-12-24)
+
+**Built:** `Arcs` with PieChart and DonutChart (a fixed square whose radius follows the height;
+largest first clockwise from 12 o'clock; six named parts and "Other", folding only when two or more
+would go into it; parts of zero or less stay out of the drawing and in the table; 2px surface gaps;
+each share on its slice in `chart-on-N` where it fits, beside it on a leader line where the width
+allows, else in the legend beside the name; colours follow the part, in data order, not its rank;
+the donut's total in the middle; what "Other" holds told to screen readers). `Points` with
+ScatterChart (x and y numbers or time; `seriesBy` up to three groups, the rest "Other"; `size`
+makes bubbles whose area follows the value, with a size key named for the measure; `trend` a
+dashed least-squares line a group, its ends told to screen readers at three significant digits;
+`name` heads the readout and the table). `Bins` with Histogram (nice or set bins written "10–20",
+counts or `share`, up to three groups overlaid as step outlines over a 12% wash). `Boxes` with
+BoxPlot (quartiles, median, whiskers to the last value within 1.5 × IQR, outliers as rings,
+every number in the readout and table; `points` draws every value as a dot under an outlined
+box). `Strip` with StripPlot (a dot a row in its category's column, spread sideways without
+randomness by the nearest free place). Core: `bins.ts` (nice bins, counts closed at the last
+edge), `stats.ts` (quantiles, box numbers, least squares, the sideways spread), `nearest.ts` (a
+grid index for the pointer).
+
+**Frame additions:** items mode (`Prepared.items`): one mark a row, read in order by place then
+value; left and right step through a series, up and down go to the next series' nearest mark;
+the table and CSV list every row (name, series, x, value, more). Pie mode (`polar`): no axes or
+gutters, every arrow key steps through the slices. `paintAt` (the readout swatch in the slice's
+colour), `rowsAt` (a box's quartiles in the readout), `legend` (entries from the layer),
+`summary` (a pie names its parts and shares), `xText` (a bin as a range), `xExtent`, `xTitle`
+(the x axis named under the plot on scatter and histogram), `sizeKey`. `LayerInput` passes the
+app's `colors` and `highlight` for layers that colour parts themselves. Number and date formats
+an engine refuses (a unit it lacks) now fall back to plain numbers instead of throwing: one bad
+option used to take the whole chart down.
+
+**Deviations:** histogram bars are square, no 4px round end: bins abut on a continuous axis and
+are drawn as one path in the width-free viewBox, where corners would stretch. Box and strip
+plots are vertical only for now (ready-mades leave out `orientation`). Scatter past 5,000 points
+is left to W5 (canvas), as planned.
+
+**Checks:** `npm run check` green (928 tests: 42 core, 21 component and 1 server-render added for
+W3); contrast passes in both modes; check-dist 122 client, 170 server-safe modules. Screenshots at
+900 and 390, light and dark, and the readout on a hovered slice and a keyed scatter point, looked
+over (fixed: size key in the chart's format, dots hiding the box, axes unnamed on scatter and
+histogram, trend ends at three decimals). **Size:** PieChart 19.4 kB, ScatterChart 18.9 kB,
+BoxPlot 18.6 kB, everything in `/charts` 31.3 kB brotli (line 60).

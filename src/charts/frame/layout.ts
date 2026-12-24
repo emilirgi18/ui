@@ -28,7 +28,7 @@ import type {
 } from '../core/types.js'
 import { defaultLabels, type ChartLabels } from '../labels.js'
 import type { Found } from './layers.js'
-import type { Frame, LayerInput, Orientation, Prepared } from './types.js'
+import type { Frame, Item, LayerInput, LegendItem, Orientation, Prepared } from './types.js'
 
 export const FONT = 13
 const GAP = 8
@@ -119,6 +119,8 @@ export interface Built {
   zero: number | null
   xText: (x: XValue) => string
   valueText: (series: Series, point: Point | undefined) => string
+  /** The chart's own value format. */
+  format: (value: number) => string
   /** Looks up a series' point at an x. */
   pointAt: (key: string, x: XValue) => Point | undefined
   empty: boolean
@@ -128,6 +130,29 @@ export interface Built {
   xKind: XScaleKind
   /** Line names at the right edge, in place of the legend for those lines. */
   ends: EndLabel[] | null
+  /** Marks one a row (scatter, strip), or null when the keys step through x values. */
+  items: Stop[] | null
+  /** Each series' items (indexes into `items`) in reading order: by x, then by value. */
+  order: Map<string, number[]>
+  /** Each item's place across (0–1). */
+  place: number[]
+  /** A pie or donut: no axes. */
+  polar: boolean
+  /** Legend entries from a layer, in place of one a series. */
+  legend: LegendItem[] | null
+  /** A grid's row names down the left, or null. */
+  rowTicks: Tick[] | null
+  /** A bubble chart's size key. */
+  sizeKey: { label: string; steps: { r: number; text: string }[] } | null
+  /** The x axis' name under the plot, when a layer asks for it. */
+  xTitle?: string
+}
+
+/** An item, the layer it came from and its index there. */
+export interface Stop {
+  item: Item
+  layer: number
+  local: number
 }
 
 const unitOfGaps = (xs: number[]): TimeUnit => {
@@ -165,6 +190,8 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
     format: options.format,
     labels,
     orientation,
+    colors: options.colors,
+    highlight: options.highlight,
   }
   const raw = found.map((f) => (f.descriptor ? f.descriptor.prepare(f.element.props as never, input) : null))
 
@@ -203,9 +230,17 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
   if (layers.some((p) => p?.zero)) [lo, hi] = [Math.min(lo, 0), Math.max(hi, 0)]
   if (!Number.isFinite(lo)) [lo, hi] = [0, 1]
   const [dlo, dhi] = options.yDomain ?? []
+  // a grid of cells: its height follows its rows
+  const grid = layers.find((p) => p?.rows)
   const height =
     options.height ??
-    (horizontal ? Math.max(120, 40 + xs.length * Math.max(36, 14 + barsPerRow(layers) * 22)) : 300)
+    (grid?.rows
+      ? 12 + grid.rows.length * (grid.rowHeight ?? 28) + 28
+      : layers.some((p) => p?.polar)
+        ? 240
+        : horizontal
+          ? Math.max(120, 40 + xs.length * Math.max(36, 14 + barsPerRow(layers) * 22))
+          : 300)
   const top = 12 + Math.max(0, ...layers.map((p) => p?.room?.top ?? 0))
   const bottom = height - 28
   const log = options.yScale === 'log'
@@ -214,13 +249,16 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
 
   // x words
   const dateOnly = timeLike && allMidnight(xs.filter(finite), timeZone)
-  const xText = xFormatter(
-    timeLike ? 'time' : xKind === 'linear' || xKind === 'log' ? 'number' : 'category',
-    locale,
-    timeZone,
-    options.xFormat,
-    dateOnly,
-  )
+  const xText =
+    layers.find((p) => p?.xText)?.xText ??
+    xFormatter(
+      timeLike ? 'time' : xKind === 'linear' || xKind === 'log' ? 'number' : 'category',
+      locale,
+      timeZone,
+      options.xFormat,
+      dateOnly,
+    )
+  const polar = layers.some((p) => p?.polar)
   const catTextsFull = band || point ? xs.map((v) => xText(v)) : []
   const decideWidth = options.width ?? 640
   let right = 12 + Math.max(0, ...layers.map((p) => p?.room?.right ?? 0))
@@ -246,7 +284,21 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
   let plotWidth: number
   let axis: ReturnType<typeof valueAxis>
   let ends: EndLabel[] | null = null
-  if (horizontal) {
+  if (polar) {
+    // a pie: no axes, the plot the whole width
+    axis = valueAxis(2)
+    left = 0
+    right = 0
+    plotWidth = measured ?? decideWidth
+  } else if (grid?.rows) {
+    // row names down the left; no value axis
+    axis = valueAxis(2)
+    left = Math.min(
+      Math.max(0, ...grid.rows.map((r) => textWidth(r, FONT))) + GAP + 4,
+      Math.round(decideWidth * 0.4),
+    )
+    plotWidth = measured ?? Math.max(120, decideWidth - left - right)
+  } else if (horizontal) {
     const widest = Math.max(0, ...catTextsFull.map((t) => textWidth(t, FONT)))
     left = Math.min(widest + GAP + 4, Math.round(decideWidth * 0.4))
     plotWidth = measured ?? Math.max(120, decideWidth - left - right)
@@ -263,7 +315,8 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
   // category scale
   let cat: Scale
   const catRange: [number, number] = horizontal ? [top, bottom] : [0, 1]
-  if (band) cat = bandScale(xs, catRange, horizontal ? 0.3 : 0.2, 0.1)
+  const padding = layers.find((p) => p?.bandPadding)?.bandPadding
+  if (band) cat = bandScale(xs, catRange, padding?.[0] ?? (horizontal ? 0.3 : 0.2), padding?.[1] ?? 0.1)
   else if (point) cat = pointScale(xs, catRange)
   else {
     const nums = xs.filter(finite)
@@ -273,6 +326,7 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
     const fb = xb === undefined ? null : toX(xb, xKind, timeZone)
     if (finite(fa)) a = fa
     if (finite(fb)) b = fb
+    for (const p of layers) if (p?.xExtent) [a, b] = [Math.min(a, p.xExtent[0]), Math.max(b, p.xExtent[1])]
     if (!Number.isFinite(a)) [a, b] = [0, 1]
     if (a === b) [a, b] = timeLike ? [a - 864e5, b + 864e5] : [a - 1, b + 1]
     cat =
@@ -286,7 +340,18 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
   // category ticks
   const catTicks: Tick[] = []
   const catPx = horizontal ? 1 : plotWidth
-  if (isBand(cat)) {
+  const colTicks = layers.find((p) => p?.colTicks)?.colTicks
+  if (colTicks && isBand(cat)) {
+    // the layer's own column words (a calendar's months), each from its column's start
+    let lastEnd = -Infinity
+    for (const t of colTicks) {
+      const pos = cat.map(t.x)
+      const px = pos * catPx
+      if (px < lastEnd + GAP) continue
+      catTicks.push({ pos, text: t.text, anchor: 'start' })
+      lastEnd = px + textWidth(t.text, FONT)
+    }
+  } else if (isBand(cat)) {
     const stepPx = cat.step * catPx
     const widest = Math.max(0, ...catTextsFull.map((t) => textWidth(t, FONT)))
     const every = horizontal ? 1 : Math.max(1, Math.ceil((widest + GAP) / Math.max(1, stepPx)))
@@ -325,8 +390,8 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
         .forEach((t, i) => catTicks.push({ pos: cat.map(t), text: f(t), narrow: !measured && i % 2 === 1 }))
     }
   }
-  // keep the end labels inside the plot
-  if (!horizontal)
+  // keep the end labels inside the plot (a layer's own words keep their anchor)
+  if (!horizontal && !colTicks)
     for (const t of catTicks) {
       const half = textWidth(t.text, FONT) / 2 / plotWidth
       t.anchor =
@@ -350,7 +415,12 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
             : 'middle',
     }
   })
-  const zeroIn = domain[0] <= 0 && domain[1] >= 0 && !log ? val.map(0) : null
+  const zeroIn = domain[0] <= 0 && domain[1] >= 0 && !log && !polar && !grid?.rows ? val.map(0) : null
+  if (grid?.rows) valTicks.length = 0
+  if (polar) {
+    catTicks.length = 0
+    valTicks.length = 0
+  }
 
   const formats = new Map<string, (v: number) => string>()
   const formatOf = (key: string) => {
@@ -402,12 +472,42 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
             base: index?.base ?? 100,
           })
       : undefined)
+  // one mark a row: every item in layer order, and each series' items in reading order
+  const items: Stop[] = []
+  layers.forEach((p, li) => p?.items?.forEach((item, local) => items.push({ item, layer: li, local })))
+  const order = new Map<string, number[]>()
+  items.forEach((stop, i) => {
+    const list = order.get(stop.item.key)
+    if (list) list.push(i)
+    else order.set(stop.item.key, [i])
+  })
+  const place = items.map((stop) => at(cat, stop.item.x))
+  for (const list of order.values())
+    list.sort(
+      (a, b) =>
+        (place[a] as number) - (place[b] as number) || (items[a] as Stop).item.y - (items[b] as Stop).item.y,
+    )
+
+  const own = layers.find((p) => p?.summary)?.summary
   return {
     frame,
     layers,
     series,
     dropped,
     table,
+    items: items.length ? items : null,
+    order,
+    place,
+    polar,
+    legend: layers.find((p) => p?.legend)?.legend?.(frame) ?? null,
+    sizeKey: layers.find((p) => p?.sizeKey)?.sizeKey ?? null,
+    rowTicks: grid?.rows
+      ? grid.rows.map((text, i) => ({
+          pos: top + (i + 0.5) * ((bottom - top) / (grid.rows?.length ?? 1)),
+          text: truncate(text, left - GAP, FONT),
+        }))
+      : null,
+    xTitle: layers.some((p) => p?.xTitle) && !horizontal ? xName : undefined,
     notes: layers.flatMap((p) => p?.notes?.({ x: xText, y: formatOf('') }) ?? []),
     labels,
     left,
@@ -417,16 +517,19 @@ export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured
     zero: zeroIn,
     xText,
     valueText,
+    format: formatOf(''),
     pointAt: (key, at) => lookup.get(key)?.get(at),
     empty,
-    summary: summary(labels.summary, {
-      kind: labels.kind,
-      names: series.map((s) => s.label),
-      from: xs.length ? xText(xs[0] as XValue) : '',
-      to: xs.length ? xText(xs[xs.length - 1] as XValue) : '',
-      min: values.length ? firstFormat(Math.min(...values)) : '',
-      max: values.length ? firstFormat(Math.max(...values)) : '',
-    }),
+    summary: own
+      ? own({ x: xText, y: formatOf('') })
+      : summary(labels.summary, {
+          kind: labels.kind,
+          names: series.map((s) => s.label),
+          from: xs.length ? xText(xs[0] as XValue) : '',
+          to: xs.length ? xText(xs[xs.length - 1] as XValue) : '',
+          min: values.length ? firstFormat(Math.min(...values)) : '',
+          max: values.length ? firstFormat(Math.max(...values)) : '',
+        }),
     axisTitle,
     xName,
     xKind,

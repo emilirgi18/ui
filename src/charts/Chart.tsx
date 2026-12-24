@@ -22,7 +22,16 @@ import type { Series, XValue } from './core/types.js'
 import { FrameContext, LayerSlot } from './frame/context.js'
 import { readLayers } from './frame/layers.js'
 import { at, buildChart, FONT, type Built, type FrameOptions } from './frame/layout.js'
-import { CategoryGutter, Legend, PlotAxes, TableView, ValueGutter, type Swatch } from './frame/parts.js'
+import {
+  CategoryGutter,
+  ItemTable,
+  Legend,
+  PlotAxes,
+  TableView,
+  ValueGutter,
+  type ItemRows,
+  type Swatch,
+} from './frame/parts.js'
 import type { Frame, Shape } from './frame/types.js'
 
 export interface ChartProps<R> extends FrameOptions<R> {
@@ -77,6 +86,7 @@ function anchorOf(shape: Shape | null, frame: Frame): { fx: number; y: number } 
     case 'hbar':
       return { fx: Math.max(shape.fx0, shape.fx1), y: (shape.y0 + shape.y1) / 2 }
     case 'point':
+    case 'arc':
       return { fx: shape.fx, y: shape.y }
     default:
       return { fx: shape.fx, y: frame.top + 8 }
@@ -119,6 +129,12 @@ function Outline({ shape }: { shape: Shape }) {
       return (
         <circle cx={pct(shape.fx)} cy={num(shape.y)} r={num(shape.r + 3)} strokeWidth="2" className={ring} />
       )
+    case 'arc':
+      return (
+        <svg x="50%" y={num(shape.cy)} overflow="visible">
+          <path d={shape.d} strokeWidth="2" strokeLinejoin="round" className={ring} />
+        </svg>
+      )
     default:
       return null
   }
@@ -134,7 +150,7 @@ function Readout({
   fx: number
   y: number
   heading: string
-  rows: { key: string; label: string; text: string; bg: string; swatch: Swatch; active: boolean }[]
+  rows: { key: string; label: string; text: string; bg: string; swatch: Swatch | null; active: boolean }[]
 }) {
   const ref = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -158,11 +174,13 @@ function Readout({
             <span
               className={cx(
                 'inline-block shrink-0 forced-color-adjust-none',
-                r.swatch === 'line'
-                  ? 'h-0.5 w-3 rounded-full'
-                  : r.swatch === 'dot'
-                    ? 'size-2 rounded-full'
-                    : 'size-2.5 rounded-[2px]',
+                r.swatch === null
+                  ? 'w-3'
+                  : r.swatch === 'line'
+                    ? 'h-0.5 w-3 rounded-full'
+                    : r.swatch === 'dot'
+                      ? 'size-2 rounded-full'
+                      : 'size-2.5 rounded-[2px]',
                 r.bg,
               )}
             />
@@ -234,21 +252,59 @@ export function Chart<R>(props: ChartProps<R>) {
   const tableSeries = [...series, ...built.dropped, ...built.table]
   const crosshair = layers.some((p) => p?.crosshair)
 
-  const keyOf = (c: Cursor) => series[Math.min(c.si, series.length - 1)]?.key
+  // items (scatter, strip): the cursor's xi is an item; else an x value and a series
+  const items = built.items
+  const firstAt = new Map<number, number>()
+  items?.forEach((stop, i) => firstAt.has(stop.layer) || firstAt.set(stop.layer, i))
+  const keyOf = (c: Cursor) =>
+    items ? items[c.xi]?.item.key : series[Math.min(c.si, series.length - 1)]?.key
   const layerOf = (key: string | undefined) => layers.find((p) => p?.series.some((s) => s.key === key))
+  const headingOf = (c: Cursor) => {
+    if (!items) {
+      const x = frame.xs[c.xi]
+      const key = keyOf(c)
+      const own = key === undefined ? undefined : layerOf(key)?.headingAt?.(c.xi, key)
+      return own ?? (x === undefined ? '' : built.xText(x))
+    }
+    const stop = items[c.xi]
+    if (!stop) return ''
+    const named = layers[stop.layer]?.itemHeading === 'named'
+    return (
+      stop.item.label ?? (named ? `${built.xName} ${built.xText(stop.item.x)}` : built.xText(stop.item.x))
+    )
+  }
   const shapeOf = (c: Cursor): Shape | null => {
     const key = keyOf(c)
     if (key === undefined) return null
+    if (items) {
+      const stop = items[c.xi]
+      return stop ? (layers[stop.layer]?.shape?.(frame, stop.local, key) ?? null) : null
+    }
     const shape = layerOf(key)?.shape?.(frame, c.xi, key) ?? null
     if (shape || !crosshair) return shape
     const x = frame.xs[c.xi]
     return x === undefined ? null : { kind: 'column', fx: at(frame.x, x) }
   }
   const describe = (c: Cursor) => {
+    if (items) {
+      const stop = items[c.xi]
+      const s = series.find((t) => t.key === stop?.item.key)
+      if (!stop || !s) return ''
+      const named = stop.item.label !== undefined ? `; ${built.xName} ${built.xText(stop.item.x)}` : ''
+      const more = (stop.item.more ?? []).map((m) => `; ${m.label} ${m.text}`).join('')
+      return `${headingOf(c)}: ${s.label} ${built.valueText(s, stop.item)}${named}${more}`
+    }
     const x = frame.xs[c.xi]
     const s = series[c.si]
     if (x === undefined || !s) return ''
-    return `${built.xText(x)}: ${s.label} ${built.valueText(s, built.pointAt(s.key, x))}`
+    const own = layerOf(s.key)
+    const name = own?.readoutLabel ?? s.label
+    return `${headingOf(c)}: ${name} ${built.valueText(s, built.pointAt(s.key, x))}`
+  }
+  const firstStop = (): Cursor => {
+    if (!items) return { xi: 0, si: 0, one: true }
+    const key = series.find((s) => built.order.has(s.key))?.key
+    return { xi: key === undefined ? 0 : (built.order.get(key)?.[0] ?? 0), si: 0, one: true }
   }
 
   const move = (next: Cursor, speak: boolean) => {
@@ -260,43 +316,106 @@ export function Chart<R>(props: ChartProps<R>) {
     }
   }
 
+  const onItemKey = (e: KeyboardEvent<HTMLDivElement>, all: NonNullable<typeof items>) => {
+    const c = cursor ?? last.current ?? firstStop()
+    const key = keyOf(c)
+    const keys = series.map((s) => s.key).filter((k) => built.order.has(k))
+    const list = built.order.get(key ?? '') ?? []
+    let k = Math.max(0, list.indexOf(c.xi))
+    let target = list
+    const page = Math.max(1, Math.round(list.length / 10))
+    if (e.key === 'ArrowLeft') k -= 1
+    else if (e.key === 'ArrowRight') k += 1
+    else if (e.key === 'Home') k = 0
+    else if (e.key === 'End') k = list.length - 1
+    else if (e.key === 'PageUp') k -= page
+    else if (e.key === 'PageDown') k += page
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      const next = keys[keys.indexOf(key ?? '') + (e.key === 'ArrowUp' ? -1 : 1)]
+      if (next === undefined) return e.preventDefault()
+      target = built.order.get(next) ?? []
+      const here = built.place[c.xi] ?? 0
+      k = 0
+      target.forEach((g, j) => {
+        if (Math.abs((built.place[g] ?? 0) - here) < Math.abs((built.place[target[k] ?? 0] ?? 0) - here))
+          k = j
+      })
+    } else return false
+    e.preventDefault()
+    const xi = target[Math.max(0, Math.min(target.length - 1, k))]
+    if (xi === undefined || !all[xi]) return true
+    move(
+      {
+        xi,
+        si: Math.max(
+          0,
+          series.findIndex((s) => s.key === all[xi]?.item.key),
+        ),
+        one: true,
+      },
+      true,
+    )
+    return true
+  }
+
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape') {
+      if (cursor) {
+        e.preventDefault()
+        setCursor(null)
+      }
+      return
+    }
+    if (items) {
+      onItemKey(e, items)
+      return
+    }
     const n = frame.xs.length
     const m = series.length
     if (!n || !m) return
     const c = cursor ?? last.current ?? { xi: 0, si: 0, one: true }
     let { xi, si } = c
     const page = Math.max(1, Math.round(n / 10))
-    const along = horizontal ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight']
-    const across = horizontal ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown']
-    if (e.key === along[0]) xi -= 1
-    else if (e.key === along[1]) xi += 1
+    // a pie: every arrow steps through its slices
+    const along = built.polar
+      ? ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']
+      : horizontal
+        ? ['ArrowUp', 'ArrowDown']
+        : ['ArrowLeft', 'ArrowRight']
+    const across = built.polar ? [] : horizontal ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown']
+    if (e.key === along[0] || e.key === along[2]) xi -= 1
+    else if (e.key === along[1] || e.key === along[3]) xi += 1
     else if (e.key === across[0]) si -= 1
     else if (e.key === across[1]) si += 1
     else if (e.key === 'Home') xi = 0
     else if (e.key === 'End') xi = n - 1
     else if (e.key === 'PageUp') xi -= page
     else if (e.key === 'PageDown') xi += page
-    else if (e.key === 'Escape') {
-      if (cursor) {
-        e.preventDefault()
-        setCursor(null)
-      }
-      return
-    } else return
+    else return
     e.preventDefault()
     move({ xi: Math.max(0, Math.min(n - 1, xi)), si: Math.max(0, Math.min(m - 1, si)), one: true }, true)
   }
 
   const locate = (e: PointerEvent<HTMLDivElement>): Cursor | null => {
     const el = plotRef.current
-    if (!el || !frame.xs.length) return null
+    if (!el || (!frame.xs.length && !items)) return null
     const r = el.getBoundingClientRect()
     if (r.width <= 0) return null
     const fx = (e.clientX - r.left) / r.width
     const py = e.clientY - r.top
     for (let i = layers.length - 1; i >= 0; i--) {
       const hit = layers[i]?.hit?.(frame, fx, py)
+      if (hit && items && firstAt.has(i)) {
+        const xi = (firstAt.get(i) as number) + hit.xi
+        return {
+          xi,
+          si: Math.max(
+            0,
+            series.findIndex((s) => s.key === items[xi]?.item.key),
+          ),
+          one: true,
+        }
+      }
       if (hit) {
         const si = hit.key === undefined ? -1 : series.findIndex((s) => s.key === hit.key)
         return { xi: hit.xi, si: si < 0 ? (cursor?.si ?? 0) : si, one: si >= 0 }
@@ -326,17 +445,69 @@ export function Chart<R>(props: ChartProps<R>) {
     } catch {
       /* an engine without :focus-visible: show the readout */
     }
-    if (visible) move(last.current ?? { xi: 0, si: 0, one: true }, true)
+    if (visible) move(last.current ?? firstStop(), true)
   }
 
+  const rawX = (x: XValue) =>
+    typeof x === 'number' && built.xKind === 'time' ? new Date(x).toISOString() : x
+  const itemRows: ItemRows | null = items
+    ? (() => {
+        const named = items.some((s) => s.item.label !== undefined)
+        const keys = new Set(items.map((s) => s.item.key))
+        const many = keys.size > 1
+        const more = items.find((s) => s.item.more?.length)?.item.more?.map((m) => m.label) ?? []
+        const only = series.find((s) => keys.has(s.key))
+        const nameOf = layers.find((p) => p?.itemName)?.itemName ?? labels.name
+        return {
+          header: [
+            ...(named ? [nameOf] : []),
+            ...(many ? [labels.series] : []),
+            built.xName,
+            many || !only ? labels.value : only.label,
+            ...more,
+          ],
+          numeric: [
+            ...(named ? [false] : []),
+            ...(many ? [false] : []),
+            built.xKind === 'linear' || built.xKind === 'log',
+            true,
+            ...more.map(() => true),
+          ],
+          rows: items.map((stop, i) => {
+            const s = series.find((t) => t.key === stop.item.key)
+            const label = s?.label ?? stop.item.key
+            return {
+              key: String(i),
+              text: [
+                ...(named ? [stop.item.label ?? ''] : []),
+                ...(many ? [label] : []),
+                built.xText(stop.item.x),
+                s ? built.valueText(s, stop.item) : String(stop.item.value),
+                ...more.map((_, j) => stop.item.more?.[j]?.text ?? ''),
+              ],
+              raw: [
+                ...(named ? [stop.item.label ?? null] : []),
+                ...(many ? [label] : []),
+                rawX(stop.item.x),
+                stop.item.value,
+                ...more.map((_, j) => stop.item.more?.[j]?.value ?? null),
+              ],
+            }
+          }),
+        }
+      })()
+    : null
+
   const download = () => {
-    const rows = [
-      [built.xName, ...tableSeries.map((s) => s.label)],
-      ...frame.xs.map((x) => [
-        typeof x === 'number' && built.xKind === 'time' ? new Date(x).toISOString() : x,
-        ...tableSeries.map((s) => built.pointAt(s.key, x)?.value ?? null),
-      ]),
-    ]
+    const rows = itemRows
+      ? [itemRows.header, ...itemRows.rows.map((r) => r.raw)]
+      : [
+          [built.xName, ...tableSeries.map((s) => s.label)],
+          ...frame.xs.map((x) => [
+            rawX(x),
+            ...tableSeries.map((s) => built.pointAt(s.key, x)?.value ?? null),
+          ]),
+        ]
     const url = URL.createObjectURL(new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' }))
     const a = document.createElement('a')
     a.href = url
@@ -347,32 +518,90 @@ export function Chart<R>(props: ChartProps<R>) {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  const legendItems = series
-    .filter((s) => !built.ends?.some((e) => e.key === s.key))
-    .map((s) => ({
-      key: s.key,
-      label: s.label,
-      bg: paintOf(s).bg,
-      swatch: swatchOf.get(s.key) ?? ('block' as Swatch),
-    }))
-  const showLegend = legend ?? (series.length >= 2 && legendItems.length > 0)
+  const legendItems: { key: string; label: string; bg: string; swatch: Swatch; text?: string }[] =
+    built.legend ??
+    series
+      .filter((s) => !built.ends?.some((e) => e.key === s.key))
+      .map((s) => ({
+        key: s.key,
+        label: s.label,
+        bg: paintOf(s).bg,
+        swatch: swatchOf.get(s.key) ?? ('block' as Swatch),
+      }))
+  const showLegend = legend ?? ((built.legend !== null || series.length >= 2) && legendItems.length > 0)
 
   const active = cursor && !built.empty ? cursor : null
   const activeShape = active ? shapeOf(active) : null
   const anchor = anchorOf(activeShape, frame)
-  const activeX = active ? frame.xs[active.xi] : undefined
-  const rows =
-    active && activeX !== undefined
-      ? series
-          .filter((s) => built.pointAt(s.key, activeX) !== undefined)
-          .map((s, _i, all) => ({
-            key: s.key,
-            label: s.label,
-            bg: paintOf(s).bg,
-            swatch: swatchOf.get(s.key) ?? ('block' as Swatch),
-            text: built.valueText(s, built.pointAt(s.key, activeX)),
-            active: active.one && s.key === keyOf(active) && all.length > 1,
-          }))
+  const activeX = active && !items ? frame.xs[active.xi] : undefined
+  const downloadButton = (
+    <button type="button" onClick={download} className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+      {labels.download}
+    </button>
+  )
+
+  const activeStop = active && items ? items[active.xi] : undefined
+  const activeSeries = activeStop ? series.find((s) => s.key === activeStop.item.key) : undefined
+  const rows = activeStop
+    ? [
+        ...(activeStop.item.label !== undefined
+          ? [
+              {
+                key: 'x',
+                label: built.xName,
+                text: built.xText(activeStop.item.x),
+                bg: '',
+                swatch: null,
+                active: false,
+              },
+            ]
+          : []),
+        ...(activeSeries
+          ? [
+              {
+                key: activeSeries.key,
+                label: activeSeries.label,
+                text: built.valueText(activeSeries, activeStop.item),
+                bg: paintOf(activeSeries).bg,
+                swatch: swatchOf.get(activeSeries.key) ?? ('dot' as Swatch),
+                active: false,
+              },
+            ]
+          : []),
+        ...(activeStop.item.more ?? []).map((m, i) => ({
+          key: `more${i}`,
+          label: m.label,
+          text: m.text,
+          bg: '',
+          swatch: null,
+          active: false,
+        })),
+      ]
+    : active && activeX !== undefined && !items
+      ? [
+          ...series
+            .filter((s) => built.pointAt(s.key, activeX) !== undefined)
+            // a grid's cell: only the cell under the cursor
+            .filter((s) => !layerOf(s.key)?.readoutOne || s.key === keyOf(active))
+            .map((s, _i, all) => ({
+              key: s.key,
+              label: layerOf(s.key)?.readoutLabel ?? s.label,
+              bg: layerOf(s.key)?.paintAt?.(s.key, active.xi) ?? paintOf(s).bg,
+              swatch: swatchOf.get(s.key) ?? ('block' as Swatch),
+              text: built.valueText(s, built.pointAt(s.key, activeX)),
+              active: active.one && s.key === keyOf(active) && all.length > 1,
+            })),
+          ...layers.flatMap((p) =>
+            (p?.rowsAt?.(active.xi) ?? []).map((r, i) => ({
+              key: `${p?.kind}-${i}`,
+              label: r.label,
+              text: r.text ?? built.format(r.value),
+              bg: '',
+              swatch: null,
+              active: false,
+            })),
+          ),
+        ]
       : []
   const ringsAtX =
     active && crosshair && activeX !== undefined
@@ -391,7 +620,8 @@ export function Chart<R>(props: ChartProps<R>) {
         <span className="block text-body font-semibold text-ink">{title}</span>
         {description && <span className="block text-small text-muted">{description}</span>}
       </figcaption>
-      {showLegend && !built.empty && <Legend items={legendItems} />}
+      {showLegend && !built.empty && <Legend items={legendItems} sizes={built.sizeKey ?? undefined} />}
+      {!showLegend && built.sizeKey && !built.empty && <Legend items={[]} sizes={built.sizeKey} />}
       {built.axisTitle && !built.empty && <p className="mb-1 text-label text-muted">{built.axisTitle}</p>}
       {built.empty ? (
         <div className="relative">
@@ -402,7 +632,9 @@ export function Chart<R>(props: ChartProps<R>) {
         </div>
       ) : (
         <div className={cx('flex', pending && 'opacity-60')}>
-          {horizontal ? (
+          {built.polar ? null : built.rowTicks ? (
+            <CategoryGutter ticks={built.rowTicks} width={built.left} height={frame.height} />
+          ) : horizontal ? (
             <CategoryGutter ticks={built.catTicks} width={built.left} height={frame.height} />
           ) : (
             <ValueGutter ticks={built.valTicks} width={built.left} height={frame.height} />
@@ -465,11 +697,11 @@ export function Chart<R>(props: ChartProps<R>) {
               )}
               {activeShape && activeShape.kind !== 'column' && <Outline shape={activeShape} />}
             </svg>
-            {active && activeX !== undefined && (
-              <Readout fx={anchor.fx} y={anchor.y} heading={built.xText(activeX)} rows={rows} />
+            {active && (activeX !== undefined || activeStop) && (
+              <Readout fx={anchor.fx} y={anchor.y} heading={headingOf(active)} rows={rows} />
             )}
           </div>
-          {!built.ends && (
+          {!built.ends && !built.polar && (
             <svg width={built.right} height={frame.height} aria-hidden="true" className="block shrink-0" />
           )}
           {built.ends && (
@@ -498,6 +730,9 @@ export function Chart<R>(props: ChartProps<R>) {
           )}
         </div>
       )}
+      {built.xTitle && !built.empty && (
+        <p className="mt-1 text-right text-label text-muted">{built.xTitle}</p>
+      )}
       {built.notes.length > 0 && (
         <p id={`${id}-notes`} hidden>
           {built.notes.map((n) => `${n}.`).join(' ')}
@@ -514,27 +749,26 @@ export function Chart<R>(props: ChartProps<R>) {
           {fillText(labels.notIndexed, { series: built.dropped.map((s: Series) => s.label).join(', ') })}
         </p>
       )}
-      <TableView
-        title={title}
-        xName={built.xName}
-        xs={frame.xs as XValue[]}
-        series={tableSeries}
-        xText={built.xText}
-        valueText={built.valueText}
-        pointAt={built.pointAt}
-        labels={labels}
-        after={
-          hydrated && frame.xs.length > 0 ? (
-            <button
-              type="button"
-              onClick={download}
-              className={buttonVariants({ variant: 'secondary', size: 'sm' })}
-            >
-              {labels.download}
-            </button>
-          ) : undefined
-        }
-      />
+      {itemRows ? (
+        <ItemTable
+          title={title}
+          table={itemRows}
+          labels={labels}
+          after={hydrated && itemRows.rows.length > 0 ? downloadButton : undefined}
+        />
+      ) : (
+        <TableView
+          title={title}
+          xName={built.xName}
+          xs={frame.xs as XValue[]}
+          series={tableSeries}
+          xText={built.xText}
+          valueText={built.valueText}
+          pointAt={built.pointAt}
+          labels={labels}
+          after={hydrated && frame.xs.length > 0 ? downloadButton : undefined}
+        />
+      )}
     </figure>
   )
 }

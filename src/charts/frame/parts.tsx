@@ -16,9 +16,17 @@ const SWATCH: Record<Swatch, string> = {
 }
 
 /** The legend: one swatch shaped like the mark and the series' name, above the plot. */
-export function Legend({ items }: { items: { key: string; label: string; bg: string; swatch: Swatch }[] }) {
+export function Legend({
+  items,
+  sizes,
+}: {
+  items: { key: string; label: string; bg: string; swatch: Swatch; text?: string }[]
+  /** A size key: its measure's name, and circles of these radii with the values they stand for. */
+  sizes?: { label: string; steps: { r: number; text: string }[] }
+}) {
+  const big = Math.max(0, ...(sizes?.steps ?? []).map((s) => s.r))
   return (
-    <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-small text-muted">
+    <ul className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-muted">
       {items.map((item) => (
         <li key={item.key} className="inline-flex items-center gap-2">
           <span
@@ -26,6 +34,28 @@ export function Legend({ items }: { items: { key: string; label: string; bg: str
             className={cx('inline-block shrink-0 forced-color-adjust-none', SWATCH[item.swatch], item.bg)}
           />
           {item.label}
+          {item.text !== undefined && (
+            <span className="text-ink tabular-nums" suppressHydrationWarning>
+              {item.text}
+            </span>
+          )}
+        </li>
+      ))}
+      {sizes && <li>{sizes.label}</li>}
+      {sizes?.steps.map((s) => (
+        <li key={s.r} className="inline-flex items-center gap-2">
+          <svg width={big * 2 + 2} height={big * 2 + 2} aria-hidden="true" className="shrink-0">
+            <circle
+              cx={big + 1}
+              cy={big + 1}
+              r={s.r}
+              strokeWidth="1.5"
+              className="fill-none stroke-muted forced-color-adjust-none"
+            />
+          </svg>
+          <span className="tabular-nums" suppressHydrationWarning>
+            {s.text}
+          </span>
         </li>
       ))}
     </ul>
@@ -226,6 +256,95 @@ export function TableView({
       {(xs.length > ROW_LIMIT || after) && (
         <div className="mt-2 flex flex-wrap items-center gap-3 text-small text-muted">
           {xs.length > ROW_LIMIT && <p>{fillText(labels.showing, { shown: ROW_LIMIT, total: xs.length })}</p>}
+          {after}
+        </div>
+      )}
+    </details>
+  )
+}
+
+/** A table of one row a mark (scatter, strip): its cells as text, and as raw values for CSV. */
+export interface ItemRows {
+  header: string[]
+  /** Which columns hold numbers (aligned right). */
+  numeric: boolean[]
+  rows: { key: string; text: string[]; raw: (string | number | null)[] }[]
+}
+
+export function ItemTable({
+  title,
+  table,
+  labels,
+  after,
+}: {
+  title: string
+  table: ItemRows
+  labels: ChartLabels
+  after?: ReactNode
+}) {
+  const shown = table.rows.slice(0, ROW_LIMIT)
+  return (
+    <details className="group/table mt-3">
+      <summary
+        className={cx(
+          'w-fit cursor-pointer rounded-sm text-small text-muted underline-offset-4 hover:text-ink hover:underline pointer-coarse:py-3',
+          focusRing,
+        )}
+      >
+        {labels.table}
+      </summary>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full border-collapse text-small">
+          <caption className="sr-only">{title}</caption>
+          <thead>
+            <tr className="border-b border-line-strong text-left">
+              {table.header.map((h, i) => (
+                <th
+                  key={i}
+                  scope="col"
+                  className={cx('py-2 pr-4 font-medium text-muted', table.numeric[i] && 'text-right')}
+                >
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((row) => (
+              <tr key={row.key} className="border-b border-line">
+                {row.text.map((t, i) =>
+                  i === 0 ? (
+                    <th
+                      key={i}
+                      scope="row"
+                      className={cx(
+                        'py-1.5 pr-4 text-left font-normal text-ink',
+                        table.numeric[i] && 'tabular-nums',
+                      )}
+                      suppressHydrationWarning
+                    >
+                      {t}
+                    </th>
+                  ) : (
+                    <td
+                      key={i}
+                      className={cx('py-1.5 pr-4 text-ink', table.numeric[i] && 'text-right tabular-nums')}
+                      suppressHydrationWarning
+                    >
+                      {t}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {(table.rows.length > ROW_LIMIT || after) && (
+        <div className="mt-2 flex flex-wrap items-center gap-3 text-small text-muted">
+          {table.rows.length > ROW_LIMIT && (
+            <p>{fillText(labels.showing, { shown: ROW_LIMIT, total: table.rows.length })}</p>
+          )}
           {after}
         </div>
       )}

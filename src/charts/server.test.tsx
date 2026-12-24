@@ -13,6 +13,12 @@ import { Bars } from './layers/Bars.js'
 import { Line } from './layers/Line.js'
 import { LineChart } from './LineChart.js'
 import { Sparkline } from './Sparkline.js'
+import { BoxPlot } from './BoxPlot.js'
+import { DonutChart } from './DonutChart.js'
+import { Histogram } from './Histogram.js'
+import { PieChart } from './PieChart.js'
+import { ScatterChart } from './ScatterChart.js'
+import { StripPlot } from './StripPlot.js'
 
 const months = [
   { month: 'Jan', north: 12, south: 8 },
@@ -31,6 +37,20 @@ const bad = [
   null,
   7,
 ] as unknown as { x: string; v: number }[]
+
+const parts = ['Tallinn', 'Tartu', 'Narva', 'Pärnu', 'Kohtla', 'Viljandi', 'Rakvere', 'Maardu'].map(
+  (k, i) => ({
+    k,
+    v: 80 / (i + 1),
+  }),
+)
+const pairs = Array.from({ length: 30 }, (_, i) => ({
+  n: `Row ${i + 1}`,
+  g: ['North', 'South'][i % 2],
+  a: (i * 7) % 23,
+  b: 10 + ((i * 13) % 17),
+  s: 1 + (i % 5),
+}))
 
 const charts = () => ({
   bars: renderToString(<BarChart title="Orders" data={months} x="month" y={['north', 'south']} />),
@@ -90,6 +110,14 @@ const charts = () => ({
   ),
   dumbbell: renderToString(<DumbbellChart title="Change" data={months} x="month" from="north" to="south" />),
   empty: renderToString(<LineChart title="Nothing" data={[]} x="day" y="v" />),
+  pie: renderToString(<PieChart title="Parts" data={parts} x="k" y="v" />),
+  donut: renderToString(<DonutChart title="Parts" data={parts} x="k" y="v" total />),
+  scatter: renderToString(
+    <ScatterChart title="Pairs" data={pairs} x="a" y="b" seriesBy="g" size="s" trend name="n" />,
+  ),
+  histogram: renderToString(<Histogram title="Spread" data={pairs} value="b" seriesBy="g" share />),
+  box: renderToString(<BoxPlot title="Spread" data={pairs} x="g" y="b" points />),
+  strip: renderToString(<StripPlot title="Spread" data={pairs} x="g" y="b" name="n" />),
 })
 
 const styleAttributes = (out: string) => [...out.matchAll(/\sstyle="[^"]*"/g)].map((m) => m[0])
@@ -137,6 +165,21 @@ describe('charts on the server', () => {
     expect(segmented).toContain('aria-label="Spend: A 5 (50%), B 3 (30%), C 2 (20%)"')
     expect(segmented.match(/<title>/g)).toHaveLength(3)
     expect(marks).toContain('Sale: Feb to Mar. Usual: 10 to 14. Target: 20. Launch: Mar.')
+  })
+
+  it('sends pies, scatters and spreads whole, with their words, before the script', () => {
+    const { pie, donut, scatter, histogram, box, strip } = charts()
+    expect(pie).toContain(
+      'aria-label="Pie chart: Tallinn 37%, Tartu 18%, Narva 12%, Pärnu 9.2%, Kohtla 7.4%, Viljandi 6.1%, Other 10%"',
+    )
+    expect(pie.match(/<path/g)?.length).toBe(7)
+    expect(donut).toContain('>Total<')
+    expect(scatter.match(/<circle/g)?.length).toBeGreaterThanOrEqual(30)
+    expect(scatter).toContain('data-trend=""')
+    expect(histogram).toContain('Share')
+    expect(box.match(/<circle/g)?.length).toBe(30)
+    expect(strip).toContain('Row 1')
+    for (const out of [pie, donut, scatter, histogram, box, strip]) expect(out).not.toMatch(/NaN|Infinity/)
   })
 
   it('keeps titles and names as text, never as markup', () => {

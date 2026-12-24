@@ -5,17 +5,40 @@ import type { NumberFormat, XFormat, XValue } from './types.js'
 const numbers = new Map<string, Intl.NumberFormat>()
 const dates = new Map<string, Intl.DateTimeFormat>()
 
+// options or a locale an engine refuses (a unit it lacks) fall back to its plain words, never a crash
 function nf(locale: string, options: Intl.NumberFormatOptions): Intl.NumberFormat {
   const key = locale + JSON.stringify(options)
   let f = numbers.get(key)
-  if (!f) numbers.set(key, (f = new Intl.NumberFormat(locale, options)))
+  if (!f) {
+    try {
+      f = new Intl.NumberFormat(locale, options)
+    } catch {
+      try {
+        f = new Intl.NumberFormat(locale)
+      } catch {
+        f = new Intl.NumberFormat()
+      }
+    }
+    numbers.set(key, f)
+  }
   return f
 }
 
 function df(locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
   const key = locale + JSON.stringify(options)
   let f = dates.get(key)
-  if (!f) dates.set(key, (f = new Intl.DateTimeFormat(locale, options)))
+  if (!f) {
+    try {
+      f = new Intl.DateTimeFormat(locale, options)
+    } catch {
+      try {
+        f = new Intl.DateTimeFormat(locale, { timeZone: options.timeZone })
+      } catch {
+        f = new Intl.DateTimeFormat()
+      }
+    }
+    dates.set(key, f)
+  }
   return f
 }
 

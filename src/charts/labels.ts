@@ -41,6 +41,23 @@ export interface ChartLabels {
   /** A dumbbell chart's two ends. */
   before: string
   after: string
+  /** Item tables: the names column and the series column. */
+  name: string
+  series: string
+  /** A bubble's size, and a trend line's note. */
+  size: string
+  trend: string
+  /** Pie and donut: the summary and a slice's share. */
+  parts: string
+  /** Histograms and box plots. */
+  count: string
+  share: string
+  median: string
+  q1: string
+  q3: string
+  lowest: string
+  highest: string
+  outliers: string
 }
 
 export const defaultLabels: ChartLabels = {
@@ -74,4 +91,17 @@ export const defaultLabels: ChartLabels = {
   good: 'Good',
   before: 'Before',
   after: 'After',
+  name: 'Name',
+  series: 'Series',
+  size: 'Size',
+  trend: '{name} trend: from {from} to {to}',
+  parts: '{kind}: {parts}',
+  count: 'Count',
+  share: 'Share',
+  median: 'Median',
+  q1: 'Lower quartile',
+  q3: 'Upper quartile',
+  lowest: 'Lowest (within 1.5 × IQR)',
+  highest: 'Highest (within 1.5 × IQR)',
+  outliers: 'Outliers',
 }

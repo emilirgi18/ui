@@ -18,6 +18,9 @@ export interface LayerInput {
   format: NumberFormat | undefined
   labels: ChartLabels
   orientation: Orientation
+  /** The app's colour slots by key, and the highlighted key (for layers that colour parts themselves). */
+  colors: Record<string, number> | undefined
+  highlight: string | undefined
 }
 
 /** A mark's outline for the cursor: a bar (centred on a fraction, or spanning fractions) or a point. */
@@ -26,6 +29,30 @@ export type Shape =
   | { kind: 'hbar'; fx0: number; fx1: number; y0: number; y1: number }
   | { kind: 'point'; fx: number; y: number; r: number }
   | { kind: 'column'; fx: number }
+  /** A pie slice: its path about the plot's centre (x 50%), and where the readout sits. */
+  | { kind: 'arc'; d: string; cy: number; fx: number; y: number }
+
+/** One mark a row (a scatter's point, a strip's dot): the keys and readout step through these. */
+export interface Item {
+  key: string
+  x: XValue
+  y: number
+  value: number
+  row: number
+  /** The row's name ("Tartu"), the readout's heading when given. */
+  label?: string
+  /** More lines for the readout and table (a bubble's size). */
+  more?: { label: string; text: string; value: number }[]
+}
+
+export interface LegendItem {
+  key: string
+  label: string
+  bg: string
+  swatch: 'block' | 'line' | 'dot'
+  /** A number beside the name (a slice's share that has no room on the slice). */
+  text?: string
+}
 
 /** A position the readout and keys can stop at. */
 export interface Hit {
@@ -68,6 +95,44 @@ export interface Prepared {
   room?: { top?: number; right?: number }
   /** More columns for the table view (a band's low and high, a bullet's ranges): not drawn as series. */
   table?: Series[]
+  /** One mark a row: keys, readout and table step through these in place of x values. */
+  items?: Item[]
+  /** For items: the readout's heading is the x alone ("Tartu") or with its name ("Age 34"). */
+  itemHeading?: 'x' | 'named'
+  /** For items with names: the table's first column. */
+  itemName?: string
+  /** The x domain must reach these ends (a histogram's last bin). */
+  xExtent?: [number, number]
+  /** How x values are written (a bin as "10–20"). */
+  xText?: (x: XValue) => string
+  /** A grid of cells: row names down the left (top to bottom), no value axis. */
+  rows?: string[]
+  /** Each row's height in px (default 28). */
+  rowHeight?: number
+  /** Column words in place of one a category (a calendar's months), each at its column's start. */
+  colTicks?: { x: XValue; text: string }[]
+  /** The category band's inner and outer padding (cells touch: 0). */
+  bandPadding?: [number, number]
+  /** The readout shows only the mark under the cursor, not every series at its x. */
+  readoutOne?: boolean
+  /** The readout's heading for one mark (a calendar day's date), in place of the x. */
+  headingAt?: (xi: number, key: string) => string
+  /** The readout row's name in place of the series' (a calendar's value, not its weekday). */
+  readoutLabel?: string
+  /** A pie or donut: no axes, a square plot. */
+  polar?: boolean
+  /** Legend entries in place of one a series (a pie's parts). */
+  legend?: (frame: Frame) => LegendItem[]
+  /** The plot's accessible name in place of the usual summary. */
+  summary?: (words: { x: (v: XValue) => string; y: (v: number) => string }) => string
+  /** The readout swatch's colour at an x, when the layer colours parts itself (a pie's slices). */
+  paintAt?: (key: string, xi: number) => string | undefined
+  /** More readout lines at an x (a box's quartiles), formatted as the chart's values. */
+  rowsAt?: (xi: number) => { label: string; value: number; text?: string }[]
+  /** Circles for a size key (bubbles): radius in px and the value it stands for. */
+  sizeKey?: { label: string; steps: { r: number; text: string }[] }
+  /** Name the x axis under the plot (a number across: scatter, histogram). */
+  xTitle?: boolean
   /** Words for screen readers about marks with no series ("Target: 150"), in the chart's own words. */
   notes?: (words: { x: (v: XValue) => string; y: (v: number) => string }) => string[]
 }

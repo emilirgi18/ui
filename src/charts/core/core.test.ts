@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
+import { binCounts, bins } from './bins.js'
 import { csvCell, toCsv } from './csv.js'
-import { axisFormatter, hourOptions, timeTickText } from './format.js'
+import { axisFormatter, hourOptions, numberFormatter, timeTickText } from './format.js'
 import { arcPath, linePath, num, runs } from './paths.js'
+import { Nearest } from './nearest.js'
 import { rebase } from './rebase.js'
 import { assignSlots, detectX, foldSeries, parseTime, seriesFrom, toX, xValues } from './rows.js'
 import { bandScale, linearScale, logScale } from './scale.js'
 import { divergingTones, stack } from './stack.js'
+import { boxStats, leastSquares, quantile, swarm } from './stats.js'
 import { summary } from './summary.js'
 import { textWidth, truncate } from './text.js'
 import { perCell, perColumn } from './thin.js'
@@ -461,5 +464,79 @@ describe('words', () => {
         max: '38',
       }),
     ).toBe('Bar chart, 2 series: North, South. Jan to Dec; values 4 to 38.')
+  })
+})
+
+describe('bins, quartiles, trends and swarms', () => {
+  it('bins at a nice width from a multiple of it, the last bin closed', () => {
+    const values = [1.2, 3.4, 3.9, 7.5, 9.9, 10]
+    const bs = bins(values, { count: 5 })
+    expect(bs).toEqual([
+      { x0: 0, x1: 2 },
+      { x0: 2, x1: 4 },
+      { x0: 4, x1: 6 },
+      { x0: 6, x1: 8 },
+      { x0: 8, x1: 10 },
+      { x0: 10, x1: 12 },
+    ])
+    expect(binCounts(values, bs)).toEqual([1, 2, 0, 1, 1, 1])
+    expect(bins([0.1, 0.2, 0.3], { width: 0.1 }).map((b) => b.x0)).toEqual([0.1, 0.2, 0.3])
+    expect(bins([5, 5])).toHaveLength(1)
+    expect(bins([])).toEqual([])
+  })
+
+  it('finds quartiles and whiskers at 1.5 times the middle half, and the outliers past them', () => {
+    const s = boxStats([1, 2, 3, 4, 5, 6, 7, 8, 9, 40])
+    expect(s).toMatchObject({ q1: 3.25, median: 5.5, q3: 7.75, low: 1, high: 9, outliers: [40], count: 10 })
+    expect(boxStats([Number.NaN])).toBeNull()
+    expect(quantile([1, 2], 0.5)).toBe(1.5)
+  })
+
+  it('fits a least-squares line', () => {
+    expect(
+      leastSquares([
+        [0, 1],
+        [1, 3],
+        [2, 5],
+      ]),
+    ).toEqual({ a: 1, b: 2 })
+    expect(
+      leastSquares([
+        [1, 1],
+        [1, 2],
+      ]),
+    ).toBeNull()
+  })
+
+  it('spreads dots sideways without overlap, the same every time', () => {
+    const pos = [10, 10, 10, 30, 10.5]
+    const offsets = swarm(pos, 8, 100)
+    expect(offsets).toEqual(swarm(pos, 8, 100))
+    expect(offsets[3]).toBe(0)
+    for (let i = 0; i < pos.length; i++)
+      for (let j = i + 1; j < pos.length; j++)
+        expect(
+          Math.hypot(
+            (pos[i] as number) - (pos[j] as number),
+            (offsets[i] as number) - (offsets[j] as number),
+          ),
+        ).toBeGreaterThanOrEqual(8 - 1e-6)
+    expect(Math.max(...swarm(Array(50).fill(0), 8, 20).map(Math.abs))).toBeLessThanOrEqual(20)
+  })
+
+  it('finds the nearest point within reach through its grid', () => {
+    const near = new Nearest([10, 50, 52], [10, 50, 80])
+    expect(near.find(48, 47)).toBe(1)
+    expect(near.find(200, 200)).toBe(-1)
+    expect(near.find(53, 75)).toBe(2)
+  })
+})
+
+describe('formats an engine refuses', () => {
+  it('falls back to plain numbers instead of throwing', () => {
+    expect(
+      numberFormatter('en-GB', { style: 'unit', unit: 'gigawatt-hour' } as Intl.NumberFormatOptions)(1200),
+    ).toBe('1,200')
+    expect(numberFormatter('not a locale!', {})(5)).toBe('5')
   })
 })

@@ -383,6 +383,27 @@
     "ignore": ["react", "react-dom"]
   },
   {
+    "name": "PieChart",
+    "path": "dist/charts/index.js",
+    "import": "{ PieChart }",
+    "limit": "40 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "ScatterChart",
+    "path": "dist/charts/index.js",
+    "import": "{ ScatterChart }",
+    "limit": "40 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "BoxPlot",
+    "path": "dist/charts/index.js",
+    "import": "{ BoxPlot }",
+    "limit": "40 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
     "name": "everything in /charts",
     "path": "dist/charts/index.js",
     "import": "*",
