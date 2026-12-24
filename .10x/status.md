@@ -4,7 +4,7 @@
 **Updated:** 2026-12-24
 
 ## Wave 12: charts (2026-12-24)
-**Phase:** 4 Implementation done (W0–W6); verification next. The owner chose every extra group, pie and donut, our own SVG, live
+**Phase:** 5 Verification done 2026-12-24: QA pass (`reviews/2026-12-24-wave-12-qa-report.md`), security pass after one fix (`reviews/2026-12-24-wave-12-security-review.md`); waiting on the owner's word to merge into `main` and push. The owner chose every extra group, pie and donut, our own SVG, live
 and very large data, a core with layers, one wave in batches, and `index` in place of two y-axes;
 spec approved ("Spec is a go", 2026-12-24): `specs/2026-12-24-wave-12-design.md`, branch `wave-12`
 from `main` at `a06f5e0`. Notes: `decisions/*/wave-12.md`. The owner is asked before `/charts`
@@ -22,6 +22,7 @@ passes 60 kB, and for merging and pushing.
 | W4 Grids and flows | T4.1–T4.4 | done: 943 tests; a11y 272×2 clean; `/charts` 34.9 kB (line 60) |
 | W5 Live and large | T5.1–T5.3 | done: 957 tests; a11y 275×2 clean; `/charts` 36.9 kB (line 60); 50,000 points: a new width about 45 ms, a pointer move one frame |
 | W6 Release prep | T6.1–T6.2 | done: README Charts section, minor changeset, ADR-023 built update; 958 tests; a11y 275×2 clean; geometry against `main` identical (702 views at 100% and 200%); no-script and hydration under a strict CSP in Chromium and Firefox |
+| 5 Verification | QA and security | done: QA pass; security pass after one fix (colour slots, `1729026`); 958 tests; nothing open in the wave |
 
 ## Wave 11: accounts and onboarding (2026-12-23)
 **Phase:** 6 Delivered 2026-12-24: verified (QA pass `reviews/2026-12-23-wave-11-qa-report.md`, security pass `reviews/2026-12-23-wave-11-security-review.md`), the choices fix after it, **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `fa73f06`). Ships in 0.5.0 with waves 7–10 when the owner publishes Version PR #9. The owner asked for the whole wave

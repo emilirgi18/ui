@@ -18,3 +18,4 @@ repo or the package.
 | wave-9 | [wave-9.md](wave-9.md) | Reviewed 2026-12-21, pass (one finding fixed: swatch `url(`; README server checks) |
 | wave-10 | [wave-10.md](wave-10.md) | Reviewed 2026-12-22, pass (no findings; README: what to pass back after a React action) |
 | wave-11 | [wave-11.md](wave-11.md) | Reviewed 2026-12-23, pass (no findings; README: what the server checks for every account form, the same answer for known and unknown addresses) |
+| wave-12 | [wave-12.md](wave-12.md) | Reviewed 2026-12-24, pass after one fix (colour slots read own keys only); CSV formula guard, no CSS from data, strict CSP clean |

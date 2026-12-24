@@ -1,13 +1,34 @@
 # Handoff
 
-**From:** Engineering Manager + Senior Engineer (wave 12, planning) · **To:** SDE
+**From:** QA + Security (wave 12, verification) · **To:** the owner (merge and push), then DevOps
+
+- **Verdict:** QA pass, security pass after one fix (`1729026`: colour slots read the `colors`
+  map's own keys only). Reports: `reviews/2026-12-24-wave-12-qa-report.md`,
+  `reviews/2026-12-24-wave-12-security-review.md`; notes `decisions/qa/wave-12.md`,
+  `decisions/security/wave-12.md`.
+- **Gates:** 958 tests; sweep 275 × 2 clean; geometry against `main` identical (702 views at 100%
+  and 200%); `/charts` 36.95 of 60 kB.
+- **Ask the owner:** merge `wave-12` into `main` and push. The push updates Version PR #9 with a
+  minor changeset for `/charts`. Never merge PR #9 without the owner's word.
+- **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
+
+## History
+
+### From: SDE (wave 12, build) · To: QA + Security
+
+- **Built:** W0–W6 on `wave-12`: `ab81872`…`af09c8c` (W0 `6b87b1a`, W1 `28c6dd4`, W2 `921db2e`, W3
+  `f5d136f`, W4 `22baf55`, W5 `61868d3`, W6 `af09c8c`). Notes per batch: `decisions/sde/wave-12.md`.
+- **Test:** every ready-made by keys, pointer and table; no script and hydration under a strict CSP;
+  Firefox; 320px and 200% text; touch targets; the live story over minutes; 50,000 points.
+- **Review:** CSV formula guard, any path from data to CSS or HTML, the canvas's reads, the cost of
+  huge data.
+
+### From: Engineering Manager + Senior Engineer (wave 12, planning) · To: SDE
 
 - **Plan:** `decisions/engineering-manager/wave-12.md` (W0–W6, 28 tasks); approach in
   `decisions/senior-engineer/wave-12.md`; ADR-023.
 - **Start:** W0 spike T0.1–T0.5, results in `decisions/sde/wave-12.md`.
 - **Ask the owner** only past 60 kB brotli for `/charts`, and for merging and pushing.
-
-## History
 
 ### From: Architect + Staff Engineer (wave 12, design) · To: Engineering Manager + Senior Engineer
 
