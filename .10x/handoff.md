@@ -1,6 +1,19 @@
 # Handoff
 
-**From:** QA + Security (wave 11, verification) · **To:** the owner (merge and push), then DevOps
+**From:** DevOps (wave 11 merge) · **To:** the owner (publish, when they choose)
+
+- **Done:** wave 11 and the choices fix merged into `main` (a fast-forward from `fa73f06` to the
+  verified branch) and pushed on the owner's word ("Yes, merge and push", 2026-12-24). The push
+  updates Version PR #9, which then covers waves 7–11 and the fixes (0.5.0: wave 11's minor
+  changeset, the choices fix's patch).
+- **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
+- **Open:** SearchField's Clear is 36px on a touch screen (since wave 1); before the script, Tab
+  enters a RadioGroup on the server's choice (`decisions/sde/fix-choices-before-script.md`).
+- **Next wave:** the roadmap's next, after a brainstorm with the owner.
+
+## History
+
+### From: QA + Security (wave 11, verification) · To: the owner (merge and push), then DevOps
 
 - **Verdict:** QA pass, security pass, no findings open in the wave. Reports:
   `reviews/2026-12-23-wave-11-qa-report.md`, `reviews/2026-12-23-wave-11-security-review.md`;
@@ -13,8 +26,6 @@
   chosen before the script now shows at once and stays (`decisions/sde/fix-choices-before-script.md`,
   patch changeset); a ContactForm test race fixed apart. Checks, a11y and geometry rerun: clean.
 - **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
-
-## History
 
 ### From: SDE (wave 11, W0–W5) · To: QA + Security
 
