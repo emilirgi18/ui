@@ -19,3 +19,4 @@ Principles:
 | wave-10 | [wave-10.md](wave-10.md) | 16 docs, help and update parts in `/site`; search dialog on `/site`'s dialog; `data-theme="system"`; ADR-021 |
 | wave-11 | [wave-11.md](wave-11.md) | `src/account` composing layer; PasswordField and OneTimeCode in `forms`; ISO date helpers to `lib`; ADR-022 |
 | dates-split | [dates-split.md](dates-split.md) | Date fields in the main entry, Booking and EventCalendar in `/site`, no `/dates`; ADR-019 |
+| wave-12 | [wave-12.md](wave-12.md) | `src/charts` as its own entry: pure `core`, client `frame` and `layers`, server-safe ready-mades; ADR-023 |

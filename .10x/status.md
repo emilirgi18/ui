@@ -4,7 +4,7 @@
 **Updated:** 2026-12-24
 
 ## Wave 12: charts (2026-12-24)
-**Phase:** 1 Strategy complete. The owner chose every extra group, pie and donut, our own SVG, live
+**Phase:** 2 Design complete (ADR-023). The owner chose every extra group, pie and donut, our own SVG, live
 and very large data, a core with layers, one wave in batches, and `index` in place of two y-axes;
 spec approved ("Spec is a go", 2026-12-24): `specs/2026-12-24-wave-12-design.md`, branch `wave-12`
 from `main` at `a06f5e0`. Notes: `decisions/*/wave-12.md`. The owner is asked before `/charts`
@@ -13,7 +13,8 @@ passes 60 kB, and for merging and pushing.
 | Batch | Tasks | State |
 |---|---|---|
 | 1 Strategy | CTO and product notes | done |
-| 2 Design | ADR-023, architect and staff engineer notes | next |
+| 2 Design | ADR-023, architect and staff engineer notes | done |
+| 3 Planning | Engineering manager and senior engineer notes | next |
 
 ## Wave 11: accounts and onboarding (2026-12-23)
 **Phase:** 6 Delivered 2026-12-24: verified (QA pass `reviews/2026-12-23-wave-11-qa-report.md`, security pass `reviews/2026-12-23-wave-11-security-review.md`), the choices fix after it, **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `fa73f06`). Ships in 0.5.0 with waves 7–10 when the owner publishes Version PR #9. The owner asked for the whole wave

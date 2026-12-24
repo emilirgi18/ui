@@ -20,3 +20,4 @@ Standards for all code here:
 | wave-9 | [wave-9.md](wave-9.md) | Files, tests, stories for wave 9; one form shape with ContactForm; `useHydrated` for after-script changes |
 | wave-10 | [wave-10.md](wave-10.md) | Files, tests, stories for wave 10; one form shape; text never HTML from search; one dark token block |
 | wave-11 | [wave-11.md](wave-11.md) | One form shape shared in `account/form-parts`; autocomplete tokens everywhere; `pattern` only through `escapePattern` |
+| wave-12 | [wave-12.md](wave-12.md) | Layers as component + pure `prepare`; x as fractions, y in pixels; static class lists; no randomness or measuring on the server |

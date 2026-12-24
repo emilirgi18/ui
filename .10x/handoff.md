@@ -1,6 +1,18 @@
 # Handoff
 
-**From:** CTO + Product Manager (wave 12, strategy) · **To:** Architect + Staff Engineer
+**From:** Architect + Staff Engineer (wave 12, design) · **To:** Engineering Manager + Senior Engineer
+
+- **ADR-023:** `/charts` entry; our own maths; `Chart` reads its layer children in one pass (lazy
+  Server Component references resolved); server-safe ready-mades; width-free geometry (x as
+  percentages, paths in a stretched nested SVG, y in pixels); tokens and static classes;
+  `role="application"` plot with a live readout; canvas past 5,000 marks; live as a window.
+- **Notes:** `decisions/architect/wave-12.md`, `decisions/staff-engineer/wave-12.md`.
+- **Next:** the plan (W0–W6 tasks), then build without stops; ask the owner only past 60 kB and for
+  merging and pushing.
+
+## History
+
+### From: CTO + Product Manager (wave 12, strategy) · To: Architect + Staff Engineer
 
 - **Spec:** `specs/2026-12-24-wave-12-design.md` (approved 2026-12-24). Branch `wave-12`.
 - **Decided (owner):** every extra chart group, pie and donut, our own SVG with no new dependency,
@@ -9,8 +21,6 @@
 - **Next:** ADR-023 and the design notes; then planning; then W0–W6 without stops. Ask the owner only
   if `/charts` would pass 60 kB, and for merging and pushing.
 - **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
-
-## History
 
 ### From: DevOps (wave 11 merge) · To: the owner (publish, when they choose)
 
