@@ -7,7 +7,8 @@ import globals from 'globals'
 // lib only, plus the allowed edges into overlays. site may import every app folder; nothing
 // imports site. Stories and tests compose freely. ADR-018: the React Hook Form adapter imports
 // foundations and forms; nothing imports it, and only it imports react-hook-form. ADR-022: account,
-// like site, composes every app folder; nothing imports account, site included.
+// like site, composes every app folder; nothing imports account, site included. ADR-023: charts imports
+// foundations only (its own entry); nothing imports charts.
 const FOLDERS = [
   'foundations',
   'forms',
@@ -18,6 +19,7 @@ const FOLDERS = [
   'dates',
   'site',
   'account',
+  'charts',
   'react-hook-form',
 ]
 const EDGES = {
@@ -96,6 +98,7 @@ export default tseslint.config(
   layerRule('react-hook-form', ['foundations', 'forms']),
   layerRule('account', ['foundations', ...APP]),
   layerRule('site', ['foundations', ...APP]),
+  layerRule('charts', ['foundations']),
   {
     files: ['**/*.test.{ts,tsx}', '**/*.stories.tsx'],
     rules: { '@typescript-eslint/no-non-null-assertion': 'off' },

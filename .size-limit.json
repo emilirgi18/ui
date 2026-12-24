@@ -353,5 +353,33 @@
     "path": "dist/index.js",
     "import": "{ PlanCard, PlanPicker, UsageMeters, PaymentMethod, InvoiceList, MemberList, InviteForm, InviteList }",
     "limit": "32 kB"
+  },
+  {
+    "name": "Sparkline (server-safe)",
+    "path": "dist/charts/index.js",
+    "import": "{ Sparkline }",
+    "limit": "4 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "BarChart",
+    "path": "dist/charts/index.js",
+    "import": "{ BarChart }",
+    "limit": "40 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "LineChart",
+    "path": "dist/charts/index.js",
+    "import": "{ LineChart }",
+    "limit": "40 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "everything in /charts",
+    "path": "dist/charts/index.js",
+    "import": "*",
+    "limit": "60 kB",
+    "ignore": ["react", "react-dom"]
   }
 ]

@@ -179,6 +179,13 @@ export const PAIRS = [
   ['over-ink', ['over-fade'], 4.5, "the see-through header's words on its fade, over a white photo"],
   ['tile-ink', ['tile'], 4.5, 'text on a logo tile'],
   ...STATUS.map((s) => [`${s}-ink`, [s], 4.5, `text on a filled ${s} badge`]),
+  // chart marks (ADR-023): 3:1 on both grounds; optional, so a complete theme file from before charts still passes
+  ...GROUNDS.flatMap((g) => [
+    ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`chart-${n}`, [g], 3, `chart colour ${n}`, undefined, true]),
+    ['chart-muted', [g], 3, 'the chart emphasis grey', undefined, true],
+    ['chart-pos-2', [g], 3, 'chart rises', undefined, true],
+    ['chart-neg-2', [g], 3, 'chart falls', undefined, true],
+  ]),
   ...Object.entries(FILLED_BASE).flatMap(([mode, base]) =>
     ['ink', 'muted', 'action', ...STATUS].map((fg) => [
       fg,
@@ -197,17 +204,27 @@ export const PAIRS = [
 export function checkMode(vars, mode) {
   const colour = (role) => parseColour(substitute(`var(--color-${role})`, vars))
   const drawn = PAIRS.filter(([, , , , modes]) => !modes || modes.includes(mode))
-  return drawn.map(([fg, stack, min, what]) => {
-    const ground = stack.join(' on ')
+  const resolves = (role) => {
     try {
-      // paint the stack from the bottom up on an opaque page (white under the lowest layer)
-      let under = [1, 1, 1, 1]
-      for (const role of [...stack].reverse()) under = over(colour(role), under)
-      const top = over(colour(fg), under)
-      const r = ratio(top, under)
-      return { fg, ground, ratio: r, min, ok: r >= min, what }
-    } catch (err) {
-      return { fg, ground, min, ok: false, what, error: String(err.message ?? err) }
+      colour(role)
+      return true
+    } catch {
+      return false
     }
-  })
+  }
+  return drawn
+    .filter(([fg, , , , , optional]) => !optional || resolves(fg))
+    .map(([fg, stack, min, what]) => {
+      const ground = stack.join(' on ')
+      try {
+        // paint the stack from the bottom up on an opaque page (white under the lowest layer)
+        let under = [1, 1, 1, 1]
+        for (const role of [...stack].reverse()) under = over(colour(role), under)
+        const top = over(colour(fg), under)
+        const r = ratio(top, under)
+        return { fg, ground, ratio: r, min, ok: r >= min, what }
+      } catch (err) {
+        return { fg, ground, min, ok: false, what, error: String(err.message ?? err) }
+      }
+    })
 }

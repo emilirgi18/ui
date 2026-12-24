@@ -64,3 +64,44 @@ point, and it is faster than a canvas here. The canvas renderer is for points (s
 strip) past 5,000 marks: squares past 20,000, dots below. The reduction replaces largest-triangle
 thinning for lines (it is exact, not an approximation). Before the script, points past 5,000
 draw one per occupied cell in SVG.
+
+## W1 Core, BarChart, LineChart, Sparkline (2026-12-24)
+
+**Built** (`src/charts/`, entry `@emilirgi/ui/charts`):
+- `core/`: rows to series (wide and long rows, accessors, aggregate, fold to "Other", stable
+  colour slots), ticks (nice, log), time ticks in a zone, scales (linear, log, time, band, point),
+  Intl words, text widths, paths (linear, monotone smooth, step, areas, arcs), index, stacking
+  (stacked, 100%, diverging), CSV with formula guards, the summary, per-column and per-cell thinning.
+- `frame/`: layer descriptors read in one pass (lazy Server Component references resolved),
+  `buildChart` (gutters, ticks, end labels, narrow flags before measuring), axes, legend, the table
+  view (1,000 rows shown, a note past that).
+- `Chart` (client): measures its plot, keys (arrows swap for horizontal), pointer and touch readout,
+  debounced live text, a dashed reference line at the index base, CSV download after hydration.
+- Layers `Bars` (grouped, stacked, percent, diverging; vertical or horizontal; `valueLabels`) and
+  `Line` (linear, smooth, step; markers; gaps break or connect; names at the ends).
+- Ready-mades `BarChart`, `LineChart` (server-safe compositions) and `Sparkline` (server-safe,
+  `role="img"`, named by first, last, lowest and highest).
+- Tokens: `--color-chart-1…8`, `-muted`, `-seq-1…7`, `-neg-1…3`, `-mid`, `-pos-1…3` in light, `.dark`
+  and `[data-theme='system']`; contrast pairs for the 8 slots, muted, rise and fall at 3:1 on bg and
+  surface (optional pairs: a theme file from before charts still passes).
+- `package.json` `./charts`; ESLint `charts` folder (foundations only); size lines.
+
+**Deviations from the plan, all small:**
+- `BarChart` takes `valueLabels` (boolean), not `labels="end"`: `labels` is the strings object on
+  every chart.
+- `Series` carries an optional `paint` (diverging tones) and `yFormat` (shares as percent);
+  `Prepared` carries `axis` (percent format, sizes without sign) and `room` (space for value
+  labels above or to the right). `LayerInput` passes the chart's `format` for label widths.
+- Nice domains round in one pass at a finer step than the ticks (two passes turned -42…82 into
+  -100…100 on a narrow axis). Months and years count at their average lengths for the time step.
+- Every chart keeps a right gutter (12px, more for value labels), so the last tick and the longest
+  bar's label stay inside; the last value tick anchors to its end when it would not fit.
+- Horizontal height comes from bars per row (a stacked layer is one bar a row): 36px a row for one.
+
+**Checks:** `npm run check` green (890 tests: 36 core, 18 component, 5 server render among them);
+axe on the chart clean; story sweep 246 stories × 2 themes, 0 violations; screenshots of every
+chart story at 900 and 390, light and dark, looked over (fixed: clipped last tick and labels on
+horizontal bars, one date on a short time axis at 390, a doubled diverging range).
+**Size:** Sparkline 1.51 kB, BarChart 17.8 kB, LineChart 17.0 kB, everything in `/charts`
+19.6 kB brotli (line 60). Most of it is `@internationalized/date` (time axes need it); no
+tailwind-merge, no React Aria.

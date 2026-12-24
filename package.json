@@ -37,6 +37,10 @@
       "types": "./dist/react-hook-form/index.d.ts",
       "default": "./dist/react-hook-form/index.js"
     },
+    "./charts": {
+      "types": "./dist/charts/index.d.ts",
+      "default": "./dist/charts/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",

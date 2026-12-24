@@ -1,0 +1,422 @@
+import { fill } from '../../lib/fill.js'
+import { axisFormatter, numberFormatter, timeTickText, xFormatter } from '../core/format.js'
+import type { IndexOptions } from '../core/rebase.js'
+import { assignSlots, detectX, read, toX, xValues } from '../core/rows.js'
+import {
+  bandScale,
+  isBand,
+  linearScale,
+  logScale,
+  pointScale,
+  timeScale,
+  type NumberScale,
+  type Scale,
+} from '../core/scale.js'
+import { summary } from '../core/summary.js'
+import { textWidth, truncate } from '../core/text.js'
+import { niceDomain, niceLogDomain } from '../core/ticks.js'
+import { allMidnight, timeTicks, type TimeUnit } from '../core/time.js'
+import type {
+  Accessor,
+  NumberFormat,
+  Point,
+  Series,
+  XFormat,
+  XScaleKind,
+  XValue,
+  YScaleKind,
+} from '../core/types.js'
+import { defaultLabels, type ChartLabels } from '../labels.js'
+import type { Found } from './layers.js'
+import type { Frame, LayerInput, Orientation, Prepared } from './types.js'
+
+export const FONT = 13
+const GAP = 8
+
+/** A value's place on a scale: a band's centre, or the mapped number. */
+export const at = (scale: Scale, value: XValue): number =>
+  isBand(scale) ? scale.centre(value) : scale.map(value as number)
+
+export interface FrameOptions<R> {
+  data: readonly R[]
+  x?: Accessor<R>
+  xScale?: XScaleKind
+  yScale?: YScaleKind
+  xDomain?: [unknown, unknown]
+  yDomain?: [number | undefined, number | undefined]
+  format?: NumberFormat
+  xFormat?: XFormat
+  xLabel?: string
+  yLabel?: string
+  locale?: string
+  timeZone?: string
+  height?: number
+  width?: number
+  colors?: Record<string, number>
+  highlight?: string
+  maxSeries?: number
+  index?: boolean | IndexOptions
+  orientation?: Orientation
+  labels?: Partial<ChartLabels>
+}
+
+/** Bars side by side in one category: a stacked layer draws one, a grouped one a bar a series. */
+const barsPerRow = (layers: (Prepared | null)[]) =>
+  Math.max(1, ...layers.map((p) => (p?.band ? (p.stacked ? 1 : p.series.length) : 1)))
+
+export interface Tick {
+  pos: number
+  text: string
+  /** Hidden on a narrow box before the width is measured. */
+  narrow?: boolean
+  anchor?: 'start' | 'middle' | 'end'
+}
+
+export interface EndLabel {
+  key: string
+  text: string
+  slot: number
+  y: number
+}
+
+/**
+ * Names at the line ends, when every layer that asks for them can have them: each line's last value
+ * at least 16px from the next, and the names no wider than a quarter of the chart.
+ */
+function endLabels(layers: (Prepared | null)[], val: NumberScale, width: number): EndLabel[] | null {
+  const asking = layers.filter((p): p is Prepared => !!p && p.ends === true)
+  if (asking.length === 0) return null
+  const ends: EndLabel[] = []
+  for (const p of asking)
+    for (const s of p.series) {
+      const last = [...s.points].reverse().find((pt) => pt.y !== null)
+      if (!last || last.y === null) return null
+      ends.push({ key: s.key, text: s.label, slot: s.slot, y: val.map(last.y) })
+    }
+  if (ends.length < 2) return null
+  ends.sort((a, b) => a.y - b.y)
+  for (let i = 1; i < ends.length; i++)
+    if ((ends[i] as EndLabel).y - (ends[i - 1] as EndLabel).y < 16) return null
+  if (Math.max(...ends.map((e) => textWidth(e.text, FONT))) > width / 4) return null
+  return ends
+}
+
+export interface Built {
+  frame: Frame
+  layers: (Prepared | null)[]
+  /** Every drawn series, in layer order. */
+  series: Series[]
+  dropped: Series[]
+  labels: ChartLabels
+  left: number
+  right: number
+  catTicks: Tick[]
+  valTicks: Tick[]
+  /** Where the value axis crosses zero (px when vertical, a fraction when horizontal), if in range. */
+  zero: number | null
+  xText: (x: XValue) => string
+  valueText: (series: Series, point: Point | undefined) => string
+  /** Looks up a series' point at an x. */
+  pointAt: (key: string, x: XValue) => Point | undefined
+  empty: boolean
+  summary: string
+  axisTitle?: string
+  xName: string
+  xKind: XScaleKind
+  /** Line names at the right edge, in place of the legend for those lines. */
+  ends: EndLabel[] | null
+}
+
+const unitOfGaps = (xs: number[]): TimeUnit => {
+  const gaps = xs
+    .slice(1)
+    .map((v, i) => v - (xs[i] as number))
+    .sort((a, b) => a - b)
+  const g = gaps[Math.floor(gaps.length / 2)] ?? 864e5
+  return g >= 3e10 ? 'year' : g >= 2.3e9 ? 'month' : g >= 8e7 ? 'day' : g >= 3e6 ? 'hour' : 'minute'
+}
+
+const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
+
+/** Lays out a chart: prepares the layers, assigns colours, builds the scales and the axes' ticks. */
+export function buildChart<R>(options: FrameOptions<R>, found: Found[], measured: number | null): Built {
+  const locale = options.locale ?? 'en-GB'
+  const timeZone = options.timeZone ?? 'UTC'
+  const labels = { ...defaultLabels, ...options.labels }
+  const orientation = options.orientation ?? 'vertical'
+  const horizontal = orientation === 'horizontal'
+  const data = options.data ?? []
+  const x = options.x
+  const xKind: XScaleKind =
+    options.xScale ??
+    (x === undefined ? 'linear' : detectX(data.slice(0, 50).map((row, i) => read(row, x, i))))
+  const index = options.index === true ? {} : options.index || undefined
+  const input: LayerInput = {
+    data,
+    x: x as Accessor<unknown> | undefined,
+    xKind,
+    timeZone,
+    locale,
+    index,
+    maxSeries: options.maxSeries ?? 8,
+    format: options.format,
+    labels,
+    orientation,
+  }
+  const raw = found.map((f) => (f.descriptor ? f.descriptor.prepare(f.element.props as never, input) : null))
+
+  // colours follow the series key across every layer
+  const everyone = raw.flatMap((p) => (p ? [...p.series, ...p.dropped] : []))
+  const slots = new Map(assignSlots(everyone, options.colors, options.highlight).map((s) => [s.key, s.slot]))
+  const withSlot = (s: Series) => ({ ...s, slot: s.other ? 0 : (slots.get(s.key) ?? s.slot) })
+  const layers = raw.map(
+    (p) => p && { ...p, series: p.series.map(withSlot), dropped: p.dropped.map(withSlot) },
+  )
+  const series = layers.flatMap((p) => p?.series ?? [])
+  const dropped = layers.flatMap((p) => p?.dropped ?? [])
+
+  const xs = xValues([...series, ...dropped], xKind)
+  const xIdx = new Map(xs.map((v, i) => [v, i]))
+  const lookup = new Map<string, Map<XValue, Point>>()
+  for (const s of [...series, ...dropped]) lookup.set(s.key, new Map(s.points.map((p) => [p.x, p])))
+
+  const band = xKind === 'band' || layers.some((p) => p?.band)
+  const point = xKind === 'point' && !layers.some((p) => p?.band)
+  const timeLike = xKind === 'time'
+  const empty = !series.some((s) => s.points.some((p) => p.y !== null))
+
+  // value domain
+  let lo = Infinity
+  let hi = -Infinity
+  for (const p of layers) if (p?.extent) [lo, hi] = [Math.min(lo, p.extent[0]), Math.max(hi, p.extent[1])]
+  if (layers.some((p) => p?.zero)) [lo, hi] = [Math.min(lo, 0), Math.max(hi, 0)]
+  if (!Number.isFinite(lo)) [lo, hi] = [0, 1]
+  const [dlo, dhi] = options.yDomain ?? []
+  const height =
+    options.height ??
+    (horizontal ? Math.max(120, 40 + xs.length * Math.max(36, 14 + barsPerRow(layers) * 22)) : 300)
+  const top = 12 + Math.max(0, ...layers.map((p) => p?.room?.top ?? 0))
+  const bottom = height - 28
+  const log = options.yScale === 'log'
+  const indexed = index !== undefined
+  const valueFormat = options.format ?? series[0]?.format
+
+  // x words
+  const dateOnly = timeLike && allMidnight(xs.filter(finite), timeZone)
+  const xText = xFormatter(
+    timeLike ? 'time' : xKind === 'linear' || xKind === 'log' ? 'number' : 'category',
+    locale,
+    timeZone,
+    options.xFormat,
+    dateOnly,
+  )
+  const catTextsFull = band || point ? xs.map((v) => xText(v)) : []
+  const decideWidth = options.width ?? 640
+  let right = 12 + Math.max(0, ...layers.map((p) => p?.room?.right ?? 0))
+
+  // the value axis: its tick count follows the plot's length; its words set the gutter when vertical
+  const valueAxis = (count: number) => {
+    // rounded out at a finer step than the ticks, so a short axis does not double its range
+    let domain: [number, number] = log
+      ? niceLogDomain(lo > 0 ? lo : 1, hi)
+      : niceDomain(lo, hi, Math.max(count, 5))
+    if (dlo !== undefined || dhi !== undefined) domain = [dlo ?? domain[0], dhi ?? domain[1]]
+    const range: [number, number] = horizontal ? [0, 1] : [bottom, top]
+    const scale: NumberScale = log ? logScale(domain, range) : linearScale(domain, range)
+    const ticks = scale.ticks(count)
+    const own = layers.find((p) => p?.axis)?.axis
+    const base = indexed
+      ? numberFormatter(locale, { maximumFractionDigits: 1 })
+      : axisFormatter(locale, own?.format ?? valueFormat, ticks)
+    const format = own?.abs ? (v: number) => base(Math.abs(v)) : base
+    return { domain, scale, ticks, format }
+  }
+  let left: number
+  let plotWidth: number
+  let axis: ReturnType<typeof valueAxis>
+  let ends: EndLabel[] | null = null
+  if (horizontal) {
+    const widest = Math.max(0, ...catTextsFull.map((t) => textWidth(t, FONT)))
+    left = Math.min(widest + GAP + 4, Math.round(decideWidth * 0.4))
+    plotWidth = measured ?? Math.max(120, decideWidth - left - right)
+    axis = valueAxis(Math.max(2, Math.floor(plotWidth / 96)))
+  } else {
+    axis = valueAxis(Math.max(2, Math.round((bottom - top) / 56)))
+    left = Math.max(24, ...axis.ticks.map((v) => textWidth(axis.format(v), FONT) + GAP + 2))
+    ends = endLabels(layers, axis.scale, decideWidth)
+    if (ends) right = Math.max(right, ...ends.map((e) => textWidth(e.text, FONT) + 22))
+    plotWidth = measured ?? Math.max(120, decideWidth - left - right)
+  }
+  const { domain, scale: val, ticks: valTickValues, format: tickFormat } = axis
+
+  // category scale
+  let cat: Scale
+  const catRange: [number, number] = horizontal ? [top, bottom] : [0, 1]
+  if (band) cat = bandScale(xs, catRange, horizontal ? 0.3 : 0.2, 0.1)
+  else if (point) cat = pointScale(xs, catRange)
+  else {
+    const nums = xs.filter(finite)
+    let [a, b] = [Math.min(...nums), Math.max(...nums)]
+    const [xa, xb] = options.xDomain ?? []
+    const fa = xa === undefined ? null : toX(xa, xKind, timeZone)
+    const fb = xb === undefined ? null : toX(xb, xKind, timeZone)
+    if (finite(fa)) a = fa
+    if (finite(fb)) b = fb
+    if (!Number.isFinite(a)) [a, b] = [0, 1]
+    if (a === b) [a, b] = timeLike ? [a - 864e5, b + 864e5] : [a - 1, b + 1]
+    cat =
+      xKind === 'log'
+        ? logScale([a, b], [0, 1])
+        : timeLike
+          ? timeScale([a, b], [0, 1])
+          : linearScale([a, b], [0, 1])
+  }
+
+  // category ticks
+  const catTicks: Tick[] = []
+  const catPx = horizontal ? 1 : plotWidth
+  if (isBand(cat)) {
+    const stepPx = cat.step * catPx
+    const widest = Math.max(0, ...catTextsFull.map((t) => textWidth(t, FONT)))
+    const every = horizontal ? 1 : Math.max(1, Math.ceil((widest + GAP) / Math.max(1, stepPx)))
+    const room = horizontal ? left - GAP : Math.max(24, stepPx * every - GAP)
+    let texts = catTextsFull
+    if (timeLike && !horizontal) {
+      const unit = unitOfGaps(xs as number[])
+      texts = xs.map((v, i) =>
+        timeTickText(v as number, i ? (xs[i - 1] as number) : undefined, unit, locale, timeZone),
+      )
+    }
+    xs.forEach((v, i) => {
+      if (i % every) return
+      catTicks.push({
+        pos: cat.centre(v),
+        text: truncate(texts[i] ?? '', room, FONT),
+        narrow: !measured && !horizontal && (i / every) % 2 === 1,
+      })
+    })
+  } else {
+    const n = Math.max(3, Math.floor(plotWidth / 80))
+    const [a, b] = cat.domain as [number, number]
+    if (timeLike) {
+      const { ticks, unit } = timeTicks(a, b, n, timeZone, locale)
+      ticks.forEach((t, i) =>
+        catTicks.push({
+          pos: cat.map(t),
+          text: timeTickText(t, ticks[i - 1], unit, locale, timeZone),
+          narrow: !measured && i % 2 === 1,
+        }),
+      )
+    } else {
+      const f = xFormatter('number', locale, timeZone, options.xFormat, false)
+      ;(cat as NumberScale)
+        .ticks(n)
+        .forEach((t, i) => catTicks.push({ pos: cat.map(t), text: f(t), narrow: !measured && i % 2 === 1 }))
+    }
+  }
+  // keep the end labels inside the plot
+  if (!horizontal)
+    for (const t of catTicks) {
+      const half = textWidth(t.text, FONT) / 2 / plotWidth
+      t.anchor =
+        t.pos - half < -left / plotWidth ? 'start' : t.pos + half > 1 + right / plotWidth ? 'end' : 'middle'
+    }
+
+  const valTicks: Tick[] = valTickValues.map((v, i) => {
+    const pos = val.map(v)
+    const text = tickFormat(v)
+    const half = horizontal ? textWidth(text, FONT) / 2 / plotWidth : 0
+    return {
+      pos,
+      text,
+      narrow: horizontal && !measured && i % 2 === 1,
+      anchor: !horizontal
+        ? undefined
+        : pos - half < -left / plotWidth
+          ? 'start'
+          : pos + half > 1 + right / plotWidth
+            ? 'end'
+            : 'middle',
+    }
+  })
+  const zeroIn = domain[0] <= 0 && domain[1] >= 0 && !log ? val.map(0) : null
+
+  const formats = new Map<string, (v: number) => string>()
+  const formatOf = (key: string) => {
+    let f = formats.get(key)
+    if (!f) {
+      const s = series.find((t) => t.key === key) ?? dropped.find((t) => t.key === key)
+      formats.set(key, (f = numberFormatter(locale, s?.format ?? options.format)))
+    }
+    return f
+  }
+  const indexText = numberFormatter(locale, { maximumFractionDigits: 1 })
+  const valueText = (s: Series, p: Point | undefined) => {
+    if (!p || p.value === null) return labels.noValue
+    const real = formatOf(s.key)(p.value)
+    const drawn = s.yFormat ?? (indexed ? indexText : undefined)
+    return drawn && p.y !== null && p.y !== p.value ? `${drawn(p.y)} · ${real}` : real
+  }
+
+  const frame: Frame = {
+    orientation,
+    height,
+    top,
+    bottom,
+    plotWidth,
+    measured: measured !== null,
+    x: horizontal ? val : cat,
+    y: horizontal ? cat : val,
+    cat,
+    val,
+    xs,
+    xIndex: (v) => xIdx.get(v) ?? -1,
+    locale,
+    timeZone,
+    format: formatOf,
+    indexBase: indexed ? (index?.base ?? 100) : undefined,
+    markWidth: measured ?? Math.min(plotWidth, 320),
+  }
+
+  const values = series.flatMap((s) => s.points.map((p) => p.value).filter(finite))
+  const firstFormat = formatOf(series[0]?.key ?? '')
+  const xName = options.xLabel ?? (typeof x === 'string' ? x : labels.x)
+  const axisTitle =
+    options.yLabel ??
+    (indexed
+      ? index?.at === undefined
+        ? fill(labels.indexAxis, { base: index?.base ?? 100 })
+        : fill(labels.indexAt, {
+            at: xText(toX(index.at, xKind, timeZone) ?? String(index.at)),
+            base: index?.base ?? 100,
+          })
+      : undefined)
+  return {
+    frame,
+    layers,
+    series,
+    dropped,
+    labels,
+    left,
+    right,
+    catTicks,
+    valTicks,
+    zero: zeroIn,
+    xText,
+    valueText,
+    pointAt: (key, at) => lookup.get(key)?.get(at),
+    empty,
+    summary: summary(labels.summary, {
+      kind: labels.kind,
+      names: series.map((s) => s.label),
+      from: xs.length ? xText(xs[0] as XValue) : '',
+      to: xs.length ? xText(xs[xs.length - 1] as XValue) : '',
+      min: values.length ? firstFormat(Math.min(...values)) : '',
+      max: values.length ? firstFormat(Math.max(...values)) : '',
+    }),
+    axisTitle,
+    xName,
+    xKind,
+    ends,
+  }
+}
