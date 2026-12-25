@@ -73,6 +73,8 @@ export function ComboBox<T extends object>({
           data-slot="combo-box-button"
           className={cn(
             'absolute top-1/2 right-1 grid size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-control text-muted',
+            // 44px on a touch screen: the field's right padding is already that wide, so nothing moves
+            'pointer-coarse:right-0 pointer-coarse:size-11',
             'hovered:bg-surface-2 hovered:text-ink',
             focusRing,
           )}

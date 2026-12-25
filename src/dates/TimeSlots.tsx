@@ -5,6 +5,7 @@ import { FieldDescription, FieldError, FieldLabel, type FieldParts } from '../fo
 import { composeClass, focusRing } from '../lib/compose.js'
 import { useHydrated } from '../lib/hydrated.js'
 import { useKeptRadio } from '../lib/kept-choice.js'
+import { tabStopBeforeScript } from '../lib/radio-tab.js'
 import { readTime } from './values.js'
 
 /** A time ('09:30'), or one with a label, taken, or a short note ('2 left'). */
@@ -69,7 +70,11 @@ function TimeSlot({ time, disabled, children }: { time: string; disabled: boolea
   const hydrated = useHydrated()
   return (
     <RadioField value={time} isDisabled={disabled} ref={ref} className="contents">
-      <RadioButton data-slot="time-slot" className={hydrated ? slotStyles : slotBeforeScript}>
+      <RadioButton
+        data-slot="time-slot"
+        render={tabStopBeforeScript(hydrated)}
+        className={hydrated ? slotStyles : slotBeforeScript}
+      >
         {children}
       </RadioButton>
     </RadioField>

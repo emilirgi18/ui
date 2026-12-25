@@ -5,6 +5,7 @@ import { FieldDescription, FieldError, FieldLabel, type FieldParts } from '../fo
 import { cn } from '../lib/cn.js'
 import { composeClass } from '../lib/compose.js'
 import { useHydrated } from '../lib/hydrated.js'
+import { tabStopBeforeScript } from '../lib/radio-tab.js'
 
 export type RatingInputLabels = {
   /** Each star's name, and the chosen value written beside the stars. `{count}` is filled in. */
@@ -94,6 +95,7 @@ export function RatingInput({
             <Radio
               key={n}
               value={String(n)}
+              render={tabStopBeforeScript(hydrated)}
               onHoverStart={() => setPointed(n)}
               className={cn(
                 'group/star grid size-10 cursor-pointer place-items-center rounded-[6px] outline-none pointer-coarse:size-11',

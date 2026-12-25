@@ -11,6 +11,7 @@ import {
 import { composeClass } from '../lib/compose.js'
 import { useHydrated } from '../lib/hydrated.js'
 import { useKeptRadio } from '../lib/kept-choice.js'
+import { tabStopBeforeScript } from '../lib/radio-tab.js'
 import { choiceRowStyles } from './Checkbox.js'
 import { FieldDescription, FieldError, FieldLabel, type FieldParts } from './Field.js'
 import { splitChoiceProps } from './choice-props.js'
@@ -51,7 +52,12 @@ export function Radio({ className, children, ...props }: RadioProps) {
   const hydrated = useHydrated()
   return (
     <RadioField data-slot="radio-field" {...field} value={props.value} ref={ref} className="contents">
-      <RadioButton data-slot="radio" {...button} className={composeClass(className, choiceRowStyles)}>
+      <RadioButton
+        data-slot="radio"
+        render={tabStopBeforeScript(hydrated)}
+        {...button}
+        className={composeClass(className, choiceRowStyles)}
+      >
         {composeRenderProps(children, (children) => (
           <>
             <span

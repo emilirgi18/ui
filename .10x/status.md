@@ -24,6 +24,14 @@ owner's word.
 | R4 README and checks | README Recipes section, changesets; SignupForm's field on phones fixed (patch); `npm run check` pass (1032 tests); a11y 295×2 clean; geometry against `main` changed only where SignupForm is; no-script posts in Chromium and Firefox | done (`decisions/sde/wave-13.md`) |
 | 5 Verification | QA and security | done: 1047 tests; the search page number kept to a real page (Low); README server checks for the CV and honeypot; nothing open |
 
+## Fix: radio tab stop and touch buttons (2026-12-25)
+**Phase:** built and checked on branch `fix-radio-tab-and-touch` (from `main` at `a90bfaa`), on the
+owner's "Yes" to fixing wave 12's two leftovers before the recipes wave; not merged. Before the
+script, Tab enters a radio group on the radio picked now; SearchField's Clear and ComboBox's open
+button are 44px on a touch screen. 966 tests; a11y 275×2 clean; geometry against `main` identical
+(the live chart's clock aside); app set 243.29 of 244 kB. Notes: `decisions/sde/fix-radio-tab-and-touch.md`.
+Found on the way, left open: controls under 44px on touch elsewhere in the library (on `main` too).
+
 ## Wave 12: charts (2026-12-24)
 **Phase:** 6 Delivered 2026-12-24: verified (QA pass `reviews/2026-12-24-wave-12-qa-report.md`, security pass after one fix `reviews/2026-12-24-wave-12-security-review.md`), **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `a06f5e0`). Ships in 0.5.0 with waves 7–11 when the owner publishes Version PR #9. The owner chose every extra group, pie and donut, our own SVG, live
 and very large data, a core with layers, one wave in batches, and `index` in place of two y-axes;

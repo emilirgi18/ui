@@ -127,6 +127,75 @@ describe('a choice made before the script stays', () => {
   })
 })
 
+describe('Tab enters a radio group on the radio picked now', () => {
+  /*
+    React Aria's roving tabindex marks the server's choice; before the script the inputs carry
+    none, so the browser's own rule sends Tab to the radio checked now. Once the script runs, the
+    same inputs take React Aria's tabindex, on the kept choice.
+  */
+  async function picked(ui: ReactElement, value: string) {
+    let input: HTMLInputElement | null = null
+    let before: (string | null)[] = []
+    const form = await beforeScript(ui, (f) => {
+      before = [...f.querySelectorAll('input[type=radio]')].map((i) => i.getAttribute('tabindex'))
+      input = f.querySelector<HTMLInputElement>(`input[value="${value}"]`)
+      input!.click()
+    })
+    const after = Object.fromEntries(
+      [...form.querySelectorAll<HTMLInputElement>('input[type=radio]')].map((i) => [i.value, i.tabIndex]),
+    )
+    return { before, after, same: form.querySelector(`input[value="${value}"]`) === input }
+  }
+
+  it('RadioGroup', async () => {
+    const { before, after, same } = await picked(
+      <RadioGroup name="size" label="Size" defaultValue="s">
+        <Radio value="s">Small</Radio>
+        <Radio value="m">Medium</Radio>
+        <Radio value="l">Large</Radio>
+      </RadioGroup>,
+      'm',
+    )
+    expect(before).toEqual([null, null, null])
+    expect(after).toEqual({ s: -1, m: 0, l: -1 })
+    expect(same).toBe(true)
+  })
+
+  it('TimeSlots', async () => {
+    const { before, after, same } = await picked(
+      <TimeSlots
+        name="time"
+        label="Time"
+        slots={['09:00', '10:30', '14:00']}
+        groups={false}
+        defaultValue="09:00"
+      />,
+      '14:00',
+    )
+    expect(before).toEqual([null, null, null])
+    expect(after).toEqual({ '09:00': -1, '10:30': -1, '14:00': 0 })
+    expect(same).toBe(true)
+  })
+
+  it('RatingInput', async () => {
+    const { before, after, same } = await picked(<RatingInput label="Your rating" defaultValue={2} />, '5')
+    expect(before).toEqual([null, null, null, null, null])
+    expect(after).toEqual({ '1': -1, '2': -1, '3': -1, '4': -1, '5': 0 })
+    expect(same).toBe(true)
+  })
+
+  it('a group the script draws first has React Aria’s tabindex from the start', () => {
+    render(
+      <RadioGroup name="size" label="Size" defaultValue="m">
+        <Radio value="s">Small</Radio>
+        <Radio value="m">Medium</Radio>
+      </RadioGroup>,
+    )
+    expect(screen.getByRole('radio', { name: 'Small' })).toHaveAttribute('tabindex', '-1')
+    expect(screen.getByRole('radio', { name: 'Medium' })).toHaveAttribute('tabindex', '0')
+  })
+})
+
 describe('and nothing else changes', () => {
   it('a box the app holds tells the app, once', async () => {
     const seen = vi.fn()

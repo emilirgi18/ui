@@ -10,6 +10,7 @@ import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
 import { fill } from '../lib/fill.js'
 import { useHydrated } from '../lib/hydrated.js'
+import { tabStopBeforeScript } from '../lib/radio-tab.js'
 import type { GalleryPhoto } from './Gallery.js'
 import { PHOTO_DIALOG_LABELS, PhotoDialog, type PhotoDialogLabels } from './photo-dialog.js'
 import { Price, type PriceLabels } from './prices.js'
@@ -372,6 +373,7 @@ function OptionGroup({ option, value, stateOf, onChange, beforeScript, labels }:
               key={v.id}
               value={v.id}
               data-state={state}
+              render={tabStopBeforeScript(!beforeScript)}
               className={cn(
                 'grid min-h-11 min-w-11 cursor-pointer place-items-center rounded-[8px] border border-line-strong bg-bg px-4 text-body text-ink',
                 'outline-none hovered:border-ink',
@@ -407,6 +409,7 @@ function Swatch({
     <Radio
       value={value.id}
       data-state={state}
+      render={tabStopBeforeScript(!beforeScript)}
       className={cn(
         'group/swatch grid size-11 cursor-pointer place-items-center rounded-full outline-none',
         beforeScript

@@ -67,6 +67,22 @@ describe('choices and quantities made before the page’s script runs', () => {
     expect(page.querySelector('input[name="quantity"]')).toHaveValue('2')
   })
 
+  it('ProductHeader: Tab enters each option on the value picked now, then React Aria takes over', async () => {
+    let before: (string | null)[] = []
+    const page = await hydrate(product, (p) => {
+      before = [...p.querySelectorAll('input[type="radio"]')].map((i) => i.getAttribute('tabindex'))
+      radio(p, 'glaze', 'ink')
+    })
+    // no roving tabindex from the server: the browser's own rule sends Tab to the checked radio
+    expect(before).toEqual([null, null, null, null])
+    const tabs = (name: string) =>
+      [...page.querySelectorAll<HTMLInputElement>(`input[type="radio"][name="${name}"]`)].map(
+        (i) => i.tabIndex,
+      )
+    expect(tabs('glaze')).toEqual([-1, 0])
+    expect(tabs('size')).toEqual([-1, 0])
+  })
+
   it('ProductHeader changes nothing when the visitor did nothing', async () => {
     const page = await hydrate(product, () => {})
     expect(selected(page, 'glaze')).toEqual(['sage'])
