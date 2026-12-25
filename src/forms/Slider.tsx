@@ -16,6 +16,8 @@ type Base = {
   label?: ReactNode
   /** Hides the current value next to the label. */
   hideValue?: boolean
+  /** Posts the value with a form under this name; a RangeSlider posts both, the lower first. */
+  name?: string
 }
 
 const thumbStyles = cn(
@@ -31,6 +33,7 @@ function SliderBase<T extends number | number[]>({
   label,
   hideValue,
   thumbLabels,
+  name,
   className,
   ...props
 }: RACSliderProps<T> & Base & { thumbLabels?: string[] }) {
@@ -65,6 +68,7 @@ function SliderBase<T extends number | number[]>({
                   index={i}
                   data-slot="slider-thumb"
                   aria-label={thumbLabels?.[i]}
+                  name={name}
                   className={thumbStyles}
                 />
               ))}

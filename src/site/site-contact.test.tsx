@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { useActionState } from 'react'
 import { describe, expect, it } from 'vitest'
+import { FileUpload } from '../forms/FileUpload.js'
 import { expectNoAxeViolations } from '../test/axe.js'
 import { ActionBand } from './ActionBand.js'
 import { ContactDetails } from './ContactDetails.js'
@@ -80,6 +81,20 @@ describe('ContactForm', () => {
     expect(screen.getByRole('textbox', { name: /Message/ }).tagName).toBe('TEXTAREA')
     expect(screen.getByRole('button', { name: 'Send message' })).toHaveAttribute('type', 'submit')
     await expectNoAxeViolations(container)
+  })
+
+  it('a URL action can post files: encType, and a FileUpload among the children', () => {
+    const { container } = render(
+      <ContactForm action="/apply" encType="multipart/form-data">
+        <FileUpload label="Your CV" name="cv" />
+      </ContactForm>,
+    )
+    const form = container.querySelector('form')!
+    expect(form.getAttribute('enctype')).toBe('multipart/form-data')
+    expect(form.querySelector('input[type=file][name=cv]')).not.toBeNull()
+    // a function action takes the files in its FormData: no enctype on the form
+    const fn = render(<ContactForm action={() => {}} encType="multipart/form-data" />)
+    expect(fn.container.querySelector('form')!.hasAttribute('enctype')).toBe(false)
   })
 
   it('errors from the site: under their fields, the first one focused, the values kept', async () => {

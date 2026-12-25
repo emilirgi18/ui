@@ -20,6 +20,11 @@ export type ContactFormProps = {
   action: string | ((formData: FormData) => void | Promise<void>)
   /** For a URL action. */
   method?: 'post' | 'get'
+  /**
+   * For a URL action: `multipart/form-data` posts files, so `children` can hold a FileUpload. A
+   * function action always gets the files in its `FormData`.
+   */
+  encType?: 'application/x-www-form-urlencoded' | 'multipart/form-data'
   /** The fields' labels. */
   labels?: Partial<Record<Field, string>>
   buttonLabel?: ReactNode
@@ -53,6 +58,7 @@ const LABELS: Record<Field, string> = { name: 'Your name', email: 'Email address
 export function ContactForm({
   action,
   method = 'post',
+  encType,
   labels,
   buttonLabel = 'Send message',
   note,
@@ -99,6 +105,7 @@ export function ContactForm({
       data-slot="contact-form"
       action={action}
       method={typeof action === 'string' ? method : undefined}
+      encType={typeof action === 'string' ? encType : undefined}
       className={cn('flex flex-col gap-5', className)}
     >
       {/* React resets a form after its action runs; React Aria resets each field to its current

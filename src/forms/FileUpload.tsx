@@ -10,6 +10,7 @@ import {
 import { Button, IconButton } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
 import { useControlled } from '../lib/controlled.js'
+import { useHydrated } from '../lib/hydrated.js'
 import { CloseIcon, FileIcon } from '../lib/icons.js'
 import { fieldStyles } from './Field.js'
 
@@ -130,7 +131,10 @@ export type FileUploadProps = {
   description?: ReactNode
   /** The error text, shown while `isInvalid`. */
   errorMessage?: ReactNode
-  /** Posts the kept files with the form, under this name (a hidden file input). */
+  /**
+   * Posts the kept files with the form, under this name. Until the page's script runs, the field is
+   * the browser's own file input, so the form posts without a script; after it, the same input hides.
+   */
   name?: string
   /** MIME types or extensions, as a file input's `accept`. */
   accept?: string[]
@@ -186,7 +190,8 @@ function usePreviewUrls(files: File[], enabled: boolean) {
   Files picked with a button or dropped on the field, checked against `accept`, `maxSize` and
   `maxFiles`, listed with their size and a Remove button. FileUpload never sends files: with `name`
   they post with the form, and `onChange` hands them to the app's own upload, whose progress
-  `status` shows. On touch screens only the button shows.
+  `status` shows. On touch screens only the button shows. With `name`, before the page's script runs
+  the field is the browser's file input (ADR-026): a file picked then is kept when the script runs.
 */
 export function FileUpload({
   label,
@@ -229,7 +234,11 @@ export function FileUpload({
   const [missing, setMissing] = useState(false)
   const [message, setMessage] = useState({ text: '', n: 0 })
   const id = useId()
+  const hydrated = useHydrated()
+  // with a name and no script yet, the browser's own file input is the field
+  const native = Boolean(name) && !hydrated
   const inputRef = useRef<HTMLInputElement>(null)
+  const readEarly = useRef(true)
   const rootRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
   const chooseButton = () =>
@@ -287,10 +296,18 @@ export function FileUpload({
     ;(buttons?.[index] ?? chooseButton())?.focus()
   }, [files])
 
-  // the hidden input holds the kept files, so they post with the form
+  // the hidden input holds the kept files, so they post with the form; not before the script has
+  // run, where it is the field itself and holds what the visitor picked
   useEffect(() => {
     const input = inputRef.current
-    if (!input || typeof DataTransfer === 'undefined') return
+    if (!input || !hydrated) return
+    if (readEarly.current) {
+      readEarly.current = false
+      // a file picked before the script: checked and kept like a new pick
+      const early = input.files ? [...input.files] : []
+      if (early.length > 0) add(early)
+    }
+    if (typeof DataTransfer === 'undefined') return
     try {
       const transfer = new DataTransfer()
       for (const file of files) transfer.items.add(file)
@@ -298,7 +315,9 @@ export function FileUpload({
     } catch {
       // an old browser that can't set files: onChange still hands them to the app
     }
-  }, [files])
+    // add() is this render's; the effect runs again when the files it keeps arrive
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [files, hydrated])
 
   const invalid = Boolean(isInvalid) || missing
   const shownError = missing && !isInvalid ? required : errorMessage
@@ -328,42 +347,83 @@ export function FileUpload({
           ) : null}
         </span>
       ) : null}
-      <DropZone
-        data-slot="file-upload-drop"
-        aria-label={dropTarget}
-        isDisabled={isDisabled}
-        getDropOperation={() => (isDisabled ? 'cancel' : 'copy')}
-        onDrop={async (e) => {
-          const items = e.items.filter(isFileDropItem)
-          add(await Promise.all(items.map((item) => item.getFile())))
-        }}
-        className={cn(
-          'flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-box border-2 border-dashed border-line-strong bg-surface px-4 py-6 text-center md:min-h-30',
-          'pointer-coarse:min-h-0 pointer-coarse:justify-start pointer-coarse:border-0 pointer-coarse:bg-transparent pointer-coarse:p-0 md:pointer-coarse:min-h-0',
-          'data-drop-target:border-action data-drop-target:bg-surface-2',
-          'data-focus-visible:outline-solid data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus',
-          'group-data-invalid:border-danger',
-          // disabled: the button fades; the words keep their contrast
-          'data-disabled:cursor-not-allowed data-disabled:border-line',
-        )}
-      >
-        <span className="text-body text-muted pointer-coarse:hidden">{drop}</span>
-        <FileTrigger
-          acceptedFileTypes={accept}
-          allowsMultiple={multiple}
-          onSelect={(list) => list && add([...list])}
+      {native ? null : (
+        <DropZone
+          data-slot="file-upload-drop"
+          aria-label={dropTarget}
+          isDisabled={isDisabled}
+          getDropOperation={() => (isDisabled ? 'cancel' : 'copy')}
+          onDrop={async (e) => {
+            const items = e.items.filter(isFileDropItem)
+            add(await Promise.all(items.map((item) => item.getFile())))
+          }}
+          className={cn(
+            'flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-box border-2 border-dashed border-line-strong bg-surface px-4 py-6 text-center md:min-h-30',
+            'pointer-coarse:min-h-0 pointer-coarse:justify-start pointer-coarse:border-0 pointer-coarse:bg-transparent pointer-coarse:p-0 md:pointer-coarse:min-h-0',
+            'data-drop-target:border-action data-drop-target:bg-surface-2',
+            'data-focus-visible:outline-solid data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus',
+            'group-data-invalid:border-danger',
+            // disabled: the button fades; the words keep their contrast
+            'data-disabled:cursor-not-allowed data-disabled:border-line',
+          )}
         >
-          <Button
-            variant="secondary"
-            size="sm"
-            isDisabled={isDisabled}
-            aria-describedby={describedBy}
-            data-slot="file-upload-choose"
+          <span className="text-body text-muted pointer-coarse:hidden">{drop}</span>
+          <FileTrigger
+            acceptedFileTypes={accept}
+            allowsMultiple={multiple}
+            onSelect={(list) => list && add([...list])}
           >
-            {choose}
-          </Button>
-        </FileTrigger>
-      </DropZone>
+            <Button
+              variant="secondary"
+              size="sm"
+              isDisabled={isDisabled}
+              aria-describedby={describedBy}
+              data-slot="file-upload-choose"
+            >
+              {choose}
+            </Button>
+          </FileTrigger>
+        </DropZone>
+      )}
+      {name ? (
+        <input
+          ref={inputRef}
+          type="file"
+          name={name}
+          multiple={multiple}
+          hidden={!native}
+          disabled={isDisabled}
+          required={native ? isRequired : isRequired && validationBehavior === 'native'}
+          tabIndex={native ? undefined : -1}
+          {...(native
+            ? {
+                accept: accept?.join(','),
+                'aria-labelledby': label ? labelId : undefined,
+                'aria-describedby': describedBy,
+                'aria-invalid': invalid || undefined,
+                'data-slot': 'file-upload-native',
+              }
+            : {})}
+          className={
+            native
+              ? cn(
+                  'block min-h-11 w-full min-w-0 rounded-control text-small text-muted',
+                  'file:me-3 file:h-9 file:cursor-pointer file:rounded-control file:border file:border-solid file:border-line-strong file:bg-transparent file:px-3 file:text-small file:font-medium file:text-ink',
+                  'pointer-coarse:file:h-11 hover:file:bg-surface-2',
+                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus focus-visible:outline-solid',
+                  'disabled:cursor-not-allowed disabled:opacity-50',
+                )
+              : undefined
+          }
+          onInvalid={(e) => {
+            // before the script the browser says what is missing; after it, the field's own error does
+            if (native) return
+            e.preventDefault()
+            setMissing(true)
+            chooseButton()?.focus()
+          }}
+        />
+      ) : null}
       {description ? (
         <p id={descriptionId} data-slot="field-description" className="text-small text-muted">
           {description}
@@ -441,23 +501,6 @@ export function FileUpload({
             )
           })}
         </ul>
-      ) : null}
-      {name ? (
-        <input
-          ref={inputRef}
-          type="file"
-          name={name}
-          multiple={multiple}
-          hidden
-          disabled={isDisabled}
-          required={isRequired && validationBehavior === 'native'}
-          tabIndex={-1}
-          onInvalid={(e) => {
-            e.preventDefault()
-            setMissing(true)
-            chooseButton()?.focus()
-          }}
-        />
       ) : null}
       <span className="sr-only" aria-live="polite" data-slot="file-upload-live">
         {message.text ? <span key={message.n}>{message.text}</span> : null}

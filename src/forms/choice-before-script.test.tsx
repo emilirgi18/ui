@@ -10,7 +10,9 @@ import { TimeSlots } from '../dates/TimeSlots.js'
 import { FormCheckbox } from '../react-hook-form/fields.js'
 import { RatingInput } from '../site/RatingInput.js'
 import { Checkbox, CheckboxGroup } from './Checkbox.js'
+import { FileUpload } from './FileUpload.js'
 import { Radio, RadioGroup } from './Radio.js'
+import { RangeSlider, Slider } from './Slider.js'
 import { Switch } from './Switch.js'
 
 /*
@@ -319,5 +321,101 @@ describe('and nothing else changes', () => {
     expect(box.current?.type).toBe('checkbox')
     expect(toggle.current?.getAttribute('role')).toBe('switch')
     expect(radio.current?.type).toBe('radio')
+  })
+})
+
+/*
+  A file input's files can't be set in jsdom: the test gives the input its own `files`, and a small
+  DataTransfer stands in, so the part's write after the script lands where the test can read it.
+*/
+class FakeTransfer {
+  private list: File[] = []
+  items = { add: (file: File) => void this.list.push(file) }
+  get files() {
+    return this.list
+  }
+}
+const giveFiles = (input: HTMLInputElement, files: File[]) =>
+  Object.defineProperty(input, 'files', { value: files, writable: true, configurable: true })
+
+describe('FileUpload with a name, before the script', () => {
+  afterEach(() => vi.unstubAllGlobals())
+  const cv = () => new File(['%PDF-1.7'], 'cv.pdf', { type: 'application/pdf' })
+  const field = (
+    <FileUpload label="Your CV" name="cv" accept={['application/pdf']} isRequired description="A PDF" />
+  )
+
+  it('the server sends the browser’s own file input, labelled, and no drop zone', () => {
+    const html = document.createElement('div')
+    html.innerHTML = renderToString(<form>{field}</form>)
+    const inputs = html.querySelectorAll<HTMLInputElement>('input[type=file]')
+    expect(inputs).toHaveLength(1)
+    const input = inputs[0]!
+    expect(input.name).toBe('cv')
+    expect(input.hidden).toBe(false)
+    expect(input.required).toBe(true)
+    expect(input.accept).toBe('application/pdf')
+    expect(input.tabIndex).toBe(0)
+    const label = html.querySelector(`#${CSS.escape(input.getAttribute('aria-labelledby')!)}`)
+    expect(label?.textContent).toContain('Your CV')
+    expect(html.querySelector(`#${CSS.escape(input.getAttribute('aria-describedby')!)}`)?.textContent).toBe(
+      'A PDF',
+    )
+    expect(html.querySelector('[data-slot=file-upload-drop]')).toBeNull()
+    expect(html.innerHTML).not.toMatch(/style=/)
+  })
+
+  it('a file picked before the script is kept, and the same input hides behind the drop zone', async () => {
+    vi.stubGlobal('DataTransfer', FakeTransfer)
+    let before: HTMLInputElement | null = null
+    const file = cv()
+    const form = await beforeScript(field, (f) => {
+      before = f.querySelector<HTMLInputElement>('input[name=cv]')
+      giveFiles(before!, [file])
+    })
+    const input = form.querySelector<HTMLInputElement>('input[name=cv]')!
+    expect(input).toBe(before)
+    expect(input.hidden).toBe(true)
+    expect(input.tabIndex).toBe(-1)
+    expect(form.querySelector('[data-slot=file-upload-drop]')).not.toBeNull()
+    expect(form.querySelector('[data-slot=file-upload-item]')?.textContent).toContain('cv.pdf')
+    expect([...(input.files as unknown as File[])]).toEqual([file])
+    expect(form.querySelectorAll('input[type=file][name=cv]')).toHaveLength(1)
+  })
+
+  it('a file of the wrong type picked before the script is refused and no longer posts', async () => {
+    vi.stubGlobal('DataTransfer', FakeTransfer)
+    const photo = new File(['x'], 'me.png', { type: 'image/png' })
+    const form = await beforeScript(field, (f) => giveFiles(f.querySelector('input[name=cv]')!, [photo]))
+    expect(form.querySelector('[data-slot=file-upload-refused]')?.textContent).toContain('me.png')
+    expect(form.querySelector('[data-slot=file-upload-item]')).toBeNull()
+    expect([...(form.querySelector<HTMLInputElement>('input[name=cv]')!.files as unknown as File[])]).toEqual(
+      [],
+    )
+  })
+
+  it('without a name nothing changes: the drop zone from the start, nothing named to post', () => {
+    const html = document.createElement('div')
+    html.innerHTML = renderToString(<FileUpload label="Photos" />)
+    expect(html.querySelector('[data-slot=file-upload-drop]')).not.toBeNull()
+    // React Aria's FileTrigger keeps its own unnamed input for the picker
+    expect(html.querySelectorAll('input[type=file][name]')).toHaveLength(0)
+  })
+})
+
+describe('Slider and RangeSlider post under a name', () => {
+  it('Slider posts its value, with or without the script', async () => {
+    const ui = <Slider label="Bookings" name="bookings" minValue={0} maxValue={500} defaultValue={300} />
+    expect(renderToString(<form>{ui}</form>)).toMatch(/name="bookings"/)
+    const form = await beforeScript(ui, () => {})
+    expect(posted(form)).toEqual(['bookings=300'])
+  })
+
+  it('RangeSlider posts both values, the lower first', async () => {
+    const form = await beforeScript(
+      <RangeSlider label="Price" name="price" minValue={0} maxValue={100} defaultValue={[10, 40]} />,
+      () => {},
+    )
+    expect(posted(form)).toEqual(['price=10', 'price=40'])
   })
 })
