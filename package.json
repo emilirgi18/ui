@@ -67,7 +67,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-css.mjs && node scripts/check-dist.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p recipes",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

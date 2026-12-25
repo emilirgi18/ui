@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "paths": {
+      "@emilirgi/ui": ["../src/index.ts"],
+      "@emilirgi/ui/site": ["../src/site/index.ts"]
+    }
+  },
+  "include": ["."]
+}
