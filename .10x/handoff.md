@@ -1,6 +1,20 @@
 # Handoff
 
-**From:** DevOps (wave 12 merge) · **To:** the owner (publish, when they choose)
+**From:** Brainstorm (wave 13, recipes) · **To:** the owner (spec review), then CTO + PM
+
+- **Spec for review:** `specs/2026-12-25-wave-13-design.md`: 17 pages for one invented company
+  (Fernlow), typed files in `recipes/` importing `@emilirgi/ui` as an app would (aliased to `src`),
+  a story and a server-render test each, a README table; gaps written locally and listed. The
+  package and its size lines do not change.
+- **Ask the owner:** approve the spec or say what to change. Then strategy, design (ADR-024 for
+  `recipes/` and the aliases) and planning, on branch `wave-13`.
+- **Elsewhere:** the radio tab and touch fix waits on branch `fix-radio-tab-and-touch` for the
+  owner's merge word (its handoff is on that branch); a touch audit is proposed on its own.
+- **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
+
+## History
+
+### From: DevOps (wave 12 merge) · To: the owner (publish, when they choose)
 
 - **Done:** wave 12 (charts, `@emilirgi/ui/charts`) merged into `main` (a fast-forward from
   `a06f5e0` to the verified branch) and pushed on the owner's word ("Yes, merge and push",
@@ -10,8 +24,6 @@
 - **Open:** SearchField's Clear is 36px on a touch screen (since wave 1); before the script, Tab
   enters a RadioGroup on the server's choice (`decisions/sde/fix-choices-before-script.md`).
 - **Next wave:** the roadmap's next, after a brainstorm with the owner.
-
-## History
 
 ### From: QA + Security (wave 12, verification) · To: the owner (merge and push), then DevOps
 

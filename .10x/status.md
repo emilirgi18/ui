@@ -3,6 +3,13 @@
 **Phase:** Released: 0.4.0 on npm (latest). Wave 12 (charts) merged into `main` and pushed on the owner's word (2026-12-24, a fast-forward from `a06f5e0`); Version PR #9 then covers waves 7–12 and the fixes. Wave 11 and the choices fix merged into `main` and pushed on the owner's word (2026-12-24); Version PR #9 then covers waves 7–11 and the fixes. Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-24
 
+## Wave 13: recipes (2026-12-25)
+**Phase:** 0 Brainstorm: spec written for the owner's review, `specs/2026-12-25-wave-13-design.md`,
+branch `wave-13` from `main` at `a90bfaa`. The owner chose all 17 of the roadmap's pages in
+batches, typed page files in `recipes/` linked from the README (not shipped), local code for gaps
+(listed, never a new part), one invented software company, plain React pages with Next.js notes.
+Next: the owner's word on the spec, then strategy, design (ADR-024) and planning.
+
 ## Wave 12: charts (2026-12-24)
 **Phase:** 6 Delivered 2026-12-24: verified (QA pass `reviews/2026-12-24-wave-12-qa-report.md`, security pass after one fix `reviews/2026-12-24-wave-12-security-review.md`), **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `a06f5e0`). Ships in 0.5.0 with waves 7–11 when the owner publishes Version PR #9. The owner chose every extra group, pie and donut, our own SVG, live
 and very large data, a core with layers, one wave in batches, and `index` in place of two y-axes;
