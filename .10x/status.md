@@ -1,12 +1,13 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.4.0 on npm (latest). Wave 12 (charts) merged into `main` and pushed on the owner's word (2026-12-24, a fast-forward from `a06f5e0`); Version PR #9 then covers waves 7–12 and the fixes. Wave 11 and the choices fix merged into `main` and pushed on the owner's word (2026-12-24); Version PR #9 then covers waves 7–11 and the fixes. Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
+**Phase:** Released: 0.4.0 on npm (latest). Wave 13 (recipes) merged into `main` and pushed on the owner's word (2026-12-25, a fast-forward from `a90bfaa`); Version PR #9 then covers waves 7–13 and the fixes (wave 13 adds two patch changesets: the README's Recipes section and SignupForm's field on phones). Wave 12 (charts) merged into `main` and pushed on the owner's word (2026-12-24, a fast-forward from `a06f5e0`); Version PR #9 then covers waves 7–12 and the fixes. Wave 11 and the choices fix merged into `main` and pushed on the owner's word (2026-12-24); Version PR #9 then covers waves 7–11 and the fixes. Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-25
 
 ## Wave 13: recipes (2026-12-25)
-**Phase:** 5 Verified 2026-12-25: QA pass (`reviews/2026-12-25-wave-13-qa-report.md`), security
-pass after one fix (`reviews/2026-12-25-wave-13-security-review.md`); nothing open in the wave.
-Ready to merge on the owner's word. Spec approved ("Spec is go", 2026-12-25,
+**Phase:** 6 Delivered 2026-12-25: verified (QA pass `reviews/2026-12-25-wave-13-qa-report.md`,
+security pass after one fix `reviews/2026-12-25-wave-13-security-review.md`), **merged into `main`
+and pushed** on the owner's word ("Yes"; a fast-forward from `a90bfaa`). The recipes stay in the
+repository; SignupForm's fix and the README ship in 0.5.0 when the owner publishes Version PR #9. Spec approved ("Spec is go", 2026-12-25,
 with unslop's craft pass): `specs/2026-12-25-wave-13-design.md`, branch `wave-13` from `main` at
 `a90bfaa`. The owner chose all 17 pages in batches, typed files in `recipes/` linked from the README
 (not shipped), local code for gaps (listed), one invented software company (Fernlow), plain React

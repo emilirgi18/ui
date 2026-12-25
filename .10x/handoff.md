@@ -1,6 +1,23 @@
 # Handoff
 
-**From:** QA + Security (wave 13) · **To:** the owner (merge), then DevOps
+**From:** DevOps (wave 13 merge) · **To:** the owner (publish, when they choose)
+
+- **Done:** wave 13 (recipes) merged into `main` (a fast-forward from `a90bfaa` to the verified
+  branch) and pushed on the owner's word ("Yes", 2026-12-25). The push updates Version PR #9, which
+  then covers waves 7–13 and the fixes. Wave 13 adds two patch changesets: the README's Recipes
+  section, and SignupForm's field kept at 44px on phones.
+- **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
+- **Open:**
+  - `fix-radio-tab-and-touch` still waits for the owner's merge word. It branches from `a90bfaa`,
+    so merging it now settles a small conflict in `status.md` and `handoff.md`.
+  - The touch audit is proposed separately. Breadcrumbs, SegmentedControl, NumberField and
+    ContactDetails' links are under 44px on touch (`decisions/sde/wave-13.md`).
+  - The package gaps the recipes work around are listed in the same note, for a later wave.
+- **Next wave:** the roadmap's next, after a brainstorm with the owner.
+
+## History
+
+### From: QA + Security (wave 13) · To: the owner (merge), then DevOps
 
 - **Verdict:** QA pass, security pass after one fix. See `reviews/2026-12-25-wave-13-qa-report.md`
   and `reviews/2026-12-25-wave-13-security-review.md`; notes in `decisions/qa/wave-13.md` and
@@ -14,8 +31,6 @@
   small conflict to settle at merge.
 - **Not covered:** Safari and WebKit, real phones, a screen reader by ear, a built Next.js app.
 - **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
-
-## History
 
 ### From: SDE (wave 13, R0–R4) · To: QA + Security
 
