@@ -7,8 +7,9 @@
 **Phase:** 4 Building: S0 to S4 done, S5 next. Spec approved (the owner: "Ok then push to 0.5 first, we
 built everything from it"; examples: dashboard, shop, company site, accounts and booking; download
 from npm approved): `specs/2026-12-25-docs-site-design.md`. ADR-027; notes `decisions/*/wave-15.md`.
-The site is its own app in `~/Documents/ui-site` with its own git, on `@emilirgi/ui@0.5.0` from npm.
-State branch `wave-15-docs-site` (local; carries wave 14's delivery notes).
+The site is its own app in `~/Documents/ui-site` with its own git, on `@emilirgi/ui@0.5.0` from npm;
+its branch `build` is pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25).
+State branch `wave-15-docs-site` (pushed on the owner's word, 2026-12-25; carries wave 14's delivery notes).
 
 | Batch | Tasks | State |
 |---|---|---|

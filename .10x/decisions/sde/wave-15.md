@@ -1,7 +1,7 @@
 # SDE: wave-15 (docs site)
 
 **Date:** 2026-12-25 · **Spec:** `specs/2026-12-25-docs-site-design.md` · **ADR:** ADR-027 ·
-**Site:** `~/Documents/ui-site`, branch `build` · **State:** S0 to S4 done; S5 next
+**Site:** `~/Documents/ui-site`, branch `build`, pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25: "Yes, create it") · **State:** S0 to S4 done; S5 next
 
 ## Built so far
 
