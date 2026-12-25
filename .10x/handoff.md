@@ -1,6 +1,20 @@
 # Handoff
 
-**From:** Brainstorm (wave 13, recipes) · **To:** the owner (spec review), then CTO + PM
+**From:** Strategy, design and planning (wave 13) · **To:** SDE
+
+- **Build:** R0–R4 in `decisions/engineering-manager/wave-13.md`, approaches in
+  `decisions/senior-engineer/wave-13.md`, ADR-024 for `recipes/` and the aliases.
+- **Hold every page to:** the unslop direction and copy rules (`decisions/product-manager/wave-13.md`)
+  and the staff engineer's patterns (`decisions/staff-engineer/wave-13.md`).
+- **Known gaps already:** ContactForm sets no `encType`; Slider posts no value; PeopleRow needs a
+  photo for each person; Pagination's `href` is a function, so a server page puts it in a client
+  file; the package has no icon set.
+- **Elsewhere:** the radio and touch fix waits on `fix-radio-tab-and-touch` for the owner's merge
+  word; a touch audit is proposed on its own.
+
+## History
+
+### From: Brainstorm (wave 13, recipes) · To: the owner (spec review), then CTO + PM
 
 - **Spec for review:** `specs/2026-12-25-wave-13-design.md`: 17 pages for one invented company
   (Fernlow), typed files in `recipes/` importing `@emilirgi/ui` as an app would (aliased to `src`),
@@ -11,8 +25,6 @@
 - **Elsewhere:** the radio tab and touch fix waits on branch `fix-radio-tab-and-touch` for the
   owner's merge word (its handoff is on that branch); a touch audit is proposed on its own.
 - **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
-
-## History
 
 ### From: DevOps (wave 12 merge) · To: the owner (publish, when they choose)
 

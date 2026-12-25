@@ -4,11 +4,12 @@
 **Updated:** 2026-12-24
 
 ## Wave 13: recipes (2026-12-25)
-**Phase:** 0 Brainstorm: spec written for the owner's review, `specs/2026-12-25-wave-13-design.md`,
-branch `wave-13` from `main` at `a90bfaa`. The owner chose all 17 of the roadmap's pages in
-batches, typed page files in `recipes/` linked from the README (not shipped), local code for gaps
-(listed, never a new part), one invented software company, plain React pages with Next.js notes.
-Next: the owner's word on the spec, then strategy, design (ADR-024) and planning.
+**Phase:** 3 Planning complete; building R0. Spec approved ("Spec is go", 2026-12-25, with unslop's
+craft pass): `specs/2026-12-25-wave-13-design.md`, branch `wave-13` from `main` at `a90bfaa`. The
+owner chose all 17 pages in batches, typed files in `recipes/` linked from the README (not
+shipped), local code for gaps (listed), one invented software company (Fernlow), plain React pages
+with Next.js notes. ADR-024; notes `decisions/*/wave-13.md`. Tasks: R0 frame, R1 everyday pages, R2
+content and directories, R3 pages with wiring, R4 README and checks, then QA and security.
 
 ## Wave 12: charts (2026-12-24)
 **Phase:** 6 Delivered 2026-12-24: verified (QA pass `reviews/2026-12-24-wave-12-qa-report.md`, security pass after one fix `reviews/2026-12-24-wave-12-security-review.md`), **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `a06f5e0`). Ships in 0.5.0 with waves 7–11 when the owner publishes Version PR #9. The owner chose every extra group, pie and donut, our own SVG, live

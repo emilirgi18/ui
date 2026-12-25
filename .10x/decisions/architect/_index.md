@@ -20,3 +20,4 @@ Principles:
 | wave-11 | [wave-11.md](wave-11.md) | `src/account` composing layer; PasswordField and OneTimeCode in `forms`; ISO date helpers to `lib`; ADR-022 |
 | dates-split | [dates-split.md](dates-split.md) | Date fields in the main entry, Booking and EventCalendar in `/site`, no `/dates`; ADR-019 |
 | wave-12 | [wave-12.md](wave-12.md) | `src/charts` as its own entry: pure `core`, client `frame` and `layers`, server-safe ready-mades; ADR-023 |
+| wave-13 | [wave-13.md](wave-13.md) | `recipes/` outside the package, importing it by name (aliased to `src`); server-first, client files beside; ADR-024 |

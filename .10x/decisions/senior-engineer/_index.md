@@ -18,3 +18,4 @@
 | wave-10 | [wave-10.md](wave-10.md) | Approach per part; pure helpers (marks, structured data, share links, dates, theme); one form shape |
 | wave-11 | [wave-11.md](wave-11.md) | Approach per part; CSS code boxes; `escapePattern` for the `v` flag; `<details>` confirms; MemberList posts on change |
 | wave-12 | [wave-12.md](wave-12.md) | Scales to fractions and pixels; calendar time ticks in a zone; children read in one pass; bars as rect plus base patch |
+| wave-13 | [wave-13.md](wave-13.md) | Aliases with NodeNext; client files for Pagination and the calculator; multipart only for a URL action |
