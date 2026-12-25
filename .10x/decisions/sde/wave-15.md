@@ -1,7 +1,7 @@
 # SDE: wave-15 (docs site)
 
 **Date:** 2026-12-25 · **Spec:** `specs/2026-12-25-docs-site-design.md` · **ADR:** ADR-027 ·
-**Site:** `~/Documents/ui-site`, branch `build` · **State:** S0, S1 and S2 done; S3 next
+**Site:** `~/Documents/ui-site`, branch `build` · **State:** S0 to S3 done; S4 next
 
 ## Built so far
 
@@ -12,6 +12,7 @@
 | Frame | `5342609` | SiteHeader with the current section, ThemeSwitch (kept in `localStorage`, set before paint; in the bar from 1024px, in `menuEnd` below), SiteFooter `minimal`, docs pages as PageTop around DocsLayout, placeholders for `/`, `/docs`, `/examples`, an icon. axe 0 on every page at 1440, 390 and 320 in light and dark; no sideways scroll |
 | Docs engine | `bd1e29e` | See below; proved on the Select page (Select, SelectItem, SelectSection) |
 | Main page and guides | `691db5a` | See "The main page and guides (S2)": the main page, Install, Server Components, nine guides, an index page per entry, the changelog |
+| App parts A | `ed4dcc6` | See "The app parts A (S3)": 39 pages for Foundations, Forms and Dates |
 
 ## The docs engine (S1)
 
@@ -101,6 +102,58 @@
   an export with no page; 98 links and anchors; examples and releases outside Prose; no console
   error), and S1's 27 again.
 
+## The app parts A (S3)
+
+- **39 pages, 72 examples and 5 server files.** Foundations 16 (Wrap, Grid, Stack, headings and
+  text, Button, ButtonRow, ToggleButton, Toolbar, TextLink, ArrowIcon, Kbd, Photo, IconTile, Mark,
+  Disclosure, SkipLink). Forms 18 beside Select (TextField, Checkbox, RadioGroup, Switch,
+  SearchField, ComboBox, NumberField, Slider, SegmentedControl, TagInput, ColorField, FileUpload,
+  PasswordField, OneTimeCode, Honeypot, the Field parts, SettingsSection, SaveBar). Dates 5
+  (DateField, TimeField, Calendar, DatePicker, TimeSlots). 75 of the 342 values and 73 of the 464
+  types now have a page.
+- **Each page:** what the part is for, its examples with their code (a server function or rules
+  file shown beside the example that uses it), keyboard and screen readers or notes, then the API
+  from the `.d.ts`.
+- **Server functions:** the FileUpload, PasswordField, OneTimeCode and Honeypot examples send to
+  server functions that check and answer and keep nothing. PasswordField's runs `unmetRules` on the
+  server. FileUpload's and OneTimeCode's check in their own lines, because the package's helpers
+  can't run there (finding 11); the pages say why.
+- **Photographs:** three from the package's demo set (the Westfjords valley; the Vidareidi road at
+  1200 and 1800), credited on the Photo page (public domain; Sanshiro Kubota, CC BY 2.0; via
+  Wikimedia Commons; resized and converted to WebP). The demo logos serve Mark and IconTile, plus a
+  new black mark for the dark tile.
+- **The site's own fixes:** `main` takes `tabIndex={-1}`, so the skip link's Enter puts focus in it
+  (checked). Code takes a `label`, so each declaration block in a Types section names its own
+  region (axe `landmark-unique` on Grid, FileUpload, PasswordField, Calendar and TimeSlots).
+  `react-aria-components ~1.23.0` joins the site's dependencies for the Field parts page, with
+  `npm install --offline` (it was in the tree as the package's own dependency; nothing downloaded).
+- **Claims corrected while checking:**
+  - The pending button stays focusable and ignores presses.
+  - ButtonRow is the full width of its box.
+  - SearchField posts with `name`.
+  - ColorField's swatches give a colour a name when it has none.
+  - The Calendar's Tab order is the month buttons, then the chosen day or today.
+  - The Toolbar's 240px box puts Bold, Italic and the list button in the menu.
+  - Dropped as not what 0.5.0 does: the ComboBox page's second Escape and match count, and the
+    DatePicker's phone panel.
+- **Checked:**
+  - `npm run data`: 806 exports, 57 pages, 80 examples, 553 search entries.
+  - `tsc` clean; `npm test` 13 pass and 2 todo (658 of 806 exports have no page yet); `next
+    build` 64 pages.
+  - All 61 routes at 1440 light, 390 dark and 320 light: axe 0, no sideways scroll, dark kept on
+    reload. No console error except React #418 on the TimeField and Calendar pages (finding 10).
+  - Each of the 72 example boxes shot alone at 1440 light and 390 dark, and looked at.
+  - 50 claims in Chromium. Foundations: the skip link's stop and focus move; the pending button's
+    width; `aria-pressed`; the Toolbar's More menu at 240px and its arrow keys; Disclosure's
+    `until-found` and the accordion; Photo's lazy load and positions; IconTile on dark. Forms:
+    validation at once; select-all's mixed state; SearchField's Enter, Escape and clear;
+    ComboBox finding Pärnu for "parnu", and its empty label; NumberField's clamp and formats;
+    SegmentedControl's arrows; TagInput's comma and validate; ColorField's 1F6 to #11ff66; the
+    three server answers ("246 810" posted as typed); Honeypot; the Field parts' describedby.
+    Dates: DateField's min; the Calendar's unavailable Sunday; DatePicker's posted value and a
+    typed Saturday refused; TimeSlots' taken time.
+  - S1's 27 claims and S2's 31 again.
+
 ## The install test (the 1.0 checklist's "quick to adopt")
 
 - **Path:** three steps from the README, nothing missing for a render: the install, `@import` and
@@ -123,6 +176,8 @@
 | 8 | The package's files | 0.5.0 does not ship its CHANGELOG.md: `files` is `dist` and `bin`, and npm 7 and later no longer add a changelog by themselves. A site or an app can't show the notes of the version it installed | Add `CHANGELOG.md` to `files` (0.5.x); the site then reads it from `node_modules` in place of its copy | Open |
 | 9 | ContactForm (any field with the browser's check) | After the browser stops an empty send, the error under the field still being typed in clears when that field blurs. The press on Send blurs it, the button moves up (27px on the forms guide at 1440) before the release, and the first click after fixing the last field does nothing; the second sends. Seen in Chromium with the pointer | Keep the error's room until the next send, or clear a shown error as the field changes rather than on blur | Open |
 | 7 | Select's story and tests | They use `defaultSelectedKey` and `onSelectionChange`, which React Aria 1.23 deprecates on Select for `defaultValue` and `onChange` (the site's examples use the new names) | Move the story and tests to the new names | Open |
+| 10 | TimeField, Calendar | Node 22's ICU (78.2) writes a narrow no-break space (U+202F) before "PM" in a 12-hour time, and thin spaces (U+2009) around the dash of a two-month heading ("June – July 2027"); Chromium 149 writes plain spaces. The server's text and the browser's differ, so React reports a hydration mismatch (#418) on the site's TimeField and Calendar pages; the parts read and work the same after | Write U+202F and U+2009 as plain spaces in the text the package formats (the date segments' literals, the range heading), or draw that text only after hydration, as the still calendar does | Open; the two pages note it |
+| 11 | FileUpload, OneTimeCode, ColorField, Field | `checkFiles`, `acceptsFile`, `formatFileSize`, `cleanCode`, `normalizeHex`, `fieldStyles` and `inputStyles` ship in modules marked `'use client'`, so a server function or Server Component that imports them gets a client reference. Calling `cleanCode` or `checkFiles` in a server function throws ("Attempted to call cleanCode() from the server…"): the send answers 500 and the page shows Next.js's error. The README says to clean the code on the server with `cleanCode(code, 6)`, and `checkFiles`'s doc says a server can run the same rules | Move the pure helpers and the class strings to modules without `'use client'`, as `password-rules.js` already is, with a test that calls each from a server module | Open; the site's two actions check in their own lines and the pages say why |
 
 Not the package's: the base app had no `favicon.ico` (a 404 in the console); the frame adds an icon.
 Next.js 16.5's build writes an `AGENTS.md` (a note for coding tools); it is committed, as in a
