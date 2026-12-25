@@ -36,7 +36,7 @@ used from a Client Component: in Next.js, a file that starts with `'use client'`
 
 ```tsx
 'use client'
-import { Button, Dialog, DialogTrigger, TextField } from '@emilirgi/ui'
+import { Button, Dialog, DialogTrigger, Stack, TextField } from '@emilirgi/ui'
 
 export default function Page() {
   return (
@@ -44,16 +44,26 @@ export default function Page() {
       <Button>Invite someone</Button>
       <Dialog title="Invite someone">
         {({ close }) => (
-          <form onSubmit={close}>
+          <Stack
+            as="form"
+            gap={4}
+            onSubmit={(event) => {
+              event.preventDefault() // stay on the page: send the invite here, then close
+              close()
+            }}
+          >
             <TextField label="Email" type="email" isRequired />
             <Button type="submit">Send the invite</Button>
-          </form>
+          </Stack>
         )}
       </Dialog>
     </DialogTrigger>
   )
 }
 ```
+
+`Stack` spaces the form's fields. Without `preventDefault` the browser sends the form itself and
+reloads the page.
 
 ## What is in it
 
