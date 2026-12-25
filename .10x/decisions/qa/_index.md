@@ -19,6 +19,7 @@ build and the real-browser axe sweep, light and dark). A release runs `check` be
 | wave-10 | [wave-10.md](wave-10.md) | Verified 2026-12-22: pass after the review fixes (SearchTrigger keeps focus across hydration, TagFilter's tags on other sites, CookieBar's buttons at 320px with 200% text; README: ThemeSwitch `defaultValue`, CookieSettings after a React action) |
 | wave-11 | [wave-11.md](wave-11.md) | Verified 2026-12-23: pass (MemberList's Save before the script and PlanCard's dateless status fixed; no-script posts in Chromium and Firefox; geometry unchanged) |
 | wave-12 | [wave-12.md](wave-12.md) | Verified 2026-12-24: pass (958 tests; sweep 275×2 clean; geometry against `main` identical; no-script and hydration under a strict CSP in Chromium and Firefox; 50,000 points: a resize about 45 ms, a pointer move one frame) |
+| wave-13 | [wave-13.md](wave-13.md) | Verified 2026-12-25: pass (1047 tests; sweep 295×2 clean; SignupForm's field on phones and the search page number fixed; price rule, calculator and no-script markup tested; no-script posts in Chromium and Firefox) |
 
 ## Browser guards in the story sweep
 Besides axe, `scripts/a11y-stories.mjs` fails a story when a hidden element still paints

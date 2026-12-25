@@ -4,7 +4,9 @@
 **Updated:** 2026-12-25
 
 ## Wave 13: recipes (2026-12-25)
-**Phase:** 4 Implementation complete; verification next. Spec approved ("Spec is go", 2026-12-25,
+**Phase:** 5 Verified 2026-12-25: QA pass (`reviews/2026-12-25-wave-13-qa-report.md`), security
+pass after one fix (`reviews/2026-12-25-wave-13-security-review.md`); nothing open in the wave.
+Ready to merge on the owner's word. Spec approved ("Spec is go", 2026-12-25,
 with unslop's craft pass): `specs/2026-12-25-wave-13-design.md`, branch `wave-13` from `main` at
 `a90bfaa`. The owner chose all 17 pages in batches, typed files in `recipes/` linked from the README
 (not shipped), local code for gaps (listed), one invented software company (Fernlow), plain React
@@ -19,7 +21,7 @@ owner's word.
 | R2 Content and directories | search results, author, sitemap, accessibility, press, trust, integrations | done |
 | R3 Pages with wiring | job, job application (multipart, no-script CV), pricing calculator, quotes | done |
 | R4 README and checks | README Recipes section, changesets; SignupForm's field on phones fixed (patch); `npm run check` pass (1032 tests); a11y 295×2 clean; geometry against `main` changed only where SignupForm is; no-script posts in Chromium and Firefox | done (`decisions/sde/wave-13.md`) |
-| 5 Verification | QA and security | next |
+| 5 Verification | QA and security | done: 1047 tests; the search page number kept to a real page (Low); README server checks for the CV and honeypot; nothing open |
 
 ## Wave 12: charts (2026-12-24)
 **Phase:** 6 Delivered 2026-12-24: verified (QA pass `reviews/2026-12-24-wave-12-qa-report.md`, security pass after one fix `reviews/2026-12-24-wave-12-security-review.md`), **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `a06f5e0`). Ships in 0.5.0 with waves 7–11 when the owner publishes Version PR #9. The owner chose every extra group, pie and donut, our own SVG, live

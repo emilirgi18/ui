@@ -1,6 +1,23 @@
 # Handoff
 
-**From:** SDE (wave 13, R0–R4) · **To:** QA + Security
+**From:** QA + Security (wave 13) · **To:** the owner (merge), then DevOps
+
+- **Verdict:** QA pass, security pass after one fix. See `reviews/2026-12-25-wave-13-qa-report.md`
+  and `reviews/2026-12-25-wave-13-security-review.md`; notes in `decisions/qa/wave-13.md` and
+  `decisions/security/wave-13.md`. Nothing is open in the wave.
+- **What `wave-13` holds:**
+  - 17 recipe pages in `recipes/`, with stories and tests;
+  - the README's Recipes section;
+  - two patch changesets: the README, and SignupForm's field kept at 44px on phones.
+- **Ask the owner:** merge `wave-13` into `main` and push. Nothing happens without their word.
+  `fix-radio-tab-and-touch` also waits; the two branches touch `status.md` and `handoff.md`, a
+  small conflict to settle at merge.
+- **Not covered:** Safari and WebKit, real phones, a screen reader by ear, a built Next.js app.
+- **Owner's, when they choose:** publish Version PR #9; delete the `NPM_TOKEN` secret.
+
+## History
+
+### From: SDE (wave 13, R0–R4) · To: QA + Security
 
 - **What was built:** `decisions/sde/wave-13.md`. That is 17 recipe pages for Fernlow in
   `recipes/`, each with a story (group "Recipes", 20 stories) and covered by
@@ -22,8 +39,6 @@
 - **Elsewhere:** the radio and touch fix waits on `fix-radio-tab-and-touch` for the owner's merge
   word. A touch audit is proposed on its own; the under-44 package parts the recipes use are listed
   in the SDE note.
-
-## History
 
 ### From: Strategy, design and planning (wave 13) · To: SDE
 
