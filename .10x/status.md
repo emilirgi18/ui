@@ -4,20 +4,26 @@
 **Updated:** 2026-12-25
 
 ## Wave 14: dark ground, touch sizes, the recipes' gaps (2026-12-25)
-**Phase:** 3 Planning complete; building D. Spec approved (the owner: "Point number 2, 3 4. We can
-do it now?", the quiet surface step, all four gap groups): `specs/2026-12-25-wave-14-design.md`,
-branch `wave-14` from `main` at `0ba59bc`. ADR-025, ADR-026; notes `decisions/*/wave-14.md`. The
-radio and touch fix merged into `main` on the owner's word (rebased on wave 13), not yet pushed.
+**Phase:** 5 Verified 2026-12-25: QA pass (`reviews/2026-12-25-wave-14-qa-report.md`), security
+pass (`reviews/2026-12-25-wave-14-security-review.md`). Merging into `main` and pushing wait on the
+owner's word. Spec approved (the owner: "Point number 2, 3 4. We can do it now?", the quiet surface
+step, all four gap groups): `specs/2026-12-25-wave-14-design.md`, branch `wave-14` from `main` at
+`0ba59bc`. ADR-025, ADR-026; notes `decisions/*/wave-14.md`. The radio and touch fix is merged into
+`main` on the owner's word (rebased on wave 13), not yet pushed: `main` is 2 commits ahead of
+`origin/main`.
 
 | Batch | Tasks | State |
 |---|---|---|
-| 1–3 Strategy, design, planning | spec, ADR-025, ADR-026, six notes | done |
-| D Dark | tokens, contrast, chart validator | next |
-| T Touch | probe and `pointer-coarse:` sizes | |
-| F Forms | FileUpload, Slider `name`, ContactForm `encType` | |
-| C Content | Pagination, PeopleRow, LogoRow, `titleLevel` 2, PageTop | |
-| R Recipes | recipes, README, changeset | |
-| V Verification | checks, QA, security | |
+| 1–3 Strategy, design, planning | spec, ADR-025, ADR-026, six notes | done (`616d47d`) |
+| D Dark | tokens, contrast, chart validator | done (`fb4c4a2`) |
+| T Touch | probe, `touch-target`, `pointer-coarse:` sizes | done (`6b62502`) |
+| F Forms | FileUpload, Slider `name`, ContactForm `encType` | done (`01a7216`) |
+| C Content | Pagination, PeopleRow, LogoRow, `titleLevel` 2, PageTop | done (`72faff2`) |
+| R Recipes | recipes, README, changesets | done (`bb9c228`) |
+| V Verification | `npm run check` (1076 tests), a11y 300×2, touch and taps, geometry, no-script posts, Shift+Tab; the header scroll fix (`361ed19`, patch) and the README's plain links (`896286e`) | done |
+
+Release: five changesets (four minor, one patch) join Version PR #9 once merged and pushed; 0.5.0
+then covers waves 7–14. Size: `/site` 108.89 of 109 kB, app set 243.56 of 244 kB.
 
 ## Wave 13: recipes (2026-12-25)
 **Phase:** 6 Delivered 2026-12-25: verified (QA pass `reviews/2026-12-25-wave-13-qa-report.md`,

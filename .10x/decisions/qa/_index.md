@@ -20,6 +20,7 @@ build and the real-browser axe sweep, light and dark). A release runs `check` be
 | wave-11 | [wave-11.md](wave-11.md) | Verified 2026-12-23: pass (MemberList's Save before the script and PlanCard's dateless status fixed; no-script posts in Chromium and Firefox; geometry unchanged) |
 | wave-12 | [wave-12.md](wave-12.md) | Verified 2026-12-24: pass (958 tests; sweep 275×2 clean; geometry against `main` identical; no-script and hydration under a strict CSP in Chromium and Firefox; 50,000 points: a resize about 45 ms, a pointer move one frame) |
 | wave-13 | [wave-13.md](wave-13.md) | Verified 2026-12-25: pass (1047 tests; sweep 295×2 clean; SignupForm's field on phones and the search page number fixed; price rule, calculator and no-script markup tested; no-script posts in Chromium and Firefox) |
+| wave-14 | [wave-14.md](wave-14.md) | Verified 2026-12-25: pass (1076 tests; sweep 300×2 clean; touch 0 under 44px, 0 missed taps; geometry intended only; no-script posts in Chromium and Firefox with one `cv` entry; Slider's touch circle and focus under the fixed header fixed) |
 
 ## Browser guards in the story sweep
 Besides axe, `scripts/a11y-stories.mjs` fails a story when a hidden element still paints
@@ -27,3 +28,7 @@ Besides axe, `scripts/a11y-stories.mjs` fails a story when a hidden element stil
 when a 390px phone scrolls sideways (`sideways-text-200`) or a section's content runs past its box
 at 1440 (`spill-text-200`). All four were added by the release QA on 2026-12-15, and each failed
 on the code before its fix.
+
+## The no-script harness runs with the real stylesheet
+Since wave 14 the no-script harness copies the built Storybook CSS on every run. From wave 13 it had
+run with an empty stylesheet, so it never saw the fixed header that hid fields on a jump.

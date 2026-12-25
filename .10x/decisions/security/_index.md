@@ -20,3 +20,4 @@ repo or the package.
 | wave-11 | [wave-11.md](wave-11.md) | Reviewed 2026-12-23, pass (no findings; README: what the server checks for every account form, the same answer for known and unknown addresses) |
 | wave-12 | [wave-12.md](wave-12.md) | Reviewed 2026-12-24, pass after one fix (colour slots read own keys only); CSV formula guard, no CSS from data, strict CSP clean |
 | wave-13 | [wave-13.md](wave-13.md) | Reviewed 2026-12-25, pass after one fix (search `page` from the URL kept to a real page); README: the server checks the CV's type and size and the honeypot |
+| wave-14 | [wave-14.md](wave-14.md) | Reviewed 2026-12-25, pass (no findings above Info; README: FileUpload's native input has no size limit before the script, check on the server) |

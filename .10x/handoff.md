@@ -1,6 +1,25 @@
 # Handoff
 
-**From:** Strategy, design and planning (wave 14) · **To:** SDE
+**From:** QA + Security (wave 14) · **To:** the owner (merge and push), then DevOps
+
+- **Verified:** wave 14 on `wave-14`, branched from `main` at `0ba59bc`. QA pass
+  (`reviews/2026-12-25-wave-14-qa-report.md`), security pass
+  (`reviews/2026-12-25-wave-14-security-review.md`). Built: `decisions/sde/wave-14.md`.
+- **What it brings:** the dark ground `#202023` with a `#2a2a2e` surface; every control 44px to a
+  finger; FileUpload, Slider and ContactForm post without a script; Pagination patterns, PeopleRow
+  and LogoRow without pictures, `titleLevel` 2, PageTop; the recipes use them. Found in
+  verification and fixed: focus and jumps landing under the fixed header (patch).
+- **Owner's word needed:**
+  - push `main` (the radio and touch fix, 2 commits ahead of `origin/main`);
+  - merge `wave-14` into `main` (a fast-forward) and push. Version PR #9 then covers waves 7–14.
+- **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
+- **Watch:** `/site` is 108.89 of 109 kB; the next part there needs the limit raised or a trim.
+  One Select test flaked once.
+- **Not covered:** Safari, real phones, a screen reader by ear, a built Next.js app.
+
+## History
+
+### From: Strategy, design and planning (wave 14) · To: SDE
 
 - **Build:** D, T, F, C, R, V in `decisions/engineering-manager/wave-14.md`, approaches in
   `decisions/senior-engineer/wave-14.md`, ADR-025 (dark ground) and ADR-026 (string patterns,
@@ -8,8 +27,6 @@
 - **Hold to:** additions only; NotFound keeps `404`; the light theme does not change.
 - **Elsewhere:** `main` holds the radio and touch fix, rebased on wave 13, not pushed. Pushing waits
   on the owner's word.
-
-## History
 
 ### From: DevOps (wave 13 merge) · To: the owner (publish, when they choose)
 
