@@ -145,7 +145,10 @@ and turns solid as the hero scrolls away or when a menu opens. The fade's colour
 white words keep their contrast). It is CSS only (a scroll-driven
 animation); where the browser has no scroll timelines, the header stays solid. An `AnnouncementBar`
 sits above the header and moves it, the hero and anchor jumps down by its height; put it after
-`SiteHeader` in the markup, so the skip link stays the first Tab stop.
+`SiteHeader` in the markup, so the skip link stays the first Tab stop. With `SiteHeader` on the page,
+whatever the browser scrolls to (a control reached with Shift+Tab, an anchor jump, a field an error
+links to) stops clear of the header. A page with a fixed header of its own sets
+`scroll-padding-top` on `:root` to that header's height.
 
 The page ends with `Closing`. `ground="brand"` puts the last screen on your brand colour, `photo`
 puts the close in a box over a photograph, `aside` takes a form beside the words, and

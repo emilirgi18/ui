@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { render, screen, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
@@ -110,5 +111,24 @@ describe('AnnouncementBar', () => {
     expect(screen.queryByRole('button', { name: 'Hide this message' })).toBeNull()
     await user.tab()
     expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveFocus()
+  })
+})
+
+describe('what the browser scrolls to with the fixed header', () => {
+  it('stops clear of the header and an AnnouncementBar, and headings do not add the header again', () => {
+    const css = readFileSync('src/styles/site.css', 'utf8')
+    const rule = css.match(/:root:has\(\[data-slot='site-header'\]\)\s*\{([^}]*)\}/)
+    expect(rule?.[1]).toMatch(
+      /scroll-padding-top:\s*calc\(var\(--nav\)\s*\+\s*var\(--announce\)\s*\+\s*1rem\)/,
+    )
+    // the SiteHeader rule comes after the AnnouncementBar's, so with both on the page it wins
+    expect(css.indexOf(":root:has([data-slot='site-header'])")).toBeGreaterThan(
+      css.indexOf(":root:has([data-slot='announcement-bar']) {"),
+    )
+    const { container } = render(<SiteHeader brand={brand} items={items} />)
+    expect(container.querySelector('[data-slot="site-header"]')).not.toBeNull()
+    for (const file of ['src/site/FAQ.tsx', 'src/site/Changelog.tsx', 'src/styles/site.css']) {
+      expect(readFileSync(file, 'utf8')).not.toMatch(/scroll-(mt|margin-top)[^\n]*--nav/)
+    }
   })
 })

@@ -26,9 +26,9 @@ export type FAQProps = {
   className?: string
 }
 
-// room for the header on a jump; an AnnouncementBar's height comes from the root's scroll-padding-top,
-// so it is not counted twice (as in Prose)
-const ITEM_SCROLL = 'scroll-mt-[calc(var(--nav,72px)+1.5rem)]'
+// the header's room on a jump comes from the root's scroll-padding-top (site.css); a question adds a
+// little air, as in Prose
+const ITEM_SCROLL = 'scroll-mt-2'
 
 /**
  * Questions with every answer showing (people scan and search the page), ruled by hairlines: each

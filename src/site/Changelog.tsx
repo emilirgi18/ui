@@ -83,7 +83,7 @@ export function Changelog({ entries, titleLevel = 2, locale = 'en-GB', labels, c
             key={ids[i]}
             id={ids[i]}
             data-slot="changelog-entry"
-            className="grid scroll-mt-[calc(var(--nav,72px)+var(--announce,0px)+1.5rem)] gap-4 border-t border-line py-10 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-x-(--gutter)"
+            className="grid scroll-mt-2 gap-4 border-t border-line py-10 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-x-(--gutter)"
           >
             <header className="flex flex-col gap-1 lg:col-span-4">
               <Heading level={titleLevel} size="h3" className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
