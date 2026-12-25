@@ -8,8 +8,8 @@
   section, and SignupForm's field kept at 44px on phones.
 - **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
 - **Open:**
-  - `fix-radio-tab-and-touch` still waits for the owner's merge word. It branches from `a90bfaa`,
-    so merging it now settles a small conflict in `status.md` and `handoff.md`.
+  - `fix-radio-tab-and-touch` merged into `main` on the owner's word (2026-12-25), replayed on top
+    of wave 13.
   - The touch audit is proposed separately. Breadcrumbs, SegmentedControl, NumberField and
     ContactDetails' links are under 44px on touch (`decisions/sde/wave-13.md`).
   - The package gaps the recipes work around are listed in the same note, for a later wave.
@@ -77,6 +77,20 @@
   `recipes/` and the aliases) and planning, on branch `wave-13`.
 - **Elsewhere:** the radio tab and touch fix waits on branch `fix-radio-tab-and-touch` for the
   owner's merge word (its handoff is on that branch); a touch audit is proposed on its own.
+- **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
+
+### From: SDE (fix: radio tab stop and touch buttons) · To: the owner (merge and push)
+
+- **Done, on branch `fix-radio-tab-and-touch` (not merged):** before the script, Tab enters a radio
+  group on the radio picked now (RadioGroup, TimeSlots, RatingInput, ProductHeader's options), and
+  SearchField's Clear and ComboBox's open button are 44px on a touch screen. Notes:
+  `decisions/sde/fix-radio-tab-and-touch.md`; a patch changeset.
+- **Checked:** 966 tests; a11y 275 × 2 clean; geometry against `main` identical (825 views at 100%
+  and 200%, the live chart's clock aside); Chromium and Firefox by hand; app set 243.29 of 244 kB.
+- **Ask the owner:** merge `fix-radio-tab-and-touch` into `main` and push (updates Version PR #9).
+- **Open, found on the way:** older controls under 44px on touch (tag Remove, Toast's action,
+  SideNav's chevron, breadcrumb links, segments, steppers, standalone text links), on `main` too;
+  proposed as a touch audit of its own.
 - **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
 
 ### From: DevOps (wave 12 merge) · To: the owner (publish, when they choose)
