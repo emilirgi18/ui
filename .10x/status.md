@@ -1,16 +1,16 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.4.0 on npm (latest). Wave 13 (recipes) merged into `main` and pushed on the owner's word (2026-12-25, a fast-forward from `a90bfaa`); Version PR #9 then covers waves 7–13 and the fixes (wave 13 adds two patch changesets: the README's Recipes section and SignupForm's field on phones). Wave 12 (charts) merged into `main` and pushed on the owner's word (2026-12-24, a fast-forward from `a06f5e0`); Version PR #9 then covers waves 7–12 and the fixes. Wave 11 and the choices fix merged into `main` and pushed on the owner's word (2026-12-24); Version PR #9 then covers waves 7–11 and the fixes. Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
+**Phase:** Released: 0.4.0 on npm (latest). Wave 14 (dark ground, touch sizes, the recipes' gaps) and the radio and touch fix merged into `main` and pushed on the owner's word (2026-12-25: `c1ae5d9..0ba59bc`, then a fast-forward to `95b7f4c`); Version PR #9 then covers waves 7–14 and the fixes. Wave 13 (recipes) merged into `main` and pushed on the owner's word (2026-12-25, a fast-forward from `a90bfaa`); Version PR #9 then covers waves 7–13 and the fixes (wave 13 adds two patch changesets: the README's Recipes section and SignupForm's field on phones). Wave 12 (charts) merged into `main` and pushed on the owner's word (2026-12-24, a fast-forward from `a06f5e0`); Version PR #9 then covers waves 7–12 and the fixes. Wave 11 and the choices fix merged into `main` and pushed on the owner's word (2026-12-24); Version PR #9 then covers waves 7–11 and the fixes. Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-25
 
 ## Wave 14: dark ground, touch sizes, the recipes' gaps (2026-12-25)
-**Phase:** 5 Verified 2026-12-25: QA pass (`reviews/2026-12-25-wave-14-qa-report.md`), security
-pass (`reviews/2026-12-25-wave-14-security-review.md`). Merging into `main` and pushing wait on the
-owner's word. Spec approved (the owner: "Point number 2, 3 4. We can do it now?", the quiet surface
+**Phase:** 6 Delivered 2026-12-25: verified (QA pass `reviews/2026-12-25-wave-14-qa-report.md`,
+security pass `reviews/2026-12-25-wave-14-security-review.md`), **merged into `main` and pushed** on
+the owner's word ("Yes, push both"; a fast-forward from `0ba59bc` to `95b7f4c`). Ships in 0.5.0
+when the owner publishes Version PR #9. Spec approved (the owner: "Point number 2, 3 4. We can do it now?", the quiet surface
 step, all four gap groups): `specs/2026-12-25-wave-14-design.md`, branch `wave-14` from `main` at
-`0ba59bc`. ADR-025, ADR-026; notes `decisions/*/wave-14.md`. The radio and touch fix is merged into
-`main` on the owner's word (rebased on wave 13), not yet pushed: `main` is 2 commits ahead of
-`origin/main`.
+`0ba59bc`. ADR-025, ADR-026; notes `decisions/*/wave-14.md`. The radio and touch fix was pushed
+first, on the same word (`c1ae5d9..0ba59bc`).
 
 | Batch | Tasks | State |
 |---|---|---|

@@ -1,6 +1,21 @@
 # Handoff
 
-**From:** QA + Security (wave 14) · **To:** the owner (merge and push), then DevOps
+**From:** DevOps (wave 14 merge) · **To:** the owner (publish, when they choose)
+
+- **Done:** the radio and touch fix pushed (`c1ae5d9..0ba59bc`), then wave 14 merged into `main` (a
+  fast-forward to `95b7f4c`) and pushed, on the owner's word ("Yes, push both", 2026-12-25). Version
+  PR #9 then covers waves 7–14 and the fixes: five new changesets (four minor, one patch).
+  `decisions/devops/wave-14.md`.
+- **Owner's, when they choose:** publish Version PR #9 (0.5.0); delete the `NPM_TOKEN` secret.
+- **Watch:** `/site` is 108.89 of 109 kB; the next part there needs the limit raised or a trim. One
+  Select test flaked once.
+- **This note:** committed on the local branch `state-wave-14-delivery`, not pushed; it joins `main`
+  with the next wave, as wave 13's did.
+- **Next wave:** the roadmap's next, after a brainstorm with the owner.
+
+## History
+
+### From: QA + Security (wave 14) · To: the owner (merge and push), then DevOps
 
 - **Verified:** wave 14 on `wave-14`, branched from `main` at `0ba59bc`. QA pass
   (`reviews/2026-12-25-wave-14-qa-report.md`), security pass
@@ -16,8 +31,6 @@
 - **Watch:** `/site` is 108.89 of 109 kB; the next part there needs the limit raised or a trim.
   One Select test flaked once.
 - **Not covered:** Safari, real phones, a screen reader by ear, a built Next.js app.
-
-## History
 
 ### From: Strategy, design and planning (wave 14) · To: SDE
 

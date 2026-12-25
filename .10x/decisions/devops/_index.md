@@ -14,3 +14,4 @@ provenance. Nothing is pushed or published without the owner's go-ahead.
 | wave-6 | [wave-6.md](wave-6.md) | Built and verified; ships in 0.4.0 with waves 4 and 5 |
 | wave-7 | [wave-7.md](wave-7.md) | Built and verified; ships in 0.5.0 on the owner's word |
 | wave-9 | [wave-9.md](wave-9.md) | Built, verified, merged and pushed 2026-12-21; ships in 0.5.0 with waves 7 and 8 |
+| wave-14 | [wave-14.md](wave-14.md) | Built, verified, merged and pushed 2026-12-25 with the radio and touch fix; ships in 0.5.0 with waves 7–13 |
