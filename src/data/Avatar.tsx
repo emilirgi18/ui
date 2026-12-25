@@ -1,6 +1,7 @@
 'use client'
 import { useState, type ComponentProps } from 'react'
 import { cn } from '../lib/cn.js'
+import { initials } from '../lib/initials.js'
 
 const SIZE = { sm: 'size-8 text-label', md: 'size-10 text-small', lg: 'size-14 text-body' } as const
 
@@ -14,13 +15,8 @@ export type AvatarProps = {
   className?: string
 }
 
-/** Up to two initials: first and last word. */
-export function initials(name: string) {
-  const words = name.trim().split(/\s+/).filter(Boolean)
-  const first = words[0]?.[0] ?? ''
-  const last = words.length > 1 ? (words[words.length - 1]?.[0] ?? '') : ''
-  return (first + last).toUpperCase()
-}
+// re-exported: Avatar has always given it; server parts import it from lib
+export { initials }
 
 /** A person's picture, or their initials when there is none or it fails to load. */
 export function Avatar({ name, src, size = 'md', decorative, className }: AvatarProps) {

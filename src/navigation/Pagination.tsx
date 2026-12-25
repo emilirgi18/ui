@@ -6,17 +6,25 @@ import { focusRing } from '../lib/compose.js'
 import { ChevronRightIcon } from '../lib/icons.js'
 
 export type PaginationProps = {
-  /** The current page, from 1. */
+  /** The current page, from 1. Kept to a whole page that exists, so a page number from a URL is safe. */
   page: number
   totalPages: number
-  /** Links (server-rendered lists): the URL of a page. */
-  href?: (page: number) => string
+  /**
+   * Links (server-rendered lists): the URL of a page, as a function or as a pattern with `{page}`
+   * (`/search?q=tea&page={page}`), which a Server Component can pass.
+   */
+  href?: string | ((page: number) => string)
   /** Buttons (client state): called with the new page. Ignored when `href` is set. */
   onPageChange?: (page: number) => void
   /** Pages shown either side of the current one. */
   siblings?: number
-  /** The landmark's name, and the words screen readers hear. */
-  labels?: { nav?: string; previous?: string; next?: string; page?: (page: number) => string }
+  /** The landmark's name, and the words screen readers hear. `page` may be a pattern: `Page {page}`. */
+  labels?: {
+    nav?: string
+    previous?: string
+    next?: string
+    page?: string | ((page: number) => string)
+  }
   className?: string
 }
 
@@ -35,6 +43,13 @@ export function pageRange(page: number, total: number, siblings = 1): (number | 
   return out
 }
 
+/** A pattern with `{page}`, or the function itself. */
+const fill = (pattern: string | ((page: number) => string), page: number) =>
+  typeof pattern === 'string' ? pattern.replaceAll('{page}', String(page)) : pattern(page)
+
+/** A whole number from anything (a URL may bring NaN or 2.5), or the fallback. */
+const whole = (n: number, fallback: number) => (Number.isFinite(n) ? Math.trunc(n) : fallback)
+
 const itemStyles = cn(
   'inline-grid h-10 min-w-10 place-items-center rounded-control px-2 text-body text-ink outline-none pointer-coarse:h-11 pointer-coarse:min-w-11',
   'hovered:bg-surface-2',
@@ -45,8 +60,8 @@ const itemStyles = cn(
 
 /** Pages of a long list, as links or buttons. The current page is marked for screen readers. */
 export function Pagination({
-  page,
-  totalPages,
+  page: pageProp,
+  totalPages: totalProp,
   href,
   onPageChange,
   siblings = 1,
@@ -57,8 +72,10 @@ export function Pagination({
     nav = 'Pagination',
     previous = 'Previous page',
     next = 'Next page',
-    page: pageLabel = (p: number) => `Page ${p}`,
+    page: pageLabel = 'Page {page}',
   } = labels
+  const totalPages = Math.max(1, whole(totalProp, 1))
+  const page = Math.min(Math.max(1, whole(pageProp, 1)), totalPages)
 
   const item = (
     target: number,
@@ -77,7 +94,7 @@ export function Pagination({
           {content}
         </RACLink>
       ) : (
-        <RACLink {...common} href={href(target)}>
+        <RACLink {...common} href={fill(href, target)}>
           {content}
         </RACLink>
       )
@@ -108,7 +125,7 @@ export function Pagination({
               …
             </li>
           ) : (
-            <li key={p}>{item(p, p, { label: pageLabel(p), current: p === page })}</li>
+            <li key={p}>{item(p, p, { label: fill(pageLabel, p), current: p === page })}</li>
           ),
         )}
         <li>

@@ -10,8 +10,8 @@ export type MediaCardProps = Omit<LinkCardProps, 'children' | 'padding' | 'class
   /** One line under the title. */
   line?: ReactNode
   photo: Omit<PhotoProps, 'frameClassName'>
-  /** The title's outline level: 3 under a section's h2, 4 under a group's h3. */
-  titleLevel?: 3 | 4 | 5
+  /** The title's outline level: 3 under a section's h2, 4 under a group's h3, 2 under the page's h1. */
+  titleLevel?: 2 | 3 | 4 | 5
   /** From 1024px the photograph grows to fill the card's height (a row of cards that runs to the foot). */
   fill?: boolean
   className?: string

@@ -159,6 +159,8 @@ import { AddToCalendar } from '../site/AddToCalendar.js'
 import { EventHeader } from '../site/EventHeader.js'
 import { Schedule } from '../site/Schedule.js'
 import { ZoneNote } from '../site/ZoneNote.js'
+import { PageTop } from '../site/PageTop.js'
+import { Pagination } from '../navigation/Pagination.js'
 import { Booking } from '../site/Booking.js'
 import { EventCalendar } from '../site/EventCalendar.js'
 const evil = 'javascript:alert(1)'
@@ -1196,7 +1198,11 @@ describe('wave 8 batch 1 on the server', () => {
     expect(wave8Batch1.tagSuggestions).toMatch(/<input type="hidden" name="towns" value="Tartu"/)
     expect(wave8Batch1.colorField).toMatch(/<input type="hidden" name="brand" value="#1f6feb"/)
     const fileInput = wave8Batch1.fileUpload.match(/<input type="file"[^>]*name="plans"[^>]*>/)?.[0] ?? ''
-    for (const attr of ['multiple=""', 'hidden=""', 'required=""']) expect(fileInput).toContain(attr)
+    // until the script runs, the named input is the field itself (ADR-026): shown, with accept
+    for (const attr of ['multiple=""', 'required=""', 'accept="application/pdf"'])
+      expect(fileInput).toContain(attr)
+    expect(fileInput).not.toContain('hidden=""')
+    expect(wave8Batch1.fileUpload).not.toContain('data-slot="file-upload-drop"')
     expect(wave8Batch1.wizard).toContain('name="shop"')
     expect(wave8Batch1.wizard).toContain('name="account"')
     expect(wave8Batch1.progressList).toContain('aria-current="step"')
@@ -2248,5 +2254,93 @@ describe('wave 11 with empty and bad data', () => {
     expect(outs.cancels).toContain('Cancels at the end of the period')
     // a word of spaces asks for nothing to type
     expect(outs.confirm).not.toContain('name="confirm"')
+  })
+})
+
+const wave14 = {
+  pageTop: renderToString(
+    <PageTop
+      trail={[
+        { label: 'Home', href: '/' },
+        { label: 'Bad', href: evil },
+        { label: 'Here', href: '/here' },
+      ]}
+    >
+      <h1>Here</h1>
+    </PageTop>,
+  ),
+  people: renderToString(
+    <PeopleRow
+      people={[
+        { id: 'i', name: 'Ines Varga', role: 'Founder', href: evil, bio: 'Ran a studio.' },
+        { id: 't', name: <b>Tomas Lind</b>, initials: 'TL' },
+      ]}
+    />,
+  ),
+  mixed: renderToString(
+    <PeopleRow
+      people={[
+        { id: 'i', name: 'Ines Varga', photo: { src: '/i.jpg', alt: '', width: 4, height: 5 } },
+        { id: 'm', name: 'Mira Okafor' },
+      ]}
+    />,
+  ),
+  logos: renderToString(
+    <LogoRow
+      logos={[
+        { name: 'Kiln Eleven', href: evil },
+        { name: 'Clay', logo: '/c.svg' },
+      ]}
+    />,
+  ),
+  pagination: renderToString(
+    <Pagination
+      page={Number.NaN}
+      totalPages={3}
+      href="/search?q=a&page={page}"
+      labels={{ page: 'Page {page}' }}
+    />,
+  ),
+  file: renderToString(
+    <ContactForm action="/apply" encType="multipart/form-data">
+      <FileUpload label="CV" name="cv" accept={['application/pdf', '.docx']} isRequired />
+    </ContactForm>,
+  ),
+  slider: renderToString(<Slider label="Bookings" name="bookings" defaultValue={300} maxValue={500} />),
+}
+
+describe('wave 14 on the server', () => {
+  it('renders every part, with no inline style and no javascript: URL that runs', () => {
+    for (const [name, out] of Object.entries(wave14)) {
+      expect(out.length, name).toBeGreaterThan(20)
+      expect(out, name).not.toMatch(/javascript:alert/)
+    }
+    // React Aria's slider places its thumb with an inline left; every other part has none
+    for (const [name, out] of Object.entries(wave14))
+      if (name !== 'slider') expect(styleProperties(out), name).toEqual([])
+  })
+
+  it('sends a page that works before the script', () => {
+    expect(wave14.pageTop).toMatch(/<nav aria-label="Breadcrumbs"/)
+    expect(wave14.pageTop.indexOf('<nav')).toBeLessThan(wave14.pageTop.indexOf('<h1'))
+    expect(wave14.pageTop).toContain('aria-current="page"')
+    expect(wave14.people).toContain('>IV<')
+    expect(wave14.people).toContain('>TL<')
+    expect(wave14.people).toContain('data-compact="true"')
+    expect(wave14.mixed).toContain('aspect-[4/5]')
+    expect(wave14.mixed).toContain('>MO<')
+    expect(wave14.logos).toContain('>Kiln Eleven<')
+    // a page number from a URL that is no number is page 1; the links follow the pattern
+    expect(wave14.pagination).toMatch(
+      /aria-label="Page 1"[^>]*aria-current="page"|aria-current="page"[^>]*aria-label="Page 1"/,
+    )
+    expect(wave14.pagination).toContain('href="/search?q=a&amp;page=2"')
+    expect(wave14.file).toMatch(/enctype="multipart\/form-data"/i)
+    const cv = wave14.file.match(/<input type="file"[^>]*name="cv"[^>]*>/)?.[0] ?? ''
+    for (const attr of ['required=""', 'accept="application/pdf,.docx"', 'aria-labelledby='])
+      expect(cv).toContain(attr)
+    expect(cv).not.toContain('hidden')
+    expect(wave14.file.match(/type="file"/g)).toHaveLength(1)
+    expect(wave14.slider).toMatch(/name="bookings"/)
   })
 })

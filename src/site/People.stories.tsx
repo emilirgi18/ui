@@ -139,3 +139,43 @@ export const TeamWithBios: Story = {
     </Section>
   ),
 }
+
+/** No photographs yet: each person is their initials in a circle beside the name and role. */
+export const TeamWithoutPhotos: Story = {
+  args: { photos },
+  render: () => (
+    <Section>
+      <SectionHead id="team" title="The three people in the workshop" />
+      <PeopleRow people={team.map(({ photo: _photo, ...person }) => person)} />
+    </Section>
+  ),
+}
+
+/** One photograph so far: the others hold its place with a 4:5 tile of their initials. */
+export const TeamWithSomePhotos: Story = {
+  args: { photos },
+  render: () => (
+    <Section>
+      <SectionHead id="team" title="The three people in the workshop" />
+      <PeopleRow
+        people={team.map(({ bio: _bio, ...person }, i) =>
+          i === 0 ? person : { ...person, photo: undefined },
+        )}
+      />
+    </Section>
+  ),
+}
+
+/** No logo files yet: each company's name, set as text in its cell. */
+export const LogoNames: Story = {
+  args: { photos },
+  render: () => (
+    <Section>
+      <SectionHead id="customers" title="Small companies that invoice with Komune" />
+      <LogoRow
+        label="Four of the 2,400 companies on Komune"
+        logos={companies.slice(0, 4).map((name, i) => ({ name, href: i === 0 ? '#nordhaus' : undefined }))}
+      />
+    </Section>
+  ),
+}

@@ -73,6 +73,44 @@ describe('Pagination', () => {
     await user.click(screen.getByRole('button', { name: 'Previous page' }))
     expect(onPageChange.mock.calls).toEqual([[5], [3]])
   })
+
+  it('takes a URL pattern and a label pattern, which a Server Component can pass', () => {
+    render(
+      <Pagination
+        page={2}
+        totalPages={5}
+        href="/search?q=tea&page={page}"
+        labels={{ page: 'Seite {page}', previous: 'Zurück', next: 'Weiter' }}
+      />,
+    )
+    expect(screen.getByRole('link', { name: 'Seite 2' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Seite 5' })).toHaveAttribute('href', '/search?q=tea&page=5')
+    expect(screen.getByRole('link', { name: 'Weiter' })).toHaveAttribute('href', '/search?q=tea&page=3')
+    expect(screen.getByRole('link', { name: 'Zurück' })).toHaveAttribute('href', '/search?q=tea&page=1')
+  })
+
+  it('keeps any page from a URL to a whole page that exists', () => {
+    const current = (page: number, totalPages = 4) => {
+      const { container, unmount } = render(
+        <Pagination page={page} totalPages={totalPages} href="?page={page}" />,
+      )
+      const link = container.querySelector('[aria-current=page]')
+      const hrefs = [...container.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))
+      unmount()
+      return { current: link?.textContent, hrefs }
+    }
+    expect(current(Number.NaN).current).toBe('1')
+    expect(current(-3).current).toBe('1')
+    expect(current(0).current).toBe('1')
+    expect(current(2.5).current).toBe('2')
+    expect(current(999).current).toBe('4')
+    // no page past the last, and no page 0, is ever linked
+    expect(current(999).hrefs).not.toContain('?page=5')
+    expect(current(-3).hrefs).not.toContain('?page=0')
+    expect(current(1, Number.NaN)).toEqual({ current: '1', hrefs: ['?page=1'] })
+    expect(current(1, Number.POSITIVE_INFINITY)).toEqual({ current: '1', hrefs: ['?page=1'] })
+    expect(current(3, 0).current).toBe('1')
+  })
 })
 
 describe('Tabs pills', () => {

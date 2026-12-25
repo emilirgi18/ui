@@ -5,8 +5,11 @@ import { focusRing } from '../lib/compose.js'
 export type LogoRowItem = {
   /** The company's name: the logo's text for screen readers. */
   name: string
-  /** The logo file's address, or an inline SVG element. Shown in its own colours. */
-  logo: string | ReactNode
+  /**
+   * The logo file's address, or an inline SVG element, shown in its own colours. Without one the
+   * name is set as text in the cell, until the logo file arrives.
+   */
+  logo?: string | ReactNode
   href?: string
 }
 
@@ -42,7 +45,14 @@ export function LogoRow({ label, logos, variant = 'row', className }: LogoRowPro
       >
         {logos.map((item) => {
           const mark =
-            typeof item.logo === 'string' ? (
+            item.logo === undefined || item.logo === null ? (
+              <span
+                data-slot="logo-name"
+                className="max-w-full text-center text-lead font-medium text-balance break-words text-ink"
+              >
+                {item.name}
+              </span>
+            ) : typeof item.logo === 'string' ? (
               <img
                 src={item.logo}
                 alt={item.name}

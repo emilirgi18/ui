@@ -26,8 +26,8 @@ export type FeatureGridProps = {
    * same columns without card boxes (icon, title and line), hairlines between the rows on phones.
    */
   layout?: 'grid' | 'bento' | 'list'
-  /** The cards' heading level: 3 under the section's h2. */
-  titleLevel?: 3 | 4
+  /** The cards' heading level: 3 under the section's h2, 2 straight under the page's h1. */
+  titleLevel?: 2 | 3 | 4
   className?: string
 }
 

@@ -7,7 +7,8 @@ export type StepItem = { id: string; title: ReactNode; text?: ReactNode; visual?
 export type StepsProps = {
   /** Three or four steps, in order. */
   items: StepItem[]
-  titleLevel?: 3 | 4
+  /** The items' heading level: 3 under the section's h2, 2 straight under the page's h1. */
+  titleLevel?: 2 | 3 | 4
   /**
    * `numbers`: each number set large over a hairline. `line`: small numbered marks joined by one
    * hairline across (down the left when stacked).

@@ -17,7 +17,8 @@ export type FeatureRowsProps = {
   items: FeatureRow[]
   /** What the first row shows on the left; the sides then switch every row. */
   start?: 'visual' | 'text'
-  titleLevel?: 3 | 4
+  /** The items' heading level: 3 under the section's h2, 2 straight under the page's h1. */
+  titleLevel?: 2 | 3 | 4
   className?: string
 }
 

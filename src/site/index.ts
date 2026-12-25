@@ -33,6 +33,7 @@ export {
 } from './ComparisonTable.js'
 export { Quote, type QuoteProps } from './Quote.js'
 export { QuoteRow, type QuoteRowItem, type QuoteRowProps } from './QuoteRow.js'
+export { PageTop, type PageTopCrumb, type PageTopProps } from './PageTop.js'
 export { PeopleRow, type PeopleRowProps, type Person } from './PeopleRow.js'
 export { PhotoPair, type PhotoPairProps } from './PhotoPair.js'
 export { PhotoBand, type PhotoBandProps } from './PhotoBand.js'
