@@ -1,5 +1,244 @@
 # @emilirgi/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- fb4c4a2: Dark theme: the ground is `#202023` and the raised surface `#2a2a2e`, one neutral family in place of
+  the blue-tinted slate. Text is `#f4f4f5`, secondary text `#a1a1aa`, and lines are the text colour at
+  the same strengths as before. The inks on filled colours are `#202023`, and the chart grey and
+  diverging midpoint are neutral. The orange action and the light theme are unchanged. Every contrast
+  pair still passes, and the chart colours pass the palette checks on the new grounds.
+- 01a7216: Forms that post without the page's script:
+  
+  - **FileUpload** with `name`: until the script runs, the field is the browser's own file input,
+    labelled, with `accept` and `required` as given, so the form posts its one file. Once the script
+    runs, the same input hides and the drop zone shows; a file picked before then is checked and kept.
+    The drop zone is no longer in the server's HTML, so it carries no `style` attribute.
+  - **Slider** and **RangeSlider** take `name`. A RangeSlider posts both values under it, the lower
+    first.
+  - **ContactForm** takes `encType` for a URL action, so `multipart/form-data` can carry a FileUpload
+    among its `children`.
+- 72faff2: Parts a server page can use as they are:
+  
+  - **Pagination**: `href` also takes a pattern with `{page}` (`/search?q=tea&page={page}`), and
+    `labels.page` takes `Page {page}`, so a Server Component can pass them. `page` and `totalPages` are
+    kept to whole pages that exist, so a page number from a URL (NaN, -3, 2.5, 999) is safe.
+  - **PeopleRow**: `photo` is optional. With no photographs in the row, each person is their initials
+    in a circle beside the name and role (four across from 1024px, or from 1280px with bios); where only
+    some have one, the others get a 4:5 initials tile.
+    The initials come from `name`, or from `initials` when the name is not plain text.
+  - **LogoRow**: `logo` is optional; without it the company's name is set as text in its cell.
+  - **`titleLevel` 2** on FeatureGrid, FeatureRows, Steps, FAQ, Pricing, MediaCard and PeopleRow, for
+    cards straight under the page's h1.
+  - **PageTop** (new, `/site`, server-safe): the top of a page without a hero, clear of the fixed header
+    with the hero's top room, then a breadcrumb `trail` (the last item unlinked) and its `children`.
+    The trail is plain links with Breadcrumbs' look, so it sends no script.
+  - `initials` moves to a server-safe module; `Avatar` still exports it.
+- 6b62502: Every control outside running text is now 44px to a finger on a touch screen. A new `touch-target`
+  utility gives a small control an invisible 44px touch area centred on it, so nothing around it moves.
+  It is used on breadcrumb links, standalone arrow links, a toast's action, a tag's Remove, NavMenu's
+  links, SegmentedControl's segments, ContactDetails' links and the empty cart's link. SideNav's
+  chevron is 44px on touch. NumberField and the shop's quantity field are 46px on touch, so the steps
+  and the number are 44px inside the border. The Slider thumb's touch circle is now the full 44px; it
+  was 40px.
+- 55859ff: Wave 10: docs, help and updates, in `@emilirgi/ui/site`. Parts for documentation, a help centre,
+  search, release notes, a status page, theme and language choices, cookie settings and sharing. An
+  app that upgrades and changes nothing looks and works the same.
+  
+  - Docs: `DocsLayout` (grouped navigation, the page, and an `OnThisPage` beside it; a folded "Docs
+    menu" on phones), `CodeBlock` (Copy, a title and the language; takes your highlighter's HTML, and
+    Shiki's dark colours follow the page), `Callout` (note, tip, warning, danger; `Prose` draws
+    Markdown's `> [!NOTE]` alerts the same way) and `PostPager`.
+  - Help: `HelpHome` (topics with their counts, the most read, a way to write to you) and `Helpful`
+    ("Was this helpful?", a thanks, an optional comment).
+  - Search: `SiteSearch` (a GET form to your search page that works before the script),
+    `SearchResults` (the count and each hit, the query's words marked ignoring case and accents, never
+    HTML from a hit) and `SearchTrigger`. With `onSearch`, Ctrl+K, ⌘K and `/` open a search dialog
+    with results as the visitor types; only the newest query's answer shows.
+  - Updates: `Changelog` (versions with their changes by kind) and `StatusBoard` (systems, current and
+    past incidents; status as an icon and a word).
+  - Settings: `ThemeSwitch` (System, Light and Dark, kept through `onChange`, a form `action` or
+    both), `LanguageSwitch` (a `<details>` menu or a row of links), `CookieSettings` (native switches
+    that post `cookies` and `intent`) and `Share` (your links, Copy link, the device's share sheet).
+  - `data-theme="system"` follows the device's setting in CSS, with no script; `applyTheme` sets a
+    theme from your own code. The README shows the cookie recipe that avoids a flash.
+  - Helpers: `shareLinks` and structured data for search engines (`articleData`, `breadcrumbData`,
+    `faqData`, `organizationData`, `localBusinessData`, `productData`, `eventData`, and `jsonLd` for the
+    tag's text, escaped so nothing can end the tag).
+  - `SiteHeader` takes `menuEnd`, content at the end of the phone menu. `CookieBar` takes `settings`,
+    a link to your cookie settings page, and its buttons now wrap instead of running past the edge
+    on a 320px screen with large text. `TagFilter` takes `onChange` to filter in place, with the
+    address bar, Back and Forward, and `resultsLabel`; it now runs in the browser.
+  - `/site` grows from about 97 kB to 108 kB (brotli), with its own lines for the new parts. Pages that
+    import only the parts they use pay for those.
+  - Content security policy: `CodeBlock`'s `html` from Shiki carries Shiki's colours in `style`
+    attributes (the README lists them).
+- 526a6d6: Wave 11: accounts and onboarding, in the main entry. Forms and lists for sign-in, settings, billing
+  and team pages that post to your URL or server function and show what your server answers; the
+  package never signs anyone in, keeps a session, sends an email or reads a card. Every part works
+  before the page's script. An app that upgrades and changes nothing looks and works the same.
+  
+  - Fields: `PasswordField` (your rules, ticked as the visitor types and read as the field's
+    description; Show password; a Caps Lock note) and `OneTimeCode` (one field drawn as boxes; a
+    pasted "123 456" or "123-456" becomes "123456"; `onComplete` once per full code). Helpers
+    `ruleMet`, `unmetRules`, `rulesMinLength` and `cleanCode` check the same on your server.
+  - Sign-in: `AuthLayout` (centred or split), `SignInForm` (or "Email me a sign-in link"),
+    `SignUpForm`, `ForgotPasswordForm`, `ResetPasswordForm` and `VerifyCodeForm`, with the
+    autocomplete tokens password managers need and a hidden `username` beside every new password;
+    other ways to sign in as links or posts.
+  - Onboarding and security: `OnboardingChecklist`, `PasswordChangeForm`, `SessionList`,
+    `RecoveryCodes` (Copy all and Download once the page runs), `AvatarField` (a native file field and
+    a preview) and `ConfirmDelete` (a `<details>` panel; the typed word is the field's `pattern`, with
+    `escapePattern` for your own).
+  - Billing and team: `PlanCard`, `PlanPicker` (radio cards; the monthly or yearly price shows in CSS),
+    `UsageMeters`, `PaymentMethod` (text only), `InvoiceList`, `MemberList` (a role select with Save,
+    Remove behind a panel), `InviteForm` and `InviteList`.
+  - `Honeypot` now comes from the main entry too (`@emilirgi/ui/site` still has it).
+  - Styles in `@emilirgi/ui/account.css`, which `styles.css` takes in. The account forms write no
+    `style` attribute; `UsageMeters` draws its fill with `Meter`'s.
+  - The main entry grows from about 234 kB to 243 kB (brotli) with everything imported, with its own
+    lines for the new parts. Pages that import only the parts they use pay for those.
+- af09c8c: Wave 12: charts, in a new entry, `@emilirgi/ui/charts`. Our own SVG, with no chart library and no
+  new dependency; nothing else in the package imports it, so an app that upgrades and draws no chart
+  loads nothing new and looks the same, apart from the new `chart-*` colour tokens in the theme.
+  
+  - Ready-made charts: `BarChart` (grouped, stacked, 100%, diverging; vertical or horizontal),
+    `LineChart` (straight, smooth or step, with a low–high `band`), `AreaChart`, `PieChart` and
+    `DonutChart` (up to 6 parts plus "Other"), `ScatterChart` (bubbles with `size`, a trend line a
+    group), `Histogram`, `BoxPlot`, `StripPlot`, `Heatmap`, `CalendarHeatmap`, `WaterfallChart`,
+    `FunnelChart`, `BulletChart`, `DumbbellChart`, and three that render in a Server Component:
+    `SmallMultiples`, `SegmentedBar` and `Sparkline`.
+  - A `Chart` frame and its layers (`Bars`, `Line`, `Area`, `Band`, `ReferenceLine`, `Points`,
+    `Bins`, `Boxes`, `Strip`, `Arcs`, `Cells`, `Days`, `Steps`, `Stages`, `Bullet`, `Dumbbell`) for
+    your own mix on one set of axes.
+  - Your rows as they are: fields or functions for `x` and `y`, dates, numbers or categories found
+    from the values, wide or long rows (`seriesBy`), gaps for missing values, "Other" past 8 series,
+    colours held by series key, `highlight`, formats for any locale, times in a set time zone, and
+    `index` to compare series of different sizes on one axis (there are no second axes).
+  - Every chart has a plain summary as its name, a table of its values (the first 1,000 rows; the
+    CSV download has them all), a legend or names at the line ends, arrow-key reading with a readout that is read out, the same
+    readout on hover and tap, and every word in `labels`.
+  - Live and large: `useRollingData` and `live` (a Pause button; keys stay on their value as the
+    window moves); lines of any length drawn per pixel column; scatter and strip marks on a canvas
+    past 5,000 (`renderer`).
+  - Charts render whole on the server with no inline styles, so a strict content security policy
+    needs nothing new.
+- f83074e: Wave 7: dates and booking. Date and time fields in the main entry, and booking and event parts
+  for `/site`. Every value is an ISO string; a site that upgrades and changes nothing looks and posts
+  the same.
+  
+  - New in the main entry: `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `Calendar` (one
+    or several days), `RangeCalendar` and `TimeSlots`. The calendars render a still month on the
+    server and the live one after the page runs, so a server in another time zone never disagrees with
+    the browser; pass `today` to set the day.
+  - `pickers` puts month and year menus in a calendar's heading; the year menu lists every year from
+    `minValue` to `maxValue`, so a date of birth takes one pick.
+  - `Booking` (in `/site`): a calendar of your free days, the chosen day's times, name, email, a note and your own
+    fields; posts `date`, `time` and `timeZone` and shows your answer like `ContactForm`.
+  - New in `/site`: `EventCalendar` (a month that marks the days with events and lists the chosen
+    day's), `EventHeader` (one event's first screen), `AddToCalendar` (four plain links in a
+    `<details>`, no script) with `toIcs` for your own `.ics` route, `Schedule` (a programme by day,
+    tracks side by side from 1024px) and `ZoneNote` ("Times are Tallinn time", for visitors on
+    another clock).
+  - `EventList` takes `price` and `when` (your own words for a course's dates).
+  - `ContactForm` and `SignupForm` take an opt-in `honeypot="website"` field; `Honeypot` is exported
+    for your own forms.
+  - `Checkbox`, `Radio` and `Switch` move off React Aria's deprecated parts inside; their props and
+    looks are unchanged.
+  - Size lines: the app set goes to 236 kB with the date fields, `/site` to 82 kB with Booking and
+    EventCalendar; DatePicker alone 75 kB, Booking alone 52.
+- e14e473: Wave 8: app data and input. New parts for files, tags, colours, steps, lists, trees and tables, a
+  sheet, a hover card, a toolbar that folds into a menu, a details panel beside the page, and an
+  adapter for React Hook Form. An app that upgrades and changes nothing looks and works the same.
+  
+  - Input: `FileUpload` (pick or drop files, checked against types, size and count; it never sends
+    them: they post with the form, or your code takes them from `onChange` and shows its progress
+    through `status`), `TagInput`, and `ColorField` (`#rrggbb`, with swatches).
+  - Steps: `Wizard` (a step list, panels that all stay in the form, and Next that waits for your
+    `onNext`) and `ProgressList` for steps that run by themselves.
+  - Data: `ListView`, `Tree` and `DataTable` (columns as data; sorting and search built in, or your
+    server's with `manualSort` and `manualFilter`). With `onReorder` every row can be dragged, moved
+    by keyboard, or moved from a menu its grip opens when pressed; `reorderItems` and `moveTreeItems`
+    apply the move. With `height` only the rows in view are drawn; `onLoadMore` fetches the next ones.
+  - Overlays: `Sheet` (a phone's panel from any edge, with snap points and swipe to close) and
+    `HoverCard` (more about a link, on hover or focus).
+  - `Toolbar` takes `overflow="menu"`: `ToolbarAction`s that don't fit move into a More menu.
+  - `AppShell` takes an `inspector`: a details panel beside the page from 1280px, resized by its edge
+    (drag, keys, or a menu), and a sheet below 1280px; `InspectorButton` opens it. The app frame's
+    code grows by about 8 kB.
+  - New entry `@emilirgi/ui/react-hook-form`: `FormField` for any part and ready-wired fields for the
+    form parts. `react-hook-form` 7.55 or newer is an optional peer; the main entry doesn't need it.
+  - Content security policy: a few more inline styles from React Aria and the new parts (the README
+    lists them), and `img-src blob:` for `FileUpload`'s opt-in `previews`.
+- 8f9cfa1: Wave 9: shop and places, in `@emilirgi/ui/site`. Parts for a shop's pages, a cafe's menu, a
+  salon's prices, places to visit, photo rows and before-and-after photos. An app that upgrades and
+  changes nothing looks and works the same.
+  
+  - Shop: `ProductGrid` and `ProductCard`, `ProductHeader` (photos, options, variants and Add to
+    cart), `Cart`, `OrderSummary` and `CartLink`. Prices and totals are your strings; the package
+    keeps no cart and adds nothing up. The forms post fixed field names (`product`, `variant`, each
+    option, `quantity`; `line` and `quantity` pairs, `intent`, `remove`; `code`) to your URL or server
+    function, with your `formFields`. They work before the page's script runs. Options are never
+    disabled: "Not available" moves the other options to a combination that exists. With a function
+    action the cart posts a changed quantity by itself after a pause.
+  - `Price` ("Was €30.00, now €24.00"), `Rating` (stars with the number of reviews and where they
+    are) and `RatingInput` (five star radios for a review form).
+  - Places: `PriceList` (a menu or a price list with marks and their key) and `Locations` (places
+    with today's hours, "Open now" in each place's zone, and directions to your map link).
+  - Photos: `ScrollRow` (a row the visitor scrolls, with Previous and Next) and `BeforeAfter` (two
+    photos split by a divider; the page still scrolls over it on a phone).
+  - `SiteHeader` takes `end`, for a `CartLink`, kept in the bar on phones. A long brand name now wraps
+    instead of running under the buttons on a narrow screen.
+  - `AppFrame` takes `device="phone"`.
+  - `/site` grows from about 79 kB to 97 kB (brotli): the shop parts use the form fields' number
+    parsing and the radios. Pages that import only the parts they use pay for those.
+  - What a visitor chooses or types before the page's script runs is kept when it arrives
+    (ProductHeader's options and quantity, Cart's quantities, RatingInput's stars), and the choice and
+    the focus ring show before then. A swatch colour with `url(` is drawn empty, so it fetches nothing.
+    Names with `$` go into labels as written, the inspector's resize handle included.
+  - Content security policy: `BeforeAfter` writes `--split` and `touch-action`, and the new radios
+    have React Aria's hidden inputs (the README lists them).
+
+### Patch Changes
+
+- 361ed19: With `SiteHeader` on the page, whatever the browser scrolls to stops clear of the fixed header: a
+  control reached with Shift+Tab, an anchor jump, a field an error links to (WCAG 2.4.11). Before,
+  only headings in `Prose`, `FAQ` and `Changelog` left that room, and a button reached from the footer
+  with Shift+Tab could sit wholly under the header. Headings land where they did, 1.5rem under the
+  header; `Changelog` no longer counts an `AnnouncementBar` twice. A page with a fixed header of its
+  own sets `scroll-padding-top` on `:root`.
+- 7c6138c: A choice made before the page's script runs now shows at once and stays when the script arrives.
+  `Checkbox`, `CheckboxGroup`, `Switch`, `RadioGroup` and `TimeSlots` kept drawing the server's state
+  until then, so a box ticked while the page loaded looked unticked, and the script then set it back.
+  A control you hold gets the choice through `onChange`; the React Hook Form adapter passes it to the
+  form.
+- dd03cd2: Text typed before the page's script runs stays when it arrives. React keeps it in the page while it
+  hydrates, but the fields' next render wrote their own value back, so `ContactForm`, `SignupForm` and
+  `Booking` lost a name, an address or a message typed while the page loaded. Fixed in `TextField`,
+  `TextArea`, `SearchField`, `NumberField` and `ColorField`: a field you control gets the text through
+  `onChange`, and the React Hook Form adapter passes it to the form. A `TextArea` that starts with text
+  still gets that text back (React writes it as it hydrates).
+- b5a95a1: Before the page's script runs, Tab now enters a radio group on the radio picked at that moment.
+  `RadioGroup`, `TimeSlots`, `RatingInput` and `ProductHeader`'s options carried the server's choice
+  as the group's tab stop, so after a visitor picked another radio, Tab came back to one no longer
+  picked, and an arrow key from there changed their choice. Once the script runs, nothing changes.
+  
+  `SearchField`'s Clear button and `ComboBox`'s open button are 44px on a touch screen, as
+  `PasswordField`'s Show button already was; nothing moves with a mouse.
+- ac0caa4: README: a Recipes section linking 17 whole pages built from the parts (about, services, coming soon,
+  thank you, error 500, maintenance, search results, author, sitemap, accessibility statement, press,
+  trust and data, integrations, job detail, job application, pricing calculator, quotes). The pages
+  live in the repository's `recipes/` folder, typed and tested; nothing in the package changes.
+- 9dfa619: SignupForm: on screens under 640px, where the field stacks above the button, the field keeps its
+  44px height. It was 24px there.
+- df689b2: `@emilirgi/ui/site` now installs and loads correctly on macOS and Windows. Its opening-hours helpers
+  were built to `site/hours.js` beside `site/Hours.js`; on file systems that ignore case (the default
+  on both) the two became one file, so the entry failed to load and bundlers refused it. The helpers
+  now build to `site/opening-hours.js`. Nothing you import changes: `Hours` and the `Week`, `DayKey`,
+  `DayHours`, `TimeRange` and `SpecialDay` types come from `@emilirgi/ui/site` as before. The build
+  now fails if any two files in the package differ only in case.
+
 ## 0.4.0
 
 ### Minor Changes
