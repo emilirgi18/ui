@@ -190,7 +190,10 @@ export function Cart({
               <Heading level={2} size="h3">
                 {l.empty}
               </Heading>
-              <a href={shopHref} className={cn('link-underline rounded-[2px] text-body text-ink', focusRing)}>
+              <a
+                href={shopHref}
+                className={cn('link-underline touch-target rounded-[2px] text-body text-ink', focusRing)}
+              >
                 {l.back}
               </a>
             </>

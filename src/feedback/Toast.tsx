@@ -214,7 +214,7 @@ function ToastItem({
               leave()
             }}
             className={cn(
-              'mt-2 cursor-pointer rounded-[4px] text-small font-medium text-action hovered:underline',
+              'touch-target mt-2 cursor-pointer rounded-[4px] text-small font-medium text-action hovered:underline',
               focusRing,
             )}
           >

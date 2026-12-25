@@ -105,7 +105,8 @@ export function Tag({ children, removeLabel, href, className, ...props }: TagPro
               {...(removeLabel ? { 'aria-label': removeLabel } : {})}
               className={cn(
                 'grid size-6 cursor-pointer place-items-center rounded-full text-current opacity-70',
-                'pointer-coarse:size-9 hovered:bg-ink/10 hovered:opacity-100',
+                // 36px to see on a touch screen, 44px to hit: the extra lies in the tag's padding
+                'touch-target pointer-coarse:size-9 hovered:bg-ink/10 hovered:opacity-100',
                 focusRing,
               )}
             >

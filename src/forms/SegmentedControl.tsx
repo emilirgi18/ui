@@ -76,7 +76,8 @@ export function SegmentedControl({
           isDisabled={item.isDisabled}
           data-slot="segment"
           className={cn(
-            'relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-[6px] px-3 font-medium whitespace-nowrap text-muted',
+            // touch-target: 40px to see on a touch screen, 44px to hit, the extra in the frame's padding
+            'touch-target relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-[6px] px-3 font-medium whitespace-nowrap text-muted',
             size === 'sm' ? 'min-h-8 text-small pointer-coarse:min-h-10' : 'min-h-10 text-body',
             stretch && 'flex-1',
             'hovered:text-ink data-selected:text-ink',

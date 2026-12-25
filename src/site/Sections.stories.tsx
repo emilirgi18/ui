@@ -139,7 +139,11 @@ export const Rows: Story = {
             title: 'Send it in ten minutes',
             text: 'Pick the client, add the lines, and Komune writes the PDF, the VAT and the due date.',
             visual: <Photo {...hills} alt="Low hills under an evening sun" frameClassName="size-full" />,
-            action: <TextLink href="#send">How sending works</TextLink>,
+            action: (
+              <TextLink href="#send" arrow>
+                How sending works
+              </TextLink>
+            ),
           },
           {
             id: 'match',
@@ -152,7 +156,11 @@ export const Rows: Story = {
             title: 'Reminders you never write',
             text: 'Three polite emails at the days you choose, stopped the moment the money lands.',
             visual: <Photo {...hills} alt="The same hills at dusk" frameClassName="size-full" />,
-            action: <TextLink href="#remind">See the reminder emails</TextLink>,
+            action: (
+              <TextLink href="#remind" arrow>
+                See the reminder emails
+              </TextLink>
+            ),
           },
         ]}
       />

@@ -36,7 +36,13 @@ export function ContactDetails({ ways, hours, className }: ContactDetailsProps) 
           >
             <dt className="text-small font-medium text-muted sm:pt-0.5">{way.label}</dt>
             <dd className="flex flex-col items-start gap-1 text-body text-ink">
-              {way.href ? <TextLink href={way.href}>{way.value}</TextLink> : <span>{way.value}</span>}
+              {way.href ? (
+                <TextLink href={way.href} className="touch-target">
+                  {way.value}
+                </TextLink>
+              ) : (
+                <span>{way.value}</span>
+              )}
               {way.link ? (
                 <TextLink href={way.link.href} external={way.link.external} arrow>
                   {way.link.label}

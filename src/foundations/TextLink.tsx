@@ -40,7 +40,8 @@ export function TextLink({
         cn(
           'cursor-pointer rounded-[2px]',
           tone === 'action' ? 'text-action' : 'text-ink',
-          arrow ? 'inline-flex items-center gap-2 font-medium' : 'link-underline',
+          // a standalone link with the arrow is 44px tall to a finger; a link in a sentence stays the line's height
+          arrow ? 'inline-flex items-center gap-2 font-medium touch-target' : 'link-underline',
           focusRing,
         ),
       )}

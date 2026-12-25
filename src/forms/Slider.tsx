@@ -20,8 +20,8 @@ type Base = {
 
 const thumbStyles = cn(
   'top-1/2 size-5 cursor-grab rounded-full border-2 border-action bg-surface shadow-sm',
-  // a 44px touch area around the 20px thumb
-  'before:absolute before:-inset-3 before:content-[""]',
+  // a 44px touch area around the 20px thumb: 14px past its 16px inside the border
+  'before:absolute before:-inset-3.5 before:content-[""]',
   'data-dragging:cursor-grabbing data-dragging:scale-110',
   'data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus',
   'data-disabled:cursor-not-allowed',

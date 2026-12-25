@@ -201,7 +201,11 @@ function NavMenuInner({
               data-slot="nav-link"
               aria-current={current ? 'page' : undefined}
               onPress={close}
-              className={cn('text-[15px] font-medium whitespace-nowrap text-ink', focusRing, linkClassName)}
+              className={cn(
+                'touch-target text-[15px] font-medium whitespace-nowrap text-ink',
+                focusRing,
+                linkClassName,
+              )}
             >
               {label}
             </RACLink>
@@ -227,7 +231,7 @@ function NavMenuInner({
             data-slot="nav-menu-toggle"
             onPress={onTogglePress}
             className={cn(
-              'flex cursor-pointer items-center gap-1.5 rounded-[2px] text-[15px] font-medium whitespace-nowrap text-ink',
+              'touch-target flex cursor-pointer items-center gap-1.5 rounded-[2px] text-[15px] font-medium whitespace-nowrap text-ink',
               focusRing,
               linkClassName,
             )}

@@ -366,7 +366,7 @@ function SideNavTreeItem({
               <RACButton
                 slot="chevron"
                 data-slot="side-nav-chevron"
-                className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-control text-muted outline-none nav-strip:hidden"
+                className="grid size-6 shrink-0 cursor-pointer place-items-center rounded-control text-muted outline-none pointer-coarse:size-11 nav-strip:hidden"
               >
                 <ChevronRightIcon className={cn('size-4', isExpanded && 'rotate-90')} />
               </RACButton>

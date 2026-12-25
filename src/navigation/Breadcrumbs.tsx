@@ -26,7 +26,8 @@ export function Breadcrumbs<T extends object>({
     <nav aria-label={ariaLabel}>
       <RACBreadcrumbs
         {...props}
-        className={cn('flex flex-wrap items-center gap-1.5 text-small', className)}
+        // on a touch screen wrapped rows sit 44px apart, so the links' touch areas never overlap
+        className={cn('flex flex-wrap items-center gap-1.5 text-small pointer-coarse:gap-y-6', className)}
       />
     </nav>
   )
@@ -45,7 +46,7 @@ export function Breadcrumb({ href, children, className, ...props }: BreadcrumbPr
         data-slot="breadcrumb-link"
         href={href}
         className={cn(
-          'rounded-[4px] text-muted outline-none',
+          'touch-target rounded-[4px] text-muted outline-none',
           'hovered:text-ink data-current:font-medium data-current:text-ink',
           '[&[href]]:cursor-pointer',
           focusRing,

@@ -57,7 +57,8 @@ export function QuantityField({
       <Group
         className={cn(
           inputStyles,
-          'flex items-stretch overflow-hidden p-0',
+          // on a touch screen the steps and the number are 44px inside the border, the field 46px
+          'flex items-stretch overflow-hidden p-0 pointer-coarse:h-[46px]',
           // React Aria's data-focus-within comes with the page's script; until then, the native state
           hydrated
             ? 'data-focus-within:outline-solid data-focus-within:outline-2 data-focus-within:outline-offset-2 data-focus-within:outline-focus'
