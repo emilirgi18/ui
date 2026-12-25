@@ -1068,9 +1068,11 @@ and tested on every check. They are not in the package: copy one and change the 
   to a client part sits in a small `'use client'` file beside it: the calculator's inputs,
   `Pagination`'s `href`, the job application's form.
 - **Forms post to your `action`,** a URL or a React action. The job application posts its CV as
-  `multipart/form-data` to a URL with or without a script; check the file again on your server.
-  Without a script it sends two `cv` entries, one of them empty, so take the one that has a file:
-  `formData.getAll('cv').find((cv) => cv instanceof File && cv.size > 0)`.
+  `multipart/form-data` to a URL with or without a script. Check the file's type and size again on
+  your server: `accept` and the 5 MB limit are the browser's, and the input a browser with no script
+  gets has no limit. Without a script the form sends two `cv` entries, one of them empty, so take
+  the one that has a file: `formData.getAll('cv').find((cv) => cv instanceof File && cv.size > 0)`.
+  Your server also drops a send whose `website` (the honeypot) is filled in.
 
 ```tsx
 // app/error.tsx in Next.js: the error page with a retry

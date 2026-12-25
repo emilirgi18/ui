@@ -58,6 +58,8 @@ export function SearchResultsPage({
   perPage = 4,
 }: SearchResultsPageProps) {
   const totalPages = Math.max(1, Math.ceil(total / perPage))
+  // `page` comes from the URL, so anything may arrive: keep it a whole page that exists
+  const current = Math.min(Math.max(1, Math.trunc(page) || 1), totalPages)
   return (
     <SitePage trail={[pages.search]}>
       <Wrap className="pt-8 pb-24">
@@ -69,7 +71,7 @@ export function SearchResultsPage({
           hits={hits}
           total={total}
           pagination={
-            totalPages > 1 ? <SearchPagination query={query} page={page} totalPages={totalPages} /> : null
+            totalPages > 1 ? <SearchPagination query={query} page={current} totalPages={totalPages} /> : null
           }
           empty={
             <p>

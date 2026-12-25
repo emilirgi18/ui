@@ -1,7 +1,14 @@
 import { readdirSync, readFileSync } from 'node:fs'
+import { render, screen } from '@testing-library/react'
+import { userEvent } from '@testing-library/user-event'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { quote } from './company'
+import { JobApplicationPage } from './job-application'
 import { recipes } from './pages'
+import { PricingCalculatorPage } from './pricing-calculator'
+import { PricingCalculator } from './pricing-calculator-client'
+import { SearchResultsPage } from './search-results'
 
 // paths from the repo root, where the tests run
 const here = 'recipes'
@@ -43,6 +50,101 @@ describe.each(recipes)('$name renders on the server', ({ Page }) => {
     const words = text(html)
     expect(words).not.toMatch(/!/)
     expect(words).not.toMatch(/(?![©®™])\p{Extended_Pictographic}/u)
+  })
+})
+
+describe('the price rule', () => {
+  const price = (people: number, bookings: number, period: 'monthly' | 'yearly' = 'monthly') => {
+    const q = quote(people, bookings, period)
+    return `${q.plan.name} +${q.extraCost} = ${q.total}`
+  }
+
+  it('charges nothing extra up to the plan’s bookings, and €2 for each 100 started past them', () => {
+    expect(price(1, 0)).toBe('Solo +0 = 9')
+    expect(price(1, 100)).toBe('Solo +0 = 9')
+    expect(price(1, 101)).toBe('Solo +2 = 11')
+    expect(price(1, 200)).toBe('Solo +2 = 11')
+    expect(price(1, 201)).toBe('Solo +4 = 13')
+  })
+
+  it('takes the cheapest plan that fits the team, even a bigger one', () => {
+    expect(price(2, 600)).toBe('Studio +0 = 24')
+    expect(price(3, 800)).toBe('Studio +4 = 28')
+    expect(price(5, 3000)).toBe('Workshop +20 = 68') // Studio would be 24 + 48
+    expect(price(1, 3000)).toBe('Solo +58 = 67') // Workshop would be 68
+    expect(price(6, 0)).toBe('Workshop +0 = 48')
+    expect(price(15, 2000)).toBe('Workshop +0 = 48')
+  })
+
+  it('charges ten months for a year, extras included', () => {
+    expect(price(3, 800, 'yearly')).toBe('Studio +40 = 280')
+    expect(price(1, 100, 'yearly')).toBe('Solo +0 = 90')
+  })
+
+  it('falls back to the biggest plan past its team size', () => {
+    expect(price(16, 0)).toBe('Workshop +0 = 48')
+  })
+
+  it('works the price out again as the studio changes its answers, and says it', async () => {
+    const user = userEvent.setup()
+    render(<PricingCalculator />)
+    const said = () =>
+      document.querySelector('section[aria-labelledby="your-price"] [aria-live]')?.textContent
+    expect(said()).toBe('€28 a month, on the Studio plan')
+    await user.click(screen.getByRole('radio', { name: 'Yearly' }))
+    expect(said()).toBe('€280 a year, on the Studio plan')
+    const team = screen.getByRole('textbox', { name: 'People who take bookings' })
+    await user.clear(team)
+    await user.type(team, '6')
+    await user.tab()
+    expect(said()).toBe('€480 a year, on the Workshop plan')
+  })
+
+  it('shows the default studio’s price on the page', () => {
+    expect(text(renderToStaticMarkup(<PricingCalculatorPage />))).toMatch(/€28\s+a month/)
+  })
+})
+
+describe('the search page with what a URL may bring', () => {
+  it('prints a query with markup in it as text', () => {
+    const html = renderToStaticMarkup(
+      <SearchResultsPage query={'"><script>alert(1)</script><img src=x onerror=alert(1)>'} />,
+    )
+    expect(html).not.toMatch(/<script>alert|<img src=x/)
+    expect(html).toMatch(/&lt;script&gt;/)
+  })
+
+  it.each([NaN, -3, 0, 2.5, 999])('keeps page %s to a whole page that exists', (page) => {
+    const html = renderToStaticMarkup(<SearchResultsPage page={page} />)
+    const pageLinks = [...html.matchAll(/href="\/search\?[^"]*page=([^"&]*)"/g)].map((m) => m[1])
+    for (const n of pageLinks) expect(['2']).toContain(n) // 7 results, 4 a page: pages 1 and 2
+  })
+})
+
+describe('the job application without a script', () => {
+  const html = renderToStaticMarkup(<JobApplicationPage />)
+  const form = html.match(/<form[^>]*>/)?.[0] ?? ''
+
+  it('posts multipart to its URL', () => {
+    expect(form).toMatch(/action="\/jobs\/support-engineer\/apply"/)
+    expect(form).toMatch(/method="post"/)
+    // attribute names ignore case in HTML; React writes encType
+    expect(form).toMatch(/enctype="multipart\/form-data"/i)
+  })
+
+  it('gives a browser with no script its own required CV input', () => {
+    const inside = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] ?? ''
+    const input = inside.match(/<input[^>]*>/)?.[0] ?? ''
+    expect(input).toMatch(/type="file"/)
+    expect(input).toMatch(/name="cv"/)
+    expect(input).toMatch(/required=""/)
+  })
+
+  it('never makes FileUpload’s hidden input required, which would block the form without a word', () => {
+    const outside = html.replace(/<noscript>[\s\S]*?<\/noscript>/g, '')
+    for (const input of outside.match(/<input[^>]*type="file"[^>]*>/g) ?? []) {
+      expect(input).not.toMatch(/required/)
+    }
   })
 })
 
