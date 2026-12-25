@@ -114,10 +114,18 @@ describe('the search page with what a URL may bring', () => {
     expect(html).toMatch(/&lt;script&gt;/)
   })
 
+  it('keeps a query that holds {page} as text in the page links', () => {
+    const html = renderToStaticMarkup(<SearchResultsPage query="{page}" />)
+    const links = [...html.matchAll(/href="(\/search\?[^"]*)"/g)].map((m) => m[1])
+    expect(links.length).toBeGreaterThan(0)
+    for (const link of links) expect(link).toMatch(/^\/search\?q=%7Bpage%7D&amp;page=[12]$/)
+  })
+
   it.each([NaN, -3, 0, 2.5, 999])('keeps page %s to a whole page that exists', (page) => {
     const html = renderToStaticMarkup(<SearchResultsPage page={page} />)
     const pageLinks = [...html.matchAll(/href="\/search\?[^"]*page=([^"&]*)"/g)].map((m) => m[1])
-    for (const n of pageLinks) expect(['2']).toContain(n) // 7 results, 4 a page: pages 1 and 2
+    expect(pageLinks.length).toBeGreaterThan(0)
+    for (const n of pageLinks) expect(['1', '2']).toContain(n) // 7 results, 4 a page: pages 1 and 2
   })
 })
 
@@ -132,19 +140,23 @@ describe('the job application without a script', () => {
     expect(form).toMatch(/enctype="multipart\/form-data"/i)
   })
 
-  it('gives a browser with no script its own required CV input', () => {
-    const inside = html.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] ?? ''
-    const input = inside.match(/<input[^>]*>/)?.[0] ?? ''
-    expect(input).toMatch(/type="file"/)
+  it('sends FileUpload as the browser’s own required CV input until the script runs', () => {
+    expect(html).not.toContain('<noscript>')
+    const inputs = html.match(/<input[^>]*type="file"[^>]*>/g) ?? []
+    // one file input, so the form posts one `cv` entry
+    expect(inputs).toHaveLength(1)
+    const input = inputs[0] ?? ''
     expect(input).toMatch(/name="cv"/)
     expect(input).toMatch(/required=""/)
+    expect(input).toMatch(/accept="\.pdf,\.doc,\.docx"/)
+    expect(input).not.toMatch(/hidden/)
   })
 
-  it('never makes FileUpload’s hidden input required, which would block the form without a word', () => {
-    const outside = html.replace(/<noscript>[\s\S]*?<\/noscript>/g, '')
-    for (const input of outside.match(/<input[^>]*type="file"[^>]*>/g) ?? []) {
-      expect(input).not.toMatch(/required/)
-    }
+  it('posts the note as ContactForm’s message, with the honeypot', () => {
+    expect(html).toMatch(/<textarea[^>]*name="message"/)
+    expect(html).toMatch(/name="website"/)
+    expect(html).toMatch(/name="link"/)
+    expect(html).toMatch(/name="keep"/)
   })
 })
 

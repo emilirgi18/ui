@@ -121,12 +121,10 @@ export function IntegrationsPage({ kind }: IntegrationsPageProps) {
           }))}
           current={current}
         />
-        {/* FeatureGrid's titles are h3 or h4, so an h2 comes first */}
-        <Heading level={2} size="h3" className="mt-10">
-          {current ? kinds.find((k) => k.id === current)?.label : 'All integrations'}
-        </Heading>
+        {/* the cards sit straight under the h1, so their titles are h2 */}
         <FeatureGrid
-          className="mt-6"
+          className="mt-10"
+          titleLevel={2}
           items={shown.map((item) => ({
             id: item.id,
             title: item.title,

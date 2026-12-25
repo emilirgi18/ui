@@ -47,7 +47,7 @@ export const JobApplicationErrors: Story = {
       errors={{ email: 'Add the email we can answer you at.', cv: 'Add your CV as a PDF or Word file.' }}
       defaultValues={{
         name: 'Alva Moss',
-        note: 'I answered studio owners for three years at a booking tool.',
+        message: 'I answered studio owners for three years at a booking tool.',
       }}
       message="Two things to fix before we can read it."
       tone="danger"

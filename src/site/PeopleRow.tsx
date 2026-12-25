@@ -36,7 +36,7 @@ const initialsFill = 'bg-[color-mix(in_srgb,var(--color-ink)_9%,var(--color-surf
  * The team: portraits with a name and role under each. Four across from 1024px, three from 768px, two
  * below; with bios, three across from 1024px, two from 640px, one below, so the words have room.
  * With no photographs in the row, each person is their initials in a circle beside the name and role,
- * four across from 1024px (three with bios), two from 640px. Where only some have a photograph, the
+ * four across from 1024px (with bios three, four from 1280px), two from 640px. Where only some have a photograph, the
  * others get a 4:5 tile with their initials. Server-safe.
  */
 export function PeopleRow({ people, titleLevel = 3, className }: PeopleRowProps) {
@@ -96,9 +96,13 @@ export function PeopleRow({ people, titleLevel = 3, className }: PeopleRowProps)
             </span>
           </>
         )
-        const span: Responsive<Cols> =
-          compact || withBio
-            ? { base: 12, sm: 6, lg: compact && !withBio ? 3 : 4 }
+        // a bio beside a circle is narrower than the card: three across until 1280px leaves it room
+        const span: Responsive<Cols> = compact
+          ? withBio
+            ? { base: 12, sm: 6, lg: 4, xl: 3 }
+            : { base: 12, sm: 6, lg: 3 }
+          : withBio
+            ? { base: 12, sm: 6, lg: 4 }
             : { base: 6, md: 4, lg: 3 }
         return (
           <Col as="li" key={person.id} data-slot="person" span={span}>

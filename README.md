@@ -83,10 +83,13 @@ same left and right edges. They need one more stylesheet, after the others:
 ```
 
 Blocks go inside a `Section`, under its `SectionHead`; they bring no `<section>` and no h2, so their
-own headings start at h3: `FeatureGrid` (`grid`, `bento` or `list`), `FeatureRows`, `FigureBand`,
-`LogoRow` (a `row` of boxes, or a `wall` of up to 24 split by hairlines), `Steps` (`numbers` or
+own headings start at h3 (cards straight under the page's h1 take `titleLevel={2}`): `FeatureGrid`
+(`grid`, `bento` or `list`), `FeatureRows`, `FigureBand`, `LogoRow` (a `row` of boxes, or a `wall`
+of up to 24 split by hairlines; a company without a logo file shows its name), `Steps` (`numbers` or
 `line`), `Pricing`, `ComparisonTable`, `Quote` (`default` or `pull`, with a portrait or a `logo`),
-`QuoteRow` (two or three quotes), `PeopleRow` (each person with an optional `bio`), `PhotoPair`,
+`QuoteRow` (two or three quotes), `PeopleRow` (each person with an optional `bio`; without a `photo`,
+their initials: a circle beside the name when nobody has one, a 4:5 tile in the photo's place when
+only some do), `PhotoPair`,
 `PhotoBand` (edge to edge), `Gallery`, `AppFrame` (a `browser` or a `phone`), `VideoFrame`,
 `ActionBand`, `FAQ` (every answer showing, in `rows` or `columns`, with an optional `aside` beside
 them), `ContactDetails`, `ContactForm`, `Hours`, `Booking` and `EventCalendar` (see "Dates and
@@ -96,6 +99,18 @@ runs, so a cached page is never wrong, and `VideoFrame`, `SignupForm`, `ContactF
 `Booking`, `EventCalendar`, `ProductHeader`, `Cart`, `RatingInput`, `ScrollRow` and `BeforeAfter`,
 which run in the browser. The docs, help, update and settings parts are in "Docs, help and updates"
 and "Theme, languages and cookies".
+
+A page without a hero starts with `PageTop`: it clears the fixed header with the hero's top room,
+draws a breadcrumb `trail` (the last item, this page, unlinked) and then its `children`. A hero
+clears the header itself.
+
+```tsx
+<PageTop
+  trail={[{ label: 'Home', href: '/' }, { label: 'Pricing', href: '/pricing' }, { label: 'Calculator' }]}
+>
+  <Heading level={1}>What Fernlow costs your studio</Heading>
+</PageTop>
+```
 
 ### The first screen and the last
 
@@ -185,7 +200,9 @@ with Ctrl, Cmd, Shift or Alt stays a link.
 function. The package sends and stores nothing: checking what arrives, stopping spam and limiting
 sends are your server's job. Pass your server's answer back: `message` with `tone` for the whole
 form, `errors` under each field (the first one is focused; each clears once the visitor edits its
-field, so the form can be sent again), and `defaultValues` to fill in again what the visitor typed:
+field, so the form can be sent again), and `defaultValues` to fill in again what the visitor typed.
+More fields go in `children`; with a FileUpload among them, a URL action takes
+`encType="multipart/form-data"`:
 
 ```tsx
 'use client'
@@ -769,6 +786,9 @@ const columns: DataTableColumn<Order>[] = [
   and shows `rows` as you give them.
 - `Tree` shows folders with chevrons; `onLoadMore` on an item loads its children when it opens.
   `resizableColumns` adds column handles, with "Narrower", "Wider" and "Reset width" on a press.
+- `Pagination` pages a long list as links or as buttons (`onPageChange`). Its `href` is a function
+  or a pattern, `/search?q=tea&page={page}`, which a Server Component can pass; `labels.page` takes
+  `Page {page}` the same way. A `page` from the URL is kept to a whole page that exists.
 
 ## Files, tags, colours and steps
 
@@ -781,13 +801,17 @@ const columns: DataTableColumn<Order>[] = [
 ```
 
 - **FileUpload never sends files.** With `name`, the kept files post with the form, like a file
-  input. To upload as soon as they are picked, take them from `onChange` and show each one's
+  input. Until the page's script runs, the field is the browser's own file input (labelled, with
+  `accept` and `required`), so the form posts its file without a script; once the script runs the
+  same input hides and the drop zone shows, and a file picked before then is kept. To upload as soon as they are picked, take them from `onChange` and show each one's
   progress or error through `status`. A form with an empty file field posts one empty entry (name
   `''`, size 0), as every browser does: skip it on your server. Refusals are in words ("Too large:
   12 MB, the most is 5 MB"). These checks help people choose; a post can carry any file, so check
   the type (by its content, not its name), the size and the count again on your server. `previews`
   shows a thumbnail of each image; a strict content security policy must allow `img-src blob:` for
   it.
+- **Slider** and **RangeSlider** post under `name`, with or without the script; a RangeSlider posts
+  both values, the lower first.
 - **TagInput** adds a tag on Enter or a comma, takes "a, b, c" pasted as three, and posts one value
   per tag. `validate` refuses a tag in words, as an email list would.
 - **ColorField** takes "1f6feb", "#1F6FEB" or "#1f6" and posts `#rrggbb`; other text is refused in
@@ -1037,42 +1061,44 @@ Whole pages built from the parts, for one invented company: Fernlow, invoices an
 studios. Each is a typed file in the repository's [`recipes/`](recipes/) folder, rendered by a story
 and tested on every check. They are not in the package: copy one and change the words.
 
-| Page                    | File                                                       | Shows                                                                                                                   |
-| ----------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| About                   | [`about.tsx`](recipes/about.tsx)                           | `SplitHero` with a product screen in an `AppFrame`, `FeatureGrid`, `FigureBand`, the team, `TimelineList`, `ActionBand` |
-| Services                | [`services.tsx`](recipes/services.tsx)                     | `CentredHero`, `Steps`, `Pricing` for fixed-price services, `FAQ`, `ActionBand`                                         |
-| Coming soon             | [`coming-soon.tsx`](recipes/coming-soon.tsx)               | `CentredHero`, `SignupForm` with its honeypot, a preview of the product; no countdown                                   |
-| Thank you               | [`thank-you.tsx`](recipes/thank-you.tsx)                   | What happened, `Steps` for what to do next, `ActionBand`                                                                |
-| Error 500               | [`server-error.tsx`](recipes/server-error.tsx)             | `NotFound` with `code="500"`, a retry slot, the status page                                                             |
-| Maintenance             | [`maintenance.tsx`](recipes/maintenance.tsx)               | `NotFound` with `code={null}`, when it is back with its time zone, no header or footer                                  |
-| Search results          | [`search-results.tsx`](recipes/search-results.tsx)         | `SiteSearch`, `SearchResults`, `Pagination` in a client file, nothing found                                             |
-| Author                  | [`author.tsx`](recipes/author.tsx)                         | An `Avatar` header, `PostList` in rows, older posts                                                                     |
-| Sitemap                 | [`sitemap.tsx`](recipes/sitemap.tsx)                       | Every page, grouped, as 48px link rows                                                                                  |
-| Accessibility statement | [`accessibility.tsx`](recipes/accessibility.tsx)           | `OnThisPage`, `Prose`, what does not work yet, `ContactDetails`, `DescriptionList`                                      |
-| Press                   | [`press.tsx`](recipes/press.tsx)                           | `FigureBand` facts, releases as `PostList`, the press kit, `ContactDetails`, `LogoRow`                                  |
-| Trust and data          | [`trust.tsx`](recipes/trust.tsx)                           | `FeatureGrid`, `DescriptionList` with a `Badge`, `Callout` for security reports, `FAQ`                                  |
-| Integrations            | [`integrations.tsx`](recipes/integrations.tsx)             | `TagFilter` as links (`?kind=`), `FeatureGrid` cards with a `Mark`                                                      |
-| Job detail              | [`job.tsx`](recipes/job.tsx)                               | `Prose`, the terms as a `DescriptionList`, the way to apply                                                             |
-| Job application         | [`job-application.tsx`](recipes/job-application.tsx)       | `TextField`, `TextArea`, `FileUpload`, `Checkbox`, `Honeypot`; a CV posted without a script                             |
-| Pricing calculator      | [`pricing-calculator.tsx`](recipes/pricing-calculator.tsx) | `SegmentedControl`, `NumberField` and `Slider` feeding a total, beside `Pricing`                                        |
-| Quotes                  | [`quotes.tsx`](recipes/quotes.tsx)                         | Nine quotes in rows of three with `QuoteRow`, never moving                                                              |
+| Page                    | File                                                       | Shows                                                                                                                                     |
+| ----------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| About                   | [`about.tsx`](recipes/about.tsx)                           | `SplitHero` with a product screen in an `AppFrame`, `FeatureGrid`, `FigureBand`, `PeopleRow` without photos, `TimelineList`, `ActionBand` |
+| Services                | [`services.tsx`](recipes/services.tsx)                     | `CentredHero`, `Steps`, `Pricing` for fixed-price services, `FAQ`, `ActionBand`                                                           |
+| Coming soon             | [`coming-soon.tsx`](recipes/coming-soon.tsx)               | `CentredHero`, `SignupForm` with its honeypot, a preview of the product; no countdown                                                     |
+| Thank you               | [`thank-you.tsx`](recipes/thank-you.tsx)                   | What happened, `Steps` for what to do next, `ActionBand`                                                                                  |
+| Error 500               | [`server-error.tsx`](recipes/server-error.tsx)             | `NotFound` with `code="500"`, a retry slot, the status page                                                                               |
+| Maintenance             | [`maintenance.tsx`](recipes/maintenance.tsx)               | `NotFound` with `code={null}`, when it is back with its time zone, no header or footer                                                    |
+| Search results          | [`search-results.tsx`](recipes/search-results.tsx)         | `SiteSearch`, `SearchResults`, `Pagination` with a `{page}` link pattern, nothing found                                                   |
+| Author                  | [`author.tsx`](recipes/author.tsx)                         | An `Avatar` header, `PostList` in rows, older posts                                                                                       |
+| Sitemap                 | [`sitemap.tsx`](recipes/sitemap.tsx)                       | Every page, grouped, as 48px link rows                                                                                                    |
+| Accessibility statement | [`accessibility.tsx`](recipes/accessibility.tsx)           | `OnThisPage`, `Prose`, what does not work yet, `ContactDetails`, `DescriptionList`                                                        |
+| Press                   | [`press.tsx`](recipes/press.tsx)                           | `FigureBand` facts, releases as `PostList`, the press kit, `ContactDetails`, `LogoRow` with names as text                                 |
+| Trust and data          | [`trust.tsx`](recipes/trust.tsx)                           | `FeatureGrid`, `DescriptionList` with a `Badge`, `Callout` for security reports, `FAQ`                                                    |
+| Integrations            | [`integrations.tsx`](recipes/integrations.tsx)             | `TagFilter` as links (`?kind=`), `FeatureGrid` cards with a `Mark` and h2 titles                                                          |
+| Job detail              | [`job.tsx`](recipes/job.tsx)                               | `Prose`, the terms as a `DescriptionList`, the way to apply                                                                               |
+| Job application         | [`job-application.tsx`](recipes/job-application.tsx)       | `ContactForm` with `encType`, `TextField`, `FileUpload`, `Checkbox`; a CV posted without a script                                         |
+| Pricing calculator      | [`pricing-calculator.tsx`](recipes/pricing-calculator.tsx) | `SegmentedControl`, `NumberField` and `Slider` feeding a total, beside `Pricing`                                                          |
+| Quotes                  | [`quotes.tsx`](recipes/quotes.tsx)                         | Nine quotes in rows of three with `QuoteRow`, never moving                                                                                |
 
 - **What to bring along.** Each page says at its top. Most need `company.ts` (the facts, the plans
-  and the price rule) and `shell.tsx` (`SiteHeader`, a `Breadcrumbs` trail on pages without a hero,
-  `SiteFooter`); the prices use `receipt.tsx`. In Next.js the shell belongs in your root layout.
+  and the price rule) and `shell.tsx` (`SiteHeader`, `PageTop` with the trail on pages without a
+  hero, `SiteFooter`); the prices use `receipt.tsx`. In Next.js the shell belongs in your root layout.
 - **The quotes, figures, press mentions and customers are invented,** in `company.ts` under a comment
   that says so. Replace them with your own, or leave them out; never publish them.
+- **What the package does not have: an icon set.** The integrations page marks each tool with a
+  letter in a `Mark`; put the tools' own logos there, with the right to use them.
 - **Imports as your app writes them:** `@emilirgi/ui` and `@emilirgi/ui/site`, and relative imports
   without `.js`. A copied file needs no change.
-- **Server first.** Every page renders in a Server Component. What needs state or passes a function
-  to a client part sits in a small `'use client'` file beside it: the calculator's inputs,
-  `Pagination`'s `href`, the job application's form.
+- **Server first.** Every page renders in a Server Component. What needs state sits in a small
+  `'use client'` file beside it: the calculator's inputs. A client part gets strings, never a
+  function: `Pagination` takes its links as `/search?q=tea&page={page}`.
 - **Forms post to your `action`,** a URL or a React action. The job application posts its CV as
-  `multipart/form-data` to a URL with or without a script. Check the file's type and size again on
-  your server: `accept` and the 5 MB limit are the browser's, and the input a browser with no script
-  gets has no limit. Without a script the form sends two `cv` entries, one of them empty, so take
-  the one that has a file: `formData.getAll('cv').find((cv) => cv instanceof File && cv.size > 0)`.
-  Your server also drops a send whose `website` (the honeypot) is filled in.
+  `multipart/form-data` to a URL with or without a script: until the script runs, `FileUpload` is
+  the browser's own file input. The form sends one `cv` entry. Check the file's type and size again
+  on your server: `accept` and the 5 MB limit are only the browser's, and without a script the 5 MB
+  limit is not checked at all. Your server also drops a send whose `website` (the honeypot) is
+  filled in.
 
 ```tsx
 // app/error.tsx in Next.js: the error page with a retry
@@ -1111,6 +1137,12 @@ The ready-made cards put parts together: `StatCard` (a `Stat` with an icon and a
 Put `class="dark"` (or `data-theme="dark"`) on `<html>`, or on any element. Everything inside it
 switches. `data-theme="system"` follows the device's setting in CSS alone: it needs no script and
 changes when the device does. `data-theme="light"`, or nothing, is light.
+
+The dark theme is one neutral charcoal: the ground `#202023`, raised surfaces `#2a2a2e`, text
+`#f4f4f5` and secondary text `#a1a1aa`, with lines and quiet fills drawn from the text colour. The
+orange action is the same in both modes. To change it, re-point `--color-bg` and `--color-surface` in
+the dark blocks, as [Your brand](#your-brand) shows for the action, and run `npx ui-contrast` on your
+file.
 
 To let visitors choose, keep the choice in a cookie and render `<html data-theme>` from it, so the
 first paint is already right. `ThemeSwitch` starts from that attribute and posts each choice:
@@ -1151,6 +1183,14 @@ Kept in the browser instead (`onChange={(t) => localStorage.setItem('theme', t)}
 can't know the choice: the page shows the device's theme until your script calls
 `applyTheme(saved)`.
 
+## Touch screens
+
+On a touch screen (`pointer: coarse`) every control outside running text takes a finger: 44px or
+more. Buttons, fields and rows grow. A control that stays small to the eye (a breadcrumb link, a
+tag's Remove, a toast's action, a standalone arrow link) gets an invisible 44px touch area centred
+on it instead, so nothing around it moves. Your own small controls can use the same `touch-target`
+class. A link inside a sentence stays the height of its line.
+
 ## Your brand
 
 Re-point a few role colours in your own CSS, after the package's stylesheet. Set both modes:
@@ -1163,12 +1203,12 @@ Re-point a few role colours in your own CSS, after the package's stylesheet. Set
 .dark,
 [data-theme='dark'] {
   --color-action: var(--color-sky-400);
-  --color-action-ink: #0f172a;
+  --color-action-ink: #202023;
 }
 @media (prefers-color-scheme: dark) {
   [data-theme='system'] {
     --color-action: var(--color-sky-400);
-    --color-action-ink: #0f172a;
+    --color-action-ink: #202023;
   }
 }
 ```
@@ -1272,7 +1312,9 @@ Some components write a `style` attribute:
   inputs, `Wizard` its panel's size (`--tab-panel-width`, `--tab-panel-height`), and `AppShell`
   the open inspector's width (`--inspector-w`).
 - `CodeBlock`'s `html` from Shiki: its colours (`color`, `--shiki-dark`).
-- `FileUpload` its file input (`display: none`) and the drop zone's hidden button; `ColorField` each
+- `FileUpload` without `name`: React Aria's file input (`display: none`) and the drop zone's hidden
+  button. With `name` the server sends the browser's own file input and the drop zone comes with the
+  script, so that HTML has no `style` attribute. `ColorField` each
   swatch's `background-color` and `forced-color-adjust`; a `HoverCardTrigger`'s link or button
   `-webkit-touch-callout` and `-webkit-user-drag`. Long lists place their rows after the page runs,
   so those styles never reach the server's HTML.

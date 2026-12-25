@@ -100,10 +100,8 @@ export function PressPage() {
         <LogoRow
           className="mt-20"
           label="Written about in"
-          logos={sample.press.map((outlet) => ({
-            name: outlet.name,
-            logo: <span className="text-center text-small leading-tight text-muted">{outlet.name}</span>,
-          }))}
+          // no logo files: LogoRow sets each name as text until you have them
+          logos={sample.press.map((outlet) => ({ name: outlet.name }))}
         />
       </Wrap>
     </SitePage>

@@ -1,10 +1,11 @@
 /*
   Job application: a CV and a note, posted with or without a script.
-  Parts: TextField, TextArea, FileUpload, Checkbox, Honeypot, Button (in job-application-form.tsx).
+  Parts: ContactForm, TextField, FileUpload, Checkbox (in job-application-form.tsx).
   Bring along: company.ts, shell.tsx, job.tsx (the job's facts), job-application-form.tsx.
-  Wire it: `action` is your URL or a React action. Check the file again on your server (its type
-  by content, its size); an empty file field still posts one empty entry. Store CVs as your
-  privacy notice says, and delete them when it says.
+  Wire it: `action` is your URL or a React action; it gets `name`, `email`, `message`, `link`, one
+  `cv` file, `keep` and the honeypot `website`. Check the file again on your server (its type by
+  content, its size): `accept` and the 5 MB limit are only the browser's. Store CVs as your privacy
+  notice says, and delete them when it says.
 */
 import { Col, Grid, Heading, Text, TextLink, Wrap } from '@emilirgi/ui'
 import { company, pages } from './company'

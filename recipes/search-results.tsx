@@ -1,15 +1,14 @@
 /*
   Search results: the site's search with the query kept, the hits, the pages; and the answer when
   nothing is found.
-  Parts: SiteSearch, SearchResults, Pagination (in search-pagination.tsx), Heading.
-  Bring along: company.ts, shell.tsx, search-pagination.tsx. Server-safe.
+  Parts: SiteSearch, SearchResults, Pagination, Heading.
+  Bring along: company.ts, shell.tsx. Server-safe: Pagination takes its links as a pattern.
   Wire it: read `q` and `page` from the URL, query your index, pass `hits` and `total`. SiteSearch
   posts `q` to `/search` with or without a script.
 */
-import { Heading, TextLink, Wrap } from '@emilirgi/ui'
+import { Heading, Pagination, TextLink, Wrap } from '@emilirgi/ui'
 import { SearchResults, SiteSearch, type SearchHit } from '@emilirgi/ui/site'
 import { pages } from './company'
-import { SearchPagination } from './search-pagination'
 import { SitePage } from './shell'
 
 export type SearchResultsPageProps = {
@@ -58,8 +57,6 @@ export function SearchResultsPage({
   perPage = 4,
 }: SearchResultsPageProps) {
   const totalPages = Math.max(1, Math.ceil(total / perPage))
-  // `page` comes from the URL, so anything may arrive: keep it a whole page that exists
-  const current = Math.min(Math.max(1, Math.trunc(page) || 1), totalPages)
   return (
     <SitePage trail={[pages.search]}>
       <Wrap className="pt-8 pb-24">
@@ -71,7 +68,15 @@ export function SearchResultsPage({
           hits={hits}
           total={total}
           pagination={
-            totalPages > 1 ? <SearchPagination query={query} page={current} totalPages={totalPages} /> : null
+            // `page` comes from the URL, so anything may arrive: Pagination keeps it a page that exists.
+            // The query is encoded, so it can never hold the `{page}` the pattern fills.
+            totalPages > 1 ? (
+              <Pagination
+                page={page}
+                totalPages={totalPages}
+                href={`/search?q=${encodeURIComponent(query)}&page={page}`}
+              />
+            ) : null
           }
           empty={
             <p>

@@ -79,7 +79,6 @@ export function TrustPage() {
         <Text size="lead" measure className="mt-4">
           Where your studio’s data lives, who can see it, and what we do when something goes wrong.
         </Text>
-        {/* FeatureGrid's titles are h3 or h4, so an h2 comes first */}
         <Heading level={2} size="h3" className="mt-12">
           How we look after it
         </Heading>

@@ -1,14 +1,16 @@
 /*
   About: the story, what the company believes, the people and the years, a way to write.
-  Parts: SplitHero, Section, SectionHead, FeatureGrid, FigureBand, TimelineList, ActionBand, Avatar.
+  Parts: SplitHero, Section, SectionHead, FeatureGrid, FigureBand, PeopleRow, TimelineList, ActionBand.
   Bring along: company.ts, shell.tsx, product-preview.tsx, receipt.tsx. Server-safe.
-  The team is a local list with initials: PeopleRow needs a photograph of each person.
+  The team has no photographs yet, so PeopleRow sets each person's initials in a circle; give each a
+  `photo` when you have one.
 */
-import { Avatar, ButtonLink, ButtonRow, Col, Grid, Heading } from '@emilirgi/ui'
+import { ButtonLink, ButtonRow, Col, Grid, Heading } from '@emilirgi/ui'
 import {
   ActionBand,
   FeatureGrid,
   FigureBand,
+  PeopleRow,
   Section,
   SectionHead,
   SplitHero,
@@ -72,28 +74,14 @@ export function AboutPage() {
       </Section>
 
       <Section id="people" aria-labelledby="people-title">
-        <Grid className="gap-y-12">
+        <SectionHead
+          id="people-title"
+          title="Who makes Fernlow"
+          intro={`${company.team} of us, in ${company.offices.map((office) => office.town).join(' and ')}.`}
+        />
+        <PeopleRow people={[...people]} />
+        <Grid className="mt-16">
           <Col span={{ base: 12, lg: 6 }}>
-            <SectionHead
-              id="people-title"
-              title="Who makes Fernlow"
-              intro={`${company.team} of us, in ${company.offices.map((office) => office.town).join(' and ')}.`}
-            />
-            <ul className="flex flex-col">
-              {people.map((person) => (
-                <li key={person.id} className="flex items-center gap-4 border-t border-line py-4">
-                  <Avatar name={person.name} decorative />
-                  <span>
-                    <span className="block text-body text-ink">
-                      {person.name}, <span className="text-muted">{person.role}</span>
-                    </span>
-                    <span className="block text-small text-muted">{person.bio}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Col>
-          <Col span={{ base: 12, lg: 5 }} start={{ lg: 8 }}>
             <Heading level={3}>Since {company.founded}</Heading>
             <TimelineList entries={years} className="mt-6" />
           </Col>

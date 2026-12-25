@@ -1,12 +1,12 @@
 /*
   The site around every recipe: the header, a breadcrumb trail on inner pages, the footer.
-  Server-safe: SiteHeader and Breadcrumbs are the package's client parts, given data only.
+  Server-safe: SiteHeader is the package's client part, given data only; PageTop draws the trail.
   Bring along: company.ts. In Next.js this is your root layout's header and footer, and the trail
   comes from each page.
 */
 import type { ReactNode } from 'react'
-import { Breadcrumb, Breadcrumbs, Mark, Wrap } from '@emilirgi/ui'
-import { SiteFooter, SiteHeader } from '@emilirgi/ui/site'
+import { Mark } from '@emilirgi/ui'
+import { PageTop, SiteFooter, SiteHeader } from '@emilirgi/ui/site'
 import { company, pages, type PageKey } from './company'
 
 const brand = { name: company.name, mark: <Mark>F</Mark>, href: pages.home.href }
@@ -22,9 +22,6 @@ const footer = [
 const status = { label: 'Service status', href: company.status, external: true }
 
 export type Crumb = { label: string; href: string }
-
-/** The top of a page that has no hero: clear of the fixed header, as the package's own pages do. */
-export const pageTop = 'pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))]'
 
 export type SitePageProps = {
   /** The header item to mark as the current section. */
@@ -46,18 +43,8 @@ export function SitePage({ current, trail, children }: SitePageProps) {
         action={pages.start}
       />
       <main id="main">
-        {trail?.length ? (
-          <Wrap className={pageTop}>
-            <Breadcrumbs>
-              <Breadcrumb href={pages.home.href}>{pages.home.label}</Breadcrumb>
-              {trail.map((crumb, i) => (
-                <Breadcrumb key={crumb.href} href={i < trail.length - 1 ? crumb.href : undefined}>
-                  {crumb.label}
-                </Breadcrumb>
-              ))}
-            </Breadcrumbs>
-          </Wrap>
-        ) : null}
+        {/* PageTop clears the fixed header; the last crumb, this page, gets no link */}
+        {trail?.length ? <PageTop trail={[pages.home, ...trail]} /> : null}
         {children}
       </main>
       <SiteFooter
