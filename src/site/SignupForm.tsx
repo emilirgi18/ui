@@ -88,7 +88,7 @@ export function SignupForm({
       >
         {labelHidden ? null : <FieldLabel>{label}</FieldLabel>}
         <div className="flex gap-3 max-sm:flex-col">
-          <Input ref={input} data-slot="input" className={cn(inputStyles, 'flex-1')} />
+          <Input ref={input} data-slot="input" className={cn(inputStyles, 'sm:flex-1')} />
           <SendButton>{buttonLabel}</SendButton>
         </div>
         {note ? <FieldDescription>{note}</FieldDescription> : null}
