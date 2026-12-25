@@ -205,28 +205,28 @@
 
   .dark,
   [data-theme='dark'] {
-    --color-bg: #0f172a;
-    --color-surface: #1e293b;
-    --color-surface-2: rgb(241 245 249 / 0.07);
-    --color-ink: #f1f5f9;
-    --color-muted: #9aa8bc;
-    --color-line: rgb(241 245 249 / 0.14);
-    --color-line-strong: rgb(241 245 249 / 0.4);
+    --color-bg: #202023; /* the owner's old site (ADR-025) */
+    --color-surface: #2a2a2e;
+    --color-surface-2: rgb(244 244 245 / 0.07);
+    --color-ink: #f4f4f5;
+    --color-muted: #a1a1aa;
+    --color-line: rgb(244 244 245 / 0.14);
+    --color-line-strong: rgb(244 244 245 / 0.4);
     --color-action: #f97316;
-    --color-action-ink: #0f172a;
+    --color-action-ink: #202023;
     --color-focus: var(--color-action); /* re-declared so a nested .dark resolves its own action */
-    --color-tile: #f1f5f9;
-    --color-tile-ink: #0f172a;
-    --color-scrim: rgb(2 6 23 / 0.6);
+    --color-tile: #f4f4f5;
+    --color-tile-ink: #202023;
+    --color-scrim: rgb(11 11 12 / 0.6);
     --color-danger: #f87171;
-    --color-danger-ink: #0f172a;
+    --color-danger-ink: #202023;
     --color-success: #4ade80;
-    --color-success-ink: #0f172a;
+    --color-success-ink: #202023;
     --color-warning: #fbbf24;
-    --color-warning-ink: #0f172a;
+    --color-warning-ink: #202023;
     --color-info: #38bdf8;
-    --color-info-ink: #0f172a;
-    --shadow-overlay: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(241 245 249 / 0.08);
+    --color-info-ink: #202023;
+    --shadow-overlay: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(244 244 245 / 0.08);
     --shadow-raised: 0 12px 28px -12px rgb(0 0 0 / 0.7);
     --ground-brand: var(--color-action);
     --ground-brand-ink: var(--color-action-ink);
@@ -238,7 +238,7 @@
     --color-chart-6: #0aac23;
     --color-chart-7: #9887ef;
     --color-chart-8: #eb6263;
-    --color-chart-muted: #6b7788;
+    --color-chart-muted: #75757b;
     --color-chart-on-muted: #ffffff;
     --color-chart-on-1: #0b0b0b;
     --color-chart-on-2: #0b0b0b;
@@ -258,7 +258,7 @@
     --color-chart-neg-3: #f6afa8;
     --color-chart-neg-2: #e25552;
     --color-chart-neg-1: #a02728;
-    --color-chart-mid: #475569;
+    --color-chart-mid: #52525a;
     --color-chart-pos-1: #1757ac;
     --color-chart-pos-2: #338ced;
     --color-chart-pos-3: #9dc8f7;
@@ -268,28 +268,28 @@
      declarations as the block above, kept equal by test/theme-system.test.mjs */
   @media (prefers-color-scheme: dark) {
     [data-theme='system'] {
-      --color-bg: #0f172a;
-      --color-surface: #1e293b;
-      --color-surface-2: rgb(241 245 249 / 0.07);
-      --color-ink: #f1f5f9;
-      --color-muted: #9aa8bc;
-      --color-line: rgb(241 245 249 / 0.14);
-      --color-line-strong: rgb(241 245 249 / 0.4);
+      --color-bg: #202023; /* the owner's old site (ADR-025) */
+      --color-surface: #2a2a2e;
+      --color-surface-2: rgb(244 244 245 / 0.07);
+      --color-ink: #f4f4f5;
+      --color-muted: #a1a1aa;
+      --color-line: rgb(244 244 245 / 0.14);
+      --color-line-strong: rgb(244 244 245 / 0.4);
       --color-action: #f97316;
-      --color-action-ink: #0f172a;
+      --color-action-ink: #202023;
       --color-focus: var(--color-action); /* re-declared so a nested .dark resolves its own action */
-      --color-tile: #f1f5f9;
-      --color-tile-ink: #0f172a;
-      --color-scrim: rgb(2 6 23 / 0.6);
+      --color-tile: #f4f4f5;
+      --color-tile-ink: #202023;
+      --color-scrim: rgb(11 11 12 / 0.6);
       --color-danger: #f87171;
-      --color-danger-ink: #0f172a;
+      --color-danger-ink: #202023;
       --color-success: #4ade80;
-      --color-success-ink: #0f172a;
+      --color-success-ink: #202023;
       --color-warning: #fbbf24;
-      --color-warning-ink: #0f172a;
+      --color-warning-ink: #202023;
       --color-info: #38bdf8;
-      --color-info-ink: #0f172a;
-      --shadow-overlay: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(241 245 249 / 0.08);
+      --color-info-ink: #202023;
+      --shadow-overlay: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(244 244 245 / 0.08);
       --shadow-raised: 0 12px 28px -12px rgb(0 0 0 / 0.7);
       --ground-brand: var(--color-action);
       --ground-brand-ink: var(--color-action-ink);
@@ -301,7 +301,7 @@
       --color-chart-6: #0aac23;
       --color-chart-7: #9887ef;
       --color-chart-8: #eb6263;
-      --color-chart-muted: #6b7788;
+      --color-chart-muted: #75757b;
       --color-chart-on-muted: #ffffff;
       --color-chart-on-1: #0b0b0b;
       --color-chart-on-2: #0b0b0b;
@@ -321,7 +321,7 @@
       --color-chart-neg-3: #f6afa8;
       --color-chart-neg-2: #e25552;
       --color-chart-neg-1: #a02728;
-      --color-chart-mid: #475569;
+      --color-chart-mid: #52525a;
       --color-chart-pos-1: #1757ac;
       --color-chart-pos-2: #338ced;
       --color-chart-pos-3: #9dc8f7;
