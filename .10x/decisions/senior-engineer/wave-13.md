@@ -3,7 +3,7 @@
 **Date:** 2026-12-25
 
 - **Aliases:** `paths` `{"@emilirgi/ui": ["./src/index.ts"], "@emilirgi/ui/site": ["./src/site/index.ts"]}`
-  works with `NodeNext`; Vite gets exact-match regex aliases (the `/site` one first). The alias test
+  in `recipes/tsconfig.json`, with bundler resolution so relative imports need no `.js` (as in a Next.js or Vite app); Vite gets exact-match regex aliases (the `/site` one first). The alias test
   maps `src/x/index.ts` to `./dist/x/index.js` and looks it up in `exports`.
 - **Shell:** `SitePage({ current, trail, children })`. `trail` is `[{label, href}]` ending at the page;
   Breadcrumbs marks the last as current. The home page passes none.

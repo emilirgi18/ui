@@ -1,6 +1,31 @@
 # Handoff
 
-**From:** Strategy, design and planning (wave 13) · **To:** SDE
+**From:** SDE (wave 13, R0–R4) · **To:** QA + Security
+
+- **What was built:** `decisions/sde/wave-13.md`. That is 17 recipe pages for Fernlow in
+  `recipes/`, each with a story (group "Recipes", 20 stories) and covered by
+  `recipes/recipes.test.tsx`. The aliases sit in `recipes/tsconfig.json`, `.storybook/main.ts` and
+  `vitest.config.ts`. The README has a Recipes section, and there are two patch changesets: the
+  README, and SignupForm's field kept at 44px on phones.
+- **Test hardest:** the job application without a script. It posts multipart with two `cv` entries,
+  one empty, and the README tells servers to take the one with a file. Also:
+  - the calculator's price rule (`quote` in `company.ts`) at the plan edges;
+  - links: only `/`, `#` and `.example`;
+  - the invented proof, marked as such;
+  - SignupForm's one-class fix across its stories.
+- **Security focus:** no data leaves the page except through your own `action`. Also check the
+  honeypot, the CV checked again on the server (the README says so), no `style` prop, no
+  `dangerouslySetInnerHTML`, and no real people, addresses or phone numbers.
+- **Checks already run:** `npm run check` passed with 1032 tests; a11y found 0 violations across
+  295×2; geometry against `main` changed only where SignupForm is; touch sizes and screenshots in
+  light and dark were reviewed; no-script posts were tried in Chromium and Firefox.
+- **Elsewhere:** the radio and touch fix waits on `fix-radio-tab-and-touch` for the owner's merge
+  word. A touch audit is proposed on its own; the under-44 package parts the recipes use are listed
+  in the SDE note.
+
+## History
+
+### From: Strategy, design and planning (wave 13) · To: SDE
 
 - **Build:** R0–R4 in `decisions/engineering-manager/wave-13.md`, approaches in
   `decisions/senior-engineer/wave-13.md`, ADR-024 for `recipes/` and the aliases.
@@ -11,8 +36,6 @@
   file; the package has no icon set.
 - **Elsewhere:** the radio and touch fix waits on `fix-radio-tab-and-touch` for the owner's merge
   word; a touch audit is proposed on its own.
-
-## History
 
 ### From: Brainstorm (wave 13, recipes) · To: the owner (spec review), then CTO + PM
 

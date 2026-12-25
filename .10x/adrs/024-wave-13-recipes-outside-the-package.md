@@ -16,8 +16,8 @@ and if it keeps compiling as the parts change.
   company's facts and the sample proof), `shell.tsx` (header, breadcrumbs, footer), a story per
   page and one test file.
 - They import `@emilirgi/ui` and `@emilirgi/ui/site`, the names an app writes. In the repo those
-  names resolve to `src`: TypeScript `paths` in `tsconfig.json`, a Vite alias in Storybook and in
-  Vitest. A test checks each alias against `package.json` `exports`, so an alias cannot point at a
+  names resolve to `src`: `recipes/tsconfig.json` (bundler resolution, as apps use, so imports
+  carry no `.js`; its own `paths`), a Vite alias in Storybook and in Vitest. A test checks each alias against `package.json` `exports`, so an alias cannot point at a
   file the package does not ship under that name.
 - `package.json` `files` stays `dist` and `bin`; the build's `tsconfig.build.json` does not include
   `recipes`. Nothing in `recipes/` is published or counted by size-limit.

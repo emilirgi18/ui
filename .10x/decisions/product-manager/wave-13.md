@@ -28,8 +28,9 @@ The roadmap's 17 recipe pages, one invented software company's site, in batches 
   bookings beside a paid invoice in an `AppFrame`; on the pricing calculator, the month's total set
   large on a receipt. Every other screen stays quiet.
 - **Signature:** the receipt line, a label, a dotted leader and an amount in tabular figures,
-  wherever money is shown (the calculator, the services' prices, the invoice preview), nowhere
-  else.
+  wherever a sum is worked out (the calculator, the invoice preview on About, the course preview
+  on coming soon), nowhere else. As built, the services' prices stay in `Pricing`'s own cards: a
+  price list is not a sum (SDE, 2026-12-25).
 
 ## Copy rules for every recipe
 - Headings name the thing (no greetings, no "Welcome"), no exclamation marks, sentence case, no

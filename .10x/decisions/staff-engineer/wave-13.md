@@ -21,6 +21,6 @@ number format, one bright moment per screen at most (the product preview, the ca
 everything else quiet. The direction lives in `decisions/product-manager/wave-13.md`.
 
 ## Wiring
-`tsconfig.json` (`include` and `paths`), `.storybook/main.ts` (stories glob, Vite alias),
+`recipes/tsconfig.json` (bundler resolution, `paths`; `npm run typecheck` runs it too), `.storybook/main.ts` (stories glob, Vite alias),
 `.storybook/preview.css` (`@source '../recipes'`), `vitest.config.ts` (`include`, alias). ESLint and
 Prettier already cover the repo root.

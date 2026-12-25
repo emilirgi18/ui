@@ -1,15 +1,25 @@
 # Status: @emilirgi/ui
 
 **Phase:** Released: 0.4.0 on npm (latest). Wave 12 (charts) merged into `main` and pushed on the owner's word (2026-12-24, a fast-forward from `a06f5e0`); Version PR #9 then covers waves 7–12 and the fixes. Wave 11 and the choices fix merged into `main` and pushed on the owner's word (2026-12-24); Version PR #9 then covers waves 7–11 and the fixes. Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
-**Updated:** 2026-12-24
+**Updated:** 2026-12-25
 
 ## Wave 13: recipes (2026-12-25)
-**Phase:** 3 Planning complete; building R0. Spec approved ("Spec is go", 2026-12-25, with unslop's
-craft pass): `specs/2026-12-25-wave-13-design.md`, branch `wave-13` from `main` at `a90bfaa`. The
-owner chose all 17 pages in batches, typed files in `recipes/` linked from the README (not
-shipped), local code for gaps (listed), one invented software company (Fernlow), plain React pages
-with Next.js notes. ADR-024; notes `decisions/*/wave-13.md`. Tasks: R0 frame, R1 everyday pages, R2
-content and directories, R3 pages with wiring, R4 README and checks, then QA and security.
+**Phase:** 4 Implementation complete; verification next. Spec approved ("Spec is go", 2026-12-25,
+with unslop's craft pass): `specs/2026-12-25-wave-13-design.md`, branch `wave-13` from `main` at
+`a90bfaa`. The owner chose all 17 pages in batches, typed files in `recipes/` linked from the README
+(not shipped), local code for gaps (listed), one invented software company (Fernlow), plain React
+pages with Next.js notes. ADR-024; notes `decisions/*/wave-13.md`. Merging and pushing wait on the
+owner's word.
+
+| Batch | Tasks | State |
+|---|---|---|
+| 1–3 Strategy, design, planning | CTO, product, architect, staff, EM and senior notes; ADR-024 | done (`4bb2df7`) |
+| R0 Frame | aliases, `company.ts`, `shell.tsx`, the recipes test | done (`7a1192f`) |
+| R1 Everyday pages | about, services, coming soon, thank you, error 500, maintenance | done (`7a1192f`) |
+| R2 Content and directories | search results, author, sitemap, accessibility, press, trust, integrations | done |
+| R3 Pages with wiring | job, job application (multipart, no-script CV), pricing calculator, quotes | done |
+| R4 README and checks | README Recipes section, changesets; SignupForm's field on phones fixed (patch); `npm run check` pass (1032 tests); a11y 295×2 clean; geometry against `main` changed only where SignupForm is; no-script posts in Chromium and Firefox | done (`decisions/sde/wave-13.md`) |
+| 5 Verification | QA and security | next |
 
 ## Wave 12: charts (2026-12-24)
 **Phase:** 6 Delivered 2026-12-24: verified (QA pass `reviews/2026-12-24-wave-12-qa-report.md`, security pass after one fix `reviews/2026-12-24-wave-12-security-review.md`), **merged into `main` and pushed** on the owner's word ("Yes, merge and push"; a fast-forward from `a06f5e0`). Ships in 0.5.0 with waves 7–11 when the owner publishes Version PR #9. The owner chose every extra group, pie and donut, our own SVG, live
