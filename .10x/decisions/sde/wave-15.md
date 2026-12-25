@@ -1,7 +1,7 @@
 # SDE: wave-15 (docs site)
 
 **Date:** 2026-12-25 · **Spec:** `specs/2026-12-25-docs-site-design.md` · **ADR:** ADR-027 ·
-**Site:** `~/Documents/ui-site`, branch `build` · **State:** S0 to S3 done; S4 next
+**Site:** `~/Documents/ui-site`, branch `build` · **State:** S0 to S4 done; S5 next
 
 ## Built so far
 
@@ -13,6 +13,7 @@
 | Docs engine | `bd1e29e` | See below; proved on the Select page (Select, SelectItem, SelectSection) |
 | Main page and guides | `691db5a` | See "The main page and guides (S2)": the main page, Install, Server Components, nine guides, an index page per entry, the changelog |
 | App parts A | `ed4dcc6` | See "The app parts A (S3)": 39 pages for Foundations, Forms and Dates |
+| App parts B | `6ba6836` | See "The app parts B (S4)": 60 pages for Navigation, Overlays, Feedback, Data, Accounts and Helpers; framed examples |
 
 ## The docs engine (S1)
 
@@ -154,6 +155,70 @@
     typed Saturday refused; TimeSlots' taken time.
   - S1's 27 claims and S2's 31 again.
 
+## The app parts B (S4)
+
+- **60 pages, 79 examples, 14 server files and 5 shared files.** Navigation 11 (Tabs, Breadcrumbs,
+  Pagination, NavMenu, SideNav, AppShell, AppHeader, BottomNav, PageHeader, Wizard, ProgressList).
+  Overlays 7 (Dialog and Drawer, Sheet, Popover, Tooltip, HoverCard, DropdownMenu,
+  CommandPalette). Feedback 7 (Alert, Toast, Spinner, Skeleton, ProgressBar, Meter, EmptyState).
+  Data 14 (Badge, Avatar, Card, LinkCard, Table, DataTable, ListView, Tree, TagGroup,
+  DescriptionList, Stat and StatCard, ListCard, ProfileCard, SettingsCard). Accounts 19 (AuthLayout,
+  the six account forms, RecoveryCodes, SessionList, AvatarField, ConfirmDelete,
+  OnboardingChecklist, PlanCard, PlanPicker, UsageMeters, PaymentMethod, InvoiceList, MemberList,
+  InviteForm and InviteList). Helpers 2 (the class name helpers, RouterProvider).
+- **The main entry is complete:** every export of `@emilirgi/ui` has a page. In all, 192 of the
+  342 values and 214 of the 464 types; what is left is `/site`, `/charts` and
+  `/react-hook-form` (S5 and S6).
+- **Server functions:** every account form, the Wizard, SessionList, AvatarField, ConfirmDelete,
+  the onboarding's "Hide this", PlanPicker, MemberList and the invites post to a server function
+  that checks again and keeps nothing. A failed sign-in has one answer for both fields; "forgot"
+  and the sign-in link answer the same for every address; sign-up drops a filled honeypot as if
+  it worked; reset posts the link's token back; the password rules run again with `unmetRules`.
+  AvatarField checks for 500 kB, under Next.js's 1 MB body limit for a server function.
+- **The engine grew:**
+  - Framed examples. `<Example frame="…">` runs a whole-page example on `/frame/<name>` (outside
+    the site's header and footer, `noindex`) and shows it in an iframe with Phone 390, Tablet 768
+    and Desktop 1280 widths and a link to it alone. AppShell (two), AppHeader, BottomNav and
+    AuthLayout (two) use it. The site's pages moved into an `app/(site)` route group, so `/frame`
+    has only the root layout.
+  - A `.tsx` file whose name starts with `_` is a shared file, not an example (`_icons.tsx`,
+    `app-shell/_ladu.tsx`). An `<Example …/>` may run over several lines. `also` may name another
+    example's file, for one example that renders another (AuthLayout around the sign-in and
+    sign-up examples).
+  - A page title that is one long word ("PasswordChangeForm") may break, so a 320px screen has no
+    sideways scroll.
+- **Icons:** eight line icons drawn inline in `_icons.tsx` (no icon package is installed).
+- **Links that stay on the page:** the examples with BottomNav, PageHeader's tabs or an AppShell
+  use paths with a `RouterProvider` whose `navigate` sets the path in state, so a press marks the
+  new page current without leaving the docs (finding 14 rules out `#/` links there).
+- **Fixed while checking:**
+  - The account button in the AppHeader example is named by its words (axe
+    `label-content-name-mismatch`: "Your account" did not hold the visible initials).
+  - The header and bottom-bar frames have an `h1`; the shell's list is an `h2`.
+  - The PageHeader example's trail is named apart from the site's own breadcrumbs
+    (`landmark-unique`).
+  - The Skeleton example's loading box is a `group`, since a plain `div` can't take a label.
+  - The sign-in page shows `actions.ts` once (two code regions shared a name).
+  - ConfirmDelete's buttons say "Delete the shop", not the default "Delete account".
+  - The Wizard example clears its own error as the visitor types. With the browser's check, the
+    error cleared on blur and the button moved under the pointer (finding 9 again).
+  - `initials` and `pageRange` are called in client parts (finding 12).
+- **Checked:**
+  - `npm run data`: 806 exports, 117 pages, 159 examples, 739 search entries.
+  - `tsc` clean; `npm test` 13 pass and 2 todo (400 of 806 exports have no page yet); `next
+    build` 117 docs pages and 6 frames.
+  - The 60 pages and 6 frames at 1440 light, 390 dark and 320 light, in axe: what it found is
+    fixed above, except finding 13. No console errors; dark mode stays after a reload. Then a
+    pass over all 126 routes at the same sizes, which stopped at 262 of its 378 checks when the
+    session ended: nothing new beyond finding 13. S8 runs it again in full.
+  - The S4 claims: 110 of 110, in Chromium. They open every overlay, run every form's post,
+    sort, search, reorder and expand, move focus by keyboard, and switch the frames' widths. The
+    S1, S2 and S3 claims rerun: 27, 31 and 50 pass (the S3 skip-link check now allows 400 Tabs,
+    since the docs menu has 60 more links).
+  - Each of the 79 example boxes shot alone at 1440 light and 390 dark, and looked at.
+  - No U+202F or U+2009 in the S4 pages' dates (SessionList, PlanCard, InvoiceList, InviteList,
+    UsageMeters write 24-hour times and day-month dates in `en-GB`).
+
 ## The install test (the 1.0 checklist's "quick to adopt")
 
 - **Path:** three steps from the README, nothing missing for a render: the install, `@import` and
@@ -178,6 +243,10 @@
 | 7 | Select's story and tests | They use `defaultSelectedKey` and `onSelectionChange`, which React Aria 1.23 deprecates on Select for `defaultValue` and `onChange` (the site's examples use the new names) | Move the story and tests to the new names | Open |
 | 10 | TimeField, Calendar | Node 22's ICU (78.2) writes a narrow no-break space (U+202F) before "PM" in a 12-hour time, and thin spaces (U+2009) around the dash of a two-month heading ("June – July 2027"); Chromium 149 writes plain spaces. The server's text and the browser's differ, so React reports a hydration mismatch (#418) on the site's TimeField and Calendar pages; the parts read and work the same after | Write U+202F and U+2009 as plain spaces in the text the package formats (the date segments' literals, the range heading), or draw that text only after hydration, as the still calendar does | Open; the two pages note it |
 | 11 | FileUpload, OneTimeCode, ColorField, Field | `checkFiles`, `acceptsFile`, `formatFileSize`, `cleanCode`, `normalizeHex`, `fieldStyles` and `inputStyles` ship in modules marked `'use client'`, so a server function or Server Component that imports them gets a client reference. Calling `cleanCode` or `checkFiles` in a server function throws ("Attempted to call cleanCode() from the server…"): the send answers 500 and the page shows Next.js's error. The README says to clean the code on the server with `cleanCode(code, 6)`, and `checkFiles`'s doc says a server can run the same rules | Move the pure helpers and the class strings to modules without `'use client'`, as `password-rules.js` already is, with a test that calls each from a server module | Open; the site's two actions check in their own lines and the pages say why |
+| 12 | Avatar, Pagination | `initials` and `pageRange` are pure, but the package exports them from `data/Avatar.js` and `navigation/Pagination.js`, both `'use client'` (`lib/initials.js` itself has no directive; Avatar re-exports it). A Server Component that calls either gets "Attempted to call initials() from the server…", and `next build` stops on that page | Export the pure helpers from modules without `'use client'`, as for finding 11, with a test that calls each from a server module | Open; the two examples are client parts and the pages say why |
+| 13 | Alert | In dark mode the warning Alert's text (#a1a1aa) on its tinted ground (#3f392d) measures 4.46:1, under 4.5:1; axe flags it on the Alert page at 1440 and 390. The info, success, danger and neutral tones pass | Lighten the dark warning tint a step, or set an alert's text in the ink colour | Open; the Alert page notes it |
+| 14 | BottomNav, PageHeader | `currentItemId` compares paths and drops everything after `#`, so in an app that routes by hash (`#/orders`) every item covers the empty path and the first is marked (Home in the bar, All in the tabs). SideNav matches exactly and works | When `currentHref` starts with `#`, compare the fragment's path; at the least, say "paths only" in `currentHref`'s doc | Open; the examples use paths with a RouterProvider kept in state, and the pages say so |
+| 15 | Wizard | After Next, focus goes to the new panel's heading "or the panel", but a WizardPanel has no `tabindex`: with no heading, `panel.focus()` does nothing, and focus falls to the page (the Next button is disabled while `onNext` runs) | Give the panel `tabIndex={-1}` before focusing it, as the heading gets | Open; the example gives every panel a heading and the page says why |
 
 Not the package's: the base app had no `favicon.ico` (a 404 in the console); the frame adds an icon.
 Next.js 16.5's build writes an `AGENTS.md` (a note for coding tools); it is committed, as in a
