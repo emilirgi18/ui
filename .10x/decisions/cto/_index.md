@@ -22,3 +22,4 @@ Principles for everything in this repo:
 | wave-11 | [wave-11.md](wave-11.md) | Accounts and onboarding in the main entry (owner); own parts on React Aria, forms posting to the app; no auth, payment, strength or QR library |
 | wave-12 | [wave-12.md](wave-12.md) | Charts in their own entry `/charts` (owner: own SVG, no new dependency); core and layers; live and canvas; ask past 60 kB |
 | wave-13 | [wave-13.md](wave-13.md) | Recipes: 17 pages in the repo, typed and tested, nothing in the package; gaps written down, not patched |
+| wave-14 | [wave-14.md](wave-14.md) | Dark ground, touch sizes and the recipes' gaps in one wave; minor; size line watched |

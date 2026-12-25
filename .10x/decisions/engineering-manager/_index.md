@@ -19,3 +19,4 @@
 | wave-11 | [wave-11.md](wave-11.md) | W0–W5, 29 tasks, run in one go (owner); spikes first (code boxes, `pattern`, interval switch, size); app set under 260 kB |
 | wave-12 | [wave-12.md](wave-12.md) | W0–W6, 28 tasks; core first; ask past 60 kB; no stops between batches (owner: "Spec is a go") |
 | wave-13 | [wave-13.md](wave-13.md) | R0–R4 then verification; a commit per batch, no stops (owner: "Spec is go") |
+| wave-14 | [wave-14.md](wave-14.md) | D dark, T touch, F forms, C content, R recipes, V verification; a commit per batch |

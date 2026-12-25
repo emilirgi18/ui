@@ -3,6 +3,22 @@
 **Phase:** Released: 0.4.0 on npm (latest). Wave 13 (recipes) merged into `main` and pushed on the owner's word (2026-12-25, a fast-forward from `a90bfaa`); Version PR #9 then covers waves 7–13 and the fixes (wave 13 adds two patch changesets: the README's Recipes section and SignupForm's field on phones). Wave 12 (charts) merged into `main` and pushed on the owner's word (2026-12-24, a fast-forward from `a06f5e0`); Version PR #9 then covers waves 7–12 and the fixes. Wave 11 and the choices fix merged into `main` and pushed on the owner's word (2026-12-24); Version PR #9 then covers waves 7–11 and the fixes. Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-25
 
+## Wave 14: dark ground, touch sizes, the recipes' gaps (2026-12-25)
+**Phase:** 3 Planning complete; building D. Spec approved (the owner: "Point number 2, 3 4. We can
+do it now?", the quiet surface step, all four gap groups): `specs/2026-12-25-wave-14-design.md`,
+branch `wave-14` from `main` at `0ba59bc`. ADR-025, ADR-026; notes `decisions/*/wave-14.md`. The
+radio and touch fix merged into `main` on the owner's word (rebased on wave 13), not yet pushed.
+
+| Batch | Tasks | State |
+|---|---|---|
+| 1–3 Strategy, design, planning | spec, ADR-025, ADR-026, six notes | done |
+| D Dark | tokens, contrast, chart validator | next |
+| T Touch | probe and `pointer-coarse:` sizes | |
+| F Forms | FileUpload, Slider `name`, ContactForm `encType` | |
+| C Content | Pagination, PeopleRow, LogoRow, `titleLevel` 2, PageTop | |
+| R Recipes | recipes, README, changeset | |
+| V Verification | checks, QA, security | |
+
 ## Wave 13: recipes (2026-12-25)
 **Phase:** 6 Delivered 2026-12-25: verified (QA pass `reviews/2026-12-25-wave-13-qa-report.md`,
 security pass after one fix `reviews/2026-12-25-wave-13-security-review.md`), **merged into `main`

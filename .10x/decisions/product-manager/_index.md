@@ -22,3 +22,4 @@ Principles:
 | wave-12 | [wave-12.md](wave-12.md) | Charts: core, layers and about 25 types in four groups plus pie and donut (owner); live and large data; `index` in place of two y-axes; spec approved 2026-12-24 ("Spec is a go") |
 | wave-13 | [wave-13.md](wave-13.md) | Recipes for one invented company (Fernlow), unslop direction and copy rules; spec approved 2026-12-25 ("Spec is go") |
 | roadmap | [roadmap.md](roadmap.md) | Waves 7–11 and charts decided 2026-12-20; set-aside items placed or kept out with reasons |
+| wave-14 | [wave-14.md](wave-14.md) | Done means: dark on `#202023`/`#2a2a2e`, nothing under 44px on touch, each recipe workaround a prop |

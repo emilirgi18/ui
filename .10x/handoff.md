@@ -1,6 +1,17 @@
 # Handoff
 
-**From:** DevOps (wave 13 merge) · **To:** the owner (publish, when they choose)
+**From:** Strategy, design and planning (wave 14) · **To:** SDE
+
+- **Build:** D, T, F, C, R, V in `decisions/engineering-manager/wave-14.md`, approaches in
+  `decisions/senior-engineer/wave-14.md`, ADR-025 (dark ground) and ADR-026 (string patterns,
+  FileUpload's native input, PageTop).
+- **Hold to:** additions only; NotFound keeps `404`; the light theme does not change.
+- **Elsewhere:** `main` holds the radio and touch fix, rebased on wave 13, not pushed. Pushing waits
+  on the owner's word.
+
+## History
+
+### From: DevOps (wave 13 merge) · To: the owner (publish, when they choose)
 
 - **Done:** wave 13 (recipes) merged into `main` (a fast-forward from `a90bfaa` to the verified
   branch) and pushed on the owner's word ("Yes", 2026-12-25). The push updates Version PR #9, which
@@ -14,8 +25,6 @@
     ContactDetails' links are under 44px on touch (`decisions/sde/wave-13.md`).
   - The package gaps the recipes work around are listed in the same note, for a later wave.
 - **Next wave:** the roadmap's next, after a brainstorm with the owner.
-
-## History
 
 ### From: QA + Security (wave 13) · To: the owner (merge), then DevOps
 
