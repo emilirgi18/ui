@@ -15,7 +15,7 @@ State branch `wave-15-docs-site` (local; carries wave 14's delivery notes).
 | 0–3 Spec, strategy, design, planning | spec, ADR-027, six notes; 0.5.0 published first | done |
 | S0 Install and frame | README install timed; layout, header, footer, home, docs layout | next |
 | S1 Docs engine | examples with code, props from `.d.ts`, coverage test, search | |
-| S2 Guides | getting started and guides | |
+| S2 Main page and guides | the main page; getting started and guides | |
 | S3–S6 Parts | app parts, site parts, charts and the adapter | |
 | S7 Examples | company site, dashboard, shop, accounts and booking | |
 | S8 Verification | checks, findings fixed in 0.5.x | |

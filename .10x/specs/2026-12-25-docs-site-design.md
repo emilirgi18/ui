@@ -39,8 +39,22 @@ one is listed as a finding. Site CSS is layout glue only.
 
 ## Pages
 
-### `/`
-One screen: what the package is, the install command, links to Docs and Examples, a few live parts.
+### `/`: the project's main page
+The owner: "we need main page for this project on its website". Built from the package's own site
+parts (it is also their showcase), with facts only from the package: no invented quotes, users or
+figures.
+- **First screen:** the name and one line on what the package is (React components for apps and
+  sites, on React Aria and Tailwind 4), the install command with a copy button, Read the docs and
+  See the examples, and beside them a live moment composed from the package's parts.
+- **What is in it:** the four entries (the app parts, `/site`, `/charts`, the React Hook Form
+  adapter) with their real counts, each linking to its docs.
+- **Try it on the page:** a few live parts to use (a date picker, a data table, a chart).
+- **How it is built:** keyboard and screen reader tested (axe on every part, light and dark); forms
+  that post without a script; 44px to a finger; light, dark and system; a brand in a few CSS
+  variables; size budgets on every entry. Each links to its guide.
+- **The example apps:** four cards into `/examples`.
+- **Start in three steps:** install, the stylesheet lines, a first component, with code.
+- The footer: docs, examples, changelog, GitHub, npm, the licence.
 
 ### `/docs`
 - **Getting started and guides**, written from the README: install, styles and Tailwind's `@source`,
@@ -104,7 +118,7 @@ docs read like the package's site parts: one column of prose, the trail and OnTh
 |---|---|
 | S0 Install and frame | An empty folder to a themed page from the README alone, timed; header, footer, home, docs layout, theme switch |
 | S1 Docs engine | Example renderer, props tables, coverage test, search index |
-| S2 Guides | Getting started and the guides |
+| S2 Main page and guides | The main page; getting started and the guides |
 | S3 App parts A | Foundations, forms, dates |
 | S4 App parts B | Navigation, overlays, feedback, data, accounts |
 | S5 Site parts | Every `/site` part |

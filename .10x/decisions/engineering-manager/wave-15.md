@@ -6,7 +6,7 @@
 |---|---|
 | S0 Install and frame | Empty folder to a themed page from the README alone, timed; layout, header, footer, home, docs layout, theme switch; `next build` |
 | S1 Docs engine | Example renderer, props extractor, coverage test, search index, content-rules test |
-| S2 Guides | Getting started and the guides, from the README |
+| S2 Main page and guides | The project's main page (owner, mid-planning); getting started and the guides, from the README |
 | S3 App parts A | Foundations, forms, dates |
 | S4 App parts B | Navigation, overlays, feedback, data, accounts |
 | S5 Site parts | Every `/site` part |
