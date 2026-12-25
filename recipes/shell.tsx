@@ -15,7 +15,7 @@ const nav: PageKey[] = ['pricing', 'integrations', 'services', 'about', 'jobs']
 
 const footer = [
   { title: 'Product', keys: ['calculator', 'integrations', 'trust', 'classes'] },
-  { title: 'Company', keys: ['about', 'services', 'press', 'jobs', 'journal'] },
+  { title: 'Company', keys: ['about', 'customers', 'services', 'press', 'jobs', 'journal'] },
   { title: 'Help', keys: ['search', 'accessibility', 'sitemap'] },
 ] satisfies { title: string; keys: PageKey[] }[]
 

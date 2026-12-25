@@ -62,7 +62,7 @@ describe('the recipe files', () => {
   })
 
   it('cover every page file', () => {
-    const pageFiles = files.filter((file) => read(file).match(/^export function (?!Site)\w+Page\(/m))
+    const pageFiles = files.filter((file) => read(file).match(/^export function (?!SitePage\()\w+Page\(/m))
     expect(pageFiles.sort()).toEqual(recipes.map((recipe) => recipe.file).sort())
   })
 })

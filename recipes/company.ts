@@ -40,6 +40,7 @@ export const pages = {
   about: { label: 'About', href: '/about' },
   press: { label: 'Press', href: '/press' },
   jobs: { label: 'Jobs', href: '/jobs' },
+  customers: { label: 'Customers', href: '/customers' },
   journal: { label: 'Journal', href: '/journal' },
   search: { label: 'Search', href: '/search' },
   accessibility: { label: 'Accessibility', href: '/accessibility' },

@@ -1031,6 +1031,61 @@ empty), an option's id, a boolean, a list, `File[]` or `#rrggbb`. `FormField` wi
 the date fields included (ISO strings). The rule's message shows under the field, the first
 invalid field takes focus on submit, and the browser's own bubbles stay off.
 
+## Recipes
+
+Whole pages built from the parts, for one invented company: Fernlow, invoices and bookings for small
+studios. Each is a typed file in the repository's [`recipes/`](recipes/) folder, rendered by a story
+and tested on every check. They are not in the package: copy one and change the words.
+
+| Page                    | File                                                       | Shows                                                                                                                   |
+| ----------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| About                   | [`about.tsx`](recipes/about.tsx)                           | `SplitHero` with a product screen in an `AppFrame`, `FeatureGrid`, `FigureBand`, the team, `TimelineList`, `ActionBand` |
+| Services                | [`services.tsx`](recipes/services.tsx)                     | `CentredHero`, `Steps`, `Pricing` for fixed-price services, `FAQ`, `ActionBand`                                         |
+| Coming soon             | [`coming-soon.tsx`](recipes/coming-soon.tsx)               | `CentredHero`, `SignupForm` with its honeypot, a preview of the product; no countdown                                   |
+| Thank you               | [`thank-you.tsx`](recipes/thank-you.tsx)                   | What happened, `Steps` for what to do next, `ActionBand`                                                                |
+| Error 500               | [`server-error.tsx`](recipes/server-error.tsx)             | `NotFound` with `code="500"`, a retry slot, the status page                                                             |
+| Maintenance             | [`maintenance.tsx`](recipes/maintenance.tsx)               | `NotFound` with `code={null}`, when it is back with its time zone, no header or footer                                  |
+| Search results          | [`search-results.tsx`](recipes/search-results.tsx)         | `SiteSearch`, `SearchResults`, `Pagination` in a client file, nothing found                                             |
+| Author                  | [`author.tsx`](recipes/author.tsx)                         | An `Avatar` header, `PostList` in rows, older posts                                                                     |
+| Sitemap                 | [`sitemap.tsx`](recipes/sitemap.tsx)                       | Every page, grouped, as 48px link rows                                                                                  |
+| Accessibility statement | [`accessibility.tsx`](recipes/accessibility.tsx)           | `OnThisPage`, `Prose`, what does not work yet, `ContactDetails`, `DescriptionList`                                      |
+| Press                   | [`press.tsx`](recipes/press.tsx)                           | `FigureBand` facts, releases as `PostList`, the press kit, `ContactDetails`, `LogoRow`                                  |
+| Trust and data          | [`trust.tsx`](recipes/trust.tsx)                           | `FeatureGrid`, `DescriptionList` with a `Badge`, `Callout` for security reports, `FAQ`                                  |
+| Integrations            | [`integrations.tsx`](recipes/integrations.tsx)             | `TagFilter` as links (`?kind=`), `FeatureGrid` cards with a `Mark`                                                      |
+| Job detail              | [`job.tsx`](recipes/job.tsx)                               | `Prose`, the terms as a `DescriptionList`, the way to apply                                                             |
+| Job application         | [`job-application.tsx`](recipes/job-application.tsx)       | `TextField`, `TextArea`, `FileUpload`, `Checkbox`, `Honeypot`; a CV posted without a script                             |
+| Pricing calculator      | [`pricing-calculator.tsx`](recipes/pricing-calculator.tsx) | `SegmentedControl`, `NumberField` and `Slider` feeding a total, beside `Pricing`                                        |
+| Quotes                  | [`quotes.tsx`](recipes/quotes.tsx)                         | Nine quotes in rows of three with `QuoteRow`, never moving                                                              |
+
+- **What to bring along.** Each page says at its top. Most need `company.ts` (the facts, the plans
+  and the price rule) and `shell.tsx` (`SiteHeader`, a `Breadcrumbs` trail on pages without a hero,
+  `SiteFooter`); the prices use `receipt.tsx`. In Next.js the shell belongs in your root layout.
+- **The quotes, figures, press mentions and customers are invented,** in `company.ts` under a comment
+  that says so. Replace them with your own, or leave them out; never publish them.
+- **Imports as your app writes them:** `@emilirgi/ui` and `@emilirgi/ui/site`, and relative imports
+  without `.js`. A copied file needs no change.
+- **Server first.** Every page renders in a Server Component. What needs state or passes a function
+  to a client part sits in a small `'use client'` file beside it: the calculator's inputs,
+  `Pagination`'s `href`, the job application's form.
+- **Forms post to your `action`,** a URL or a React action. The job application posts its CV as
+  `multipart/form-data` to a URL with or without a script; check the file again on your server.
+  Without a script it sends two `cv` entries, one of them empty, so take the one that has a file:
+  `formData.getAll('cv').find((cv) => cv instanceof File && cv.size > 0)`.
+
+```tsx
+// app/error.tsx in Next.js: the error page with a retry
+'use client'
+import { Button } from '@emilirgi/ui'
+import { ServerErrorPage } from '@/recipes/server-error'
+
+export default function Error({ reset }: { reset: () => void }) {
+  return <ServerErrorPage retry={<Button onPress={reset}>Try again</Button>} />
+}
+```
+
+The pages set no HTTP status: send 500 from the error page's route, and serve the maintenance page as
+a static file with `503` and `Retry-After` while you work.
+
 ## Looks
 
 A look is a prop, with today's look as the default; the root carries it as a data attribute, so
