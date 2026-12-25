@@ -1,6 +1,20 @@
 # Handoff
 
-**From:** DevOps (wave 14 merge) · **To:** the owner (publish, when they choose)
+**From:** Strategy, design and planning (wave 15, docs site) · **To:** SDE
+
+- **Build:** S0–S9 in `decisions/engineering-manager/wave-15.md`, approaches in
+  `decisions/senior-engineer/wave-15.md`, ADR-027 (its own app on the published package; code shown
+  is code run; props from the published `.d.ts`; a coverage test).
+- **Where:** `~/Documents/ui-site`, its own git, `@emilirgi/ui@0.5.0` from npm. Nothing to GitHub or
+  Vercel until it works and the owner says so.
+- **Released:** Version PR #9 merged on the owner's word (2026-12-25, `df9e32c`); Release publishes
+  0.5.0. The `NPM_TOKEN` secret is still the owner's to delete.
+- **Hold to:** package fixes in the ui repo on their own branch, as 0.5.x; the recipes' content
+  rules for every example.
+
+## History
+
+### From: DevOps (wave 14 merge) · To: the owner (publish, when they choose)
 
 - **Done:** the radio and touch fix pushed (`c1ae5d9..0ba59bc`), then wave 14 merged into `main` (a
   fast-forward to `95b7f4c`) and pushed, on the owner's word ("Yes, push both", 2026-12-25). Version
@@ -12,8 +26,6 @@
 - **This note:** committed on the local branch `state-wave-14-delivery`, not pushed; it joins `main`
   with the next wave, as wave 13's did.
 - **Next wave:** the roadmap's next, after a brainstorm with the owner.
-
-## History
 
 ### From: QA + Security (wave 14) · To: the owner (merge and push), then DevOps
 

@@ -1,7 +1,7 @@
 # Wave 15: the package's own website, with /docs and /examples
 
-**Date:** 2026-12-25 · **State:** draft for the owner's review · **Folder:** `~/Documents/ui-site`
-(a new project, its own git)
+**Date:** 2026-12-25 · **State:** approved (the owner: "Ok then push to 0.5 first, we built everything
+from it") · **Folder:** `~/Documents/ui-site` (a new project, its own git) · **ADR:** ADR-027
 
 The owner: "To test, I want to build its own website including /docs and /examples for
 documentation of every single things including codes etc and also example pages like dashboard,
@@ -23,11 +23,11 @@ dashboard, shop, company site, accounts and booking. Download from npm approved.
 
 - `~/Documents/ui-site`, a new folder outside the ui repo, so it installs the package as any app
   would. Its own local git from the first commit; nothing goes to GitHub until it works.
-- **Package, while building:** a packed copy of the ui repo's `main` (`npm pack`), installed as a
-  file. **Before the first deploy:** the version the owner publishes on npm (Vercel cannot read a
-  file outside the repository).
-- **Package fixes the site finds** are made in the ui repo, on their own branch with changesets,
-  and the site installs a fresh pack. The site never patches the package.
+- **Package:** `@emilirgi/ui@0.5.0` from npm, from the first install. The owner published 0.5.0 first
+  so the site is built from it (Version PR #9 merged 2026-12-25), and the same install runs on
+  Vercel.
+- **Package fixes the site finds** are made in the ui repo, on their own branch with changesets, and
+  ship as 0.5.x; the site then moves to that version. The site never patches the package.
 
 ## Stack
 
@@ -118,7 +118,7 @@ branch.
 
 ## Delivery (owner's word at each step)
 
-1. The owner publishes the package version the site will install.
+1. Done: the owner published 0.5.0 before the site was started.
 2. A new GitHub repository for the site (the `gh` CLI here is signed in as the owner) and the first
    push.
 3. The owner imports the repository on vercel.com: the Vercel sign-in is theirs, and there is no
@@ -130,7 +130,8 @@ branch.
 Analytics or cookies, a CMS, docs for older versions, other languages, a live code editor (code is
 copyable, not editable on the page), and comments.
 
-## Open, for the owner
+## Decided, and open
 
-- The version to publish before the deploy: 0.5.0 or 1.0.0.
-- The site's name and domain.
+- **Decided:** the site is built on 0.5.0. 1.0.0 is the release that goes out with the site live,
+  once the fixes it finds are in (ADR-008: 1.0 follows the first project in production).
+- **Open, for the owner:** the site's name and domain.

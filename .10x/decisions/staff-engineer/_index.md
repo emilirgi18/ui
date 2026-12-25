@@ -23,3 +23,4 @@ Standards for all code here:
 | wave-12 | [wave-12.md](wave-12.md) | Layers as component + pure `prepare`; x as fractions, y in pixels; static class lists; no randomness or measuring on the server |
 | wave-13 | [wave-13.md](wave-13.md) | Recipe file header, tokens only, no `style` prop, unslop's signs checked on every page; wiring in four configs |
 | wave-14 | [wave-14.md](wave-14.md) | `pointer-coarse:` sizes; `string \| function` patterns with `{page}`; a story per prop |
+| wave-15 | [wave-15.md](wave-15.md) | Docs site habits: strict TS, Vitest, the ui repo's Playwright and axe, the recipes' content rules, findings in the SDE note |

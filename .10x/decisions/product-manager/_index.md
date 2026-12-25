@@ -23,3 +23,4 @@ Principles:
 | wave-13 | [wave-13.md](wave-13.md) | Recipes for one invented company (Fernlow), unslop direction and copy rules; spec approved 2026-12-25 ("Spec is go") |
 | roadmap | [roadmap.md](roadmap.md) | Waves 7–11 and charts decided 2026-12-20; set-aside items placed or kept out with reasons |
 | wave-14 | [wave-14.md](wave-14.md) | Done means: dark on `#202023`/`#2a2a2e`, nothing under 44px on touch, each recipe workaround a prop |
+| wave-15 | [wave-15.md](wave-15.md) | Docs site: every export documented with code and props (by test), four example apps, the README install under 10 minutes; spec approved 2026-12-25 |

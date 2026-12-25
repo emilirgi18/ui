@@ -1,7 +1,25 @@
 # Status: @emilirgi/ui
 
-**Phase:** Released: 0.4.0 on npm (latest). Wave 14 (dark ground, touch sizes, the recipes' gaps) and the radio and touch fix merged into `main` and pushed on the owner's word (2026-12-25: `c1ae5d9..0ba59bc`, then a fast-forward to `95b7f4c`); Version PR #9 then covers waves 7–14 and the fixes. Wave 13 (recipes) merged into `main` and pushed on the owner's word (2026-12-25, a fast-forward from `a90bfaa`); Version PR #9 then covers waves 7–13 and the fixes (wave 13 adds two patch changesets: the README's Recipes section and SignupForm's field on phones). Wave 12 (charts) merged into `main` and pushed on the owner's word (2026-12-24, a fast-forward from `a06f5e0`); Version PR #9 then covers waves 7–12 and the fixes. Wave 11 and the choices fix merged into `main` and pushed on the owner's word (2026-12-24); Version PR #9 then covers waves 7–11 and the fixes. Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
+**Phase:** Version PR #9 (0.5.0, waves 7–14 and the fixes) merged on the owner's word (2026-12-25, `df9e32c`: "Ok then push to 0.5 first"); Release publishes it through trusted publishing. Wave 15 (the docs site) planned. Before that: released 0.4.0 on npm. Wave 14 (dark ground, touch sizes, the recipes' gaps) and the radio and touch fix merged into `main` and pushed on the owner's word (2026-12-25: `c1ae5d9..0ba59bc`, then a fast-forward to `95b7f4c`); Version PR #9 then covers waves 7–14 and the fixes. Wave 13 (recipes) merged into `main` and pushed on the owner's word (2026-12-25, a fast-forward from `a90bfaa`); Version PR #9 then covers waves 7–13 and the fixes (wave 13 adds two patch changesets: the README's Recipes section and SignupForm's field on phones). Wave 12 (charts) merged into `main` and pushed on the owner's word (2026-12-24, a fast-forward from `a06f5e0`); Version PR #9 then covers waves 7–12 and the fixes. Wave 11 and the choices fix merged into `main` and pushed on the owner's word (2026-12-24); Version PR #9 then covers waves 7–11 and the fixes. Wave 10 merged into `main` and pushed on the owner's word (2026-12-22); Version PR #9 then covers waves 7–10. Waves 7 and 8 on `main` and pushed (`4216c1c`, CI and Release green); Version PR #9 (0.5.0) covers both, open; publishing waits on the owner's word. Wave 9 merged into `main` and pushed on the owner's word (2026-12-21; CI and Release green), then the typed-text fix; PR #9 then covers waves 7–9 and the fix. The dates split (ADR-019) and the `/site` case fix merged into `main` on the owner's word (2026-12-21), so 0.5.0 ships both
 **Updated:** 2026-12-25
+
+## Wave 15: the package's own website, /docs and /examples (2026-12-25)
+**Phase:** 3 Planning complete; S0 next. Spec approved (the owner: "Ok then push to 0.5 first, we
+built everything from it"; examples: dashboard, shop, company site, accounts and booking; download
+from npm approved): `specs/2026-12-25-docs-site-design.md`. ADR-027; notes `decisions/*/wave-15.md`.
+The site is its own app in `~/Documents/ui-site` with its own git, on `@emilirgi/ui@0.5.0` from npm.
+State branch `wave-15-docs-site` (local; carries wave 14's delivery notes).
+
+| Batch | Tasks | State |
+|---|---|---|
+| 0–3 Spec, strategy, design, planning | spec, ADR-027, six notes; 0.5.0 published first | done |
+| S0 Install and frame | README install timed; layout, header, footer, home, docs layout | next |
+| S1 Docs engine | examples with code, props from `.d.ts`, coverage test, search | |
+| S2 Guides | getting started and guides | |
+| S3–S6 Parts | app parts, site parts, charts and the adapter | |
+| S7 Examples | company site, dashboard, shop, accounts and booking | |
+| S8 Verification | checks, findings fixed in 0.5.x | |
+| S9 Delivery | GitHub repo and Vercel, on the owner's word | |
 
 ## Wave 14: dark ground, touch sizes, the recipes' gaps (2026-12-25)
 **Phase:** 6 Delivered 2026-12-25: verified (QA pass `reviews/2026-12-25-wave-14-qa-report.md`,

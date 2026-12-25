@@ -20,3 +20,4 @@
 | wave-12 | [wave-12.md](wave-12.md) | Scales to fractions and pixels; calendar time ticks in a zone; children read in one pass; bars as rect plus base patch |
 | wave-13 | [wave-13.md](wave-13.md) | Aliases with NodeNext; client files for Pagination and the calculator; multipart only for a URL action |
 | wave-14 | [wave-14.md](wave-14.md) | FileUpload reads early files on hydration; Pagination patterns and clamp; PeopleRow compact without photos |
+| wave-15 | [wave-15.md](wave-15.md) | Docs site approaches: S0 install timing, Example renderer, props extractor, coverage test |

@@ -23,3 +23,4 @@ Principles for everything in this repo:
 | wave-12 | [wave-12.md](wave-12.md) | Charts in their own entry `/charts` (owner: own SVG, no new dependency); core and layers; live and canvas; ask past 60 kB |
 | wave-13 | [wave-13.md](wave-13.md) | Recipes: 17 pages in the repo, typed and tested, nothing in the package; gaps written down, not patched |
 | wave-14 | [wave-14.md](wave-14.md) | Dark ground, touch sizes and the recipes' gaps in one wave; minor; size line watched |
+| wave-15 | [wave-15.md](wave-15.md) | Docs site as its own app on npm 0.5.0: the install test, real use and the first production project; 1.0 after it |
