@@ -1254,8 +1254,10 @@ and so do the folding menu's width and the `SaveBar` rising into view.
 
 ## Links and your router
 
-Links (`ButtonLink`, `TextLink`, `LinkCard`, menu items and so on) are React Aria links. To navigate
-with your framework's router, wrap the app once:
+Links (`ButtonLink`, `TextLink`, `LinkCard`, menu items and so on) are React Aria links. The site
+parts that send no script (`SiteFooter`, `PageTop`'s trail, `PostList`, `PostPager` and the like)
+render plain `<a>` links, which load the next page as the browser does. To navigate with your
+framework's router, wrap the app once:
 
 ```tsx
 'use client'
