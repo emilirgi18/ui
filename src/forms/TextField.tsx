@@ -8,6 +8,7 @@ import {
 import { cn } from '../lib/cn.js'
 import { composeClass } from '../lib/compose.js'
 import { useTypedText } from '../lib/typed.js'
+import { checkWhileInvalid } from '../lib/live-check.js'
 import {
   FieldDescription,
   FieldError,
@@ -52,6 +53,7 @@ export function TextField({
       <Input
         ref={input}
         data-slot="input"
+        onInput={checkWhileInvalid}
         placeholder={placeholder}
         className={cn(inputStyles, inputClassName)}
       />
@@ -92,6 +94,7 @@ export function TextArea({
       <RACTextArea
         ref={input}
         data-slot="input"
+        onInput={checkWhileInvalid}
         rows={rows}
         placeholder={placeholder}
         className={cn(inputStyles, 'h-auto resize-y py-2.5 leading-[26px]', inputClassName)}

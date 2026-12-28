@@ -11,6 +11,7 @@ import { composeClass, focusRing } from '../lib/compose.js'
 import { useHydrated } from '../lib/hydrated.js'
 import { CheckIcon, CircleIcon, EyeIcon, EyeOffIcon } from '../lib/icons.js'
 import { useTypedText } from '../lib/typed.js'
+import { checkWhileInvalid } from '../lib/live-check.js'
 import {
   FieldDescription,
   FieldError,
@@ -128,6 +129,7 @@ export function PasswordField({
         <Input
           ref={input}
           data-slot="input"
+          onInput={checkWhileInvalid}
           placeholder={placeholder}
           spellCheck={false}
           autoCapitalize="off"

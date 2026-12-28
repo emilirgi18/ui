@@ -8,6 +8,7 @@ import {
 import { composeClass } from '../lib/compose.js'
 import { useControlled } from '../lib/controlled.js'
 import { useTypedBeforeScript } from '../lib/typed.js'
+import { checkWhileInvalid } from '../lib/live-check.js'
 import { cleanCode } from './code-rules.js'
 import { FieldDescription, FieldError, FieldLabel, type FieldParts } from './Field.js'
 import { fieldStyles } from './field-styles.js'
@@ -91,6 +92,7 @@ export function OneTimeCode({
           <Input
             ref={input}
             data-slot="input"
+            onInput={checkWhileInvalid}
             spellCheck={false}
             autoCorrect="off"
             autoCapitalize={type === 'text' ? 'characters' : 'off'}

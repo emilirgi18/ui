@@ -4,6 +4,7 @@ import { Input, TextField as RACTextField } from 'react-aria-components'
 import { FieldDescription, FieldError, FieldLabel, fieldStyles, inputStyles } from '../forms/Field.js'
 import { cn } from '../lib/cn.js'
 import { useTypedText } from '../lib/typed.js'
+import { checkWhileInvalid } from '../lib/live-check.js'
 import {
   AccountFormShell,
   FormMessage,
@@ -83,7 +84,14 @@ export function InviteForm({
           className={fieldStyles}
         >
           <FieldLabel isRequired>{text.emails}</FieldLabel>
-          <Input ref={input} data-slot="input" multiple spellCheck={false} className={inputStyles} />
+          <Input
+            ref={input}
+            data-slot="input"
+            onInput={checkWhileInvalid}
+            multiple
+            spellCheck={false}
+            className={inputStyles}
+          />
           <FieldDescription>{text.emailsHint}</FieldDescription>
           <FieldError>{emails.errorMessage}</FieldError>
         </RACTextField>

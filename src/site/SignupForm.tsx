@@ -7,6 +7,7 @@ import { Button } from '../foundations/Button.js'
 import { cn } from '../lib/cn.js'
 import { useTypedText } from '../lib/typed.js'
 import { ActionSettled } from '../lib/action-settled.js'
+import { checkWhileInvalid } from '../lib/live-check.js'
 import { Honeypot } from '../forms/Honeypot.js'
 
 export type SignupFormProps = {
@@ -88,7 +89,12 @@ export function SignupForm({
       >
         {labelHidden ? null : <FieldLabel>{label}</FieldLabel>}
         <div className="flex gap-3 max-sm:flex-col">
-          <Input ref={input} data-slot="input" className={cn(inputStyles, 'sm:flex-1')} />
+          <Input
+            ref={input}
+            data-slot="input"
+            onInput={checkWhileInvalid}
+            className={cn(inputStyles, 'sm:flex-1')}
+          />
           <SendButton>{buttonLabel}</SendButton>
         </div>
         {note ? <FieldDescription>{note}</FieldDescription> : null}

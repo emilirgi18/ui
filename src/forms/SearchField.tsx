@@ -9,6 +9,7 @@ import { cn } from '../lib/cn.js'
 import { composeClass, focusRing } from '../lib/compose.js'
 import { CloseIcon, SearchIcon } from '../lib/icons.js'
 import { useTypedText } from '../lib/typed.js'
+import { checkWhileInvalid } from '../lib/live-check.js'
 import {
   FieldDescription,
   FieldError,
@@ -59,6 +60,7 @@ export function SearchField({
         <Input
           ref={input}
           data-slot="input"
+          onInput={checkWhileInvalid}
           placeholder={placeholder}
           className={cn(
             inputStyles,

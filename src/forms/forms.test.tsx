@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
+import type { FormEvent } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Form } from 'react-aria-components'
 import { expectNoAxeViolations } from '../test/axe.js'
@@ -41,6 +42,28 @@ describe('TextField', () => {
     await user.click(screen.getByRole('button', { name: 'Send' }))
     expect(screen.getByRole('textbox', { name: 'Name' })).toHaveAttribute('aria-invalid', 'true')
     expect(screen.getByText('Enter your name.')).toBeInTheDocument()
+  })
+
+  it('clears the error as the field is typed in, so leaving it moves nothing', async () => {
+    const user = userEvent.setup()
+    const sent = vi.fn((e: FormEvent) => e.preventDefault())
+    render(
+      <Form onSubmit={sent}>
+        <TextField label="Name" isRequired errorMessage="Enter your name." />
+        <TextArea label="Message" isRequired errorMessage="Write a message." />
+        <Button type="submit">Send</Button>
+      </Form>,
+    )
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    expect(sent).not.toHaveBeenCalled()
+    await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Ada')
+    await user.type(screen.getByRole('textbox', { name: 'Message' }), 'Hello')
+    // gone while the message still has focus: the click on Send no longer moves the button
+    expect(screen.getByRole('textbox', { name: 'Message' })).toHaveFocus()
+    expect(screen.queryByText('Write a message.')).not.toBeInTheDocument()
+    expect(screen.getByRole('textbox', { name: 'Message' })).not.toHaveAttribute('aria-invalid')
+    await user.click(screen.getByRole('button', { name: 'Send' }))
+    expect(sent).toHaveBeenCalledTimes(1)
   })
 
   it('types into the input', async () => {

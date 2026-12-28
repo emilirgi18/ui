@@ -10,6 +10,7 @@ import {
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
 import { useTypedBeforeScript } from '../lib/typed.js'
+import { checkWhileInvalid } from '../lib/live-check.js'
 import { FieldDescription, FieldError, FieldLabel, type FieldParts } from './Field.js'
 import { fieldStyles, inputStyles } from './field-styles.js'
 import { normalizeHex } from './hex.js'
@@ -131,6 +132,7 @@ export function ColorField({
           <Input
             ref={input}
             data-slot="input"
+            onInput={checkWhileInvalid}
             placeholder={placeholder}
             spellCheck={false}
             autoCapitalize="off"
