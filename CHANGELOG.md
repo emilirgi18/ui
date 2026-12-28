@@ -1,5 +1,17 @@
 # @emilirgi/ui
 
+## 0.6.1
+
+### Patch Changes
+
+- 9db770c: `AnnouncementBar` puts room between its text and its link again ("company. See the code", not
+  "company.See the code"). Since 0.5.1 cut only the text, the space ending it fell at the end of a
+  line that does not wrap, where a browser gives a space no width; a gap now holds them apart, and
+  the space stays in the words.
+- 4e18c63: Inside `Prose`, a `DescriptionList`'s terms and values take Prose's look again: they hold the page's
+  own text, so they carry `data-prose-text`. In 0.6.0 the code and links in them lost Prose's style
+  (the docs site's props tables showed their names and types as plain, larger monospace).
+
 ## 0.6.0
 
 ### Minor Changes
