@@ -667,7 +667,11 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
 - **`main`'s CI on `00dce22` failed** on one test, a flake: `forms.test.tsx` > Select > "opens from
   the keyboard, picks with the arrows and returns focus". The pick, the close and the button's
   text held; only `expect(trigger).toHaveFocus()` came before React Aria moved focus back. The
-  same code passed three times on `78e06f0`. Not yet fixed: the check wants `waitFor`.
+  same code passed three times on `78e06f0`. Fixed in PR #19 (`4217d75`, test only, no
+  changeset): the check waits with `waitFor`, as the other popups' tests do; the other bare focus
+  checks follow focus a part moves itself. Under a loaded CPU the old check failed 2 runs in 40
+  at line 109, the new one none in 40. CI passed; Auto-fix on at the owner's word; merged on
+  "check it" after "merge it when CI passes": `main` fast-forwarded `00dce22..4217d75`.
 - **The site on 0.6.1** (site `d639b7f`, the held 0.6.0 commit amended before any push; pushed at
   the owner's word, "move the site and push it"): build 330 pages, 15 tests. Against the live
   site: the bar 4px (live 0), 64px or more above every band; the scan of 225 docs pages finds
