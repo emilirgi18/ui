@@ -1,7 +1,7 @@
 # SDE: wave-15 (docs site)
 
 **Date:** 2026-12-25 · **Spec:** `specs/2026-12-25-docs-site-design.md` · **ADR:** ADR-027 ·
-**Site:** `~/Documents/ui-site`, branch `build`, pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25: "Yes, create it") · **State:** S0 to S4 done; S5 next
+**Site:** `~/Documents/ui-site`, branch `build`, pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25: "Yes, create it") · **State:** S0 to S5 done; S6 next
 
 ## Built so far
 
@@ -14,6 +14,7 @@
 | Main page and guides | `691db5a` | See "The main page and guides (S2)": the main page, Install, Server Components, nine guides, an index page per entry, the changelog |
 | App parts A | `ed4dcc6` | See "The app parts A (S3)": 39 pages for Foundations, Forms and Dates |
 | App parts B | `6ba6836` | See "The app parts B (S4)": 60 pages for Navigation, Overlays, Feedback, Data, Accounts and Helpers; framed examples |
+| Site parts | `a40ea5c` | See "The site parts (S5)": 80 pages for `@emilirgi/ui/site` in its 13 groups; 48 frames |
 
 ## The docs engine (S1)
 
@@ -219,6 +220,55 @@
   - No U+202F or U+2009 in the S4 pages' dates (SessionList, PlanCard, InvoiceList, InviteList,
     UsageMeters write 24-hour times and day-month dates in `en-GB`).
 
+## The site parts (S5)
+
+- **80 pages, 94 examples (48 on frames), 9 server files and 12 shared files,** in the 13 groups
+  of the site entry. Page frame 7, Heroes 3, Sections 4, Features and figures 7, People and words
+  7, Pictures and media 8, Places and contact 6, Posts and work 8, Events and booking 7, Shop 9,
+  Docs and help 9, Settings and sharing 4, Structured data 1.
+- **Coverage:** 292 of the 342 values and 407 of the 464 types are on a page. The 107 exports
+  left are `/charts` and `/react-hook-form` (S6).
+- **Two invented companies:** Skard leads walks in the Westfjords and the Faroe Islands and sells
+  prints (`_skard.tsx`, `_photos.ts`); Ladu, the stock app from S4, carries the product heroes,
+  the docs, help, changelog and status pages (`_ladu-site.tsx`). Addresses are a street and a
+  town; contacts are `.example`; ratings, figures and quotes are invented and the pages say so.
+- **Server functions,** each checking again and keeping nothing: ContactForm, SignupForm,
+  Honeypot, Booking, ProductHeader (the cart count in the header follows), Cart (lines rebuilt
+  from the post), OrderSummary's code, Helpful and CookieSettings.
+- **Photographs:** five more WebP copies from the package's own `.storybook/public/demo` (no
+  download), and its drawn scenes, loop video and captions; each page credits what it shows.
+- **Not on the page:** the structured data examples show the JSON as text, so the docs say
+  nothing in schema.org about an invented company; the page shows the `<script>` as code.
+- **The engine:** `build-data` refuses a file shown twice on one page (two code blocks of one
+  file are two scroll regions with one name, axe `landmark-unique`).
+- **Fixed while checking:**
+  - A bare `{count}` in an MDX line stopped `next build`; it is in a code span now.
+  - The AnnouncementBar example wraps the bar in an `<aside aria-label>` (finding 16), and its
+    link has a target (axe `skip-link`).
+  - The film's MediaCard says where it goes in its line, with no `aria-label`. axe's
+    `label-content-name-mismatch` joins the title and the line with no space ("roadA"), so no
+    name passes; the line is better for everyone anyway.
+  - The `.ics` text is a CodeBlock, not a `<pre>` (axe `scrollable-region-focusable`).
+  - DocsLayout, HelpHome and ProductHeader under the fixed SiteHeader get the header's room by
+    hand, as the package's stories do (finding 18).
+  - ZoneNote's page says `{city}` is the zone name's last part ("Faroe"), not a city name.
+  - "1 posts" in the TagFilter example.
+  - Finding 3: the SiteHeader and ThemeSwitch pages say where the switch fits.
+- **Checked:**
+  - `npm run data`: 806 exports, 197 pages, 253 examples, 1008 search entries.
+  - `tsc` clean; `npm test` 13 pass and 2 todo; `next build` clean.
+  - The 80 pages and 48 frames at 1440 light, 390 dark and 320 light: axe, console errors and
+    sideways overflow. 380 of 384 checks clean; the four left are EventCalendar's hydration error
+    (finding 17, three sizes) and StatusBoard's dark warning box (finding 13).
+  - The S5 claims: 25 of 25, in Chromium. Every server function's post and answer, the browser's
+    own check stopping Booking with no time, ProductHeader moving an unavailable size and refusing
+    sold out, the cart's quantity posting by itself and Remove, the Gallery dialog's keys and focus
+    return, BeforeAfter's keys, ScrollRow's Next, VideoFrame loading on Play with captions, Hours'
+    status line, AddToCalendar's four links, ThemeSwitch and `applyTheme`, Ctrl+K search, the
+    cookie and announcement bars, TagFilter in place and Back.
+  - Every frame shot at 1440 light and 390 dark on contact sheets, and looked at.
+  - Not run: the S1 to S4 claims again, and the full pass over every route; S8 runs both.
+
 ## The install test (the 1.0 checklist's "quick to adopt")
 
 - **Path:** three steps from the README, nothing missing for a render: the install, `@import` and
@@ -234,7 +284,7 @@
 |---|---|---|---|---|
 | 1 | README install example | `onSubmit={close}` lets the browser submit the form: the page reloads to `/?` and focus is lost; the dialog only seems to close | `preventDefault()` then `close()` | Fixed on the ui repo's `fix-readme-install-example` (`2f3fa67`, patch), not pushed |
 | 2 | README install example | The form has no spacing: Send touches the field (0px) | `Stack as="form" gap={4}` (the package's own layout part) | Same commit |
-| 3 | SiteHeader and ThemeSwitch docs | ThemeSwitch put in `end` wraps to two rows on a 390px bar (on purpose, for large text). The README's header example shows the two places for a LanguageSwitch (`end` hidden under a width, `menuEnd`) but not for ThemeSwitch. At 1024px the `centre` bar with an action, the search and the switch wraps the switch to two rows too; `split` fits | The docs site's SiteHeader and ThemeSwitch pages show both places and what fits `end` at 1024px | Docs, in S4/S5 |
+| 3 | SiteHeader and ThemeSwitch docs | ThemeSwitch put in `end` wraps to two rows on a 390px bar (on purpose, for large text). The README's header example shows the two places for a LanguageSwitch (`end` hidden under a width, `menuEnd`) but not for ThemeSwitch. At 1024px the `centre` bar with an action, the search and the switch wraps the switch to two rows too; `split` fits | The docs site's SiteHeader and ThemeSwitch pages show both places and what fits `end` at 1024px | Done in S5 (site `a40ea5c`) |
 | 4 | Doc comments | 996 of the 2,176 props the package declares have no doc comment, and 15 parts have none (Heading, FieldLabel, PopoverArrow, MenuItem, MenuSeparator, TabList, Tab, TabPanel, TableHeader, TableBody, Column, Row, Cell, RuledRow, TagFilter). The props tables come from the types, so those rows show a type and no words | Doc comments in the package, written part by part as S3 to S6 write each page, released as 0.5.x; the site then moves to it | Open |
 | 5 | README, CodeBlock | The README's Shiki pair, `github-light` and `github-dark`, fails 4.5:1 on CodeBlock's own grounds: in light the orange and red go down to 3.02:1, in dark the comments are 2.77:1 (measured over every colour each theme gives the site's examples). `github-light-default` and `github-dark-default` keep 4.64:1 and 4.58:1 | The README (and the CodeBlocks story's fixture) uses the `-default` pair | Open |
 | 6 | Prose | Prose styles every descendant (`:where([data-slot='prose']) :where(ul, a, …)`), with no way out, so a live part inside it takes the text styles. The site keeps each example outside Prose (from S2 for certain: see the engine fix above) | An escape (`data-prose="off"` on a block) for docs and help pages that show parts in their text | Open, to decide |
@@ -244,9 +294,12 @@
 | 10 | TimeField, Calendar | Node 22's ICU (78.2) writes a narrow no-break space (U+202F) before "PM" in a 12-hour time, and thin spaces (U+2009) around the dash of a two-month heading ("June – July 2027"); Chromium 149 writes plain spaces. The server's text and the browser's differ, so React reports a hydration mismatch (#418) on the site's TimeField and Calendar pages; the parts read and work the same after | Write U+202F and U+2009 as plain spaces in the text the package formats (the date segments' literals, the range heading), or draw that text only after hydration, as the still calendar does | Open; the two pages note it |
 | 11 | FileUpload, OneTimeCode, ColorField, Field | `checkFiles`, `acceptsFile`, `formatFileSize`, `cleanCode`, `normalizeHex`, `fieldStyles` and `inputStyles` ship in modules marked `'use client'`, so a server function or Server Component that imports them gets a client reference. Calling `cleanCode` or `checkFiles` in a server function throws ("Attempted to call cleanCode() from the server…"): the send answers 500 and the page shows Next.js's error. The README says to clean the code on the server with `cleanCode(code, 6)`, and `checkFiles`'s doc says a server can run the same rules | Move the pure helpers and the class strings to modules without `'use client'`, as `password-rules.js` already is, with a test that calls each from a server module | Open; the site's two actions check in their own lines and the pages say why |
 | 12 | Avatar, Pagination | `initials` and `pageRange` are pure, but the package exports them from `data/Avatar.js` and `navigation/Pagination.js`, both `'use client'` (`lib/initials.js` itself has no directive; Avatar re-exports it). A Server Component that calls either gets "Attempted to call initials() from the server…", and `next build` stops on that page | Export the pure helpers from modules without `'use client'`, as for finding 11, with a test that calls each from a server module | Open; the two examples are client parts and the pages say why |
-| 13 | Alert | In dark mode the warning Alert's text (#a1a1aa) on its tinted ground (#3f392d) measures 4.46:1, under 4.5:1; axe flags it on the Alert page at 1440 and 390. The info, success, danger and neutral tones pass | Lighten the dark warning tint a step, or set an alert's text in the ink colour | Open; the Alert page notes it |
+| 13 | Alert, StatusBoard | In dark mode the warning Alert's text (#a1a1aa) on its tinted ground (#3f392d) measures 4.46:1, under 4.5:1; axe flags it on the Alert page at 1440 and 390. The info, success, danger and neutral tones pass. S5: StatusBoard's open incident box uses the same ground, and its updates' muted text is 4.46:1 too | Lighten the dark warning tint a step, or set the text on it in the ink colour | Open; the Alert page notes it |
 | 14 | BottomNav, PageHeader | `currentItemId` compares paths and drops everything after `#`, so in an app that routes by hash (`#/orders`) every item covers the empty path and the first is marked (Home in the bar, All in the tabs). SideNav matches exactly and works | When `currentHref` starts with `#`, compare the fragment's path; at the least, say "paths only" in `currentHref`'s doc | Open; the examples use paths with a RouterProvider kept in state, and the pages say so |
 | 15 | Wizard | After Next, focus goes to the new panel's heading "or the panel", but a WizardPanel has no `tabindex`: with no heading, `panel.focus()` does nothing, and focus falls to the page (the Next button is disabled while `onNext` runs) | Give the panel `tabIndex={-1}` before focusing it, as the heading gets | Open; the example gives every panel a heading and the page says why |
+| 16 | AnnouncementBar | The bar is a plain fixed `<div>` above the header, outside every landmark; axe's `region` flags its text on every page that has one | Render it as an `<aside>` with a label (`labels.region`, "Announcement"), or say in its doc to wrap it in one | Open; the example wraps it and the page says why |
+| 17 | EventCalendar (site dates) | Finding 10's cause in the site entry: `site/dates.ts` writes a range with `formatRange`, and Node 22's ICU 78.2 puts thin spaces (U+2009) round the dash ("7 – 8 June 2027") where Chromium 1228 puts plain ones. EventCalendar is a client part, so its EventList rows hydrate and React throws #418 and draws the tree again; the calendar works after. EventList, EventHeader and Schedule are server-only, so they show the server's text and nothing differs | The same fix as 10, in one helper both entries use: write U+2009 and U+202F as plain spaces in every formatted date and range | Open; the S5 checks allow this one error |
+| 18 | DocsLayout, HelpHome, ProductHeader | Under the fixed SiteHeader these parts start at the top of the page, so the header covers their `h1`. Section, PageTop and the heroes give the header's room; these leave it to the page, and the stories write `pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))]` by hand | A class in site.css for the room under the header (or the three parts take it, as PageTop does) | Open; the examples write the class and the three pages say so |
 
 Not the package's: the base app had no `favicon.ico` (a 404 in the console); the frame adds an icon.
 Next.js 16.5's build writes an `AGENTS.md` (a note for coding tools); it is committed, as in a
