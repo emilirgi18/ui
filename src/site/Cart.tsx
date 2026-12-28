@@ -256,7 +256,10 @@ export function Cart({
                 <div className="flex min-w-0 flex-col gap-1">
                   <p className="text-body font-medium break-words text-ink">
                     {line.href ? (
-                      <a href={line.href} className={cn('link-underline rounded-[2px]', focusRing)}>
+                      <a
+                        href={line.href}
+                        className={cn('link-underline touch-target rounded-[2px]', focusRing)}
+                      >
                         {line.name}
                       </a>
                     ) : (

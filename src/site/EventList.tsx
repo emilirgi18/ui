@@ -109,7 +109,7 @@ export function EventList({
             <span className="flex min-w-0 flex-col gap-1">
               <Heading level={titleLevel} size="card" className="text-balance">
                 {event.href ? (
-                  <a href={event.href} className={cn('rounded-[2px]', focusRing)}>
+                  <a href={event.href} className={cn('touch-target rounded-[2px]', focusRing)}>
                     <span className="link-underline">{event.title}</span>
                   </a>
                 ) : (

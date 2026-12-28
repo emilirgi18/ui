@@ -96,7 +96,11 @@ export function TrustPage() {
                 { term: 'Data processing agreement', details: <Badge tone="success">On every plan</Badge> },
                 {
                   term: 'Uptime',
-                  details: <TextLink href={company.status}>Live on the status page</TextLink>,
+                  details: (
+                    <TextLink href={company.status} arrow>
+                      Live on the status page
+                    </TextLink>
+                  ),
                 },
               ]}
             />

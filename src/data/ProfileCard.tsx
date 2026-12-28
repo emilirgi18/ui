@@ -39,9 +39,14 @@ export function ProfileCard({
   const stacked = layout === 'stacked'
   const text = (
     <div className={cn('flex min-w-0 flex-col gap-1', stacked ? 'items-center' : 'flex-1')}>
-      <Heading level={headingLevel} size="card" className="min-w-0 truncate">
+      {/* a linked name is 44px to a finger: the heading's padding makes room for the link's area */}
+      <Heading
+        level={headingLevel}
+        size="card"
+        className={cn('min-w-0 truncate', href && 'pointer-coarse:py-[9px]')}
+      >
         {href ? (
-          <TextLink href={href} tone="ink">
+          <TextLink href={href} tone="ink" className="touch-target">
             {name}
           </TextLink>
         ) : (

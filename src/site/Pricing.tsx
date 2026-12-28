@@ -91,7 +91,7 @@ function BillingSwitch({ id, billing }: { id: string; billing: PricingBilling })
             key={period}
             className={cn(
               // the tag wraps under its choice when a 320px phone has no room for both on one line
-              'relative inline-flex min-h-10 min-w-0 cursor-pointer flex-wrap items-center justify-center gap-x-2 rounded-[6px] border border-transparent px-3 py-1 text-body font-medium whitespace-nowrap text-muted',
+              'relative inline-flex min-h-10 min-w-0 cursor-pointer pointer-coarse:min-h-11 flex-wrap items-center justify-center gap-x-2 rounded-[6px] border border-transparent px-3 py-1 text-body font-medium whitespace-nowrap text-muted',
               'hover:text-ink has-checked:border-line-strong has-checked:bg-surface has-checked:text-ink has-checked:shadow-sm',
               'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus has-focus-visible:outline-solid',
             )}

@@ -107,7 +107,10 @@ export function SearchResults({
             <li key={hit.id ?? hit.href ?? i} className="flex flex-col gap-1 py-5">
               {hit.path ? <p className="text-small text-muted">{hit.path}</p> : null}
               <Title className="text-lead font-medium text-ink">
-                <a href={safeHref(hit.href)} className={cn('underline-offset-4 hover:underline', focusRing)}>
+                <a
+                  href={safeHref(hit.href)}
+                  className={cn('touch-target underline-offset-4 hover:underline', focusRing)}
+                >
                   <Marked text={hit.title} query={q} />
                 </a>
               </Title>

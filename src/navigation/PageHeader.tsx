@@ -107,7 +107,8 @@ function PageHeaderTabs({
                 href={safeHref(tab.href)}
                 aria-current={tab.id === current ? 'page' : undefined}
                 className={cn(
-                  'relative flex min-h-11 cursor-pointer items-center gap-2 py-3 text-body whitespace-nowrap text-muted outline-none',
+                  // 24px wide at least ("All" is 18px), 44px to a finger
+                  'relative flex min-h-11 min-w-6 cursor-pointer items-center justify-center gap-2 py-3 pointer-coarse:min-w-11 text-body whitespace-nowrap text-muted outline-none',
                   'hovered:text-ink aria-[current=page]:text-ink',
                   'after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-transparent aria-[current=page]:after:bg-action',
                   focusRing,

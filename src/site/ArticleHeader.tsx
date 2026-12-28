@@ -62,7 +62,13 @@ export function ArticleHeader({
   if (author) {
     byline.push(
       <span key="author" className="font-medium text-ink">
-        {author.href ? <TextLink href={author.href}>{author.name}</TextLink> : author.name}
+        {author.href ? (
+          <TextLink href={author.href} className="touch-target">
+            {author.name}
+          </TextLink>
+        ) : (
+          author.name
+        )}
       </span>,
     )
   }
@@ -93,7 +99,13 @@ export function ArticleHeader({
           <div data-slot="hero-text" className={cn('flex flex-col items-start', EIGHT)}>
             {tag ? (
               <p className="mb-4 text-small font-medium text-muted">
-                {tag.href ? <TextLink href={tag.href}>{tag.label}</TextLink> : tag.label}
+                {tag.href ? (
+                  <TextLink href={tag.href} className="touch-target">
+                    {tag.label}
+                  </TextLink>
+                ) : (
+                  tag.label
+                )}
               </p>
             ) : null}
             <h1 id={id} className="text-h1 tracking-display-xl text-balance text-ink">
