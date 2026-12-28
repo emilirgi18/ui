@@ -34,6 +34,7 @@ import { iconButtonVariants } from '../foundations/buttonStyles.js'
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
 import { ChevronLeftIcon, ChevronRightIcon } from '../lib/icons.js'
+import { plainSpaces } from '../lib/date-text.js'
 import { readDate, todayIn, writeDate } from './values.js'
 
 export type FirstDayOfWeek = 'sun' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat'
@@ -293,12 +294,14 @@ export function MonthPreview({
   const start = month ? startOfMonth(toCalendar(month, formatters.calendar)) : null
   const starts = start ? (visibleMonths === 2 ? [start, start.add({ months: 1 })] : [start]) : []
   const last = starts.at(-1)
-  const title =
+  // plain spaces round a two-month title's dash, the same on the server and in the browser
+  const title = plainSpaces(
     start && last
       ? visibleMonths === 2
         ? formatters.title.formatRange(start.toDate('UTC'), endOfMonth(last).toDate('UTC'))
         : formatters.title.format(start.toDate('UTC'))
-      : ''
+      : '',
+  )
   const dayNumber = (d: CalendarDate) =>
     formatters.day.formatToParts(d.toDate('UTC')).find((p) => p.type === 'day')?.value ?? String(d.day)
 

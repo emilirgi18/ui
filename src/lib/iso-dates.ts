@@ -9,6 +9,7 @@
     is taken as written.
   A value that is not an ISO date gives null; the parts then show it as written.
 */
+import { DateText } from './date-text.js'
 
 export const ISO =
   /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?)?(Z|[+-]\d{2}:\d{2})?$/i
@@ -60,7 +61,7 @@ export const LONG = { day: 'numeric', month: 'long', year: 'numeric' } as const
 export const TIME = { hour: '2-digit', minute: '2-digit' } as const
 
 export const format = (locale: string, options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' })
+  new DateText(locale, { ...options, timeZone: 'UTC' })
 
 /** A post's date: "30 November 2026" in en-GB, worked out in UTC. The value as written when it is not a date. */
 export function longDate(iso: string, locale = 'en-GB'): string {

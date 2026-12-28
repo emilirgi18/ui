@@ -7,6 +7,7 @@ import { useHydrated } from '../lib/hydrated.js'
 import { useKeptRadio } from '../lib/kept-choice.js'
 import { tabStopBeforeScript } from '../lib/radio-tab.js'
 import { readTime } from './values.js'
+import { DateText } from '../lib/date-text.js'
 
 /** A time ('09:30'), or one with a label, taken, or a short note ('2 left'). */
 export type Slot = string | { time: string; label?: ReactNode; taken?: boolean; note?: ReactNode }
@@ -106,7 +107,7 @@ export function TimeSlots({
       new Intl.DateTimeFormat(locale, { hour: 'numeric', ...cycle }).resolvedOptions().hourCycle ?? '',
     )
     // 24-hour times padded ('09:30'), 12-hour ones not ('9:30 AM')
-    const f = new Intl.DateTimeFormat(locale, {
+    const f = new DateText(locale, {
       hour: twelve ? 'numeric' : '2-digit',
       minute: '2-digit',
       timeZone: 'UTC',

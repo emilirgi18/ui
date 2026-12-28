@@ -2,7 +2,6 @@
 import { useMemo, useState } from 'react'
 import {
   DateInput,
-  DateSegment,
   I18nProvider,
   TimeField as RACTimeField,
   type TimeFieldProps as RACTimeFieldProps,
@@ -10,7 +9,7 @@ import {
 } from 'react-aria-components'
 import { composeClass } from '../lib/compose.js'
 import { FieldDescription, FieldError, FieldLabel, fieldStyles, type FieldParts } from '../forms/Field.js'
-import { IsoInput, dateInputStyles, segmentStyles, type IsoValueProps } from './field-parts.js'
+import { IsoInput, Segment, dateInputStyles, type IsoValueProps } from './field-parts.js'
 import { readTime, writeTime } from './values.js'
 
 type Replaced =
@@ -72,7 +71,7 @@ export function TimeField({
           <>
             {label ? <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel> : null}
             <DateInput data-slot="date-input" className={dateInputStyles}>
-              {(segment) => <DateSegment segment={segment} className={segmentStyles} />}
+              {(segment) => <Segment segment={segment} />}
             </DateInput>
             <IsoInput
               name={name}

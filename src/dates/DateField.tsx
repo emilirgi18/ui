@@ -2,20 +2,13 @@
 import {
   DateField as RACDateField,
   DateInput,
-  DateSegment,
   I18nProvider,
   type DateFieldProps as RACDateFieldProps,
   type DateValue,
 } from 'react-aria-components'
 import { composeClass } from '../lib/compose.js'
 import { FieldDescription, FieldError, FieldLabel, fieldStyles, type FieldParts } from '../forms/Field.js'
-import {
-  IsoInput,
-  dateInputStyles,
-  segmentStyles,
-  useIsoDateProps,
-  type IsoValueProps,
-} from './field-parts.js'
+import { IsoInput, dateInputStyles, Segment, useIsoDateProps, type IsoValueProps } from './field-parts.js'
 import type { Granularity } from './values.js'
 
 type Replaced =
@@ -74,7 +67,7 @@ export function DateField({
           <>
             {label ? <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel> : null}
             <DateInput data-slot="date-input" className={dateInputStyles}>
-              {(segment) => <DateSegment segment={segment} className={segmentStyles} />}
+              {(segment) => <Segment segment={segment} />}
             </DateInput>
             <IsoInput name={name} form={form} value={iso.write(state.value)} isDisabled={props.isDisabled} />
             {description ? <FieldDescription>{description}</FieldDescription> : null}

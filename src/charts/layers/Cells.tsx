@@ -10,6 +10,7 @@ import type { Accessor, NumberFormat, Point, Series, XValue } from '../core/type
 import { useLayer } from '../frame/context.js'
 import type { LayerDescriptor, LayerInput, Prepared } from '../frame/types.js'
 import { cellParts, cellScale, rowBox, type CellScale } from './heat.js'
+import { DateText } from '../../lib/date-text.js'
 
 export interface CellsProps<R> {
   /** Each cell's row (down); its column is the chart's `x`. */
@@ -142,11 +143,11 @@ function prepareDays(props: DaysProps<unknown>, input: LayerInput): Prepared {
     s?.points.push({ x: d.week, y: sum?.v ?? null, value: sum?.v ?? null, row: sum?.row ?? -1 })
     dayAt.set(`${d.week}|day${d.weekday}`, d)
   }
-  const month = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: zone })
-  const monthYear = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: zone })
+  const month = new DateText(locale, { month: 'short', timeZone: zone })
+  const monthYear = new DateText(locale, { month: 'short', year: 'numeric', timeZone: zone })
   // weekday and date written apart and joined, so every engine writes the same (some add a comma)
-  const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: zone })
-  const date = new Intl.DateTimeFormat(locale, {
+  const weekday = new DateText(locale, { weekday: 'short', timeZone: zone })
+  const date = new DateText(locale, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',

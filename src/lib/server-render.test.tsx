@@ -978,6 +978,21 @@ const wave7 = {
 }
 
 describe('wave 7 on the server', () => {
+  it('writes plain spaces in dates and times, as browsers do, so the page hydrates', () => {
+    // Node's ICU puts U+202F before "PM" and U+2009 round a range's dash; Chromium writes plain ones
+    const twelveHour = renderToString(<TimeField label="Time" name="t" defaultValue="15:30" locale="en-US" />)
+    expect(twelveHour).toContain('PM')
+    const events = renderToString(
+      <EventCalendar
+        events={[{ id: 'm', title: 'Market', start: '2027-06-07T15:30', end: '2027-06-08T17:00' }]}
+        month="2027-06"
+        locale="en-US"
+      />,
+    )
+    for (const [name, out] of Object.entries({ ...wave7, twelveHour, events }))
+      expect(out, name).not.toMatch(/[\u2009\u202f]/)
+  })
+
   it('renders every new part to HTML without throwing', () => {
     for (const [name, out] of Object.entries(wave7)) expect(out.length, name).toBeGreaterThan(20)
   })
@@ -1022,7 +1037,7 @@ describe('wave 7 on the server', () => {
       expect(out).not.toContain('role="grid"')
     }
     expect(wave7.calendar).toContain('March 2027')
-    expect(wave7.rangeCalendar).toMatch(/June.+July 2027/)
+    expect(wave7.rangeCalendar).toContain('June – July 2027')
     // the picker's calendar is not in the page until it opens
     expect(wave7.datePicker).not.toContain('role="grid"')
     expect(wave7.timeSlots).toContain('value="09:00"')

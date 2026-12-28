@@ -6,7 +6,6 @@ import {
   DateInput,
   DatePicker as RACDatePicker,
   DateRangePicker as RACDateRangePicker,
-  DateSegment,
   Group,
   I18nProvider,
   RangeCalendar as RACRangeCalendar,
@@ -32,13 +31,7 @@ import {
   type Unavailable,
 } from './calendar-parts.js'
 import type { DateRange } from './Calendar.js'
-import {
-  IsoInput,
-  dateInputStyles,
-  segmentStyles,
-  useIsoDateProps,
-  type IsoValueProps,
-} from './field-parts.js'
+import { IsoInput, dateInputStyles, Segment, useIsoDateProps, type IsoValueProps } from './field-parts.js'
 import { readDate, writeDate, type Granularity } from './values.js'
 
 type Replaced =
@@ -135,7 +128,7 @@ export function DatePicker({
             {label ? <FieldLabel isRequired={props.isRequired}>{label}</FieldLabel> : null}
             <Group data-slot="date-input" className={groupStyles}>
               <DateInput className="flex min-w-0 flex-1 flex-wrap items-center py-1">
-                {(segment) => <DateSegment segment={segment} className={segmentStyles} />}
+                {(segment) => <Segment segment={segment} />}
               </DateInput>
               <Button aria-label={calendarLabel} className={triggerStyles}>
                 <CalendarIcon />
@@ -219,7 +212,7 @@ export function DateRangePicker({
   const [month] = useState(() => firstMonth(today, minValue))
   const segments = (slot: 'start' | 'end') => (
     <DateInput slot={slot} className="flex flex-wrap items-center">
-      {(segment) => <DateSegment segment={segment} className={segmentStyles} />}
+      {(segment) => <Segment segment={segment} />}
     </DateInput>
   )
   return (

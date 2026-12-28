@@ -21,6 +21,7 @@ import {
 import { useHydrated } from '../lib/hydrated.js'
 import { TimeSlots, type Slot, type TimeSlotsLabels } from '../dates/TimeSlots.js'
 import { readDate, todayIn, writeDate } from '../dates/values.js'
+import { DateText } from '../lib/date-text.js'
 
 type Field = 'name' | 'email' | 'note' | 'date' | 'time'
 type TextFieldName = 'name' | 'email' | 'note'
@@ -182,7 +183,7 @@ export function Booking({
     }
   }
 
-  const day = new Intl.DateTimeFormat(locale, {
+  const day = new DateText(locale, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

@@ -16,6 +16,7 @@ import {
 } from '../dates/calendar-parts.js'
 import { useHydrated } from '../lib/hydrated.js'
 import { readDate, writeDate } from '../dates/values.js'
+import { DateText } from '../lib/date-text.js'
 
 export type EventCalendarLabels = {
   /** "2 events": in the month's description for screen readers and in the picked day's line. */
@@ -113,8 +114,8 @@ export function EventCalendar({
   const descriptionId = useId()
   const count = labels?.count ?? countLabel
 
-  const dayFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' })
-  const longDay = new Intl.DateTimeFormat(locale, {
+  const dayFormat = new DateText(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' })
+  const longDay = new DateText(locale, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

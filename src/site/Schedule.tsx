@@ -5,6 +5,7 @@ import { focusRing } from '../lib/compose.js'
 import { warnOnce } from '../lib/warn.js'
 import { readMoment } from './dates.js'
 import { ZoneNote } from './ZoneNote.js'
+import { DateText } from '../lib/date-text.js'
 
 export type ScheduleTrack = {
   id: string
@@ -107,8 +108,8 @@ export function Schedule({
   labels,
   className,
 }: ScheduleProps) {
-  const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
-  const dayName = new Intl.DateTimeFormat(locale, {
+  const time = new DateText(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
+  const dayName = new DateText(locale, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

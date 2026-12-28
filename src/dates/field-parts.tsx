@@ -4,8 +4,9 @@
   defaultValue, onChange and the bounds, and the hidden input that puts the ISO string in the
   form's data (React Aria's own sends '10:00:00'; ours sends what onChange gives, '10:00').
 */
-import { useMemo, useState } from 'react'
-import type { DateValue } from 'react-aria-components'
+import { useMemo, useState, type ComponentProps } from 'react'
+import { DateSegment, type DateValue } from 'react-aria-components'
+import { plainSpaces } from '../lib/date-text.js'
 import { isMoment, readDate, readValue, writeValue, type Granularity } from './values.js'
 
 /** The frame round the segments: the TextField look, its ring while a segment has focus. */
@@ -24,6 +25,16 @@ export const segmentStyles = [
   'data-[type=literal]:px-0',
   'data-focused:bg-action data-focused:text-action-ink',
 ].join(' ')
+
+/**
+  One segment. A literal (":", "/", the space before "PM") is written with plain spaces: Node's ICU
+  puts a narrow no-break space before "PM" where Chromium puts a plain one, and the server's text
+  must match the browser's (see lib/date-text.ts).
+*/
+export function Segment({ segment }: { segment: ComponentProps<typeof DateSegment>['segment'] }) {
+  const shown = segment.type === 'literal' ? { ...segment, text: plainSpaces(segment.text) } : segment
+  return <DateSegment segment={shown} className={segmentStyles} />
+}
 
 export type IsoValueProps = {
   value?: string | null

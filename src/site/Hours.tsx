@@ -11,6 +11,7 @@ import {
   type TimeRange,
   type Week,
 } from './opening-hours.js'
+import { DateText } from '../lib/date-text.js'
 
 export type HoursLabels = {
   /** The table's caption, for screen readers. */
@@ -80,16 +81,14 @@ export const HOURS_LABELS = {
 const MONDAY = Date.UTC(2024, 0, 1) // a Monday, for naming the days
 function dayName(day: DayKey, locale: string, weekday: 'long' | 'short' = 'long') {
   const index = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].indexOf(day)
-  return new Intl.DateTimeFormat(locale, { weekday, timeZone: 'UTC' }).format(MONDAY + index * 86_400_000)
+  return new DateText(locale, { weekday, timeZone: 'UTC' }).format(MONDAY + index * 86_400_000)
 }
 export function timeText(time: string, locale: string) {
   const [h = 0, m = 0] = time.split(':').map(Number)
   // a 24-hour clock reads 08:00; a 12-hour one 8:00 AM
   const cycle = new Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions().hourCycle
   const hour = cycle === 'h23' || cycle === 'h24' ? '2-digit' : 'numeric'
-  return new Intl.DateTimeFormat(locale, { hour, minute: '2-digit', timeZone: 'UTC' }).format(
-    Date.UTC(2024, 0, 1, h, m),
-  )
+  return new DateText(locale, { hour, minute: '2-digit', timeZone: 'UTC' }).format(Date.UTC(2024, 0, 1, h, m))
 }
 export function rangeText(ranges: TimeRange[], locale: string, closed: string) {
   return ranges.length
@@ -170,7 +169,7 @@ export function Hours({
             {soon.map((s) => (
               <li key={s.date} className="flex justify-between gap-4 border-b border-line py-2 text-body">
                 <span>
-                  {new Intl.DateTimeFormat(locale, {
+                  {new DateText(locale, {
                     weekday: 'short',
                     day: 'numeric',
                     month: 'short',

@@ -5,6 +5,7 @@ import {
   toCalendarDate,
   type CalendarDate,
 } from '@internationalized/date'
+import { DateText } from '../../lib/date-text.js'
 
 export interface Day {
   /** Midnight of the day, in the zone (epoch ms). */
@@ -45,6 +46,6 @@ export function daysBetween(from: number, to: number, zone: string, locale: stri
 
 /** The locale's short weekday names, from its first day of the week. */
 export function weekdayNames(locale: string, zone: string, weekStart: number): string[] {
-  const f = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: zone })
+  const f = new DateText(locale, { weekday: 'short', timeZone: zone })
   return Array.from({ length: 7 }, (_, i) => f.format(new Date(weekStart + i * 864e5 + 12 * 36e5)))
 }

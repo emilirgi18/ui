@@ -1,6 +1,7 @@
 import type { TimeUnit } from './time.js'
 import { parts } from './time.js'
 import type { NumberFormat, XFormat, XValue } from './types.js'
+import { DateText } from '../../lib/date-text.js'
 
 const numbers = new Map<string, Intl.NumberFormat>()
 const dates = new Map<string, Intl.DateTimeFormat>()
@@ -29,12 +30,12 @@ function df(locale: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeF
   let f = dates.get(key)
   if (!f) {
     try {
-      f = new Intl.DateTimeFormat(locale, options)
+      f = new DateText(locale, options)
     } catch {
       try {
-        f = new Intl.DateTimeFormat(locale, { timeZone: options.timeZone })
+        f = new DateText(locale, { timeZone: options.timeZone })
       } catch {
-        f = new Intl.DateTimeFormat()
+        f = new DateText()
       }
     }
     dates.set(key, f)
