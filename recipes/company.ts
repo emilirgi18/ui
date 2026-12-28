@@ -28,24 +28,33 @@ export const company = {
   copyright: '© 2026 Fernlow',
 } as const
 
+/**
+ * Where the site's pages live: '' when they sit at your domain's root, as here, or a folder
+ * (`'/company'`) when they sit under one. Every address the recipes write is built from it.
+ */
+export const base = ''
+
+/** A page's address on this site, from its path (`'/press'`). */
+export const sitePath = (path: string) => `${base}${path}`
+
 /** The site's pages, as the header, footer, breadcrumbs and sitemap link them. */
 export const pages = {
-  home: { label: 'Home', href: '/' },
-  pricing: { label: 'Pricing', href: '/pricing' },
-  calculator: { label: 'Pricing calculator', href: '/pricing/calculator' },
-  integrations: { label: 'Integrations', href: '/integrations' },
-  trust: { label: 'Trust and data', href: '/trust' },
-  classes: { label: 'Fernlow Classes', href: '/classes' },
-  services: { label: 'Setup help', href: '/services' },
-  about: { label: 'About', href: '/about' },
-  press: { label: 'Press', href: '/press' },
-  jobs: { label: 'Jobs', href: '/jobs' },
-  customers: { label: 'Customers', href: '/customers' },
-  journal: { label: 'Journal', href: '/journal' },
-  search: { label: 'Search', href: '/search' },
-  accessibility: { label: 'Accessibility', href: '/accessibility' },
-  sitemap: { label: 'Sitemap', href: '/sitemap' },
-  start: { label: 'Start a free month', href: '/start' },
+  home: { label: 'Home', href: base || '/' },
+  pricing: { label: 'Pricing', href: sitePath('/pricing') },
+  calculator: { label: 'Pricing calculator', href: sitePath('/pricing/calculator') },
+  integrations: { label: 'Integrations', href: sitePath('/integrations') },
+  trust: { label: 'Trust and data', href: sitePath('/trust') },
+  classes: { label: 'Fernlow Classes', href: sitePath('/classes') },
+  services: { label: 'Setup help', href: sitePath('/services') },
+  about: { label: 'About', href: sitePath('/about') },
+  press: { label: 'Press', href: sitePath('/press') },
+  jobs: { label: 'Jobs', href: sitePath('/jobs') },
+  customers: { label: 'Customers', href: sitePath('/customers') },
+  journal: { label: 'Journal', href: sitePath('/journal') },
+  search: { label: 'Search', href: sitePath('/search') },
+  accessibility: { label: 'Accessibility', href: sitePath('/accessibility') },
+  sitemap: { label: 'Sitemap', href: sitePath('/sitemap') },
+  start: { label: 'Start a free month', href: sitePath('/start') },
 } as const
 
 export type PageKey = keyof typeof pages

@@ -175,6 +175,16 @@ describe('the recipe files', () => {
     }
   })
 
+  it('build every address of the site from base, so pages under a folder need one edit', () => {
+    for (const file of files.filter(
+      (file) => !file.endsWith('.test.tsx') && !file.endsWith('.stories.tsx'),
+    )) {
+      // code only: the notes at the top name paths in backticks
+      const code = read(file).replace(/\/\*[\s\S]*?\*\//g, '')
+      expect(code, file).not.toMatch(/(href|action|older)(=|: | = )["'`{]*\/[a-z]/)
+    }
+  })
+
   it('cover every page file', () => {
     const pageFiles = files.filter((file) => read(file).match(/^export function (?!SitePage\()\w+Page\(/m))
     expect(pageFiles.sort()).toEqual(recipes.map((recipe) => recipe.file).sort())

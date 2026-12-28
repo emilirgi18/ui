@@ -4,7 +4,9 @@
   company's name or logo is used; put your real integrations, with their owners' permission for
   any logo.
   Parts: Heading, Text, TagFilter, FeatureGrid, Mark (the package has no icon set).
-  Bring along: company.ts, shell.tsx. Server-safe (TagFilter is a client part given links).
+  Bring along: company.ts, shell.tsx. Server-safe (TagFilter is a client part given links). Each
+  card links to the integration's own page (`/integrations/<id>`, ten of them), which no recipe
+  makes: write them, or drop the cards' links.
 */
 import { Heading, Mark, Text, Wrap } from '@emilirgi/ui'
 import { FeatureGrid, TagFilter } from '@emilirgi/ui/site'

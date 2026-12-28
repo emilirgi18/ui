@@ -1,14 +1,16 @@
 /*
   Services: paid setup help beside the product. What it is, how it runs, what it costs, questions.
   Parts: CentredHero, Section, SectionHead, Steps, Pricing, FAQ, ActionBand.
-  Bring along: company.ts, shell.tsx. Server-safe.
+  Bring along: company.ts, shell.tsx. Server-safe. Its buttons go to a booking page no recipe makes
+  (`/services/book`, with `?service=` for a move or training): write it, or point them at your
+  Booking page.
 */
 import { ButtonLink, ButtonRow } from '@emilirgi/ui'
 import { ActionBand, CentredHero, FAQ, Pricing, Section, SectionHead, Steps } from '@emilirgi/ui/site'
-import { company, pages } from './company'
+import { company, pages, sitePath } from './company'
 import { SitePage } from './shell'
 
-const book = { label: 'Book a setup call', href: '/services/book' }
+const book = { label: 'Book a setup call', href: sitePath('/services/book') }
 
 const steps = [
   {
@@ -50,7 +52,7 @@ const services = [
     period: 'once',
     description: 'We do the move and check it with you.',
     features: ['Clients and their notes', 'Classes and prices', 'Open invoices', 'A copy to check first'],
-    action: { label: 'Ask for a move', href: '/services/book?service=move' },
+    action: { label: 'Ask for a move', href: sitePath('/services/book?service=move') },
     highlight: 'Most studios start here',
   },
   {
@@ -60,7 +62,7 @@ const services = [
     period: 'once, up to 8 people',
     description: 'An hour on your own studio, online or in Lindmere.',
     features: ['Bookings and waiting lists', 'Invoices and reminders', 'Reports for your accountant'],
-    action: { label: 'Book training', href: '/services/book?service=train' },
+    action: { label: 'Book training', href: sitePath('/services/book?service=train') },
   },
 ]
 

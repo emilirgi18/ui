@@ -7,6 +7,7 @@
 */
 import { Badge } from '@emilirgi/ui'
 import { AppFrame, CentredHero, SignupForm } from '@emilirgi/ui/site'
+import { sitePath } from './company'
 import { Receipt, ReceiptLine } from './receipt'
 import { SitePage } from './shell'
 
@@ -50,7 +51,7 @@ function CoursePreview() {
   )
 }
 
-export function ComingSoonPage({ action = '/classes/notify', message }: ComingSoonPageProps) {
+export function ComingSoonPage({ action = sitePath('/classes/notify'), message }: ComingSoonPageProps) {
   return (
     <SitePage>
       <CentredHero

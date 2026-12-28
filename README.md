@@ -1105,6 +1105,10 @@ and tested on every check. They are not in the package: copy one and change the 
 - **What to bring along.** Each page says at its top. Most need `company.ts` (the facts, the plans
   and the price rule) and `shell.tsx` (`SiteHeader`, `PageTop` with the trail on pages without a
   hero, `SiteFooter`); the prices use `receipt.tsx`. In Next.js the shell belongs in your root layout.
+- **Where the pages live.** Every address the recipes write is built from `base` in `company.ts`
+  (`sitePath('/press')`): `''` at your domain's root, `'/company'` for pages under a folder. A page's
+  note also lists the pages it links to that no recipe makes (the journal posts, the press releases,
+  an integration's own page, the services' booking page): write them, or drop those links.
 - **The quotes, figures, press mentions and customers are invented,** in `company.ts` under a comment
   that says so. Replace them with your own, or leave them out; never publish them.
 - **What the package does not have: an icon set.** The integrations page marks each tool with a

@@ -15,15 +15,15 @@ import {
   Wrap,
 } from '@emilirgi/ui'
 import { Prose } from '@emilirgi/ui/site'
-import { company, pages } from './company'
+import { company, pages, sitePath } from './company'
 import { SitePage } from './shell'
 
 export const job = {
   id: 'support-engineer',
   title: 'Support engineer',
   line: 'Varsby or remote in the EU · 32 hours a week',
-  href: '/jobs/support-engineer',
-  apply: '/jobs/support-engineer/apply',
+  href: sitePath('/jobs/support-engineer'),
+  apply: sitePath('/jobs/support-engineer/apply'),
 } as const
 
 export function JobPage() {

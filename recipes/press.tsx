@@ -2,18 +2,20 @@
   Press: the facts a writer checks, the releases, the press kit, who to call. The mentions are
   sample content: list only the places that wrote about you.
   Parts: Heading, Text, FigureBand, ButtonLink, PostList, LogoRow, ContactDetails.
-  Bring along: company.ts, shell.tsx. Server-safe.
+  Bring along: company.ts, shell.tsx. Server-safe. It links to pages no recipe makes, for you to
+  write or drop: the three releases (`/press/deposits`, `/press/varsby`, `/press/booking-pages`)
+  and the press kit's file (`/press/fernlow-press-kit.zip`).
 */
 import { ButtonLink, ButtonRow, Col, Grid, Heading, Text, Wrap } from '@emilirgi/ui'
 import { ContactDetails, FigureBand, LogoRow, PostList, type Post } from '@emilirgi/ui/site'
-import { company, pages, people, sample } from './company'
+import { company, pages, people, sample, sitePath } from './company'
 import { SitePage } from './shell'
 
 const releases: Post[] = [
   {
     id: 'deposits',
     title: 'Fernlow adds deposits and waiting lists for classes',
-    href: '/press/deposits',
+    href: sitePath('/press/deposits'),
     date: '2026-09-15',
     excerpt:
       'Studios can take a deposit when a class is booked and offer a cancelled place to the next person.',
@@ -21,14 +23,14 @@ const releases: Post[] = [
   {
     id: 'varsby',
     title: 'Fernlow opens a second office, in Varsby',
-    href: '/press/varsby',
+    href: sitePath('/press/varsby'),
     date: '2024-03-04',
     excerpt: 'Support and finance move to Mill Row, closer to the studios in the south.',
   },
   {
     id: 'booking-pages',
     title: 'Booking pages: a link clients pick a slot from',
-    href: '/press/booking-pages',
+    href: sitePath('/press/booking-pages'),
     date: '2022-05-10',
     excerpt: 'One link in a bio or an email shows a studio’s free times and takes the booking.',
   },
@@ -71,7 +73,7 @@ export function PressPage() {
                 Logos, product screens and photographs of the team, with their credits.
               </Text>
               <ButtonRow className="mt-5">
-                <ButtonLink href="/press/fernlow-press-kit.zip" variant="secondary">
+                <ButtonLink href={sitePath('/press/fernlow-press-kit.zip')} variant="secondary">
                   Download the press kit
                 </ButtonLink>
               </ButtonRow>

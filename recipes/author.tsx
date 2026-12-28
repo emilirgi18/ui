@@ -1,12 +1,14 @@
 /*
   Author page: one writer, who they are, and their posts, newest first.
   Parts: Avatar, Heading, Text, PostList, ButtonLink.
-  Bring along: company.ts, shell.tsx. Server-safe.
+  Bring along: company.ts, shell.tsx. Server-safe. It links to pages no recipe makes, for you to
+  write or drop: the four posts (`/journal/one-room`, `/journal/first-reminder`,
+  `/journal/waiting-lists`, `/journal/spreadsheets`).
   Wire it: pass the author and their posts from your content; "Older posts" is a link to page 2.
 */
 import { Avatar, ButtonLink, ButtonRow, Heading, Text, Wrap } from '@emilirgi/ui'
 import { PostList, type Post } from '@emilirgi/ui/site'
-import { pages, people } from './company'
+import { pages, people, sitePath } from './company'
 import { SitePage } from './shell'
 
 export type AuthorPageProps = {
@@ -21,7 +23,7 @@ const samplePosts: Post[] = [
   {
     id: 'one-room',
     title: 'How we price for studios with one room',
-    href: '/journal/one-room',
+    href: sitePath('/journal/one-room'),
     date: '2026-11-18',
     tag: 'Pricing',
     excerpt:
@@ -30,7 +32,7 @@ const samplePosts: Post[] = [
   {
     id: 'first-reminder',
     title: 'Why the first reminder goes out on day seven',
-    href: '/journal/first-reminder',
+    href: sitePath('/journal/first-reminder'),
     date: '2026-10-02',
     tag: 'Invoices',
     excerpt: 'Earlier felt pushy to the studios we asked; later, and the class had been forgotten.',
@@ -38,7 +40,7 @@ const samplePosts: Post[] = [
   {
     id: 'waiting-lists',
     title: 'Waiting lists that fill the place themselves',
-    href: '/journal/waiting-lists',
+    href: sitePath('/journal/waiting-lists'),
     date: '2026-08-21',
     tag: 'Bookings',
     excerpt: 'When someone cancels, the next person gets a link and a day to take the place.',
@@ -46,7 +48,7 @@ const samplePosts: Post[] = [
   {
     id: 'spreadsheets',
     title: 'What we learned moving studios off spreadsheets',
-    href: '/journal/spreadsheets',
+    href: sitePath('/journal/spreadsheets'),
     date: '2026-06-09',
     tag: 'Setup',
     excerpt: 'The hardest column is always notes. Here is how we keep them.',
@@ -62,10 +64,12 @@ export function AuthorPage({
       'Ines ran Clayhouse, a ceramics studio in Lindmere, for six years before she started Fernlow. She writes about pricing, getting paid, and what small studios need from software.',
   },
   posts = samplePosts,
-  older = '/journal/authors/ines?page=2',
+  older = sitePath('/journal/authors/ines?page=2'),
 }: AuthorPageProps) {
   return (
-    <SitePage trail={[pages.journal, { label: author.name, href: `/journal/authors/${author.id}` }]}>
+    <SitePage
+      trail={[pages.journal, { label: author.name, href: sitePath(`/journal/authors/${author.id}`) }]}
+    >
       <Wrap className="pt-8 pb-24">
         <div className="flex items-center gap-5">
           <Avatar name={author.name} size="lg" decorative />

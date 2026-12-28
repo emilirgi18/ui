@@ -2,13 +2,15 @@
   Search results: the site's search with the query kept, the hits, the pages; and the answer when
   nothing is found.
   Parts: SiteSearch, SearchResults, Pagination, Heading.
-  Bring along: company.ts, shell.tsx. Server-safe: Pagination takes its links as a pattern.
+  Bring along: company.ts, shell.tsx. Server-safe: Pagination takes its links as a pattern. The
+  sample hits link to pages no recipe makes: a journal post (`/journal/first-reminder`) and two help
+  articles (`/help/reminders`, `/help/reminder-email`).
   Wire it: read `q` and `page` from the URL, query your index, pass `hits` and `total`. SiteSearch
-  posts `q` to `/search` with or without a script.
+  posts `q` to the search page (`pages.search`) with or without a script.
 */
 import { Heading, Pagination, TextLink, Wrap } from '@emilirgi/ui'
 import { SearchResults, SiteSearch, type SearchHit } from '@emilirgi/ui/site'
-import { pages } from './company'
+import { pages, sitePath } from './company'
 import { SitePage } from './shell'
 
 export type SearchResultsPageProps = {
@@ -22,27 +24,27 @@ export type SearchResultsPageProps = {
 const sampleHits: SearchHit[] = [
   {
     title: 'Why the first reminder goes out on day seven',
-    href: '/journal/first-reminder',
+    href: sitePath('/journal/first-reminder'),
     path: 'Journal',
     excerpt:
       'Most late invoices are paid within two days of a reminder. We send the first one a week after the due date and the second a week later.',
   },
   {
     title: 'Change when reminders go out',
-    href: '/help/reminders',
+    href: sitePath('/help/reminders'),
     path: 'Help › Invoices',
     excerpt: 'Pick the days for the first and second reminder, or turn reminders off for one client.',
   },
   {
     title: 'Pricing calculator',
-    href: '/pricing/calculator',
+    href: sitePath('/pricing/calculator'),
     path: 'Pricing',
     excerpt:
       'Every plan includes invoices, reminders and booking pages. Work out the month from your team and your bookings.',
   },
   {
     title: 'What a client sees in a reminder',
-    href: '/help/reminder-email',
+    href: sitePath('/help/reminder-email'),
     path: 'Help › Invoices',
     excerpt:
       'The invoice, what is owed, a link to pay, and your studio’s name as the sender. No Fernlow branding on paid plans.',
@@ -74,7 +76,7 @@ export function SearchResultsPage({
               <Pagination
                 page={page}
                 totalPages={totalPages}
-                href={`/search?q=${encodeURIComponent(query)}&page={page}`}
+                href={`${pages.search.href}?q=${encodeURIComponent(query)}&page={page}`}
               />
             ) : null
           }
