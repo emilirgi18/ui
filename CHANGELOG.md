@@ -1,5 +1,109 @@
 # @emilirgi/ui
 
+## 0.5.1
+
+### Patch Changes
+
+- bfdf848: AnnouncementBar is an `<aside>` named "Announcement" (the new `label` prop), so its line is no
+  longer outside every landmark. A line too long for the screen now cuts only its text: the link
+  keeps its whole label after it, 44px to a finger, where before it was cut away with the text on a
+  phone. The doc gives the length that fits: about 45 characters, the link's label included, at
+  390px. Found by the docs site.
+- 09e0ed9: AppShell keeps the page's state when its `inspector` comes or goes. It wrapped its tree in the
+  inspector's provider only while an inspector was set, so the tree changed shape and React remounted
+  the page under it: a selection made by the click that opened the inspector was lost. Found by the
+  docs site.
+- e240c31: site.css has a `below-header` class: the room under the fixed SiteHeader (and an AnnouncementBar),
+  plus the gap a hero keeps. `Section`, `PageTop` and the heroes keep that room themselves; a page that
+  starts with `DocsLayout`, `HelpHome` or `ProductHeader` gives its first block the class, so the
+  header no longer covers its top. The three parts' docs and the README say so. Found by the docs site.
+- 6f9447d: Chart axes: a compact axis (from 10,000) sets `minimumFractionDigits: 0` beside its maximum of 1. A
+  currency's own minimum of 2 was capped to 1 on Node ("€200.0K") and dropped in Chromium ("€200K"),
+  so a server-rendered chart's ticks differed from the browser's and React threw #418; an app's own
+  minimum above 1 no longer throws. Found by the docs site.
+- dd53b6d: DataTable with `height` or `resizableColumns`: where React Aria sets the column widths, a column is
+  at least 128px unless its `minWidth` says otherwise. Before, a phone squeezed the columns to 75px
+  (64px when resizable), and labels and words ran into the next column. A table too wide for its box
+  scrolls sideways in it, as a plain table does. In such a column a word too long for its cell now
+  breaks, and a header label too long for its column ends in an ellipsis beside its sort arrow,
+  keeping its whole name for a screen reader. A plain Table is unchanged. Found on the docs site's
+  orders page.
+- 3538626: DataTable: a resizable column's handle is named from `labels.resizer` ("Width"), so a screen reader
+  hears "Width Customer" on the handle and "Customer Width" in the header, in the app's language.
+  Before, both carried React Aria's own word, "Resizer". Found by the docs site.
+- b74454b: DataTable with `height`: the header that stays on top is solid, so the rows no longer show through
+  it as they scroll under, and its labels sit in the middle of the row with the line under them, as
+  in a table without `height`. Before, the header's ground and line were a 1px strip above the labels,
+  and the labels sat at the top. A Table in a React Aria Virtualizer gets the same: TableHeader fills
+  its box and Column centres its label. Found on the docs site's orders page.
+- d51e232: DateField, TimeField and the date pickers: each segment is at least 24px wide, its digits centred.
+  A one-digit hour was 13px wide, under WCAG 2.2's 24px target size (2.5.8). Found by the docs site.
+- 8a1bd72: A field's error follows the typing once it is shown: TextField, TextArea, PasswordField,
+  OneTimeCode, ColorField, SearchField, SignupForm and InviteForm re-check the value on each keystroke
+  while they show an error, so it goes as soon as the value passes. Before, it went only when the field
+  was left: a press on Send left it, the button moved up before the press ended, and the first click
+  did nothing (ContactForm, the sign-in and sign-up forms, InviteForm, Booking). Found by the docs
+  site.
+- f754b7a: BottomNav and PageHeader mark the right item in an app that routes by hash: a `currentHref` of
+  `#/orders/123` is read as the path `/orders/123`, and items' hrefs as `#/orders`. Before, everything
+  after `#` was dropped, so every hash route marked the first item (Home, All). Found by the docs site.
+- da10822: Heatmap: the readout and its live announcement name the cell's row as well as its column ("2024,
+  Feb: Difference -21 mm"), so moving down a column reads more than a new number. The heading comes
+  from a new chart label, `cell` ("{row}, {column}"). CalendarHeatmap, which already names the whole
+  day, is unchanged. Found by the docs site.
+- 7542372: Charts: a horizontal chart's value axis no longer runs its words together on a narrow screen. Once
+  the width is measured, the words that would touch are dropped, keeping the first and the last (the
+  grid lines stay); when even those two would touch, only the last stays. Before, the floor of two
+  ticks still gave three ("0 2,000 4,000" in a 390px funnel). Found by the docs site.
+- 001eb5b: Doc comments for the 15 parts that had none (Heading, FieldLabel, PopoverArrow, MenuItem,
+  MenuSeparator, TabList, Tab, TabPanel, TableHeader, TableBody, Column, Row, Cell, RuledRow and
+  TagFilter, whose comment sat above a helper) and for `chartLabels`, so an editor's hover and a
+  generated props page say what each is for. The doc comments still missing from single props come
+  later. Found by the docs site.
+- 523bb4e: Dates and times hydrate: every date and time the package writes (date and time fields, the
+  calendars' titles, TimeSlots, the site entry's events, schedule, hours and booking, the charts' date
+  labels) writes the narrow no-break and thin spaces (U+202F, U+2009) that Node's ICU puts before "PM"
+  and round a range's dash as plain spaces, as Chromium does. The server's text now matches the
+  browser's, and React no longer reports a hydration mismatch (#418) on pages with a 12-hour time or a
+  two-month calendar. Found by the docs site.
+- 2f3fa67: README: the install example's form is a `Stack` (its button no longer touches the field) and stops
+  the browser's own submit, so sending closes the dialog in place instead of reloading the page and
+  losing focus. Found by the docs site's install test on 0.5.0.
+- 642bedb: Recipes (in the repository, not the package): every address they write is built from one `base` in
+  `company.ts` with `sitePath()`, so a site that keeps its pages under a folder edits one line, not 37.
+  Each recipe's note lists the pages it links to that no recipe makes (the journal posts, the press
+  releases and kit, an integration's own page, the services' booking page), and the README says both.
+  Found by the docs site.
+- 1225d1a: The pure helpers work on the server: `cleanCode`, `checkFiles`, `acceptsFile`, `formatFileSize`,
+  `normalizeHex`, `fieldStyles`, `inputStyles`, `initials` and `pageRange` now come from modules
+  without `"use client"`. Before, a server function or Server Component that called one got a client
+  reference and failed ("Attempted to call cleanCode() from the server"), though the README cleans a
+  code on the server with `cleanCode`. The build now checks that every helper an entry exports can
+  run on the server. Found by the docs site.
+- d83dbee: README: the highlighted-code example takes Shiki's `github-light-default` and `github-dark-default`.
+  Over the docs site's examples their colours keep 4.5:1 on CodeBlock's grounds, where `github-light`'s
+  orange and red fall to 3:1 and `github-dark`'s comments to 2.8:1. The CodeBlocks story's fixture
+  uses the same pair. Found by the docs site.
+- d949cbf: The package ships its `CHANGELOG.md`, so a site or an app can show the notes of the version it
+  installed (from `node_modules/@emilirgi/ui/CHANGELOG.md`). npm 7 and later no longer add a changelog
+  by themselves. Found by the docs site.
+- d731cf1: Table's doc and the README say to build a long table in a client component, its rows from
+  TableBody's `items`. Rows written in a Server Component stream to the browser in parts, and React
+  Aria's collection holds only the rows that have arrived: a 51-row table on the docs site lost its
+  rows after the 33rd and failed to hydrate. Found by the docs site.
+- 46dfeb2: Links that stand alone inside parts are 44px to a finger, as the touch guide asks: SearchResults'
+  titles, EventList's (and so EventCalendar's) titles, Cart's line names, ProfileCard's linked name,
+  ArticleHeader's tag and author, and the trust recipe's status link. Pricing's Monthly and Yearly
+  choice is 44px tall on a touch screen (it was 40px), and a PageHeader tab is 24px wide at least and
+  44px to a finger ("All" was 18px). Found by the docs site.
+- ef5fdc4: Alert, Callout and StatusBoard: the warning tint is 8%, as the other tones are. In dark mode the
+  secondary text on the 10% tint measured 4.46:1, under 4.5:1. `ui-contrast` now also checks text and
+  secondary text on every status tint, over both grounds, so a theme whose tints fail is caught. Found
+  by the docs site.
+- 3b86855: Wizard: after Next, a panel without a heading takes focus itself (with `tabindex="-1"`, out of the
+  Tab order). Before, focus fell to the page, since the Next button is disabled while `onNext` runs.
+  Found by the docs site.
+
 ## 0.5.0
 
 ### Minor Changes
