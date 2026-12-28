@@ -689,7 +689,10 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   DescriptionList keeps its own look and its term's and value's code take Prose's chip.
 - **Finding (docs, small):** Prose rendered unstyled until `@emilirgi/ui/site.css` was added. The
   README says so in its `/site` section, not in Install, so a reader who stops at Install and
-  then uses a `/site` part gets plain text. A line in Install would close it (patch, no code).
+  then uses a `/site` part gets plain text. Fixed in PR #20 (`1f0a709`, patch changeset, README
+  only; the skill and the docs site's Install page already named it): CI passed, Auto-fix on at
+  the owner's word, merged on "merge it when CI passes": `main` fast-forwarded
+  `4217d75..1f0a709`. Its Version PR (0.6.2) publishes it, on the owner's word.
 - **The site on 0.6.1** (site `d639b7f`, the held 0.6.0 commit amended before any push; pushed at
   the owner's word, "move the site and push it"): build 330 pages, 15 tests. Against the live
   site: the bar 4px (live 0), 64px or more above every band; the scan of 225 docs pages finds
