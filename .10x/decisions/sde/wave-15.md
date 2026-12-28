@@ -672,6 +672,24 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   checks follow focus a part moves itself. Under a loaded CPU the old check failed 2 runs in 40
   at line 109, the new one none in 40. CI passed; Auto-fix on at the owner's word; merged on
   "check it" after "merge it when CI passes": `main` fast-forwarded `00dce22..4217d75`.
+
+### The install test on 0.6.1 from npm (2026-12-28, the owner's word: "Yes, run the install test")
+
+- **As for 0.5.0:** the fresh Next.js 16.5.3 app of site commit `6b23060` (React 19.1, Tailwind
+  4.3, TypeScript 5.9) in a scratch folder; `npm install @emilirgi/ui@0.6.1` (10 s, 13 packages);
+  the README's stylesheet lines and its dialog example word for word; the README's skill link
+  (`.claude/skills/emilirgi-ui` to the package's `skill/`: SKILL.md and a 408-line parts.md);
+  `next build` 5 s. Added, for 0.6.x: a Server Component page with Prose around plain HTML and
+  a DescriptionList.
+- **Checked in Chromium, all 13 pass:** the button themed (the action colour, 44px, 8px corners);
+  the dialog opens, its field 44px; an empty email refused; a sent one closes it, focus back on
+  "Invite someone", no reload; no console errors (the bare app's missing favicon answered by the
+  check: create-next-app would add one). The server page arrives as HTML and, without
+  JavaScript, Prose styles it (h2 27px, code chips, TextLink's background underline); the
+  DescriptionList keeps its own look and its term's and value's code take Prose's chip.
+- **Finding (docs, small):** Prose rendered unstyled until `@emilirgi/ui/site.css` was added. The
+  README says so in its `/site` section, not in Install, so a reader who stops at Install and
+  then uses a `/site` part gets plain text. A line in Install would close it (patch, no code).
 - **The site on 0.6.1** (site `d639b7f`, the held 0.6.0 commit amended before any push; pushed at
   the owner's word, "move the site and push it"): build 330 pages, 15 tests. Against the live
   site: the bar 4px (live 0), 64px or more above every band; the scan of 225 docs pages finds
