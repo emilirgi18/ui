@@ -41,7 +41,7 @@ export function SaveBar({
   return (
     <>
       {/* always in the page, so the words are said when they appear (once, as dirty turns true) */}
-      <div role="status" className="sr-only">
+      <div data-slot="save-bar-status" role="status" className="sr-only">
         {dirty ? message : null}
       </div>
       <div

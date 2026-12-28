@@ -49,6 +49,7 @@ export function Card<T extends ElementType = 'div'>({
     <Tag
       data-slot="card"
       data-variant={variant}
+      data-prose-text=""
       className={cn(cardClasses(variant, padding), className)}
       {...props}
     />

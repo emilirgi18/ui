@@ -49,7 +49,14 @@ const LIST = {
 /** The row of a Tabs' tabs (a column when vertical), drawn in the Tabs' `variant`. */
 export function TabList<T extends object>({ className, ...props }: TabListProps<T>) {
   const variant = useContext(TabsVariantContext)
-  return <RACTabList data-variant={variant} {...props} className={composeClass(className, LIST[variant])} />
+  return (
+    <RACTabList
+      data-slot="tab-list"
+      data-variant={variant}
+      {...props}
+      className={composeClass(className, LIST[variant])}
+    />
+  )
 }
 
 const TAB = {
@@ -90,6 +97,8 @@ export function TabPanel({ className, ...props }: TabPanelProps) {
   return (
     <RACTabPanel
       {...props}
+      data-slot="tab-panel"
+      data-prose-text=""
       className={composeClass(className, cn('outline-none', focusRing, 'rounded-[4px]'))}
     />
   )

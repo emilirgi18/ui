@@ -115,7 +115,7 @@ export function SegmentedBar<R>({
   const summary = fillText(words.summary, { label, parts: drawn.map((p) => p.words).join(', ') })
 
   return (
-    <div className={cx('@container min-w-0', className)} data-segmented-bar="">
+    <div data-slot="segmented-bar" className={cx('@container min-w-0', className)} data-segmented-bar="">
       <svg role="img" aria-label={summary} width="100%" height={height} className="block overflow-visible">
         {drawn.map((p, i) => {
           const first = i === 0

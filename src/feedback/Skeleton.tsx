@@ -27,7 +27,7 @@ export function SkeletonText({
   className?: string
 }) {
   return (
-    <span className={cn('flex flex-col gap-2.5', className)} aria-hidden="true">
+    <span data-slot="skeleton-text" className={cn('flex flex-col gap-2.5', className)} aria-hidden="true">
       {Array.from({ length: lines }, (_, i) => (
         <Skeleton key={i} className={cn('h-3.5', i === lines - 1 && lines > 1 ? 'w-3/5' : 'w-full')} />
       ))}

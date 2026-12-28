@@ -71,6 +71,7 @@ export function AvatarGroup({
   const rest = items.length - shown.length
   return (
     <div
+      data-slot="avatar-group"
       role="group"
       aria-label={label}
       className={cn('flex items-center -space-x-2 [&>*]:ring-2 [&>*]:ring-bg', className)}

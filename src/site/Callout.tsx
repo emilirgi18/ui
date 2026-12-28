@@ -36,7 +36,11 @@ export function Callout({ tone = 'note', title, className, children, ...props }:
       <ToneIcon tone={look.tone} className="mt-[3px]" />
       <div className="min-w-0 flex-1">
         <p className="text-body font-medium">{title ?? look.title}</p>
-        {children ? <div className="mt-1 text-body [&>*+*]:mt-3">{children}</div> : null}
+        {children ? (
+          <div data-prose-text="" className="mt-1 text-body [&>*+*]:mt-3">
+            {children}
+          </div>
+        ) : null}
       </div>
     </aside>
   )

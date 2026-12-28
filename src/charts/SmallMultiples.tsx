@@ -125,7 +125,7 @@ export function SmallMultiples<R>({
   const legend = slots.map((s) => ({ key: s.key, label: s.label, bg: BG[s.slot] as string, swatch }))
 
   return (
-    <figure className={cx('min-w-0', className)} data-small-multiples="">
+    <figure data-slot="small-multiples" className={cx('min-w-0', className)} data-small-multiples="">
       <figcaption className="mb-3">
         <span className="block text-body font-semibold text-ink">{title}</span>
         {description && <span className="block text-small text-muted">{description}</span>}

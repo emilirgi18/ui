@@ -110,7 +110,7 @@ export function SiteFooter({
         ) : null}
       </div>
     ) : (
-      <div className="flex flex-col gap-10">
+      <div data-slot="footer-body" className="flex flex-col gap-10">
         {variant === 'visit' && visit ? (
           <Grid data-slot="footer-visit" className="gap-y-8 border-b border-line pb-10">
             <Col span={{ base: 12, lg: 7 }} className="flex flex-col items-start gap-6">

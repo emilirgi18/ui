@@ -104,6 +104,9 @@ read `node_modules/@emilirgi/ui/skill/parts.md` instead, which matches what is i
 - A part's look is a prop (`variant`, `size`, `density`, `tone`, `ground`), not new CSS.
   `className` merges with the part's own classes; use it for placement (margins, grid columns), not
   to restyle.
+- An article's HTML goes in `Prose`. Parts inside it keep their own look and the text they hold
+  takes Prose's, told apart by `data-slot` on a part's outer element: give one to a component of
+  your own that must keep its look inside `Prose`, and `data-prose-text` to its text box.
 - Motion comes from the package; `<html data-motion="off">` switches it off.
 
 ## Charts (`@emilirgi/ui/charts`)

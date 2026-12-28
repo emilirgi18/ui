@@ -95,7 +95,7 @@ export function Pagination({
   }
 
   return (
-    <nav aria-label={nav} className={className}>
+    <nav data-slot="pagination" aria-label={nav} className={className}>
       <ul className="flex flex-wrap items-center gap-1">
         <li>
           {item(page - 1, <ChevronRightIcon className="size-4 rotate-180" />, {

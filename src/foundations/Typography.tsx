@@ -43,7 +43,11 @@ const DEFAULT_SIZE: Record<HeadingProps['level'], HeadingSize> = {
 export function Heading({ level, size, quiet, className, children, ...props }: HeadingProps) {
   const Tag = `h${level}` as ElementType
   return (
-    <Tag className={cn('text-ink', HEADING_SIZE[size ?? DEFAULT_SIZE[level]], className)} {...props}>
+    <Tag
+      data-slot="heading"
+      className={cn('text-ink', HEADING_SIZE[size ?? DEFAULT_SIZE[level]], className)}
+      {...props}
+    >
       {children}
       {quiet ? (
         <>
@@ -79,7 +83,13 @@ export function Text<T extends ElementType = 'p'>({
   ...props
 }: TextProps<T>) {
   const Tag = (as ?? 'p') as ElementType
-  return <Tag className={cn(TEXT_SIZE[size], TONE[tone], measure && 'max-w-[62ch]', className)} {...props} />
+  return (
+    <Tag
+      data-slot="text"
+      className={cn(TEXT_SIZE[size], TONE[tone], measure && 'max-w-[62ch]', className)}
+      {...props}
+    />
+  )
 }
 
 export type LabelProps<T extends ElementType = 'p'> = {
@@ -97,7 +107,7 @@ export function Label<T extends ElementType = 'p'>({
   ...props
 }: LabelProps<T>) {
   const Tag = (as ?? 'p') as ElementType
-  return <Tag className={cn('text-label font-medium', TONE[tone], className)} {...props} />
+  return <Tag data-slot="label" className={cn('text-label font-medium', TONE[tone], className)} {...props} />
 }
 
 /** Text only screen readers read. */
@@ -110,5 +120,5 @@ export function VisuallyHidden<T extends ElementType = 'span'>({
   as?: T
 } & Omit<ComponentProps<T>, 'as'>) {
   const Tag = (as ?? 'span') as ElementType
-  return <Tag className={cn('sr-only', className)} {...props} />
+  return <Tag data-slot="visually-hidden" className={cn('sr-only', className)} {...props} />
 }

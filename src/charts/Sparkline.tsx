@@ -74,6 +74,7 @@ export function Sparkline<R>({
   const lastIndex = values.reduce<number>((acc, v, i) => (v === null ? acc : i), -1)
   return (
     <svg
+      data-slot="sparkline"
       role="img"
       aria-label={name}
       width="100%"

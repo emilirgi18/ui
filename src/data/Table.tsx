@@ -141,7 +141,10 @@ export function Table({
 
   return (
     <TableExpandContext.Provider value={expand}>
-      <div className={cn('w-full overflow-x-auto rounded-box border border-line bg-surface', frameClassName)}>
+      <div
+        data-slot="table-frame"
+        className={cn('w-full overflow-x-auto rounded-box border border-line bg-surface', frameClassName)}
+      >
         <RACTable
           data-slot="table"
           data-density={density}

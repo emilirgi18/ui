@@ -23,7 +23,7 @@ export function Breadcrumbs<T extends object>({
   ...props
 }: BreadcrumbsProps<T>) {
   return (
-    <nav aria-label={ariaLabel}>
+    <nav data-slot="breadcrumbs" aria-label={ariaLabel}>
       <RACBreadcrumbs
         {...props}
         // on a touch screen wrapped rows sit 44px apart, so the links' touch areas never overlap

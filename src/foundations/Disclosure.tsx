@@ -67,7 +67,9 @@ export function Disclosure({
         </RACButton>
       </RACHeading>
       <RACDisclosurePanel data-slot="disclosure-panel" className={cn('text-body text-ink', panelClassName)}>
-        <div className="pb-5">{children}</div>
+        <div data-prose-text="" className="pb-5">
+          {children}
+        </div>
       </RACDisclosurePanel>
     </RACDisclosure>
   )

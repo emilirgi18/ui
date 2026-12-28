@@ -142,6 +142,7 @@ export function ToastRegion({
   const shown = items.slice(0, visible)
   return (
     <div
+      data-slot="toast-region"
       role="region"
       aria-label={label}
       className={cn(

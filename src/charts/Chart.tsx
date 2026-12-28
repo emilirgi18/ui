@@ -676,7 +676,12 @@ export function Chart<R>(props: ChartProps<R>) {
       : []
 
   return (
-    <figure className={cx('@container min-w-0', className)} aria-busy={pending || undefined} data-chart="">
+    <figure
+      data-slot="chart"
+      className={cx('@container min-w-0', className)}
+      aria-busy={pending || undefined}
+      data-chart=""
+    >
       <figcaption className={hideTitle ? 'sr-only' : 'mb-3'}>
         <span className="block text-body font-semibold text-ink">{title}</span>
         {description && <span className="block text-small text-muted">{description}</span>}

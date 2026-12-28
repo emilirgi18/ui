@@ -107,6 +107,7 @@ export function Dialog({
 export function DialogFooter({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
+      data-slot="dialog-footer"
       className={cn('mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end', className)}
       {...props}
     />

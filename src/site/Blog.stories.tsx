@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Alert } from '../feedback/Alert.js'
+import { Card, CardHeader } from '../data/Card.js'
+import { Breadcrumb, Breadcrumbs } from '../navigation/Breadcrumbs.js'
+import { Tab, TabList, TabPanel, Tabs } from '../navigation/Tabs.js'
 import { ButtonLink } from '../foundations/Button.js'
+import { Disclosure } from '../foundations/Disclosure.js'
+import { Callout } from './Callout.js'
+import { CodeBlock } from './CodeBlock.js'
 import { Col, Grid } from '../foundations/Grid.js'
 import { Mark } from '../foundations/Mark.js'
 import { ArticleHeader } from './ArticleHeader.js'
@@ -358,6 +365,73 @@ export const ProseWorstCases: Story = {
         <p className="text-muted">
           A class the site puts on an element inside wins over the box&apos;s rules: this paragraph is muted.
         </p>
+      </Prose>
+    </div>
+  ),
+}
+
+/**
+ * Parts in an article keep the look they have in an app: Prose styles its own elements and the text
+ * a part holds (a Callout's body, a TabPanel, a Card), never the part itself.
+ */
+export const ProseWithParts: Story = {
+  args: { posts },
+  render: () => (
+    <div className="wrap py-12">
+      <Prose>
+        <p>
+          Oil the board <a href="#oil">once a month</a>, and wipe it dry after each wash.
+        </p>
+        <ul>
+          <li>Warm water and a little soap</li>
+          <li>No dishwasher</li>
+        </ul>
+        <Breadcrumbs>
+          <Breadcrumb href="/">Home</Breadcrumb>
+          <Breadcrumb href="/care">Care</Breadcrumb>
+          <Breadcrumb>Oiling</Breadcrumb>
+        </Breadcrumbs>
+        <ButtonLink href="#shop">Buy the oil</ButtonLink>
+        <Callout title="Before the first use">
+          <p>
+            Oil it twice, a day apart: see <a href="#oil">how to oil</a>, and use <code>food-safe</code> oil.
+          </p>
+          <ul>
+            <li>A soft cloth</li>
+            <li>Ten minutes</li>
+          </ul>
+        </Callout>
+        <Alert title="Sold out">
+          <p>
+            The large board is back in March. <a href="#notify">Tell me when</a>.
+          </p>
+        </Alert>
+        <Disclosure title="Why oil and not wax?">
+          <p>
+            Oil soaks in; wax sits on top. <a href="#wax">More on wax</a>.
+          </p>
+        </Disclosure>
+        <Tabs>
+          <TabList aria-label="Oils">
+            <Tab id="linseed">Linseed</Tab>
+            <Tab id="mineral">Mineral</Tab>
+          </TabList>
+          <TabPanel id="linseed">
+            <p>
+              Dries hard in a week. <a href="#linseed">Where to buy it</a>.
+            </p>
+          </TabPanel>
+          <TabPanel id="mineral">
+            <p>Never dries, so oil more often.</p>
+          </TabPanel>
+        </Tabs>
+        <Card>
+          <CardHeader title="Care kit" />
+          <p>
+            Oil, a cloth and a brush. <a href="#kit">See the kit</a>.
+          </p>
+        </Card>
+        <CodeBlock language="sh" code="oil --coats 2 --wait 24h" />
       </Prose>
     </div>
   ),

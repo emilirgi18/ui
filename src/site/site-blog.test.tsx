@@ -5,6 +5,11 @@ import { expectNoAxeViolations } from '../test/axe.js'
 import { ArticleHeader } from './ArticleHeader.js'
 import { PostList, type Post } from './PostList.js'
 import { Prose } from './Prose.js'
+import { Callout } from './Callout.js'
+import { Alert } from '../feedback/Alert.js'
+import { Card } from '../data/Card.js'
+import { Disclosure } from '../foundations/Disclosure.js'
+import { Tab, TabList, TabPanel, Tabs } from '../navigation/Tabs.js'
 
 const photo = { src: '/oak.jpg', alt: '', width: 1600, height: 1067 }
 const posts: Post[] = [
@@ -123,12 +128,32 @@ describe('Prose', () => {
     expect(container.querySelector('[data-slot="prose"]')).toHaveClass('mx-auto')
   })
 
-  it('styles through :where() only, so a class the site puts inside wins', () => {
-    const css = readFileSync('src/styles/site.css', 'utf8')
-    const selectors = [...css.matchAll(/^\s*([^{}/]*\[data-slot='prose'\][^{}]*)\{/gm)].flatMap((m) =>
-      (m[1] ?? '').split(/,(?![^(]*\))/),
+  /** A selector list split at its own commas, not those inside :where() or :not(). */
+  const topLevel = (list: string) => {
+    const out = ['']
+    let depth = 0
+    for (const ch of list) {
+      if (ch === '(') depth++
+      if (ch === ')') depth--
+      if (ch === ',' && depth === 0) out.push('')
+      else out[out.length - 1] += ch
+    }
+    return out
+  }
+  // the Prose block of site.css, its nested rules included, without its comments
+  const css = readFileSync('src/styles/site.css', 'utf8')
+  const block = css
+    .slice(
+      css.lastIndexOf('/*', css.indexOf('Prose (ADR-016)')),
+      css.indexOf("Pricing's monthly and yearly switch"),
     )
-    expect(selectors.length).toBeGreaterThan(20)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+
+  it('styles through :where() only, so a class the site puts inside wins', () => {
+    const selectors = [...block.matchAll(/(?:^|[{};])\s*([^{};]+?)\s*\{/g)].flatMap((m) =>
+      topLevel(m[1] ?? '').map((s) => s.trim().replace(/^&/, '')),
+    )
+    expect(selectors.length).toBeGreaterThan(40)
     for (const selector of selectors) {
       // take out every :where(…) group, nested parentheses included; what is left must weigh nothing
       let rest = selector
@@ -144,5 +169,52 @@ describe('Prose', () => {
       }
       expect(rest.replace('::marker', ''), selector).toMatch(/^[\s>+~]*$/)
     }
+  })
+
+  it('leaves a part inside it alone, but styles the text a part holds', () => {
+    // every element rule sits under one selector: the box's own elements and a part's text, never a part
+    const flow = block.match(/:where\(\s*(\[data-slot='prose'\] :not[\s\S]*?)\s*\)\s*\{/)?.[1]
+    expect(flow?.replace(/\s+/g, ' ')).toBe(
+      "[data-slot='prose'] :not([data-slot], [data-slot='prose'] [data-slot] *), " +
+        "[data-slot='prose'] [data-prose-text] :not([data-slot], [data-prose-text] [data-slot] *)",
+    )
+    // outside it, only the box itself and its direct children; and a part's root takes the page's line height
+    const outside = block.replace(
+      /:where\(\s*\[data-slot='prose'\] :not[\s\S]*?\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/,
+      '',
+    )
+    for (const [, selector] of outside.matchAll(/(?:^|\})\s*([^{}]+?)\s*\{/g))
+      expect(selector, selector).toMatch(
+        /^:where\(\[data-slot='prose'\]\)( > |$)|^:where\(\[data-slot='prose'\] \[data-slot\]:not/,
+      )
+  })
+
+  it('reaches the text of a part that holds some: Callout, Alert, Disclosure, TabPanel, Card', () => {
+    render(
+      <Prose>
+        <Callout title="Note">
+          <p>In the callout.</p>
+        </Callout>
+        <Alert title="Saved">
+          <p>In the alert.</p>
+        </Alert>
+        <Disclosure title="More" defaultExpanded>
+          <p>In the panel.</p>
+        </Disclosure>
+        <Tabs>
+          <TabList aria-label="Ways">
+            <Tab id="one">One</Tab>
+          </TabList>
+          <TabPanel id="one">
+            <p>In the tab.</p>
+          </TabPanel>
+        </Tabs>
+        <Card>
+          <p>In the card.</p>
+        </Card>
+      </Prose>,
+    )
+    for (const text of ['In the callout.', 'In the alert.', 'In the panel.', 'In the tab.', 'In the card.'])
+      expect(screen.getByText(text).closest('[data-prose-text]'), text).not.toBeNull()
   })
 })

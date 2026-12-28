@@ -37,7 +37,11 @@ export function Alert({ tone = 'info', title, live, actions, className, children
       <ToneIcon tone={tone} className="mt-[3px]" />
       <div className="min-w-0 flex-1">
         {title ? <p className="text-body font-medium">{title}</p> : null}
-        {children ? <div className={cn('text-body', title && 'mt-0.5 text-muted')}>{children}</div> : null}
+        {children ? (
+          <div data-prose-text="" className={cn('text-body', title && 'mt-0.5 text-muted')}>
+            {children}
+          </div>
+        ) : null}
         {actions ? <div className="mt-3 flex flex-wrap gap-3">{actions}</div> : null}
       </div>
     </div>

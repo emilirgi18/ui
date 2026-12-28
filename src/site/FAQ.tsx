@@ -71,6 +71,7 @@ export function FAQ({ items, layout = 'rows', aside, titleLevel = 3, className }
             {item.question}
           </Heading>
           <div
+            data-prose-text=""
             className={cn(
               'flex flex-col gap-3 text-body text-ink',
               !columns && (aside ? 'lg:col-span-5 lg:col-start-4' : 'lg:col-span-7 lg:col-start-6'),
@@ -84,7 +85,7 @@ export function FAQ({ items, layout = 'rows', aside, titleLevel = 3, className }
   )
   if (!aside) return list
   return (
-    <div className={cn('grid gap-10 lg:grid-cols-12 lg:gap-x-(--gutter)', className)}>
+    <div data-slot="faq-frame" className={cn('grid gap-10 lg:grid-cols-12 lg:gap-x-(--gutter)', className)}>
       {list}
       <div
         data-slot="faq-aside"

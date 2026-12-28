@@ -275,7 +275,9 @@ These parts make a site's other pages. All render in a Server Component except `
 - `ArticleHeader`: a post's first screen: its tag, the h1, the lead, a byline, and a cover the
   screen's edge cuts. Without a cover it is as tall as its words.
 - `Prose`: the look for the HTML your Markdown tool writes. It styles plain tags and adds no
-  classes, so any class you write inside wins.
+  classes, so any class you write inside wins. A part inside it keeps its own look; the text a part
+  holds for you (a `Callout`'s or an `Alert`'s body, a `Disclosure`'s panel, a `TabPanel`, a
+  `Card`, an `FAQ` answer) takes Prose's again.
 - `OnThisPage`: the post's contents. It marks the heading being read and stays in view beside the
   text from 1024px; on a phone it is a folded list above the text. It runs in the browser.
 - `ProjectGrid`, `TagFilter` and `CaseHeader`: a portfolio two across, links to each tag's own page
@@ -333,6 +335,11 @@ you can write goes through a sanitiser (DOMPurify, or your Markdown tool's own) 
 
 A wide table or a long code block in `Prose` scrolls sideways inside its box. Give each one
 `tabindex="0"` (most Markdown tools have an option or a plugin) so keyboard users can scroll it.
+
+`Prose` tells a part from plain HTML by `data-slot` on the part's outer element, which every part
+of the package carries. A component of your own placed in `Prose` takes its look like plain tags;
+to keep its own, give its outer element a `data-slot` (any name), and give a box inside it whose
+text `Prose` should style again `data-prose-text`.
 
 `CookieBar` sticks to the bottom of the screen: place it last on the page. On a page shorter than
 the screen it sits under the last section instead. While it shows, the page keeps `--cookie-room`
