@@ -96,6 +96,9 @@ describe('AnnouncementBar', () => {
     // and, whole on a phone, it is 44px to a finger
     expect(link).toHaveClass('touch-target')
     expect(bar?.querySelector('.truncate')).toHaveTextContent('Winter classes open on 10 January.')
+    // apart on screen by the gap (the space ending the cut text takes no width), and in the words by it
+    expect(link.parentElement).toHaveClass('gap-1')
+    expect(link.parentElement).toHaveTextContent('Winter classes open on 10 January. See the dates')
     expect(bar).toHaveClass('ground-brand')
     expect(bar).toHaveAttribute('data-ground', 'brand')
     expect(screen.getByRole('link', { name: 'See the dates' })).toHaveAttribute('href', '/classes')

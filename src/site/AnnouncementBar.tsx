@@ -51,7 +51,8 @@ export function AnnouncementBar({
     >
       <div className="wrap flex h-full items-center justify-center gap-3 text-small">
         {/* only the text is cut: the link keeps its whole label after it */}
-        <p className={cn('flex min-w-0 items-baseline', onDismiss && 'pl-8')}>
+        {/* the gap is the room before the link: a space at the end of the cut text takes no width */}
+        <p className={cn('flex min-w-0 items-baseline gap-1', onDismiss && 'pl-8')}>
           <span className="min-w-0 truncate">
             {children}
             {link ? ' ' : null}
