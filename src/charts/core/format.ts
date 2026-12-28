@@ -60,7 +60,9 @@ export function axisFormatter(
   const big = ticks.some((t) => Math.abs(t) >= 10000)
   if (!big) return numberFormatter(locale, format)
   const { maximumSignificantDigits: _s, minimumSignificantDigits: _m, ...rest } = format ?? {}
-  const f = nf(locale, { ...rest, notation: 'compact', maximumFractionDigits: 1 })
+  // the minimum too: a currency's own (2) is capped to 1 on Node ("€200.0K") and dropped in Chromium
+  // ("€200K"), so a server's ticks would differ from the browser's
+  const f = nf(locale, { ...rest, notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 1 })
   return (v) => f.format(v)
 }
 

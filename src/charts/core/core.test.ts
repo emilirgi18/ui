@@ -438,6 +438,19 @@ describe('words', () => {
     )
   })
 
+  it('writes a compact currency with no fraction it does not need, as every engine does', () => {
+    const euro = axisFormatter('en-GB', { style: 'currency', currency: 'EUR' }, [0, 200000])
+    expect(euro(200000)).toMatch(/^€200k$/i)
+    expect(euro(1250000)).toMatch(/^€1\.3m$/i)
+    // an app's own minimum above one fraction digit no longer throws
+    const cents = axisFormatter(
+      'en-GB',
+      { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 },
+      [0, 200000],
+    )
+    expect(cents(200000)).toMatch(/^€200k$/i)
+  })
+
   it('guards CSV cells a spreadsheet would run', () => {
     expect(csvCell('=SUM(A1)')).toBe("'=SUM(A1)")
     expect(csvCell('+1')).toBe("'+1")
