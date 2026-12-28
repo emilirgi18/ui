@@ -158,7 +158,12 @@ export function Table({
 /** A Table's header row: its Columns, as children or from `columns`. */
 export function TableHeader<T extends object>({ className, ...props }: TableHeaderProps<T>) {
   return (
-    <RACTableHeader {...props} className={composeClass(className, 'border-b border-line bg-surface-2')} />
+    <RACTableHeader
+      {...props}
+      // in a Virtualizer the header is a <div> in a box of the header's height: fill it, so the ground
+      // and the line sit behind the labels, not in a 1px strip above them
+      className={composeClass(className, 'border-b border-line bg-surface-2 [&:is(div)]:h-full')}
+    />
   )
 }
 
@@ -179,7 +184,8 @@ export function Column({ align = 'start', className, children, ...props }: Colum
       className={composeClass(
         className,
         cn(
-          'h-11 px-4 text-small font-medium whitespace-nowrap text-muted outline-none group-data-[density=compact]/table:h-9',
+          // content-center: a <th> centres its label by itself, a Virtualizer's <div> cell by this
+          'h-11 px-4 text-small font-medium whitespace-nowrap text-muted outline-none group-data-[density=compact]/table:h-9 content-center',
           align === 'end' && 'text-right',
           'data-[allows-sorting]:cursor-pointer data-[allows-sorting]:hovered:text-ink',
           focusRing,

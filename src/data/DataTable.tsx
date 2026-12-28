@@ -487,7 +487,12 @@ export function DataTable<T>({
       )}
       className={cn(virtual && !resizableColumns && 'h-full overflow-auto')}
     >
-      <TableHeader className={cn(height !== undefined && 'sticky top-0 z-10')}>
+      <TableHeader
+        className={cn(
+          // the rows scroll under it: the surface with the header's tint over it, so none shows through
+          height !== undefined && 'sticky top-0 z-10 bg-surface bg-linear-to-b from-surface-2 to-surface-2',
+        )}
+      >
         {canReorder ? (
           <Column id="__reorder" width={44} minWidth={44} className="px-2">
             <span className="sr-only">{labels.reorder}</span>

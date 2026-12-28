@@ -197,6 +197,26 @@ describe('DataTable', () => {
     expect((onColumnResize.mock.lastCall?.[0] as Map<string, unknown>).has('customer')).toBe(true)
   })
 
+  it('keeps a scrolling header solid, its labels in the middle of their cells', () => {
+    const many = Array.from(
+      { length: 50 },
+      (_, i) => ({ ...orders[0], id: `r${i}`, customer: `Row ${i}` }) as Order,
+    )
+    const { container } = render(<DataTable aria-label="Long" columns={columns} rows={many} height={480} />)
+    // once the page runs, React Aria's Virtualizer draws the table as divs
+    const head = container.querySelector('[role="rowgroup"]') as HTMLElement
+    expect(head.tagName).toBe('DIV')
+    // the header fills its sticky box on an opaque ground (the surface under the header's tint), so
+    // the rows scrolling under it don't show through
+    expect(head).toHaveClass('[&:is(div)]:h-full', 'sticky', 'bg-surface', 'from-surface-2', 'to-surface-2')
+    expect(head).not.toHaveClass('bg-surface-2')
+    // a <div> header cell centres its label, as a <th> does by itself
+    for (const cell of within(container).getAllByRole('columnheader')) {
+      expect(cell.tagName).toBe('DIV')
+      expect(cell).toHaveClass('h-11', 'content-center')
+    }
+  })
+
   it('draws the first rows plainly on the server, with a sticky header', () => {
     const many = Array.from(
       { length: 400 },
