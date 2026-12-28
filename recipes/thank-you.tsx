@@ -54,17 +54,19 @@ export function ThankYouPage({ ends = '8 February' }: ThankYouPageProps) {
           intro="In this order, in about an hour."
         />
         <Steps items={first} />
-        <ActionBand
-          id="move"
-          className="mt-auto pt-16"
-          title="Coming from another tool?"
-          line="We move your clients, classes and open invoices for you, and you check them first."
-          actions={
-            <ButtonRow>
-              <ButtonLink href={pages.services.href}>See setup help</ButtonLink>
-            </ButtonRow>
-          }
-        />
+        {/* padding on a wrapper: on the band itself it would go inside its panel */}
+        <div className="mt-auto pt-16">
+          <ActionBand
+            id="move"
+            title="Coming from another tool?"
+            line="We move your clients, classes and open invoices for you, and you check them first."
+            actions={
+              <ButtonRow>
+                <ButtonLink href={pages.services.href}>See setup help</ButtonLink>
+              </ButtonRow>
+            }
+          />
+        </div>
       </Section>
     </SitePage>
   )

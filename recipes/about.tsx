@@ -86,20 +86,22 @@ export function AboutPage() {
             <TimelineList entries={years} className="mt-6" />
           </Col>
         </Grid>
-        <ActionBand
-          id="write"
-          className="mt-auto pt-16"
-          title="Write to us"
-          line={`Ines reads ${company.email.hello}. Visits to Old Quay are by arrangement.`}
-          actions={
-            <ButtonRow>
-              <ButtonLink href={`mailto:${company.email.hello}`}>Email Fernlow</ButtonLink>
-              <ButtonLink href={pages.press.href} variant="secondary">
-                Press and facts
-              </ButtonLink>
-            </ButtonRow>
-          }
-        />
+        {/* padding on a wrapper: on the band itself it would go inside its panel */}
+        <div className="mt-auto pt-16">
+          <ActionBand
+            id="write"
+            title="Write to us"
+            line={`Ines reads ${company.email.hello}. Visits to Old Quay are by arrangement.`}
+            actions={
+              <ButtonRow>
+                <ButtonLink href={`mailto:${company.email.hello}`}>Email Fernlow</ButtonLink>
+                <ButtonLink href={pages.press.href} variant="secondary">
+                  Press and facts
+                </ButtonLink>
+              </ButtonRow>
+            }
+          />
+        </div>
       </Section>
     </SitePage>
   )

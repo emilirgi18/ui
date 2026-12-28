@@ -129,20 +129,22 @@ export function ServicesPage() {
           <SectionHead id="questions-title" level={3} title="Questions" />
           <FAQ items={questions} />
         </div>
-        <ActionBand
-          id="book"
-          className="mt-auto pt-16"
-          title="Not sure what you need?"
-          line={`Write to ${company.email.hello} with how you work now. Mira answers within a day.`}
-          actions={
-            <ButtonRow>
-              <ButtonLink href={book.href}>{book.label}</ButtonLink>
-              <ButtonLink href={pages.calculator.href} variant="secondary">
-                Work out your plan
-              </ButtonLink>
-            </ButtonRow>
-          }
-        />
+        {/* padding on a wrapper: on the band itself it would go inside its panel */}
+        <div className="mt-auto pt-16">
+          <ActionBand
+            id="book"
+            title="Not sure what you need?"
+            line={`Write to ${company.email.hello} with how you work now. Mira answers within a day.`}
+            actions={
+              <ButtonRow>
+                <ButtonLink href={book.href}>{book.label}</ButtonLink>
+                <ButtonLink href={pages.calculator.href} variant="secondary">
+                  Work out your plan
+                </ButtonLink>
+              </ButtonRow>
+            }
+          />
+        </div>
       </Section>
     </SitePage>
   )
