@@ -101,14 +101,15 @@ export const PostPagers: Story = {
   ),
 }
 
-// what Shiki writes inside <code> with two themes: the light colour inline, the dark one as --shiki-dark
+// what Shiki writes inside <code> with two themes (github-light-default and github-dark-default, as
+// the README says): the light colour inline, the dark one as --shiki-dark
 const tok = (light: string, dark: string, text: string) =>
   `<span style="color:${light};--shiki-dark:${dark}">${text}</span>`
-const K = (t: string) => tok('#B31D28', '#F97583', t)
-const S = (t: string) => tok('#032F62', '#9ECBFF', t)
-const F = (t: string) => tok('#6F42C1', '#B392F0', t)
-const P = (t: string) => tok('#24292E', '#E1E4E8', t)
-const N = (t: string) => tok('#005CC5', '#79B8FF', t)
+const K = (t: string) => tok('#CF222E', '#FF7B72', t)
+const S = (t: string) => tok('#0A3069', '#A5D6FF', t)
+const F = (t: string) => tok('#6639BA', '#D2A8FF', t)
+const P = (t: string) => tok('#1F2328', '#F0F6FC', t)
+const N = (t: string) => tok('#0550AE', '#79C0FF', t)
 const line = (...parts: string[]) => `<span class="line">${parts.join('')}</span>`
 const shiki = [
   line(K('import'), P(' { '), F('createClient'), P(' } '), K('from'), S(" '@ladu/sdk'")),

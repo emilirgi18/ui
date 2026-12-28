@@ -502,14 +502,16 @@ which run in the browser.
   WhatsApp: pass all of them or a few. Nothing loads from those sites.
 
 **Highlighted code** is HTML your build makes from your own code, as with `Prose`: never HTML a
-visitor wrote. With Shiki's two themes the dark colours follow the page's theme:
+visitor wrote. With Shiki's two themes the dark colours follow the page's theme. Take the
+`-default` pair: over the docs site's examples its colours keep 4.5:1 on CodeBlock's grounds, where
+`github-light`'s orange and red fall to 3:1 and `github-dark`'s comments to 2.8:1:
 
 ```ts
 import { codeToHtml } from 'shiki'
 
 const html = await codeToHtml(code, {
   lang: 'ts',
-  themes: { light: 'github-light', dark: 'github-dark' },
+  themes: { light: 'github-light-default', dark: 'github-dark-default' },
   structure: 'inline',
 })
 // <CodeBlock code={code} html={html} language="ts" title="count.ts" />
