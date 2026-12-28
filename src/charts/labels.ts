@@ -74,6 +74,10 @@ export interface ChartLabels {
   live: string
 }
 
+/**
+ * The charts' English words, exported as `chartLabels`. A chart's `labels` takes any of them: pass
+ * only the words you change, or every key for another language.
+ */
 export const defaultLabels: ChartLabels = {
   kind: 'Chart',
   summary: '{kind}, {count} series: {names}. {from} to {to}; values {min} to {max}.',

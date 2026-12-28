@@ -46,6 +46,7 @@ const LIST = {
   pills: 'flex flex-wrap gap-1 data-[orientation=vertical]:flex-col',
 } as const
 
+/** The row of a Tabs' tabs (a column when vertical), drawn in the Tabs' `variant`. */
 export function TabList<T extends object>({ className, ...props }: TabListProps<T>) {
   const variant = useContext(TabsVariantContext)
   return <RACTabList data-variant={variant} {...props} className={composeClass(className, LIST[variant])} />
@@ -63,6 +64,7 @@ const TAB = {
   ),
 } as const
 
+/** One tab in a TabList. Its `id` is the id of the TabPanel it shows. */
 export function Tab({ className, ...props }: TabProps) {
   const variant = useContext(TabsVariantContext)
   return (
@@ -83,6 +85,7 @@ export function Tab({ className, ...props }: TabProps) {
   )
 }
 
+/** What shows while the Tab with the same `id` is selected. */
 export function TabPanel({ className, ...props }: TabPanelProps) {
   return (
     <RACTabPanel

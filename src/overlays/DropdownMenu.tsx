@@ -63,6 +63,10 @@ export type MenuItemProps = RACMenuItemProps & {
   icon?: ReactNode
 }
 
+/**
+ * One action in a DropdownMenu: its label, an optional icon and shortcut, a check when the menu
+ * selects, a chevron when it opens a submenu. `tone="danger"` marks a destructive action.
+ */
 export function MenuItem({ tone = 'default', shortcut, icon, className, children, ...props }: MenuItemProps) {
   const textValue = props.textValue ?? (typeof children === 'string' ? children : undefined)
   return (
@@ -117,6 +121,7 @@ export function MenuSection<T extends object>({
   )
 }
 
+/** A hairline between groups of a DropdownMenu's items. */
 export function MenuSeparator() {
   return <Separator className="mx-1 my-1 h-px border-0 bg-line" />
 }

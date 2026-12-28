@@ -19,6 +19,10 @@ export type FieldLabelProps = LabelProps & {
   isRequired?: boolean
 }
 
+/**
+ * A field's visible label, tied to its control by the field around it. `isRequired` adds a mark for
+ * the eye; the control itself tells a screen reader.
+ */
 export function FieldLabel({ isRequired, className, children, ...props }: FieldLabelProps) {
   return (
     <RACLabel

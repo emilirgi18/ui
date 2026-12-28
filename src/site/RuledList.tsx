@@ -16,6 +16,7 @@ export type RuledRowProps = ComponentProps<'li'> & {
   density?: keyof typeof DENSITY
 }
 
+/** One row of a RuledList, closed by a hairline; `density` sets its padding. */
 export function RuledRow({ density = 'normal', className, ...props }: RuledRowProps) {
   return <li className={cn('border-b border-line', DENSITY[density], className)} {...props} />
 }

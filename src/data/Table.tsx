@@ -155,6 +155,7 @@ export function Table({
   )
 }
 
+/** A Table's header row: its Columns, as children or from `columns`. */
 export function TableHeader<T extends object>({ className, ...props }: TableHeaderProps<T>) {
   return (
     <RACTableHeader {...props} className={composeClass(className, 'border-b border-line bg-surface-2')} />
@@ -167,6 +168,10 @@ export type ColumnProps = Omit<RACColumnProps, 'children'> & {
   align?: 'start' | 'end'
 }
 
+/**
+ * A Table's column header. `allowsSorting` lets it sort (the Table's `sortDescriptor` says how);
+ * `isRowHeader` names each row by this column's cell; `align="end"` for numbers.
+ */
 export function Column({ align = 'start', className, children, ...props }: ColumnProps) {
   return (
     <RACColumn
@@ -214,6 +219,11 @@ export function Column({ align = 'start', className, children, ...props }: Colum
   )
 }
 
+/**
+ * A Table's rows: Rows as children, or `items` with a function that makes each Row.
+ * `renderEmptyState` shows when there are none. A long table is built in a client component (see
+ * Table).
+ */
 export function TableBody<T extends object>({ className, ...props }: TableBodyProps<T>) {
   return <RACTableBody {...props} className={composeClass(className, 'empty:text-center')} />
 }
@@ -267,6 +277,10 @@ function withRowKey(children: RowProps<object>['children'], key: Key): RowProps<
   })
 }
 
+/**
+ * One record in a Table: its Cells, in the columns' order. `detail` opens a row under it, toggled by
+ * a RowToggle in one of its cells.
+ */
 export function Row<T extends object>({ className, detail, ...props }: TableRowProps<T>) {
   const expand = useContext(TableExpandContext)
   const inFooter = useContext(InFooterContext)
@@ -372,6 +386,7 @@ export type TableCellProps = CellProps & {
   align?: 'start' | 'end'
 }
 
+/** One cell of a Row. `align="end"` right-aligns it with even digits (numbers, money). */
 export function Cell({ align = 'start', className, ...props }: TableCellProps) {
   return (
     <RACCell

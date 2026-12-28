@@ -34,6 +34,10 @@ const DEFAULT_SIZE: Record<HeadingProps['level'], HeadingSize> = {
   6: 'card',
 }
 
+/**
+ * A heading: `level` is its place in the outline (h1 to h6), `size` its look, so the two are picked
+ * apart. Size carries it, at weight 400; `quiet` adds a second sentence in the muted colour.
+ */
 export function Heading({ level, size, quiet, className, children, ...props }: HeadingProps) {
   const Tag = `h${level}` as ElementType
   return (

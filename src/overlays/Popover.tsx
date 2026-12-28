@@ -58,6 +58,10 @@ export function Popover({
   )
 }
 
+/**
+ * The arrow from a popover to its trigger, turned to the side the popover opens on. Popover draws it
+ * with `showArrow`; put it inside your own React Aria popover for the same look.
+ */
 export function PopoverArrow() {
   return (
     <OverlayArrow className="group">

@@ -42,11 +42,6 @@ const PILL = cn(
 /** What TagFilter keeps in the browser's history entry, beside the app's own state. */
 type Entry = { tagFilter?: string }
 
-/**
- * Links to the filtered pages of a list (work by kind, posts by topic): "All" first, then each tag. The
- * current page's link is filled and marked `aria-current="page"`. Without `onChange` the site serves
- * each page and passes `current`; with it, the tags filter in place.
- */
 /** A page of this site: only those go in the address bar (another site's URL throws there). */
 function sameSite(href: string) {
   try {
@@ -56,6 +51,11 @@ function sameSite(href: string) {
   }
 }
 
+/**
+ * Links to the filtered pages of a list (work by kind, posts by topic): "All" first, then each tag. The
+ * current page's link is filled and marked `aria-current="page"`. Without `onChange` the site serves
+ * each page and passes `current`; with it, the tags filter in place.
+ */
 export function TagFilter({
   tags,
   all,
