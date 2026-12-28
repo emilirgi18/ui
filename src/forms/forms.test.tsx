@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import type { FormEvent } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -106,7 +106,8 @@ describe('Select', () => {
     expect(onChange).toHaveBeenCalledWith('team')
     expect(listbox).not.toBeInTheDocument()
     expect(trigger).toHaveTextContent('Team')
-    expect(trigger).toHaveFocus()
+    // React Aria gives focus back a moment after the list closes, as with the other popups' tests
+    await waitFor(() => expect(trigger).toHaveFocus())
   })
 
   it('opens on click and closes on Escape', async () => {
