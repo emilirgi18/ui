@@ -87,6 +87,11 @@ export type DataTableLabels = MoveLabels & {
   loadingMore?: string
   /** The drag handles' column. */
   reorder?: string
+  /**
+    The resize handle's name, read with the column's ("Width Customer"). It is also read after the
+    column's name in its header, so keep it short. React Aria's own is "Resizer".
+  */
+  resizer?: string
   /** "Column width: {name}", the resize handle's menu. */
   resizeMenu?: string
   narrower?: string
@@ -216,6 +221,7 @@ const LABELS = {
   loadMore: 'Load more',
   loadingMore: 'Loading more…',
   reorder: 'Reorder',
+  resizer: 'Width',
   resizeMenu: 'Column width: {name}',
   narrower: 'Narrower',
   wider: 'Wider',
@@ -265,6 +271,7 @@ function WidthHandle({ columnKey, name }: { columnKey: Key; name: string }) {
       <ColumnResizer
         ref={ref}
         data-slot="column-resizer"
+        aria-label={labels.resizer}
         onPointerDown={(event) => {
           down.current = { x: event.clientX, y: event.clientY, time: event.timeStamp }
         }}

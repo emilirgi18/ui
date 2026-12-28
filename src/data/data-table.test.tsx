@@ -180,6 +180,9 @@ describe('DataTable', () => {
         onColumnResize={onColumnResize}
       />,
     )
+    // the handle's name is DataTable's own word, not React Aria's "Resizer"
+    expect(screen.getByRole('columnheader', { name: 'Customer Width' })).toBeInTheDocument()
+    expect(screen.getByRole('slider', { name: 'Width Customer' })).toBeInTheDocument()
     const resizer = document.querySelector('[data-slot="column-resizer"]') as HTMLElement
     fireEvent.pointerDown(resizer, { clientX: 10, clientY: 10, pointerId: 1 })
     fireEvent.pointerUp(resizer, { clientX: 11, clientY: 10, pointerId: 1 })
