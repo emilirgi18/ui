@@ -1,5 +1,46 @@
 # @emilirgi/ui
 
+## 0.6.0
+
+### Minor Changes
+
+- 9269ea3: `Prose` styles an article's plain HTML and leaves the package's parts alone: a chart, Breadcrumbs,
+  Pagination, a Card or a Button inside it keeps the look it has in an app, where before it took the
+  article's lists, links, margins and line height for every property it did not set itself. The text
+  a part holds for you takes Prose's look again: a `Callout`'s or an `Alert`'s body, a
+  `Disclosure`'s panel, a `TabPanel`, a `Card` and an `FAQ` answer mark it with `data-prose-text`.
+  
+  Breaking: `Prose` tells a part by `data-slot` on its outer element. A component of your own inside
+  `Prose` still takes its look; give its outer element a `data-slot` to keep its own, and
+  `data-prose-text` to a box whose text `Prose` should style again. To carry the mark, these parts'
+  outer elements have a `data-slot` they lacked: `heading`, `text`, `label` and `visually-hidden`
+  (Typography), `breadcrumbs`, `pagination`, `tab-list`, `tab-panel`, `table-frame` (Table's
+  scrolling box), `avatar-group`, `skeleton-text`, `dialog-footer`, `save-bar-status`,
+  `toast-region`, `faq-frame` (FAQ with an `aside`), `footer-body`, and in charts `chart`,
+  `small-multiples`, `segmented-bar` and `sparkline`. A test renders every story and fails when a
+  part's outer element has none.
+
+### Patch Changes
+
+- 768f691: The package carries a skill for coding agents in `skill/`. `SKILL.md` says what the types can't:
+  which part fits a need, what renders on the server and what needs a Client Component, where the
+  words and dates go, the landmarks, headings and header room the parts already bring, what to check
+  again on the server, the role colours, and how to check a page before calling it done. `parts.md`
+  lists every part and function each entry exports, with the first sentence of its doc comment and
+  "(browser)" on what runs in the browser. `npm run skill` writes it from the published types, and
+  `npm run check` fails when it is out of date. The README's "With a coding agent" shows how to link
+  it into a project's `.claude/skills` or point an `AGENTS.md` at it. `buttonVariants`,
+  `iconButtonVariants` and `badgeVariants` have doc comments.
+- 71ef0e6: Every prop the package declares has a doc comment, so an editor's hover and the docs site's props
+  tables say what each one does, its values and its default. Before, 589 of the 1,435 props declared
+  in the package had none: 996 of the 2,177 rows in the site's tables gave a type and no words (most
+  often `className`, `labels`, `locale` and the charts' shared options). `Button`'s and `ButtonLink`'s
+  `variant`, `size` and `stretch` and `Badge`'s `tone`, `variant` and `size` had comments in the
+  source that the published types lost: `ButtonVariantProps` is now an interface that keeps them,
+  with the same values as before. No other type changed. `npm run check` now runs `docs:check` after
+  the build: it reads the published types and fails on a prop with no doc comment, and
+  `npm run docs:check -- --list` names each one by source file and type.
+
 ## 0.5.1
 
 ### Patch Changes
