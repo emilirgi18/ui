@@ -1,7 +1,7 @@
 # SDE: wave-15 (docs site)
 
 **Date:** 2026-12-25 · **Spec:** `specs/2026-12-25-docs-site-design.md` · **ADR:** ADR-027 ·
-**Site:** `~/Documents/ui-site`, branch `build`, pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25: "Yes, create it") · **State:** S0 to S5 done; S6 next
+**Site:** `~/Documents/ui-site`, branch `build`, pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25: "Yes, create it") · **State:** S0 to S6 done; S7 next
 
 ## Built so far
 
@@ -15,6 +15,7 @@
 | App parts A | `ed4dcc6` | See "The app parts A (S3)": 39 pages for Foundations, Forms and Dates |
 | App parts B | `6ba6836` | See "The app parts B (S4)": 60 pages for Navigation, Overlays, Feedback, Data, Accounts and Helpers; framed examples |
 | Site parts | `a40ea5c` | See "The site parts (S5)": 80 pages for `@emilirgi/ui/site` in its 13 groups; 48 frames |
+| Charts and adapter | `9634fdc` | See "The charts and the adapter (S6)": 22 chart pages and 6 React Hook Form pages; every export on a page |
 
 ## The docs engine (S1)
 
@@ -269,6 +270,56 @@
   - Every frame shot at 1440 light and 390 dark on contact sheets, and looked at.
   - Not run: the S1 to S4 claims again, and the full pass over every route; S8 runs both.
 
+## The charts and the adapter (S6)
+
+- **28 pages, 50 examples, 8 shared files and a server file,** in three groups:
+  - **Charts (17):** every ready-made with its layer, from BarChart and Bars to SmallMultiples and
+    Sparkline.
+  - **Chart frame (5):** Chart with Band and ReferenceLine; "Data and scales" (the data types);
+    "Reading a chart without the picture"; live data (`useRollingData`); "Words and languages"
+    (`chartLabels`).
+  - **React Hook Form (6):** a whole booking form with a server action, FormField, text fields,
+    choices, checkbox and switch, file and colour. The forms guide links to them.
+- **Coverage:** 342 of 342 values and 464 of 464 types are on a page. Both `todo` tests from S1
+  pass now (full coverage, and the adapter's runtime exports).
+- **react-hook-form 7.94.0** is installed from npm, asked first (2026-12-28: "Yes, start S6").
+- **Invented data, made in code:** Skard's walkers by walk and month, the rain and heat at
+  Ísafjörður, Ladu's orders a day, deliveries and first-day times from a seeded generator. Nothing
+  is random at build time; only the live-data example draws numbers, in the browser.
+- **The engine:** a page of types alone (the charts' data types) gets `import type { … }` and a
+  Types entry in "On this page", with no API heading.
+- **Fixed while checking:**
+  - The waterfall's compact euro axis set `minimumFractionDigits: 0`: Node wrote "€200.0k" and
+    Chromium "€200k", so the page hydrated with #418 (finding 19). The Data page says why.
+  - The chart words table (51 rows) is built in a client file: from a Server Component the server
+    HTML stopped at row 33 and the page hydrated with #418 (finding 20). The page says why.
+  - The Heatmap page said the readout names the row; it names the column and the value only
+    (finding 21), and the page says so. The "Reading" page said every series at an x is read out;
+    each move reads the x, then the focused series and its value.
+  - The Data page said `xFormat` writes the ticks; it writes the readout and the table, and a
+    number axis's ticks; a time axis writes its own.
+  - The colours example's second chart took the wrong two walks (`slice(1)` after a filter).
+  - Ladu's shop was 0 every Sunday, which read as a gap on four charts: it has short Sundays now.
+  - The waterfall's step names were cut at 1440 ("Private…", "Transp…"); they are one word now.
+  - The thin segmented bars had no key for their colours: a tall bar for every walk sits above the
+    rows and names them.
+  - The two Selects in the forms said "Select an item"; they say "Choose a walk".
+- **Checked:**
+  - `npm run data`: 806 exports, 225 pages, 303 examples, 1112 search entries, no problems.
+  - `tsc` clean; `npm test` 15 pass, 0 todo; `next build` clean.
+  - The 28 pages at 1440 light, 390 dark and 320 light: axe, console errors and sideways
+    overflow. 84 of 84 checks clean.
+  - The S6 claims: 20 of 20, in Chromium. The keys (arrows, series, Home, End, Escape), the table
+    with a gap as "No value" and its CSV, the pointer readout, an index axis, Other in a pie,
+    pinned colours and a highlight, empty and pending, named bands and lines, the waterfall's
+    totals, Pause on live data, German words and summary, the segmented bar and sparkline names;
+    the booking form's every rule on an empty send with focus on the first, the server's "full"
+    answer then a booking that resets, ISO dates and a rule across fields, numbers or null, ids and
+    lists, booleans, File[] and #rrggbb with a refused file.
+  - Every example shot at 1440 light and 390 dark on contact sheets, and looked at; the changed
+    ones shot again.
+  - Not run: the S1 to S4 claims again, and the full pass over every route; S8 runs both.
+
 ## The install test (the 1.0 checklist's "quick to adopt")
 
 - **Path:** three steps from the README, nothing missing for a render: the install, `@import` and
@@ -285,7 +336,7 @@
 | 1 | README install example | `onSubmit={close}` lets the browser submit the form: the page reloads to `/?` and focus is lost; the dialog only seems to close | `preventDefault()` then `close()` | Fixed on the ui repo's `fix-readme-install-example` (`2f3fa67`, patch), not pushed |
 | 2 | README install example | The form has no spacing: Send touches the field (0px) | `Stack as="form" gap={4}` (the package's own layout part) | Same commit |
 | 3 | SiteHeader and ThemeSwitch docs | ThemeSwitch put in `end` wraps to two rows on a 390px bar (on purpose, for large text). The README's header example shows the two places for a LanguageSwitch (`end` hidden under a width, `menuEnd`) but not for ThemeSwitch. At 1024px the `centre` bar with an action, the search and the switch wraps the switch to two rows too; `split` fits | The docs site's SiteHeader and ThemeSwitch pages show both places and what fits `end` at 1024px | Done in S5 (site `a40ea5c`) |
-| 4 | Doc comments | 996 of the 2,176 props the package declares have no doc comment, and 15 parts have none (Heading, FieldLabel, PopoverArrow, MenuItem, MenuSeparator, TabList, Tab, TabPanel, TableHeader, TableBody, Column, Row, Cell, RuledRow, TagFilter). The props tables come from the types, so those rows show a type and no words | Doc comments in the package, written part by part as S3 to S6 write each page, released as 0.5.x; the site then moves to it | Open |
+| 4 | Doc comments | 996 of the 2,176 props the package declares have no doc comment, and 15 parts have none (Heading, FieldLabel, PopoverArrow, MenuItem, MenuSeparator, TabList, Tab, TabPanel, TableHeader, TableBody, Column, Row, Cell, RuledRow, TagFilter). The props tables come from the types, so those rows show a type and no words | Doc comments in the package, written part by part as S3 to S6 write each page, released as 0.5.x; the site then moves to it. S6: `chartLabels` has no doc comment, and most of the chart frame's props have none | Open |
 | 5 | README, CodeBlock | The README's Shiki pair, `github-light` and `github-dark`, fails 4.5:1 on CodeBlock's own grounds: in light the orange and red go down to 3.02:1, in dark the comments are 2.77:1 (measured over every colour each theme gives the site's examples). `github-light-default` and `github-dark-default` keep 4.64:1 and 4.58:1 | The README (and the CodeBlocks story's fixture) uses the `-default` pair | Open |
 | 6 | Prose | Prose styles every descendant (`:where([data-slot='prose']) :where(ul, a, …)`), with no way out, so a live part inside it takes the text styles. The site keeps each example outside Prose (from S2 for certain: see the engine fix above) | An escape (`data-prose="off"` on a block) for docs and help pages that show parts in their text | Open, to decide |
 | 8 | The package's files | 0.5.0 does not ship its CHANGELOG.md: `files` is `dist` and `bin`, and npm 7 and later no longer add a changelog by themselves. A site or an app can't show the notes of the version it installed | Add `CHANGELOG.md` to `files` (0.5.x); the site then reads it from `node_modules` in place of its copy | Open |
@@ -300,6 +351,10 @@
 | 16 | AnnouncementBar | The bar is a plain fixed `<div>` above the header, outside every landmark; axe's `region` flags its text on every page that has one | Render it as an `<aside>` with a label (`labels.region`, "Announcement"), or say in its doc to wrap it in one | Open; the example wraps it and the page says why |
 | 17 | EventCalendar (site dates) | Finding 10's cause in the site entry: `site/dates.ts` writes a range with `formatRange`, and Node 22's ICU 78.2 puts thin spaces (U+2009) round the dash ("7 – 8 June 2027") where Chromium 1228 puts plain ones. EventCalendar is a client part, so its EventList rows hydrate and React throws #418 and draws the tree again; the calendar works after. EventList, EventHeader and Schedule are server-only, so they show the server's text and nothing differs | The same fix as 10, in one helper both entries use: write U+2009 and U+202F as plain spaces in every formatted date and range | Open; the S5 checks allow this one error |
 | 18 | DocsLayout, HelpHome, ProductHeader | Under the fixed SiteHeader these parts start at the top of the page, so the header covers their `h1`. Section, PageTop and the heroes give the header's room; these leave it to the page, and the stories write `pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))]` by hand | A class in site.css for the room under the header (or the three parts take it, as PageTop does) | Open; the examples write the class and the three pages say so |
+| 19 | Chart axes (`axisFormatter`) | A compact axis passes `maximumFractionDigits: 1` alone. With a currency, Node 22's ICU takes the currency's minimum (2, capped to 1: "€200.0k") and Chromium 149 takes 0 ("€200k"), so the server's ticks differ from the browser's and React throws #418 (the waterfall page). Plain compact numbers agree | Set `minimumFractionDigits: 0` beside the maximum in the compact options, with a test that formats a compact currency | Open; the example sets it, and the Data page says the next patch makes it so |
+| 20 | Table (from a Server Component) | A Table whose 51 rows are written in a Server Component: Next streams the later rows as lazy chunks, and React Aria's collection, built on the server, renders only the rows it has. The server HTML stopped at row 33 (its second cell missing) and the page hydrated with #418. Rendered alone with `renderToString`, all 51 rows come out | Say in Table's doc to build long tables in a client component (or from `items`); look for a way the collection waits for its children | Open; the chart words table is a client file and its page says why |
+| 21 | Heatmap (Cells) | The readout and the live announcement name the column and the value ("Feb: Difference -21 mm") but not the row, so moving down reads only a new number. CalendarHeatmap names the whole day and is fine | Put the row in the readout and the announcement ("2024, Feb: Difference -21 mm") | Open; the Heatmap page notes it |
+| 22 | Horizontal value axis | On a narrow horizontal chart the tick count's floor of 2 still gives three ticks (`ticks(2)` on 0 to 4,820 is 0, 2,000, 4,000), and once the width is measured the every-other hiding is off. The funnel at 390, with its value labels taking the right, shows "0 2,000 4,000" run together | After measuring, drop ticks whose words would touch, keeping the ends, or allow a single tick | Open |
 
 Not the package's: the base app had no `favicon.ico` (a 404 in the console); the frame adds an icon.
 Next.js 16.5's build writes an `AGENTS.md` (a note for coding tools); it is committed, as in a
