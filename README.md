@@ -1247,7 +1247,7 @@ npx ui-contrast app/theme.css
 
 It checks every colour pair the components draw, in light and dark:
 
-- text on the grounds: 7:1
+- text on the grounds, and on the status tints an `Alert` or a `Callout` is painted with: 7:1
 - secondary and action text: 4.5:1
 - control borders and the focus ring: 3:1
 

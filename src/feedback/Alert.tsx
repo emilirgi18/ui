@@ -6,7 +6,7 @@ const TONE: Record<Tone, string> = {
   neutral: 'border-line bg-surface-2',
   info: 'border-info/35 bg-info/8',
   success: 'border-success/35 bg-success/8',
-  warning: 'border-warning/40 bg-warning/10',
+  warning: 'border-warning/40 bg-warning/8',
   danger: 'border-danger/35 bg-danger/8',
 }
 

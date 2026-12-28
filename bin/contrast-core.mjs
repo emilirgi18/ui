@@ -194,6 +194,13 @@ export const PAIRS = [
     undefined,
     true,
   ]),
+  // the status tints (Alert, Callout, StatusBoard): a status colour at 8% over either ground
+  ...GROUNDS.flatMap((g) =>
+    STATUS.flatMap((s) => [
+      ['ink', [`${s}/8`, g], 7, `text on a ${s} tint`],
+      ['muted', [`${s}/8`, g], 4.5, `secondary text on a ${s} tint`],
+    ]),
+  ),
   ...Object.entries(FILLED_BASE).flatMap(([mode, base]) =>
     ['ink', 'muted', 'action', ...STATUS].map((fg) => [
       fg,
@@ -210,7 +217,12 @@ export const PAIRS = [
  * ok, what } or { error }.
  */
 export function checkMode(vars, mode) {
-  const colour = (role) => parseColour(substitute(`var(--color-${role})`, vars))
+  // a role may carry an opacity, as Tailwind writes it: `warning/8` is the warning colour at 8%
+  const colour = (role) => {
+    const [name, percent] = role.split('/')
+    const c = parseColour(substitute(`var(--color-${name})`, vars))
+    return percent === undefined ? c : [c[0], c[1], c[2], (c[3] * Number(percent)) / 100]
+  }
   const drawn = PAIRS.filter(([, , , , modes]) => !modes || modes.includes(mode))
   const resolves = (role) => {
     try {

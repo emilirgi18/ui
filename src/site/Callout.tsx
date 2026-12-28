@@ -7,7 +7,7 @@ export type CalloutTone = 'note' | 'tip' | 'warning' | 'danger'
 const LOOK: Record<CalloutTone, { tone: Tone; box: string; title: string }> = {
   note: { tone: 'info', box: 'border-info/35 bg-info/8', title: 'Note' },
   tip: { tone: 'success', box: 'border-success/35 bg-success/8', title: 'Tip' },
-  warning: { tone: 'warning', box: 'border-warning/40 bg-warning/10', title: 'Warning' },
+  warning: { tone: 'warning', box: 'border-warning/40 bg-warning/8', title: 'Warning' },
   danger: { tone: 'danger', box: 'border-danger/35 bg-danger/8', title: 'Important' },
 }
 

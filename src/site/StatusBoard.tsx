@@ -110,7 +110,7 @@ const RANK: Record<SystemStatus, number> = { up: 0, maintenance: 1, slow: 2, dow
 
 const BOX: Record<SystemStatus, string> = {
   up: 'border-success/35 bg-success/8',
-  slow: 'border-warning/40 bg-warning/10',
+  slow: 'border-warning/40 bg-warning/8',
   down: 'border-danger/35 bg-danger/8',
   maintenance: 'border-info/35 bg-info/8',
 }
