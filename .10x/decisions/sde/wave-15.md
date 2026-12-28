@@ -520,7 +520,8 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   site set to 110 kB (109.18 kB since `abacd81`, which the first full run did not cover).
 - **A flaky test:** Select's "opens from the keyboard" failed once in a full run under load and
   passed alone three times and in the next full runs; it runs two axe passes in one test.
-- **Held back:** finding 4's sweep of single props (996 of 2,176 have no doc comment) and finding 6
+- **Held back:** finding 4's sweep of single props (996 of 2,176 have no doc comment; fixed after the release on
+  `fix-prop-docs`, below) and finding 6
   (an escape from Prose: the owner's call).
 - **When the site moves to 0.5.1:** drop the workarounds the findings table names (the notes on the
   dates, Alert, Heatmap, Data and Wizard pages, the AnnouncementBar wrapper, the hand-written header
@@ -557,6 +558,28 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   52 rows, the changelog lists 0.5.1, `/nope` gives the site's 404; the orders table's header is
   solid there, its labels in the middle (0px off), dark and light, at 390 too, no console errors.
 
+### Finding 4: a doc comment on every prop (2026-12-28, branch `fix-prop-docs`)
+
+- **On the owner's word** ("fix finding 4's doc comments"): branch `fix-prop-docs` from
+  `origin/main` (`d28f51d`), commit `71ef0e6` with a patch changeset (`prop-doc-comments`). 589 of
+  the 1,435 props the package declares had no doc comment: 996 of the site's 2,177 rows on 297
+  parts showed a type and no words. Each now has one, written area by area from the code (its
+  values, its default, where its classes land). Only comments changed (every file equals its
+  committed version without doc comments, whitespace and trailing commas), apart from two types:
+  Button's, ButtonLink's and Badge's look props were documented on their cva keys, which the build
+  writes out again without comments, so `ButtonVariantProps` is now an interface over cva's type
+  (Badge has one too), with the same values.
+- **The check:** `scripts/check-docs.mjs`, `docs:check` in `npm run check` after the build (about
+  2 s). It reads the published `.d.ts`, as the site and an editor do, and fails on a component's
+  own prop with no doc comment; `--list` names each by source file and type. It first read `src`,
+  which missed the cva props: the site's own reader found them.
+- **Checked:** `check:full` clean (1,093 tests, a11y 0 on 300 stories in both themes, every size
+  line); `npm run check` again after the cva types and the check's move to `dist`; the packed build
+  read by the site's `readApi` in a scratch copy: 0 of 2,177 rows without a doc (996 on 0.5.1). Not
+  pushed.
+- **Next:** a skill for coding agents on its own branch from `71ef0e6` (the owner: "Yes, write it
+  here after the commit").
+
 ## The install test (the 1.0 checklist's "quick to adopt")
 
 - **Path:** three steps from the README, nothing missing for a render: the install, `@import` and
@@ -576,7 +599,7 @@ Every row fixed on `fix-site-findings` shipped in 0.5.1 (2026-12-28), and the si
 | 1 | README install example | `onSubmit={close}` lets the browser submit the form: the page reloads to `/?` and focus is lost; the dialog only seems to close | `preventDefault()` then `close()` | Fixed on `fix-site-findings` (`2f3fa67`, patch, from `fix-readme-install-example`); not pushed |
 | 2 | README install example | The form has no spacing: Send touches the field (0px) | `Stack as="form" gap={4}` (the package's own layout part) | Same commit |
 | 3 | SiteHeader and ThemeSwitch docs | ThemeSwitch put in `end` wraps to two rows on a 390px bar (on purpose, for large text). The README's header example shows the two places for a LanguageSwitch (`end` hidden under a width, `menuEnd`) but not for ThemeSwitch. At 1024px the `centre` bar with an action, the search and the switch wraps the switch to two rows too; `split` fits | The docs site's SiteHeader and ThemeSwitch pages show both places and what fits `end` at 1024px | Done in S5 (site `a40ea5c`) |
-| 4 | Doc comments | 996 of the 2,176 props the package declares have no doc comment, and 15 parts have none (Heading, FieldLabel, PopoverArrow, MenuItem, MenuSeparator, TabList, Tab, TabPanel, TableHeader, TableBody, Column, Row, Cell, RuledRow, TagFilter). The props tables come from the types, so those rows show a type and no words | Doc comments in the package, written part by part as S3 to S6 write each page, released as 0.5.x; the site then moves to it. S6: `chartLabels` has no doc comment, and most of the chart frame's props have none | Partly fixed: the 15 parts and `chartLabels` have doc comments (`001eb5b`, patch); the sweep of single props is held back |
+| 4 | Doc comments | 996 of the 2,176 props the package declares have no doc comment, and 15 parts have none (Heading, FieldLabel, PopoverArrow, MenuItem, MenuSeparator, TabList, Tab, TabPanel, TableHeader, TableBody, Column, Row, Cell, RuledRow, TagFilter). The props tables come from the types, so those rows show a type and no words | Doc comments in the package, written part by part as S3 to S6 write each page, released as 0.5.x; the site then moves to it. S6: `chartLabels` has no doc comment, and most of the chart frame's props have none | Fixed: the 15 parts and `chartLabels` (`001eb5b`, in 0.5.1); every other declared prop on `fix-prop-docs` (`71ef0e6`, patch), kept so by `docs:check` in `npm run check`; not pushed |
 | 5 | README, CodeBlock | The README's Shiki pair, `github-light` and `github-dark`, fails 4.5:1 on CodeBlock's own grounds: in light the orange and red go down to 3.02:1, in dark the comments are 2.77:1 (measured over every colour each theme gives the site's examples). `github-light-default` and `github-dark-default` keep 4.64:1 and 4.58:1 | The README (and the CodeBlocks story's fixture) uses the `-default` pair | Fixed on `fix-site-findings` (`d83dbee`, patch); not pushed |
 | 6 | Prose | Prose styles every descendant (`:where([data-slot='prose']) :where(ul, a, …)`), with no way out, so a live part inside it takes the text styles. The site keeps each example outside Prose (from S2 for certain: see the engine fix above) | An escape (`data-prose="off"` on a block) for docs and help pages that show parts in their text | Open, to decide: held back for the owner |
 | 8 | The package's files | 0.5.0 does not ship its CHANGELOG.md: `files` is `dist` and `bin`, and npm 7 and later no longer add a changelog by themselves. A site or an app can't show the notes of the version it installed | Add `CHANGELOG.md` to `files` (0.5.x); the site then reads it from `node_modules` in place of its copy | Fixed on `fix-site-findings` (`d949cbf`, patch); not pushed. At 0.5.1 the site can read the notes from `node_modules` |
