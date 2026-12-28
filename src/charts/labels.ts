@@ -68,6 +68,8 @@ export interface ChartLabels {
   ofPrevious: string
   /** A range whose ends may be negative ("-2 °C to -1 °C"). */
   between: string
+  /** A heatmap cell's readout heading: its row and its column ("2024, Feb"). */
+  cell: string
   /** A live chart's name while it runs: its summary would change every frame. */
   live: string
 }
@@ -123,5 +125,6 @@ export const defaultLabels: ChartLabels = {
   running: 'Running total',
   ofPrevious: 'Of the stage before',
   between: '{from} to {to}',
+  cell: '{row}, {column}',
   live: '{kind}, updating as values arrive. Pause holds it still to read; the table lists the current values.',
 }

@@ -280,7 +280,8 @@ export function Chart<R>(props: ChartProps<R>) {
     if (!items) {
       const x = frame.xs[c.xi]
       const key = keyOf(c)
-      const own = key === undefined || x === undefined ? undefined : layerOf(key)?.headingAt?.(x, key)
+      const own =
+        key === undefined || x === undefined ? undefined : layerOf(key)?.headingAt?.(x, key, built.xText)
       return own ?? (x === undefined ? '' : built.xText(x))
     }
     const stop = items[c.xi]

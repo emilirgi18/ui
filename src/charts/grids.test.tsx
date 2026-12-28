@@ -49,11 +49,12 @@ describe('Heatmap', () => {
       <Heatmap title="Visits" data={week} x="hour" y="day" value="visits" label="Visits" />,
     )
     await user.tab()
-    expect(readout(container)).toHaveTextContent(/^09:000Visits$/)
+    // the heading names the cell's row and its column
+    expect(readout(container)).toHaveTextContent(/^Mon, 09:000Visits$/)
     await user.keyboard('{ArrowRight}{ArrowDown}{ArrowDown}')
-    expect(readout(container)).toHaveTextContent(/^12:0070Visits$/)
+    expect(readout(container)).toHaveTextContent(/^Wed, 12:0070Visits$/)
     act(() => vi.advanceTimersByTime(200))
-    expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent('12:00: Visits 70')
+    expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent('Wed, 12:00: Visits 70')
   })
 
   it('colours around a midpoint with the diverging pair, grey at it', () => {
@@ -79,7 +80,7 @@ describe('Heatmap', () => {
     } as DOMRect)
     // the last column, the middle row
     fireEvent.pointerMove(el, { clientX: 590, clientY: 12 + 28 * 1.5, pointerType: 'mouse' })
-    expect(readout(container)).toHaveTextContent(/^15:0050/)
+    expect(readout(container)).toHaveTextContent(/^Tue, 15:0050/)
   })
 
   it('has no axe violations', async () => {

@@ -103,7 +103,14 @@ function prepareCells(props: CellsProps<unknown>, input: LayerInput): Prepared {
     format: props.format,
     paint: PAINT,
   }))
-  return { kind: 'cells', ...grid(series, props, input, 28) }
+  // the readout names the row as well as the column, so moving down reads more than a new number
+  const rowOf = new Map(series.map((s) => [s.key, s.label]))
+  return {
+    kind: 'cells',
+    ...grid(series, props, input, 28),
+    headingAt: (x, key, xText) =>
+      fillText(input.labels.cell, { row: rowOf.get(key) ?? key, column: xText(x) }),
+  }
 }
 
 function prepareDays(props: DaysProps<unknown>, input: LayerInput): Prepared {

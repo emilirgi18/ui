@@ -117,8 +117,11 @@ export interface Prepared {
   bandPadding?: [number, number]
   /** The readout shows only the mark under the cursor, not every series at its x. */
   readoutOne?: boolean
-  /** The readout's heading for one mark (a calendar day's date), in place of the x. */
-  headingAt?: (x: XValue, key: string) => string
+  /**
+    The readout's heading for one mark (a calendar day's date, a heatmap cell's row and column), in
+    place of the x. `xText` writes the x as the axis does.
+  */
+  headingAt?: (x: XValue, key: string, xText: (x: XValue) => string) => string
   /** The readout row's name in place of the series' (a calendar's value, not its weekday). */
   readoutLabel?: string
   /** A pie or donut: no axes, a square plot. */
