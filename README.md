@@ -277,7 +277,7 @@ These parts make a site's other pages. All render in a Server Component except `
 - `Prose`: the look for the HTML your Markdown tool writes. It styles plain tags and adds no
   classes, so any class you write inside wins. A part inside it keeps its own look; the text a part
   holds for you (a `Callout`'s or an `Alert`'s body, a `Disclosure`'s panel, a `TabPanel`, a
-  `Card`, an `FAQ` answer) takes Prose's again.
+  `Card`, an `FAQ` answer, a `DescriptionList`'s terms and values) takes Prose's again.
 - `OnThisPage`: the post's contents. It marks the heading being read and stays in view beside the
   text from 1024px; on a phone it is a folded list above the text. It runs in the browser.
 - `ProjectGrid`, `TagFilter` and `CaseHeader`: a portfolio two across, links to each tag's own page

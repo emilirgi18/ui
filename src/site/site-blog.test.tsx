@@ -8,6 +8,7 @@ import { Prose } from './Prose.js'
 import { Callout } from './Callout.js'
 import { Alert } from '../feedback/Alert.js'
 import { Card } from '../data/Card.js'
+import { DescriptionList } from '../data/DescriptionList.js'
 import { Disclosure } from '../foundations/Disclosure.js'
 import { Tab, TabList, TabPanel, Tabs } from '../navigation/Tabs.js'
 
@@ -189,7 +190,7 @@ describe('Prose', () => {
       )
   })
 
-  it('reaches the text of a part that holds some: Callout, Alert, Disclosure, TabPanel, Card', () => {
+  it('reaches the text of a part that holds some: Callout, Alert, Disclosure, TabPanel, Card, DescriptionList', () => {
     render(
       <Prose>
         <Callout title="Note">
@@ -212,9 +213,18 @@ describe('Prose', () => {
         <Card>
           <p>In the card.</p>
         </Card>
+        <DescriptionList items={[{ term: <code>In the term.</code>, details: <code>In the value.</code> }]} />
       </Prose>,
     )
-    for (const text of ['In the callout.', 'In the alert.', 'In the panel.', 'In the tab.', 'In the card.'])
+    for (const text of [
+      'In the callout.',
+      'In the alert.',
+      'In the panel.',
+      'In the tab.',
+      'In the card.',
+      'In the term.',
+      'In the value.',
+    ])
       expect(screen.getByText(text).closest('[data-prose-text]'), text).not.toBeNull()
   })
 })

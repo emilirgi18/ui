@@ -17,8 +17,13 @@ export function DescriptionList({ items, className, ...props }: DescriptionListP
     <dl data-slot="description-list" {...props} className={cn('border-t border-line', className)}>
       {items.map((item, i) => (
         <div key={item.id ?? i} className="grid gap-1 border-b border-line py-3 sm:grid-cols-3 sm:gap-6">
-          <dt className="text-small font-medium text-muted sm:pt-0.5">{item.term}</dt>
-          <dd className="text-body text-ink sm:col-span-2">{item.details}</dd>
+          {/* the page's own text: inside Prose, its links and code take Prose's look */}
+          <dt data-prose-text="" className="text-small font-medium text-muted sm:pt-0.5">
+            {item.term}
+          </dt>
+          <dd data-prose-text="" className="text-body text-ink sm:col-span-2">
+            {item.details}
+          </dd>
         </div>
       ))}
     </dl>
