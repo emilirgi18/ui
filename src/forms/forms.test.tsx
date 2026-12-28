@@ -59,9 +59,9 @@ describe('TextField', () => {
 })
 
 describe('Select', () => {
-  const renderSelect = (onSelectionChange = vi.fn()) =>
+  const renderSelect = (onChange = vi.fn()) =>
     render(
-      <Select label="Plan" placeholder="Choose a plan" onSelectionChange={onSelectionChange}>
+      <Select label="Plan" placeholder="Choose a plan" onChange={onChange}>
         <SelectItem id="free">Free</SelectItem>
         <SelectItem id="team">Team</SelectItem>
         <SelectItem id="business">Business</SelectItem>
@@ -69,9 +69,9 @@ describe('Select', () => {
     )
 
   it('opens from the keyboard, picks with the arrows and returns focus', async () => {
-    const onSelectionChange = vi.fn()
+    const onChange = vi.fn()
     const user = userEvent.setup()
-    const { container } = renderSelect(onSelectionChange)
+    const { container } = renderSelect(onChange)
     await expectNoAxeViolations(container)
     await user.tab()
     const trigger = screen.getByRole('button', { name: /Plan/ })
@@ -80,7 +80,7 @@ describe('Select', () => {
     const listbox = await screen.findByRole('listbox')
     await expectNoAxeViolations(document.body)
     await user.keyboard('{ArrowDown}{Enter}')
-    expect(onSelectionChange).toHaveBeenCalledWith('team')
+    expect(onChange).toHaveBeenCalledWith('team')
     expect(listbox).not.toBeInTheDocument()
     expect(trigger).toHaveTextContent('Team')
     expect(trigger).toHaveFocus()

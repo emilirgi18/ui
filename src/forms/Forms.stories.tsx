@@ -39,7 +39,7 @@ export const Selects: Story = {
         <SelectItem id="team">Team</SelectItem>
         <SelectItem id="business">Business</SelectItem>
       </Select>
-      <Select label="Country" items={countries} defaultSelectedKey="id">
+      <Select label="Country" items={countries} defaultValue="id">
         {(c) => <SelectItem id={c.id}>{c.name}</SelectItem>}
       </Select>
       <Select label="Region" isInvalid errorMessage="Choose a region.">
@@ -59,7 +59,7 @@ export const Selects: Story = {
 export const SelectOpen: Story = {
   render: () => (
     <div className="h-80 max-w-md">
-      <Select label="Plan" defaultOpen defaultSelectedKey="team">
+      <Select label="Plan" defaultOpen defaultValue="team">
         <SelectItem id="free">Free</SelectItem>
         <SelectItem id="team">Team</SelectItem>
         <SelectItem id="business">Business</SelectItem>
