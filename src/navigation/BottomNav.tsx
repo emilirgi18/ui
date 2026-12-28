@@ -22,7 +22,10 @@ export type BottomNavItem = {
 export type BottomNavProps = {
   /** Three to five pages. */
   items: BottomNavItem[]
-  /** The current page's path: the item whose href matches most of it is marked current. */
+  /**
+    The current page's path: the item whose href matches most of it is marked current. An app that
+    routes by hash gives its hash (`#/orders/123`), with items' hrefs as `#/orders`.
+  */
   currentHref?: string
   /** Adds a last slot, named this, that opens AppShell's drawer with the full sidebar. Only inside AppShell. */
   more?: string

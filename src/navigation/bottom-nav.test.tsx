@@ -25,6 +25,15 @@ describe('currentItemId', () => {
     expect(currentItemId(items.slice(1), '/settings')).toBeUndefined()
     expect(currentItemId(items, undefined)).toBeUndefined()
   })
+
+  it("reads a hash route as its fragment's path", () => {
+    const hashed = items.map((item) => ({ ...item, href: `#${item.href}` }))
+    expect(currentItemId(hashed, '#/orders/123')).toBe('orders')
+    expect(currentItemId(hashed, '#/invoices?page=2')).toBe('invoices')
+    expect(currentItemId(hashed, '#/')).toBe('home')
+    expect(currentItemId(hashed, '#')).toBe('home')
+    expect(currentItemId(hashed, '#/settings')).toBe('home')
+  })
 })
 
 describe('BottomNav', () => {

@@ -26,7 +26,10 @@ export type PageHeaderProps = {
   headingLevel?: 1 | 2 | 3
   /** Links to the page's sub-pages, drawn as tabs under the title. */
   tabs?: readonly PageHeaderTab[]
-  /** The current page's href: the tab whose href matches it most closely is marked current. */
+  /**
+    The current page's href: the tab whose href matches it most closely is marked current. An app
+    that routes by hash gives its hash (`#/orders/open`), with tabs' hrefs as `#/orders/open`.
+  */
   currentHref?: string
   /** The name of the tabs' landmark. */
   tabsLabel?: string
