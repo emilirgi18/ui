@@ -2,10 +2,11 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../lib/cn.js'
 import { focusRing } from '../lib/compose.js'
 
-/*
-  The button look, shared by Button, ButtonLink and anything else that should look like a button.
-  No React Aria import here, so a Server Component (or a framework <Link>) can use it.
-*/
+/**
+ * The button look as classes, shared by Button, ButtonLink and anything else that should look like
+ * a button: `buttonVariants({ variant: 'secondary' })`. No React Aria import here, so a Server
+ * Component (or a framework `<Link>`) can use it; `buttonProps` adds the motion layer's slot.
+ */
 export const buttonVariants = cva(
   [
     'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-control border font-medium leading-none',
@@ -62,6 +63,7 @@ export function buttonProps(options: ButtonVariantProps & { className?: string }
   return { 'data-slot': 'button', className: cn(buttonVariants(variants), className) } as const
 }
 
+/** The icon button look as classes: `iconButtonVariants({ variant: 'ghost', size: 'sm' })`. */
 export const iconButtonVariants = cva(
   [
     'inline-flex shrink-0 items-center justify-center rounded-control border cursor-pointer',

@@ -5,3 +5,4 @@ node_modules
 package-lock.json
 .10x
 CHANGELOG.md
+skill/parts.md

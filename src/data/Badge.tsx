@@ -2,10 +2,11 @@ import type { ComponentProps } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../lib/cn.js'
 
-/*
-  Soft badges darken (light mode) or lighten (dark mode) their tone toward the ink, so the text keeps
-  4.5:1 on its own tinted ground in both modes.
-*/
+/**
+ * The badge look as classes, for an element that is not a Badge (a link):
+ * `badgeVariants({ tone: 'success' })`. Soft badges darken (light mode) or lighten (dark mode) their
+ * tone toward the ink, so the text keeps 4.5:1 on its own tinted ground in both modes.
+ */
 export const badgeVariants = cva(
   'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border font-medium leading-none',
   {

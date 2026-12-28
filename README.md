@@ -65,6 +65,23 @@ export default function Page() {
 `Stack` spaces the form's fields. Without `preventDefault` the browser sends the form itself and
 reloads the page.
 
+## With a coding agent
+
+The package carries a skill for coding agents in `skill/`. `SKILL.md` says what the types can't:
+which part fits a need, what renders on the server, the landmarks and headings the parts already
+bring, and what to check again on the server. `parts.md` lists every part and function with its
+first line, written from the published types, so it matches the version you have installed.
+
+For Claude Code, link the folder into your project's skills, so it follows the package on every
+upgrade:
+
+```bash
+mkdir -p .claude/skills && ln -s ../../node_modules/@emilirgi/ui/skill .claude/skills/emilirgi-ui
+```
+
+Where a link doesn't suit you, copy the folder instead, and copy it again after an upgrade. Another
+agent can read the same page: point your `AGENTS.md` at `node_modules/@emilirgi/ui/skill/SKILL.md`.
+
 ## What is in it
 
 | Group        | Components                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
