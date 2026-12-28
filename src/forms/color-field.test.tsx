@@ -3,7 +3,8 @@ import { userEvent } from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
-import { ColorField, normalizeHex } from './ColorField.js'
+import { ColorField } from './ColorField.js'
+import { normalizeHex } from './hex.js'
 
 const brand = [{ color: '#1f6feb', label: 'Harbour blue' }, { color: '#2da44e', label: 'Moss' }, '#cf222e']
 

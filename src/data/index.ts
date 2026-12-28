@@ -1,5 +1,6 @@
 export { Badge, badgeVariants, type BadgeProps } from './Badge.js'
-export { Avatar, AvatarGroup, initials, type AvatarProps } from './Avatar.js'
+export { Avatar, AvatarGroup, type AvatarProps } from './Avatar.js'
+export { initials } from '../lib/initials.js'
 export {
   Card,
   CardHeader,

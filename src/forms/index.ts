@@ -1,12 +1,6 @@
-export {
-  FieldLabel,
-  FieldDescription,
-  FieldError,
-  fieldStyles,
-  inputStyles,
-  type FieldLabelProps,
-  type FieldParts,
-} from './Field.js'
+export { FieldLabel, FieldDescription, FieldError, type FieldLabelProps, type FieldParts } from './Field.js'
+// the pure helpers come from modules without "use client", so a server can call them
+export { fieldStyles, inputStyles } from './field-styles.js'
 export { TextField, TextArea, type TextFieldProps, type TextAreaProps } from './TextField.js'
 export { Select, SelectItem, SelectSection, type SelectProps, type SelectSectionProps } from './Select.js'
 export { Checkbox, CheckboxGroup, type CheckboxProps, type CheckboxGroupProps } from './Checkbox.js'
@@ -19,19 +13,17 @@ export { Slider, RangeSlider, type SliderProps, type RangeSliderProps } from './
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl.js'
 export { SettingsSection, type SettingsSectionProps } from './SettingsSection.js'
 export { SaveBar, type SaveBarProps } from './SaveBar.js'
+export { FileUpload, type FileUploadProps, type FileUploadLabels, type FileStatus } from './FileUpload.js'
 export {
-  FileUpload,
   checkFiles,
   acceptsFile,
   formatFileSize,
-  type FileUploadProps,
-  type FileUploadLabels,
-  type FileStatus,
   type FileRefusal,
   type CheckFilesOptions,
-} from './FileUpload.js'
+} from './file-rules.js'
 export { TagInput, type TagInputProps, type TagInputLabels } from './TagInput.js'
-export { ColorField, normalizeHex, type ColorFieldProps, type ColorSwatchOption } from './ColorField.js'
+export { ColorField, type ColorFieldProps, type ColorSwatchOption } from './ColorField.js'
+export { normalizeHex } from './hex.js'
 export { Honeypot, type HoneypotProps } from './Honeypot.js'
 export { PasswordField, type PasswordFieldProps, type PasswordFieldLabels } from './PasswordField.js'
 export {
@@ -41,4 +33,5 @@ export {
   type PasswordRule,
   type PasswordCharacter,
 } from './password-rules.js'
-export { OneTimeCode, cleanCode, type OneTimeCodeProps } from './OneTimeCode.js'
+export { OneTimeCode, type OneTimeCodeProps } from './OneTimeCode.js'
+export { cleanCode } from './code-rules.js'

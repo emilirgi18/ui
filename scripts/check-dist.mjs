@@ -42,6 +42,45 @@ for (const file of walk('dist').filter((f) => f.endsWith('.js'))) {
   else server++
 }
 
+// a helper an entry exports (a function or a value named in lower case, not a hook) must come from a
+// module without "use client": from a client module a server gets a reference it can't call, and
+// "Attempted to call cleanCode() from the server" ends the request. The toast queue is the browser's.
+const BROWSER_ONLY = new Set(['toast', 'toasts'])
+const barrels = new Set()
+const helpersFrom = (barrel) => {
+  if (barrels.has(barrel)) return
+  barrels.add(barrel)
+  const src = readFileSync(barrel, 'utf8')
+  for (const [, names, from] of src.matchAll(/export \{([^}]*)\} from ['"](.+?)['"]/g)) {
+    const target = join(barrel, '..', from)
+    if (/(^|\/)index\.js$/.test(target)) {
+      helpersFrom(target)
+      continue
+    }
+    if (!existsSync(target) || !DIRECTIVE.test(readFileSync(target, 'utf8'))) continue
+    for (const raw of names.split(',')) {
+      const name = raw
+        .trim()
+        .split(/\s+as\s+/)
+        .pop()
+      if (
+        /^[a-z]/.test(name) &&
+        !/^type\s/.test(raw.trim()) &&
+        !/^use[A-Z]/.test(name) &&
+        !BROWSER_ONLY.has(name)
+      )
+        problems.push(
+          `${barrel} exports ${name} from ${target}, a "use client" module: a server can't call it`,
+        )
+    }
+  }
+  for (const [, from] of src.matchAll(/export \* from ['"](.+?)['"]/g)) helpersFrom(join(barrel, '..', from))
+}
+for (const target of Object.values(pkg.exports)) {
+  const file = typeof target === 'string' ? target : target.default
+  if (file.endsWith('.js')) helpersFrom(file)
+}
+
 // macOS and Windows ignore case: two such paths install as one file and an entry breaks
 for (const [a, b] of caseClashes(allPaths('dist')))
   problems.push(`${a} and ${b} differ only in case: they are one file on macOS and Windows`)

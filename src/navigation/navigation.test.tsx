@@ -3,7 +3,8 @@ import { userEvent } from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
 import { Breadcrumb, Breadcrumbs } from './Breadcrumbs.js'
-import { Pagination, pageRange } from './Pagination.js'
+import { pageRange } from './page-range.js'
+import { Pagination } from './Pagination.js'
 import { Tab, TabList, TabPanel, Tabs } from './Tabs.js'
 
 describe('Tabs', () => {

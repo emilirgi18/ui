@@ -3,7 +3,8 @@ import { userEvent } from '@testing-library/user-event'
 import { useState } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
-import { FileUpload, checkFiles, describeAccept, formatFileSize, type FileStatus } from './FileUpload.js'
+import { checkFiles, describeAccept, formatFileSize } from './file-rules.js'
+import { FileUpload, type FileStatus } from './FileUpload.js'
 
 const file = (name: string, size: number, type: string) =>
   new File([new Uint8Array(size)], name, { type, lastModified: 1 })

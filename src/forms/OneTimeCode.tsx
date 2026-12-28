@@ -8,18 +8,9 @@ import {
 import { composeClass } from '../lib/compose.js'
 import { useControlled } from '../lib/controlled.js'
 import { useTypedBeforeScript } from '../lib/typed.js'
-import { FieldDescription, FieldError, FieldLabel, fieldStyles, type FieldParts } from './Field.js'
-
-const DASHES = /[\s\-‐-―−]/g
-
-/**
- * A code as the app wants it: spaces and dashes dropped (anything but digits for `numeric`),
- * letters upper-cased for `text`, cut to `length`.
- */
-export function cleanCode(text: string, length = 6, type: 'numeric' | 'text' = 'numeric'): string {
-  const kept = type === 'numeric' ? text.replace(/[^0-9]/g, '') : text.replace(DASHES, '').toUpperCase()
-  return [...kept].slice(0, length).join('')
-}
+import { cleanCode } from './code-rules.js'
+import { FieldDescription, FieldError, FieldLabel, type FieldParts } from './Field.js'
+import { fieldStyles } from './field-styles.js'
 
 /** The lengths account.css draws boxes for. */
 const fit = (length: number) => Math.min(12, Math.max(3, Math.round(length) || 6))
