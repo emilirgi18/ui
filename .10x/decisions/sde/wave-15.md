@@ -1,7 +1,7 @@
 # SDE: wave-15 (docs site)
 
 **Date:** 2026-12-25 · **Spec:** `specs/2026-12-25-docs-site-design.md` · **ADR:** ADR-027 ·
-**Site:** `~/Documents/ui-site`, branch `build`, pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25: "Yes, create it") · **State:** S0 to S7 done; S8 next
+**Site:** `~/Documents/ui-site`, branch `build`, pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25: "Yes, create it") · **State:** S0 to S8 done; S9 (GitHub and Vercel) waits on the owner's word
 
 ## Built so far
 
@@ -17,6 +17,7 @@
 | Site parts | `a40ea5c` | See "The site parts (S5)": 80 pages for `@emilirgi/ui/site` in its 13 groups; 48 frames |
 | Charts and adapter | `9634fdc` | See "The charts and the adapter (S6)": 22 chart pages and 6 React Hook Form pages; every export on a page |
 | Example apps | `d184265` | See "The example apps (S7)": four apps under `/examples`, each with every file of its code; the main page's apps section |
+| Verification | `7578dd7` | See "Verification (S8)": every route checked at five sizes, every link, every route without its script, 110 claims; the site's own 404, touch sizes, forms that post before their script |
 
 ## The docs engine (S1)
 
@@ -328,10 +329,11 @@
   app, read from its folder at build time (files first, `_` folders last).
   - **Dashboard (Ladu, 4 pages).** Today: stats against last Friday and the week before, two weeks
     of orders, low stock, the latest orders. Orders: 105 in a DataTable with search, sort and single
-    selection; `?order=` opens one; its details sit in AppShell's inspector; Mark as sent goes
-    through a server function and a toast. Reports: orders a day, takings by product, orders by
-    weekday, drawn on the server. Settings: a form that posts with or without the script, and three
-    switches that save with a toast. Every figure comes from one seeded list of orders.
+    selection; `?order=` opens one (read on the server since S8); its details sit in AppShell's
+    inspector; Mark as sent goes through a server function and a toast. Reports: orders a day,
+    takings by product, orders by weekday, drawn on the server. Settings: a form that posts with or
+    without the script, and three switches that save with a toast. Every figure comes from one
+    seeded list of orders.
   - **Shop (Skard prints, 6 prints).** The grid; a print with its size and frame (one printed small
     only, one sold out large, two left of one); Add to cart; the cart with quantities and Remove;
     the order summary (free delivery from €100); a checkout page that stops where a payment provider
@@ -393,6 +395,93 @@
   - Every app page shot at 1440 light and 390 dark on contact sheets, and looked at.
   - Not run: the S1 to S6 claims again, and the full pass; S8 runs both.
 
+## Verification (S8)
+
+- **How it was checked** (Chromium 1228 from playwright-core, against `next start` on the built
+  site; the scripts are in the session's scratchpad, not the repository):
+  - Every route the build answers: the pages it prerenders (from `prerender-manifest.json`) and
+    the ones rendered on demand, each with a sample address. 329 routes.
+  - Five views of each: 1440 light and 1440 dark (axe, console, sideways scroll); 390 dark as a
+    touch phone, `pointer: coarse` (axe, console, sideways scroll, and every target probed); 320
+    light (axe, console, sideways scroll); 1280 with the browser's default font size at 32px
+    (sideways scroll, and text that 200% newly cuts off).
+  - The touch probe: every link, button, field, summary and labelled box, scrolled to the middle,
+    then hit-tested 21px above and below its centre and 11.5px each side: 44px tall (the package's
+    own bar on a coarse pointer) and 24px wide (WCAG 2.5.8). A link inside a sentence is left out;
+    a checkbox or radio counts by its label.
+  - Every `<a href>` in the server HTML of every route followed: same-site addresses must answer 200,
+    a `#fragment` must name an id on its page, outside links must be https, mail on `.example`.
+  - Every route with the page's script off: it answers, has its `h1` and `main`, shows 85% or more
+    of the text it shows with the script, and every form on it can post.
+  - The claims again: S1 to S4 rewritten (35, picked by risk: the scripts were lost with their
+    session), S5 25, S6 20, S7 19, and 11 for S8's fixes.
+- **What the first pass found, fixed in the site:**
+  - An unknown address got Next.js's bare 404, with no landmark (axe `landmark-one-main`, `region`).
+    The site has its own now: the header, a `main` and the package's NotFound, still a 404.
+  - The props tables' "And N more" was a plain `<details>`, 28px tall on a phone (107 on 48 pages).
+    It is the package's Disclosure under an `h4`: 56px, and a text fragment or the browser's find
+    still opens it.
+  - Links standing alone were the in-sentence TextLink, 24 to 28px on a phone: the frame link "Open
+    it on a page of its own" on 59 pages, the code views' lists, and six examples. The package's
+    rule is `arrow` for a link that stands alone, and its touch guide gives `touch-target` to small
+    controls: the frame link and four examples take `arrow`; the code views' lists, the skip-link
+    menu and a ruled list take `touch-target`, the code views' rows 20px apart on a coarse pointer.
+    The class-names Chip, a part of the reader's own, takes `touch-target` too, and its page says so.
+  - The orders page read `?order=` with `useSearchParams`, which renders only in the browser: the
+    page was empty without its script. The server reads it now and passes it in; the details panel
+    still comes with the script, since it reaches the shell through an effect (finding 24's
+    workaround).
+  - The React Hook Form examples' forms had no `method`, so a press before the script ran sent a GET
+    with the name and email in the address. They post now (Next answers a plain POST with the
+    page), and the whole-form page says what happens before the script.
+  - The CookieBar and SplitHero examples answered through a function in the browser, so without the
+    script their buttons did nothing (`action="javascript:…"`). Both post to a server function
+    through `useActionState` now, as every other form in the docs, and their pages say so.
+  - The AppShell example's comment said its links change the address's `#`; they are paths, kept on
+    the page by RouterProvider (S4).
+- **What the checks were wrong about, fixed in the checks:** a checkbox in a 44px label read as
+  13px (the label is the target); a field's date segments are parts of one field; the slider's
+  input sits in React Aria's 1px hidden box (its track is 44px); a 200% root font size set by CSS
+  leaves the breakpoints at 16px, which no browser setting does, so the 1280 view uses Chromium's
+  own default font size instead. The rewritten S3 claim for Disclosure passed on a panel that starts
+  open, and `window.find` does not open `until-found` panels at all: the claim now uses a text
+  fragment on the closed Warranty panel.
+- **Seen, not the site's to fix:**
+  - A `notFound()` below the root (a shop print that does not exist, the company example's 404
+    sample) sends an empty HTML body (`<html id="__next_error__">`, status 404) in Next.js 16.5.3,
+    and the not-found page appears only once the script runs. A 404 that no route matches renders
+    in full, as the site's own does. Prerendering the company sample changed nothing; it stays.
+  - The examples of BottomNav, PageHeader and AppShell link to paths (`/orders`, `/customers`):
+    RouterProvider keeps a press on the page (S4, finding 14 rules out `#/`), but a new tab or a
+    press before the script reaches the site's 404.
+  - 104 in-page anchors in examples name nothing on their page (`#walks`, `#/billing/card`): a press
+    stays on the page.
+  - At 200% text the SplitHero's AppFrame preview cuts the bottom of its screen, a picture of the
+    product rather than text to read.
+- **Checked** (the full pass, links, scripts-off and claims ran on the build before the last link
+  fixes; the 13 routes those fixes touch were then checked again in every view on `7578dd7`, with
+  the S8 claims):
+  - `npm run data`: 806 exports, 225 pages, 303 examples, 1112 search entries.
+  - `tsc` clean; `npm test` 15 pass; `next build` exit 0 with no warning.
+  - 1,645 checks on 329 routes: 1,616 clean; no failed page and no sideways scroll in any view,
+    200% text included. The 29 others: React #418 on the Calendar, TimeField and EventCalendar
+    pages (findings 10 and 17); the dark warning Alert and StatusBoard at 4.46:1 (finding 13);
+    date segments under 24px on the DateField and TimeField pages (finding 27); the company 404
+    sample's own 404.
+  - Touch: 7,653 targets on 329 pages. 501 were under the bar on the first pass, 219 on the final
+    one, 77 once the last link fixes were checked again (13 routes, every view). Of the 77, 70 are
+    inside package parts (findings 28 and 29), 6 are range inputs inside a 44px track and one is a
+    code-view path wrapped onto two lines. 742 more are 24 to 44px wide, which WCAG allows.
+  - 109,980 links on 329 pages: every one lands but the recipe links (finding 25), the router
+    paths above and the in-page anchors above.
+  - Without the script: every route reads and every form posts (63 to server functions, 7 GET
+    searches, 6 posts back to their page), but the company 404 sample (above).
+  - Claims: 110 of 110 (S1 to S4 35, S5 25, S6 20, S7 19, S8 11).
+  - The 36 app pages and 16 docs pages shot at 1440 and 390, light and dark, on contact sheets,
+    and looked at.
+  - Not run: lint (the site has no linter; ESLint would be a new download, which needs the owner's
+    word); Safari, real phones, a screen reader by ear (not here).
+
 ## The install test (the 1.0 checklist's "quick to adopt")
 
 - **Path:** three steps from the README, nothing missing for a render: the install, `@import` and
@@ -432,6 +521,10 @@
 | 24 | AppShell | AppShell wraps its tree in `InspectorContext.Provider` only while `inspector` is set. When an inspector comes or goes, the tree's root changes type and React remounts the whole page under it, so the page's state is lost. On the dashboard a click set a row's selection, the panel came, the page remounted, and the selection was gone | Always render the provider (an empty value when there is no inspector), so the tree keeps its shape | Open; the dashboard passes an empty inspector and says why |
 | 25 | Recipes (their links) | The recipes link to 20 pages that no recipe provides: ten integration pages, the services' booking page, three press releases and the press kit, five journal posts. A site built from the recipes has to write them, or the links fail | List those pages in each recipe's "Bring along" note, or link only to recipe pages | Open; in the example those links reach its own 404, which says the page isn't in the example |
 | 26 | AnnouncementBar | The doc asks for "one short line, under 60 characters", but at 390px about 45 fit, and the link is cut along with the text ("… See …"). On a phone the bar's link can be lost | Keep the link whole and cut only the text before it; give the fitting length in the doc | Open; the examples' lines are under 20 characters |
+| 27 | DateField, TimeField | A segment is as wide as its text: a one-digit hour is 13px and two digits 22px, under WCAG 2.2's 24px; axe `target-size` flags them on the DateField and TimeField pages at every size | A segment 24px wide at least (`min-w-6`), centred | Open |
+| 28 | Links inside parts | Links that stand alone inside parts are under 44px to a finger, where the touch guide says 44px: SearchResults' titles 24px (the site's `/search`), EventList's and EventCalendar's titles 26px, Cart's line titles 24px, AddToCalendar's three links 24px, ProfileCard's name 26px, ArticleHeader's tag and author 21px, the trust recipe's status link 24px | `touch-target` on each (the rows' spacing checked), or the arrow look where the link ends a block | Open |
+| 29 | Pricing, PageHeader | Pricing's Monthly and Yearly choice is 40px tall to a finger (`min-h-10`); PageHeader's tab "All" is 18px wide | `pointer-coarse:min-h-11` on the choice; a 44px minimum width on a tab | Open |
+| 30 | DataTable (resizable columns) | The resize handle has React Aria's default name, "Resizer", so each column header reads "Customer Resizer" | Name the handle from `labels` ("Width of Customer"), or keep it out of the header's name | Open |
 
 Not the package's: the base app had no `favicon.ico` (a 404 in the console); the frame adds an icon.
 Next.js 16.5's build writes an `AGENTS.md` (a note for coding tools); it is committed, as in a
