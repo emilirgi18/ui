@@ -79,6 +79,30 @@ describe('Wizard', () => {
     expect(step(/Payments/)).not.toHaveAttribute('aria-disabled')
   })
 
+  it('focuses the new panel itself when it has no heading', async () => {
+    const user = userEvent.setup()
+    render(
+      <Wizard aria-label="Open a shop">
+        <WizardStepList>
+          <WizardStep id="shop">Shop</WizardStep>
+          <WizardStep id="pay">Payments</WizardStep>
+        </WizardStepList>
+        <WizardPanels>
+          <WizardPanel id="shop">
+            <TextField label="Shop name" name="shop" />
+          </WizardPanel>
+          <WizardPanel id="pay" data-testid="pay">
+            <TextField label="Account" name="account" />
+          </WizardPanel>
+        </WizardPanels>
+        <WizardButtons />
+      </Wizard>,
+    )
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.getByTestId('pay')).toHaveFocus()
+    expect(screen.getByTestId('pay')).toHaveAttribute('tabindex', '-1')
+  })
+
   it('stays when onNext refuses, and moves once it accepts, even after waiting', async () => {
     const user = userEvent.setup()
     let accept = false

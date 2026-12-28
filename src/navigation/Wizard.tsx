@@ -220,7 +220,8 @@ export type WizardButtonsProps = {
 
 /**
   Previous and Next under the panels. Next runs `onNext`, then moves and puts focus on the new
-  panel's heading. On the last step it reads `finishLabel` and submits the form (or calls `onFinish`).
+  panel's heading, or on the panel when it has none. On the last step it reads `finishLabel` and
+  submits the form (or calls `onFinish`).
 */
 export function WizardButtons({
   onNext,
@@ -254,7 +255,8 @@ export function WizardButtons({
     const heading = panel?.querySelector<HTMLElement>('h1, h2, h3, h4, h5, h6')
     const target = heading ?? panel
     if (!target) return
-    if (target === heading && !heading.hasAttribute('tabindex')) heading.tabIndex = -1
+    // a heading or a panel takes focus only with a tabindex: -1 keeps it out of the Tab order
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1
     target.focus()
   }, [current])
 
