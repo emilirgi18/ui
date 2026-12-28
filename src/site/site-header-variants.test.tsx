@@ -88,6 +88,12 @@ describe('AnnouncementBar', () => {
       </AnnouncementBar>,
     )
     const bar = container.querySelector('[data-slot="announcement-bar"]')
+    // a landmark of its own, so its text is not left outside every landmark
+    expect(screen.getByRole('complementary', { name: 'Announcement' })).toBe(bar)
+    // a long line cuts only the text: the link sits outside the cut part
+    const link = screen.getByRole('link', { name: 'See the dates' })
+    expect(link.closest('.truncate')).toBeNull()
+    expect(bar?.querySelector('.truncate')).toHaveTextContent('Winter classes open on 10 January.')
     expect(bar).toHaveClass('ground-brand')
     expect(bar).toHaveAttribute('data-ground', 'brand')
     expect(screen.getByRole('link', { name: 'See the dates' })).toHaveAttribute('href', '/classes')

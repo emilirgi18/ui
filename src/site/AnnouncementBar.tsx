@@ -5,13 +5,18 @@ import { cn } from '../lib/cn.js'
 import { CloseIcon } from '../lib/icons.js'
 
 export type AnnouncementBarProps = {
-  /** One short line, under 60 characters: it is cut to one line. */
+  /**
+    One short line. About 45 characters, the link's label included, fit a 390px phone; a longer
+    text is cut at the end of the line, and the link always stays whole after it.
+  */
   children: ReactNode
   /** Where to read more. */
   link?: { label: ReactNode; href: string; external?: boolean }
   /** Adds a close button. The app removes the bar and remembers the choice; the package stores nothing. */
   onDismiss?: () => void
   dismissLabel?: string
+  /** The bar's landmark name, read before its text. */
+  label?: string
   /** `brand`: on the brand colour (`.ground-brand`). `plain`: the surface with a hairline. */
   tone?: 'brand' | 'plain'
   className?: string
@@ -27,12 +32,14 @@ export function AnnouncementBar({
   link,
   onDismiss,
   dismissLabel = 'Hide this message',
+  label = 'Announcement',
   tone = 'brand',
   className,
 }: AnnouncementBarProps) {
   return (
-    <div
+    <aside
       data-slot="announcement-bar"
+      aria-label={label}
       data-ground={tone}
       className={cn(
         'fixed inset-x-0 top-0 z-50 h-10 pointer-coarse:h-11',
@@ -41,15 +48,20 @@ export function AnnouncementBar({
       )}
     >
       <div className="wrap flex h-full items-center justify-center gap-3 text-small">
-        <p className={cn('min-w-0 truncate', onDismiss && 'pl-8')}>
-          {children}
+        {/* only the text is cut: the link keeps its whole label after it */}
+        <p className={cn('flex min-w-0 items-baseline', onDismiss && 'pl-8')}>
+          <span className="min-w-0 truncate">
+            {children}
+            {link ? ' ' : null}
+          </span>
           {link ? (
-            <>
-              {' '}
-              <TextLink href={link.href} external={link.external} className="font-medium">
-                {link.label}
-              </TextLink>
-            </>
+            <TextLink
+              href={link.href}
+              external={link.external}
+              className="shrink-0 font-medium whitespace-nowrap"
+            >
+              {link.label}
+            </TextLink>
           ) : null}
         </p>
         {onDismiss ? (
@@ -58,6 +70,6 @@ export function AnnouncementBar({
           </IconButton>
         ) : null}
       </div>
-    </div>
+    </aside>
   )
 }
