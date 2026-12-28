@@ -85,6 +85,11 @@ export type TableProps = RACTableProps & {
  * A table of records. Columns can sort (`allowsSorting` on a Column, `sortDescriptor` on the Table);
  * rows can be selected or act on Enter. Arrow keys move between cells. A Row with `detail` opens a
  * row under it (a `RowToggle` in one of its cells), controlled here with `expandedKeys`.
+ *
+ * Build a long table in a client component, its rows from TableBody's `items`. Rows written in a
+ * Server Component stream to the browser in parts, and the collection React Aria builds holds only
+ * the rows that have arrived: a 51-row table on the docs site lost its rows after the 33rd and failed
+ * to hydrate.
  */
 export function Table({
   frameClassName,

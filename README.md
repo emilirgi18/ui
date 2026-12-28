@@ -674,7 +674,9 @@ with ⌘K on Apple devices and Ctrl K elsewhere:
 />
 ```
 
-A table row opens a detail row under it:
+A table row opens a detail row under it. Build a long `Table` in a client component, its rows from
+`TableBody`'s `items`: rows written in a Server Component stream in parts, and React Aria's
+collection holds only the rows that have arrived, so the later ones can be lost.
 
 ```tsx
 <Row id={order.id} detail={<OrderLines order={order} />}>
