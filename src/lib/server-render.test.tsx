@@ -985,7 +985,9 @@ describe('wave 7 on the server', () => {
     const events = renderToString(
       <EventCalendar
         events={[{ id: 'm', title: 'Market', start: '2027-06-07T15:30', end: '2027-06-08T17:00' }]}
-        month="2027-06"
+        defaultMonth="2027-06"
+        today="2027-06-01"
+        timeZone="UTC"
         locale="en-US"
       />,
     )
