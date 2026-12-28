@@ -654,8 +654,9 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   owner's word (site `83e21bb`, "also push the site's spacing fix").
 - **Checked:** `check:full` (previous tools) clean, the full set at 244.04 of 245 kB; the site
   built on the branch's tarball: 330 pages, 15 tests, the rescan clean, 64px above each band and
-  4px in the bar at 1440 and 390. PR #17's CI is the first run on #12's tools. The owner: merge
-  it when CI passes; 0.6.1's Version PR then needs the owner's word to publish.
+  4px in the bar at 1440 and 390. PR #17's CI on #12's tools passed (run 52340946166); Auto-fix on
+  for it on the owner's word. Merged on "CI is green, merge it": `main` fast-forwarded
+  `64f752f..78e06f0`. 0.6.1's Version PR then needs the owner's word to publish.
 - **When the site moves to it:** the docs engine can keep examples inside Prose (S2's split of
   each page into Prose and examples, in `mdx-components.tsx`, is no longer needed).
 
