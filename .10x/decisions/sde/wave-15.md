@@ -656,7 +656,24 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   built on the branch's tarball: 330 pages, 15 tests, the rescan clean, 64px above each band and
   4px in the bar at 1440 and 390. PR #17's CI on #12's tools passed (run 52340946166); Auto-fix on
   for it on the owner's word. Merged on "CI is green, merge it": `main` fast-forwarded
-  `64f752f..78e06f0`. 0.6.1's Version PR then needs the owner's word to publish.
+  `64f752f..78e06f0`.
+
+### 0.6.1, and the site on it (2026-12-28)
+
+- **Published.** Version PR #18 (`cf9e219`, the version, CHANGELOG, the two changesets gone): its
+  own CI held for approval (not clicked); merged on `main`'s CI on `78e06f0` (run 52343204173) at
+  the owner's word ("Main's CI passed, merge it"): squash `00dce22`. npm `latest` 0.6.1 with
+  provenance, tag `v0.6.1`, Release success.
+- **`main`'s CI on `00dce22` failed** on one test, a flake: `forms.test.tsx` > Select > "opens from
+  the keyboard, picks with the arrows and returns focus". The pick, the close and the button's
+  text held; only `expect(trigger).toHaveFocus()` came before React Aria moved focus back. The
+  same code passed three times on `78e06f0`. Not yet fixed: the check wants `waitFor`.
+- **The site on 0.6.1** (site `d639b7f`, the held 0.6.0 commit amended before any push; pushed at
+  the owner's word, "move the site and push it"): build 330 pages, 15 tests. Against the live
+  site: the bar 4px (live 0), 64px or more above every band; the scan of 225 docs pages finds
+  only Disclosure's own headings (meant); the props tables match live but for Disclosure's
+  heading 10px higher (Prose's margin no longer leaks); the changelog pages add only the 0.6.x
+  notes and two prop lines, nothing dropped.
 - **When the site moves to it:** the docs engine can keep examples inside Prose (S2's split of
   each page into Prose and examples, in `mdx-components.tsx`, is no longer needed).
 
