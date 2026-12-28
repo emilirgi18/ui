@@ -148,19 +148,21 @@ export function PlotAxes({
         ) : (
           <line x1="0" x2="100%" y1={zero} y2={zero} className="stroke-line-strong" />
         ))}
-      {(horizontal ? valTicks : catTicks).map((t, i) => (
-        <text
-          key={i}
-          x={pct(t.pos)}
-          y={below}
-          textAnchor={t.anchor ?? 'middle'}
-          fontSize={FONT}
-          className={cx('fill-muted', t.narrow && '@max-md:hidden')}
-          suppressHydrationWarning
-        >
-          {t.text}
-        </text>
-      ))}
+      {(horizontal ? valTicks : catTicks).map((t, i) =>
+        t.text === '' ? null : (
+          <text
+            key={i}
+            x={pct(t.pos)}
+            y={below}
+            textAnchor={t.anchor ?? 'middle'}
+            fontSize={FONT}
+            className={cx('fill-muted', t.narrow && '@max-md:hidden')}
+            suppressHydrationWarning
+          >
+            {t.text}
+          </text>
+        ),
+      )}
     </g>
   )
 }

@@ -473,6 +473,28 @@ export function buildChart<R>(
             : 'middle',
     }
   })
+  // a measured horizontal axis: drop the words that would touch, keeping the ends (the grid lines stay);
+  // when even the two ends touch, the last alone
+  if (horizontal && measured && valTicks.length > 2) {
+    const span = (t: Tick): [number, number] => {
+      const w = textWidth(t.text, FONT)
+      const at = t.pos * plotWidth
+      return t.anchor === 'start'
+        ? [at, at + w]
+        : t.anchor === 'end'
+          ? [at - w, at]
+          : [at - w / 2, at + w / 2]
+    }
+    const clear = (a: Tick, b: Tick) => span(b)[0] >= span(a)[1] + GAP
+    const first = valTicks[0] as Tick
+    const last = valTicks[valTicks.length - 1] as Tick
+    const kept = [first]
+    for (const t of valTicks.slice(1, -1)) if (clear(kept[kept.length - 1] as Tick, t)) kept.push(t)
+    while (kept.length > 1 && !clear(kept[kept.length - 1] as Tick, last)) kept.pop()
+    if (!clear(first, last)) kept.length = 0
+    kept.push(last)
+    for (const t of valTicks) if (!kept.includes(t)) t.text = ''
+  }
   const zeroIn = domain[0] <= 0 && domain[1] >= 0 && !log && !polar && !grid?.rows ? val.map(0) : null
   if (grid?.rows) valTicks.length = 0
   if (polar) {

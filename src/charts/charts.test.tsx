@@ -443,3 +443,42 @@ describe('BulletChart and DumbbellChart', () => {
     expect(readout(container)).toHaveTextContent('Pärnu')
   })
 })
+
+describe('a narrow horizontal chart', () => {
+  afterEach(() => vi.restoreAllMocks())
+  const stages = [
+    { stage: 'Visited the shop', people: 4820 },
+    { stage: 'Added to cart', people: 2100 },
+    { stage: 'Paid', people: 900 },
+  ]
+  const valueWords = (container: HTMLElement) =>
+    [...container.querySelectorAll('svg text')]
+      .map((t) => t.textContent)
+      .filter((t) => /^[\d,]+$/.test(t ?? ''))
+
+  it('drops the value words that would touch once it is measured, keeping the ends', () => {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 100,
+      height: 200,
+    } as DOMRect)
+    const { container } = render(
+      <BarChart title="Funnel" data={stages} x="stage" y="people" orientation="horizontal" />,
+    )
+    expect(valueWords(container)).toEqual(['0', '4,000'])
+  })
+
+  it('keeps every value word where there is room', () => {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 600,
+      height: 200,
+    } as DOMRect)
+    const { container } = render(
+      <BarChart title="Funnel" data={stages} x="stage" y="people" orientation="horizontal" />,
+    )
+    expect(valueWords(container)).toEqual(['0', '1,000', '2,000', '3,000', '4,000', '5,000'])
+  })
+})
