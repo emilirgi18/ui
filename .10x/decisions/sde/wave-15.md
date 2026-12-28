@@ -578,7 +578,29 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   read by the site's `readApi` in a scratch copy: 0 of 2,177 rows without a doc (996 on 0.5.1). Not
   pushed.
 - **Next:** a skill for coding agents on its own branch from `71ef0e6` (the owner: "Yes, write it
-  here after the commit").
+  here after the commit"): below.
+
+### A skill for coding agents (2026-12-28, branch `agent-skill`)
+
+- **Why** (the owner asked whether the package needs one; yes, small): the types now say what each
+  prop does; what an agent gets wrong is what they can't say. The site, built with an agent's
+  help, showed it: AnnouncementBar in a second `<aside>`, the header's height as padding,
+  server-safe examples marked `'use client'`, uploads and codes checked by hand, chart options that
+  did nothing.
+- **Built** in `768f691` (patch changeset `agent-skill`), from `71ef0e6`: `skill/SKILL.md` (find
+  the part first; server and browser; words, locales and dates; the landmarks, headings and header
+  room the parts bring; forms and the server-side checks; the role colours; charts; links and the
+  content security policy; a check before done) and `skill/parts.md`, the 342 exports of the four
+  entries by group with their first doc line and "(browser)". `scripts/skill-parts.mjs` writes the
+  map from the published types (`npm run skill`); `skill:check` in `npm run check` fails when it is
+  stale or an export has no doc (the three cva class builders got one). `check-docs.mjs` and the
+  map share `scripts/read-types.mjs`. `skill` is in `files`; the README's "With a coding agent"
+  links it into `.claude/skills` (Claude Code's docs say a symlinked skill folder is followed; a
+  copy is the fallback) or points an `AGENTS.md` at it.
+- **Checked:** `npm run check` clean (1,093 tests; the map current); `npm pack` carries
+  `skill/SKILL.md` and `skill/parts.md`; the README's link command resolves in a scratch project.
+  Not tried with an agent building a page. Not pushed. Left for later: an `llms.txt` and a page
+  about it on the docs site.
 
 ## The install test (the 1.0 checklist's "quick to adopt")
 
