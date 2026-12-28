@@ -18,9 +18,14 @@ export const dateInputStyles = [
   'data-disabled:cursor-not-allowed data-disabled:opacity-50',
 ].join(' ')
 
-/** One segment (day, month, hour…): typed into or stepped with the arrow keys. */
+/**
+  One segment (day, month, hour…): typed into or stepped with the arrow keys. At least 24px wide, its
+  digits centred, so a one-digit hour is a target WCAG 2.2 counts (2.5.8); the literals between stay
+  as wide as their text.
+*/
 export const segmentStyles = [
   'rounded-[4px] px-0.5 tabular-nums caret-transparent outline-none',
+  'not-data-[type=literal]:min-w-6 not-data-[type=literal]:text-center',
   'data-placeholder:not-data-focused:text-muted',
   'data-[type=literal]:px-0',
   'data-focused:bg-action data-focused:text-action-ink',
