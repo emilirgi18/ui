@@ -4,7 +4,7 @@
 **Updated:** 2026-12-28
 
 ## Wave 15: the package's own website, /docs and /examples (2026-12-25)
-**Phase:** 4 Building: S0 to S9 done (the site live at ui.irgi.eu, on the owner's Vercel: checked 2026-12-28, the S8 build answers); the 0.5.x fixes released as 0.5.1 (2026-12-28), and the site moved to it (site `4b89881`, pushed); finding 4's props documented on `fix-prop-docs` (`71ef0e6`, not pushed); finding 6 fixed on `fix-prose-parts` (`9269ea3`); all three merged into `main` (PR #15). 0.6.0 published (`2142d43`, tag `v0.6.0`). Next: the site on 0.6.0, then 1.0.0. Spec approved (the owner: "Ok then push to 0.5 first, we
+**Phase:** 4 Building: S0 to S9 done (the site live at ui.irgi.eu, on the owner's Vercel: checked 2026-12-28, the S8 build answers); the 0.5.x fixes released as 0.5.1 (2026-12-28), and the site moved to it (site `4b89881`, pushed); finding 4's props documented on `fix-prop-docs` (`71ef0e6`, not pushed); finding 6 fixed on `fix-prose-parts` (`9269ea3`); all three merged into `main` (PR #15). 0.6.0 published (`2142d43`, tag `v0.6.0`); Dependabot's #12 merged (`64f752f`); the site on 0.6.0 found three fixes, PR #17 for 0.6.1 (the site's band spacing live, `83e21bb`; its 0.6.0 move `c40dd44` held for 0.6.1). Next: 0.6.1, the site on it, the install test, then 1.0.0. Spec approved (the owner: "Ok then push to 0.5 first, we
 built everything from it"; examples: dashboard, shop, company site, accounts and booking; download
 from npm approved): `specs/2026-12-25-docs-site-design.md`. ADR-027; notes `decisions/*/wave-15.md`.
 The site is its own app in `~/Documents/ui-site` with its own git, on `@emilirgi/ui@0.5.1` from npm (0.5.0 until `4b89881`);

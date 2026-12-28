@@ -631,7 +631,31 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
 - **Dependabot's PR #12** (15 dev tools, lockfile only), refreshed onto `9269ea3`, failed
   `part-roots.test`: its newer Vitest's jsdom throws on `URL.createObjectURL` for a FileUpload
   story's chosen picture. The test stubs object URLs as the FileUpload and account tests do
-  (`b94adea`, pushed to the PR's branch); its CI on the newer tools decides the rest.
+  (`b94adea`, pushed to the PR's branch); its CI on the newer tools passed (build, Storybook and the
+  sweep included), and the owner merged it ("Yes, merge PR #12": squash, `64f752f`).
+
+### The site on 0.6.0, and what it found (2026-12-28, branch `fix-site-findings-060`)
+
+- **The move** (site `c40dd44`, local): 0.6.0 installed, `lib/site.ts` and the release date. The
+  page's split around its examples stays, for width now (an example wants the column, the text
+  68 characters); its comment says so. Held back from `build`: on 0.6.0 alone the props tables
+  lose their code style (below). It goes out on 0.6.1.
+- **Compared with the live site** (0.5.1) on six pages, then a scan of all 225 docs pages for text
+  in a part inside Prose that Prose no longer styles: only DescriptionList's terms and values
+  (5,563 bits of code: every props table's names and types) and Disclosure's own heading (140,
+  meant: Prose's 30px margin no longer leaks into it). Code blocks unchanged.
+- **Three fixes**, PR emilirgi18/ui#17 (`9db770c`, `4e18c63`, `78e06f0`, on `64f752f`):
+  AnnouncementBar's room before its link (the owner's report: "no space between the words and
+  link"; since 0.5.1 the space ended a box that does not wrap, 0px; a 4px gap now, patch);
+  DescriptionList's terms and values marked `data-prose-text` (patch); the recipes' ActionBands
+  (the owner's report: the About page's spacing; `mt-auto pt-16` went inside the band's panel, so
+  a full section left it touching: About at any width, the home, Services and Thank you on a
+  phone; a wrapper now, 64px above every band). The site's copies of the band fix pushed on the
+  owner's word (site `83e21bb`, "also push the site's spacing fix").
+- **Checked:** `check:full` (previous tools) clean, the full set at 244.04 of 245 kB; the site
+  built on the branch's tarball: 330 pages, 15 tests, the rescan clean, 64px above each band and
+  4px in the bar at 1440 and 390. PR #17's CI is the first run on #12's tools. The owner: merge
+  it when CI passes; 0.6.1's Version PR then needs the owner's word to publish.
 - **When the site moves to it:** the docs engine can keep examples inside Prose (S2's split of
   each page into Prose and examples, in `mdx-components.tsx`, is no longer needed).
 
