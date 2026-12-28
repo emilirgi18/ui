@@ -217,6 +217,52 @@ describe('DataTable', () => {
     }
   })
 
+  describe('on a phone, where React Aria lays out the columns', () => {
+    // a narrow column: "Kuressaare" ran 25px into the next one at 390
+    const narrow = [...columns.slice(0, 2), { ...columns[2]!, minWidth: 90 }]
+    const widths = (container: HTMLElement) =>
+      within(container)
+        .getAllByRole('columnheader')
+        .map((cell) => (cell.tagName === 'TH' ? cell : cell.parentElement!).style.width)
+
+    it("gives a scrolling table's columns room for a word", () => {
+      // jsdom has no layout: a 200px box, as a phone's table is after its padding
+      const spies = [
+        vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200),
+        vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(200),
+        vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(480),
+        vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(480),
+      ]
+      try {
+        const { container } = render(
+          <DataTable aria-label="Orders" columns={narrow} rows={orders} height={480} />,
+        )
+        // at least 128px each, where React Aria's own floor is 75; a column's minWidth still wins
+        expect(widths(container)).toEqual(['128px', '128px', '90px'])
+      } finally {
+        for (const spy of spies) spy.mockRestore()
+      }
+    })
+
+    it("gives a resizable table's columns the same floor", () => {
+      const { container } = render(
+        <DataTable aria-label="Orders" columns={narrow} rows={orders} resizableColumns />,
+      )
+      expect(widths(container)).toEqual(['128px', '128px', '90px'])
+    })
+
+    it('breaks a word too long for its cell, and cuts a label too long for its column', () => {
+      render(<DataTable aria-label="Orders" columns={columns} rows={orders} height={480} />)
+      // in a <td> a long word widens the column; where React Aria sets the width it breaks instead
+      expect(screen.getAllByRole('rowheader')[0]).toHaveClass('wrap-break-word')
+      expect(screen.getAllByRole('gridcell')[0]).toHaveClass('wrap-break-word')
+      // the label is cut with an ellipsis beside its sort arrow, and keeps its whole name
+      const header = screen.getByRole('columnheader', { name: 'Customer' })
+      expect(within(header).getByText('Customer')).toHaveClass('truncate')
+      expect(header.querySelector('.truncate + svg')).not.toBeNull()
+    })
+  })
+
   it('draws the first rows plainly on the server, with a sticky header', () => {
     const many = Array.from(
       { length: 400 },

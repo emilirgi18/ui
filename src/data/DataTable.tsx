@@ -60,7 +60,7 @@ export type DataTableColumn<T> = {
   /** `end` right-aligns with even digits (numbers, money). */
   align?: 'start' | 'end'
   width?: ColumnSize
-  /** Pixels or a percentage. */
+  /** Pixels or a percentage. In a scrolling or resizable table, 128px without it. */
   minWidth?: RACColumnProps['minWidth']
   /** Pixels or a percentage. */
   maxWidth?: RACColumnProps['maxWidth']
@@ -514,7 +514,9 @@ export function DataTable<T>({
               allowsSorting={column.sortable}
               align={column.align}
               width={column.width}
-              minWidth={column.minWidth ?? (resizableColumns ? 64 : undefined)}
+              // where React Aria sizes the columns, room for a word or a label beside its arrow on a
+              // phone: its own floor is 75px, and a resizable column's was 64
+              minWidth={column.minWidth ?? (resizableColumns || height !== undefined ? 128 : undefined)}
               maxWidth={column.maxWidth}
               className={cn(resizableColumns && 'relative')}
             >

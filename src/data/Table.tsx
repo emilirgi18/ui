@@ -194,9 +194,12 @@ export function Column({ align = 'start', className, children, ...props }: Colum
       )}
     >
       {({ allowsSorting, sortDirection }) => (
-        <span className={cn('inline-flex items-center gap-1.5', align === 'end' && 'flex-row-reverse')}>
+        <span
+          className={cn('inline-flex max-w-full items-center gap-1.5', align === 'end' && 'flex-row-reverse')}
+        >
           <ColumnCountReporter />
-          {children}
+          {/* a <th> grows to its label; a column React Aria sizes cuts it, beside the sort arrow */}
+          <span className="truncate">{children}</span>
           {allowsSorting ? (
             <svg
               viewBox="0 0 12 12"
@@ -403,6 +406,8 @@ export function Cell({ align = 'start', className, ...props }: TableCellProps) {
           'px-4 py-3 align-middle text-ink outline-none group-data-[density=compact]/table:py-2',
           // a row toggle stays on the line of its label; a narrow table scrolls in its frame instead
           'has-[[data-slot=row-toggle]]:whitespace-nowrap',
+          // a <td> grows to its longest word; in a column React Aria sizes, the word breaks instead
+          'wrap-break-word',
           align === 'end' && 'text-right tabular-nums',
           focusRing,
           'focus-ring:-outline-offset-2',
