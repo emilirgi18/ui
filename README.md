@@ -31,6 +31,13 @@ Next.js, `app/globals.css`):
 Tailwind does not scan `node_modules` by itself. Without the `@source` line the components render
 unstyled.
 
+The page sections and `Prose`, from `@emilirgi/ui/site`, need one more stylesheet after the others.
+Without it they render unstyled too:
+
+```css
+@import '@emilirgi/ui/site.css';
+```
+
 Interactive parts run in the browser. A part given a function (here the dialog's contents) has to be
 used from a Client Component: in Next.js, a file that starts with `'use client'`.
 
