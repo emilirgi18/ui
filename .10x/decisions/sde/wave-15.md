@@ -626,6 +626,12 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   keep their look; links, lists and code in the five text boxes take Prose's; no sideways scroll.
   With `71ef0e6` and `768f691` in PR emilirgi18/ui#15 (CI green), merged into `main` by
   fast-forward on the owner's word (2026-12-28). For 0.6.0 (the owner: "0.6.0 first"), then 1.0.0.
+- **0.6.0 published** (2026-12-28): Version PR #16 squash-merged as `2142d43` on `main`'s CI
+  (its own run was held for approval); npm `latest` 0.6.0 with provenance, tag `v0.6.0`.
+- **Dependabot's PR #12** (15 dev tools, lockfile only), refreshed onto `9269ea3`, failed
+  `part-roots.test`: its newer Vitest's jsdom throws on `URL.createObjectURL` for a FileUpload
+  story's chosen picture. The test stubs object URLs as the FileUpload and account tests do
+  (`b94adea`, pushed to the PR's branch); its CI on the newer tools decides the rest.
 - **When the site moves to it:** the docs engine can keep examples inside Prose (S2's split of
   each page into Prose and examples, in `mdx-components.tsx`, is no longer needed).
 
