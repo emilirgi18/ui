@@ -376,9 +376,11 @@ export function AppShell({
       ) : null}
     </AppShellContext.Provider>
   )
-  return hasInspector ? (
-    <InspectorContext.Provider value={inspectorValue}>{shell}</InspectorContext.Provider>
-  ) : (
-    shell
+  // always the provider, its value null without an inspector: when an inspector comes or goes the
+  // tree keeps its shape, and React keeps the page's state (a selection, typed text) under it
+  return (
+    <InspectorContext.Provider value={hasInspector ? inspectorValue : null}>
+      {shell}
+    </InspectorContext.Provider>
   )
 }

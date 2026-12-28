@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
+import { useState } from 'react'
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe.js'
@@ -81,6 +82,43 @@ function Shell(props: Partial<AppShellProps>) {
 }
 
 const handle = () => screen.getByRole('separator', { name: 'Resize Order details' })
+
+describe('AppShell inspector coming and going', () => {
+  it("keeps the page's state when an inspector is given or taken away", async () => {
+    screenWidth(1440)
+    const user = userEvent.setup()
+    function Orders() {
+      const [picked, setPicked] = useState<string | null>(null)
+      return (
+        <AppShell
+          header={<header>Ladu</header>}
+          nav={<nav aria-label="Main">Menu</nav>}
+          inspector={picked ? <p>Order {picked}</p> : undefined}
+          inspectorLabel="Order details"
+        >
+          <h1>Orders</h1>
+          <TypedNote />
+          <button type="button" onClick={() => setPicked('1023')}>
+            Pick 1023
+          </button>
+          <button type="button" onClick={() => setPicked(null)}>
+            Pick none
+          </button>
+        </AppShell>
+      )
+    }
+    function TypedNote() {
+      const [note, setNote] = useState('')
+      return <input aria-label="Note" value={note} onChange={(e) => setNote(e.target.value)} />
+    }
+    render(<Orders />)
+    await user.type(screen.getByRole('textbox', { name: 'Note' }), 'Ring first')
+    await user.click(screen.getByRole('button', { name: 'Pick 1023' }))
+    expect(screen.getByRole('textbox', { name: 'Note' })).toHaveValue('Ring first')
+    await user.click(screen.getByRole('button', { name: 'Pick none' }))
+    expect(screen.getByRole('textbox', { name: 'Note' })).toHaveValue('Ring first')
+  })
+})
 
 describe('AppShell inspector from 1280px', () => {
   it('opens and closes as a column from InspectorButton, which says its state', async () => {
