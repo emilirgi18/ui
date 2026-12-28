@@ -1,7 +1,7 @@
 # SDE: wave-15 (docs site)
 
 **Date:** 2026-12-25 · **Spec:** `specs/2026-12-25-docs-site-design.md` · **ADR:** ADR-027 ·
-**Site:** `~/Documents/ui-site`, branch `build`, pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25: "Yes, create it") · **State:** S0 to S6 done; S7 next
+**Site:** `~/Documents/ui-site`, branch `build`, pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25: "Yes, create it") · **State:** S0 to S7 done; S8 next
 
 ## Built so far
 
@@ -16,6 +16,7 @@
 | App parts B | `6ba6836` | See "The app parts B (S4)": 60 pages for Navigation, Overlays, Feedback, Data, Accounts and Helpers; framed examples |
 | Site parts | `a40ea5c` | See "The site parts (S5)": 80 pages for `@emilirgi/ui/site` in its 13 groups; 48 frames |
 | Charts and adapter | `9634fdc` | See "The charts and the adapter (S6)": 22 chart pages and 6 React Hook Form pages; every export on a page |
+| Example apps | `d184265` | See "The example apps (S7)": four apps under `/examples`, each with every file of its code; the main page's apps section |
 
 ## The docs engine (S1)
 
@@ -320,6 +321,78 @@
     ones shot again.
   - Not run: the S1 to S4 claims again, and the full pass over every route; S8 runs both.
 
+## The example apps (S7)
+
+- **Four apps under `/examples`,** each in `app/(apps)/examples/<app>` under the root layout only
+  (no site header), each for an invented company. `/examples/code/<app>` shows every file of an
+  app, read from its folder at build time (files first, `_` folders last).
+  - **Dashboard (Ladu, 4 pages).** Today: stats against last Friday and the week before, two weeks
+    of orders, low stock, the latest orders. Orders: 105 in a DataTable with search, sort and single
+    selection; `?order=` opens one; its details sit in AppShell's inspector; Mark as sent goes
+    through a server function and a toast. Reports: orders a day, takings by product, orders by
+    weekday, drawn on the server. Settings: a form that posts with or without the script, and three
+    switches that save with a toast. Every figure comes from one seeded list of orders.
+  - **Shop (Skard prints, 6 prints).** The grid; a print with its size and frame (one printed small
+    only, one sold out large, two left of one); Add to cart; the cart with quantities and Remove;
+    the order summary (free delivery from €100); a checkout page that stops where a payment provider
+    would start. The cart is a cookie set by server functions (httpOnly, scoped to the shop, a week).
+    It follows the visitor with or without the script, and is checked on every read: unknown and
+    sold-out lines are dropped, quantities capped.
+  - **Company site (Fernlow, 21 routes).** The package's recipes, copied into `_recipes` as they are
+    but for their addresses: `company.ts` sets `base` and `sitePath`, and six recipes build their
+    links from it (finding 23). One page per recipe. The home, pricing and jobs pages, a 404 for
+    every other address and an error page are written for the example. The classes sign-up and the
+    job application post to server functions; the CV is checked by its first bytes, 5 MB at most.
+  - **Accounts and booking (Fernlow for the Clayhouse studio, 7 pages).**
+    - Sign-in: the example has no accounts, so it always says no and points into the app.
+    - Sign-up: the rules, the terms and a honeypot.
+    - Home: the first steps (they can be hidden) and the studio's calendar.
+    - Team: roles, Remove behind its confirmation, invites, Resend.
+    - Billing: the plan, usage, the card, invoices, Change plan.
+    - The studio's public pages: its classes, and a booking page that each class's Book a place
+      fills in. The server function looks the class up again and refuses a full one, or more people
+      than places.
+- **The main page** gains "Four apps built from it" (the S2 deviation). `/examples` is a card per
+  app, with Open and See the code.
+- **The S4 member list example** said "anu would leave the shop", because MemberList posts the
+  member's id. The example now finds the name in a shared `members.ts`, and the page says `member`
+  is the id.
+- **Fixed while checking:**
+  - The first dashboard draft came from three separate generators that disagreed (about 60 orders
+    a day on the chart, 3 in the table). Every figure now comes from one list.
+  - A click on an orders row selected it, then the page lost its state at once: AppShell remounts
+    the page when its inspector comes or goes (finding 24). The dashboard always passes an
+    inspector, empty when nothing is chosen.
+  - 105 rows made a 5,700px page: the table scrolls in its own 560px box.
+  - The shop's "How we print" was a Section, a whole screen for three cards. It sits under the grid
+    now.
+  - On a phone the example bars ran past one line and cut "See the code" (finding 26). They now say
+    "An invented shop", and so on.
+  - On the code views, each file's section and its code region had the same name (axe
+    landmark-unique), and long paths ran past 320px. The sections are unnamed now (each code block
+    is a region named by its path), and paths wrap.
+  - The dashboard's list cards were h3 under an h1; they are level 2 now.
+  - Billing's Change plan linked to `#plan-picker`, an id PlanPicker sets on no element. The
+    section has its own id.
+- **Checked:**
+  - `npm run data`: 806 exports, 225 pages, 303 examples, 1112 search entries.
+  - `tsc` clean; `npm test` 15 pass (the content test now reads the apps); `next build` clean.
+  - The S7 claims: 19 of 19 in Chromium, four of them without the page's script (settings, Add to
+    cart, the sign-up's server errors, a booking). What they cover:
+    - `?order=` and a row click open the details, and Mark as sent answers.
+    - The settings' errors come from the server.
+    - The cart: add, the count, update, remove, a sold-out size, a forged cookie dropped.
+    - The classes sign-up, and the job application, where a text file named .pdf is refused by its
+      bytes.
+    - Sign-in, sign-up, the first steps, the team and the plan.
+    - Book a place fills in the booking; a full class and too many people are refused.
+  - 44 routes (every app page, the code views, `/`, `/examples`, the member list page) at 1440
+    light, 390 dark and 320 light: axe, console errors and sideways overflow. 132 of 132 clean.
+  - Every link on 42 pages followed (1,057). All land but 24 in the company recipes, which reach 20
+    pages no recipe provides and land on the example's own 404 (finding 25).
+  - Every app page shot at 1440 light and 390 dark on contact sheets, and looked at.
+  - Not run: the S1 to S6 claims again, and the full pass; S8 runs both.
+
 ## The install test (the 1.0 checklist's "quick to adopt")
 
 - **Path:** three steps from the README, nothing missing for a render: the install, `@import` and
@@ -340,7 +413,7 @@
 | 5 | README, CodeBlock | The README's Shiki pair, `github-light` and `github-dark`, fails 4.5:1 on CodeBlock's own grounds: in light the orange and red go down to 3.02:1, in dark the comments are 2.77:1 (measured over every colour each theme gives the site's examples). `github-light-default` and `github-dark-default` keep 4.64:1 and 4.58:1 | The README (and the CodeBlocks story's fixture) uses the `-default` pair | Open |
 | 6 | Prose | Prose styles every descendant (`:where([data-slot='prose']) :where(ul, a, …)`), with no way out, so a live part inside it takes the text styles. The site keeps each example outside Prose (from S2 for certain: see the engine fix above) | An escape (`data-prose="off"` on a block) for docs and help pages that show parts in their text | Open, to decide |
 | 8 | The package's files | 0.5.0 does not ship its CHANGELOG.md: `files` is `dist` and `bin`, and npm 7 and later no longer add a changelog by themselves. A site or an app can't show the notes of the version it installed | Add `CHANGELOG.md` to `files` (0.5.x); the site then reads it from `node_modules` in place of its copy | Open |
-| 9 | ContactForm (any field with the browser's check) | After the browser stops an empty send, the error under the field still being typed in clears when that field blurs. The press on Send blurs it, the button moves up (27px on the forms guide at 1440) before the release, and the first click after fixing the last field does nothing; the second sends. Seen in Chromium with the pointer | Keep the error's room until the next send, or clear a shown error as the field changes rather than on blur | Open |
+| 9 | ContactForm (any field with the browser's check) | After the browser stops an empty send, the error under the field still being typed in clears when that field blurs. The press on Send blurs it, the button moves up (27px on the forms guide at 1440) before the release, and the first click after fixing the last field does nothing; the second sends. Seen in Chromium with the pointer. S7: the same on SignInForm, SignUpForm, InviteForm and Booking (22px on the sign-in page at 1440); Enter, or leaving the field first, sends at once | Keep the error's room until the next send, or clear a shown error as the field changes rather than on blur | Open |
 | 7 | Select's story and tests | They use `defaultSelectedKey` and `onSelectionChange`, which React Aria 1.23 deprecates on Select for `defaultValue` and `onChange` (the site's examples use the new names) | Move the story and tests to the new names | Open |
 | 10 | TimeField, Calendar | Node 22's ICU (78.2) writes a narrow no-break space (U+202F) before "PM" in a 12-hour time, and thin spaces (U+2009) around the dash of a two-month heading ("June – July 2027"); Chromium 149 writes plain spaces. The server's text and the browser's differ, so React reports a hydration mismatch (#418) on the site's TimeField and Calendar pages; the parts read and work the same after | Write U+202F and U+2009 as plain spaces in the text the package formats (the date segments' literals, the range heading), or draw that text only after hydration, as the still calendar does | Open; the two pages note it |
 | 11 | FileUpload, OneTimeCode, ColorField, Field | `checkFiles`, `acceptsFile`, `formatFileSize`, `cleanCode`, `normalizeHex`, `fieldStyles` and `inputStyles` ship in modules marked `'use client'`, so a server function or Server Component that imports them gets a client reference. Calling `cleanCode` or `checkFiles` in a server function throws ("Attempted to call cleanCode() from the server…"): the send answers 500 and the page shows Next.js's error. The README says to clean the code on the server with `cleanCode(code, 6)`, and `checkFiles`'s doc says a server can run the same rules | Move the pure helpers and the class strings to modules without `'use client'`, as `password-rules.js` already is, with a test that calls each from a server module | Open; the site's two actions check in their own lines and the pages say why |
@@ -355,6 +428,10 @@
 | 20 | Table (from a Server Component) | A Table whose 51 rows are written in a Server Component: Next streams the later rows as lazy chunks, and React Aria's collection, built on the server, renders only the rows it has. The server HTML stopped at row 33 (its second cell missing) and the page hydrated with #418. Rendered alone with `renderToString`, all 51 rows come out | Say in Table's doc to build long tables in a client component (or from `items`); look for a way the collection waits for its children | Open; the chart words table is a client file and its page says why |
 | 21 | Heatmap (Cells) | The readout and the live announcement name the column and the value ("Feb: Difference -21 mm") but not the row, so moving down reads only a new number. CalendarHeatmap names the whole day and is fine | Put the row in the readout and the announcement ("2024, Feb: Difference -21 mm") | Open; the Heatmap page notes it |
 | 22 | Horizontal value axis | On a narrow horizontal chart the tick count's floor of 2 still gives three ticks (`ticks(2)` on 0 to 4,820 is 0, 2,000, 4,000), and once the width is measured the every-other hiding is off. The funnel at 390, with its value labels taking the right, shows "0 2,000 4,000" run together | After measuring, drop ticks whose words would touch, keeping the ends, or allow a single tick | Open |
+| 23 | Recipes (`company.ts` and six recipes) | The recipes write 37 addresses from the site's root: 16 in `company.ts`'s `pages` and 21 in six recipes (author, coming-soon, job, press, search-results, services). A site that keeps them under a folder, as the example does under `/examples/company`, has to edit each one | One `base` in `company.ts` and a `sitePath()` that every recipe builds its links from, as the site's copy does | Open; to commit in the ui repo on its own branch |
+| 24 | AppShell | AppShell wraps its tree in `InspectorContext.Provider` only while `inspector` is set. When an inspector comes or goes, the tree's root changes type and React remounts the whole page under it, so the page's state is lost. On the dashboard a click set a row's selection, the panel came, the page remounted, and the selection was gone | Always render the provider (an empty value when there is no inspector), so the tree keeps its shape | Open; the dashboard passes an empty inspector and says why |
+| 25 | Recipes (their links) | The recipes link to 20 pages that no recipe provides: ten integration pages, the services' booking page, three press releases and the press kit, five journal posts. A site built from the recipes has to write them, or the links fail | List those pages in each recipe's "Bring along" note, or link only to recipe pages | Open; in the example those links reach its own 404, which says the page isn't in the example |
+| 26 | AnnouncementBar | The doc asks for "one short line, under 60 characters", but at 390px about 45 fit, and the link is cut along with the text ("… See …"). On a phone the bar's link can be lost | Keep the link whole and cut only the text before it; give the fitting length in the doc | Open; the examples' lines are under 20 characters |
 
 Not the package's: the base app had no `favicon.ico` (a 404 in the console); the frame adds an icon.
 Next.js 16.5's build writes an `AGENTS.md` (a note for coding tools); it is committed, as in a
