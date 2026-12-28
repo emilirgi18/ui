@@ -11,7 +11,8 @@ The site is its own app in `~/Documents/ui-site` with its own git, on `@emilirgi
 its branch `build` is pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25), up to S4
 (`6ba6836`); S5 (`a40ea5c`) pushed on the owner's word (2026-12-28: "Yes, push both"). S6 (`9634fdc`) pushed on the owner's
 word (2026-12-28: "Yes, push both"). S7 (`d184265`) pushed on the owner's word
-(2026-12-28: "Yes, push both"). S8 (`7578dd7`) is committed on `build`, not pushed.
+(2026-12-28: "Yes, push both"). S8 (`7578dd7`) pushed on the owner's word
+(2026-12-28: "Yes, push both").
 State branch `wave-15-docs-site` (pushed on the owner's word, 2026-12-25; carries wave 14's delivery notes).
 
 | Batch | Tasks | State |
@@ -25,7 +26,7 @@ State branch `wave-15-docs-site` (pushed on the owner's word, 2026-12-25; carrie
 | S5 Site parts | every `/site` part: 80 pages in 13 groups, 94 examples (48 framed), 9 server functions | done (site `a40ea5c`, pushed 2026-12-28); findings 16 to 18 |
 | S6 Parts | charts and the adapter: 28 pages, 50 examples; react-hook-form 7.94.0 installed on the owner's word (2026-12-28: "Yes, start S6"); every export of every entry on a page | done (site `9634fdc`, pushed 2026-12-28); findings 19 to 22 |
 | S7 Examples | four apps under `/examples` (dashboard, shop, the recipes as a company site, accounts and booking), each with every file of its code; the main page's apps section | done (site `d184265`, pushed 2026-12-28); findings 23 to 26, finding 9 seen on four more forms |
-| S8 Verification | checks, findings fixed in 0.5.x | done (site `7578dd7`, not pushed): 329 routes in five views, every link, scripts off, 110 claims, screenshots; the site's fixes in its own code; findings 27 to 30, fixed in 0.5.x on the owner's word |
+| S8 Verification | checks, findings fixed in 0.5.x | done (site `7578dd7`, pushed 2026-12-28): 329 routes in five views, every link, scripts off, 110 claims, screenshots; the site's fixes in its own code; findings 27 to 30, fixed in 0.5.x on the owner's word |
 | S9 Delivery | GitHub repo and Vercel, on the owner's word | |
 
 ## Wave 14: dark ground, touch sizes, the recipes' gaps (2026-12-25)
