@@ -99,6 +99,11 @@
     flex-direction: column;
     min-height: 0;
   }
+  /* .below-header: the room under the fixed SiteHeader (and an AnnouncementBar) for a page that does
+     not start with a Section, a PageTop or a hero, such as DocsLayout, HelpHome or ProductHeader */
+  .below-header {
+    padding-top: calc(var(--nav) + var(--announce, 0px) + var(--hgap));
+  }
   /* two screens as two groups: row 1 the heading and the first group, row 2 the rest */
   .section.g2 {
     --h: 2;

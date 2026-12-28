@@ -53,6 +53,8 @@ const cardRing =
 /**
  * A help centre's first screen: the title and search, the topics as linked cards, the most read
  * articles, and a way to reach a person. Each card is one link named by its title. Server-safe.
+ * Under a SiteHeader, give it the `below-header` class from site.css, so the fixed header does not
+ * cover its title.
  */
 export function HelpHome({
   title,

@@ -92,6 +92,10 @@ same left and right edges. They need one more stylesheet, after the others:
 @import '@emilirgi/ui/site.css';
 ```
 
+`Section`, `PageTop` and the heroes keep clear of the fixed `SiteHeader` themselves. A page that
+starts with another part (`DocsLayout`, `HelpHome`, `ProductHeader`) gives its first block the
+`below-header` class, the header's height (and an `AnnouncementBar`'s) plus the gap a hero keeps.
+
 Blocks go inside a `Section`, under its `SectionHead`; they bring no `<section>` and no h2, so their
 own headings start at h3 (cards straight under the page's h1 take `titleLevel={2}`): `FeatureGrid`
 (`grid`, `bento` or `list`), `FeatureRows`, `FigureBand`, `LogoRow` (a `row` of boxes, or a `wall`

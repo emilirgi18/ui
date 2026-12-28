@@ -119,7 +119,8 @@ const SIZES = '(min-width: 1024px) 50vw, 88vw'
  * view while the details scroll, and "Open larger" opens the photos in a dialog. Options are radio
  * groups that are never disabled: a value the other choices don't make is marked "Not available",
  * and choosing it moves them to the first combination that has it, which the status line says.
- * Client part.
+ * Under a SiteHeader, give it the `below-header` class from site.css, so the fixed header does not
+ * cover its photos. Client part.
  */
 export function ProductHeader({
   id,

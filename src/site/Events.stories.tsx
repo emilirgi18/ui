@@ -83,7 +83,7 @@ const header = (
   />
 )
 
-const pageTop = 'pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))] pb-24'
+const pageTop = 'below-header pb-24'
 
 /** Classes and markets in Tallinn's time: a day with hours, days inside a month, days across months. */
 export const Events: Story = {

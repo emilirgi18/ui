@@ -98,7 +98,7 @@ const header = (
   />
 )
 
-const pageTop = 'pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))]'
+const pageTop = 'below-header'
 
 /** The journal's first page: the newest post across the width, the rest three across, older posts linked. */
 export const Index: Story = {

@@ -191,7 +191,7 @@ const helpHeader = (
   />
 )
 
-const pageTop = 'pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))]'
+const pageTop = 'below-header'
 
 /** The search page: the box with the query, the count, the marked results and the pages. Press Ctrl+K or / for the dialog. */
 export const SearchPage: Story = {

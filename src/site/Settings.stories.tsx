@@ -28,7 +28,7 @@ const languages: Language[] = [
   { label: 'Latviešu', lang: 'lv', href: '#lv' },
 ]
 
-const pageTop = 'pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))]'
+const pageTop = 'below-header'
 
 /** System, Light and Dark: with words, the icons alone, and as a form that posts `theme`. */
 export const ThemeSwitches: Story = {

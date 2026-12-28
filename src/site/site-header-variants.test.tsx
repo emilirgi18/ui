@@ -137,4 +137,13 @@ describe('what the browser scrolls to with the fixed header', () => {
       expect(readFileSync(file, 'utf8')).not.toMatch(/scroll-(mt|margin-top)[^\n]*--nav/)
     }
   })
+
+  it('gives a page that starts with another part a class for the room under the header', () => {
+    const css = readFileSync('src/styles/site.css', 'utf8')
+    const rule = css.match(/\.below-header\s*\{([^}]*)\}/)
+    // the same room PageTop and the heroes keep: the header, an AnnouncementBar, the hero's gap
+    expect(rule?.[1]).toMatch(
+      /padding-top:\s*calc\(var\(--nav\)\s*\+\s*var\(--announce,\s*0px\)\s*\+\s*var\(--hgap\)\)/,
+    )
+  })
 })

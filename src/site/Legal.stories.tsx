@@ -99,7 +99,7 @@ const header = (
 function PrivacyBody({ args }: { args: Story['args'] }) {
   return (
     <>
-      <main id="main" className="pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))] pb-24">
+      <main id="main" className="below-header pb-24">
         <div className="wrap">
           {/* the heading on the reading column's line, the text in the middle columns, "On this page"
               beside it: no gap opens between them on a wide screen */}

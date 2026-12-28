@@ -199,7 +199,7 @@ export const DocsPage: Story = {
         ]}
         action={{ label: 'Start a free trial', href: '#trial' }}
       />
-      <main id="main" className="wrap pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))] pb-24">
+      <main id="main" className="wrap below-header pb-24">
         <DocsLayout nav={nav} current="#npm" aside={<OnThisPage items={onThisPage} />}>
           <h1 className="text-h2 text-ink">Install with npm</h1>
           <p className="mt-4 max-w-[68ch] text-lead text-muted">

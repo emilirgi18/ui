@@ -85,7 +85,7 @@ function WorkPage({ current, list, featured }: { current?: string; list: Project
   return (
     <>
       {header}
-      <main id="main" className="pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))] pb-24">
+      <main id="main" className="below-header pb-24">
         <div className="wrap">
           <h1 className="text-h1 tracking-display-xl text-ink">Work</h1>
           <p className="mt-4 max-w-[52ch] text-lead text-pretty text-muted">
@@ -233,7 +233,7 @@ function FilterInPlacePage() {
   return (
     <>
       {header}
-      <main id="main" className="pt-[calc(var(--nav)+var(--announce,0px)+var(--hgap))] pb-24">
+      <main id="main" className="below-header pb-24">
         <div className="wrap">
           <h1 className="text-h1 tracking-display-xl text-ink">Work</h1>
           <TagFilter

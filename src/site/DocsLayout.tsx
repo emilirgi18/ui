@@ -151,6 +151,8 @@ function NavList({
  * - From 1024px three columns: the navigation (sticky, its own scroll), the page, the aside.
  * - From 768px two: the aside folds above the page, as OnThisPage does by itself.
  * - On phones the navigation folds behind "Docs menu" (a native `<details>`) above the page.
+ * Under a SiteHeader, give it (or the block around it) the `below-header` class from site.css, so the
+ * fixed header does not cover its top.
  * The page being read is marked and its parent kept open; other nested pages fold. Server-safe:
  * every fold works without script.
  */
