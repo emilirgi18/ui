@@ -9,8 +9,8 @@ built everything from it"; examples: dashboard, shop, company site, accounts and
 from npm approved): `specs/2026-12-25-docs-site-design.md`. ADR-027; notes `decisions/*/wave-15.md`.
 The site is its own app in `~/Documents/ui-site` with its own git, on `@emilirgi/ui@0.5.0` from npm;
 its branch `build` is pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25), up to S4
-(`6ba6836`); S5 (`a40ea5c`) pushed on the owner's word (2026-12-28: "Yes, push both"). S6 (`9634fdc`) is not
-pushed.
+(`6ba6836`); S5 (`a40ea5c`) pushed on the owner's word (2026-12-28: "Yes, push both"). S6 (`9634fdc`) pushed on the owner's
+word (2026-12-28: "Yes, push both").
 State branch `wave-15-docs-site` (pushed on the owner's word, 2026-12-25; carries wave 14's delivery notes).
 
 | Batch | Tasks | State |
@@ -22,7 +22,7 @@ State branch `wave-15-docs-site` (pushed on the owner's word, 2026-12-25; carrie
 | S3 App parts A | Foundations, Forms, Dates: 39 pages, 72 examples | done (site `ed4dcc6`); findings 10 and 11 |
 | S4 App parts B | Navigation, Overlays, Feedback, Data, Accounts, Helpers: 60 pages, 79 examples, framed whole-page examples; every main-entry export documented | done (site `6ba6836`); findings 12 to 15 |
 | S5 Site parts | every `/site` part: 80 pages in 13 groups, 94 examples (48 framed), 9 server functions | done (site `a40ea5c`, pushed 2026-12-28); findings 16 to 18 |
-| S6 Parts | charts and the adapter: 28 pages, 50 examples; react-hook-form 7.94.0 installed on the owner's word (2026-12-28: "Yes, start S6"); every export of every entry on a page | done (site `9634fdc`, not pushed); findings 19 to 22 |
+| S6 Parts | charts and the adapter: 28 pages, 50 examples; react-hook-form 7.94.0 installed on the owner's word (2026-12-28: "Yes, start S6"); every export of every entry on a page | done (site `9634fdc`, pushed 2026-12-28); findings 19 to 22 |
 | S7 Examples | company site, dashboard, shop, accounts and booking | next |
 | S8 Verification | checks, findings fixed in 0.5.x | |
 | S9 Delivery | GitHub repo and Vercel, on the owner's word | |
