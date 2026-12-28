@@ -10,7 +10,8 @@ from npm approved): `specs/2026-12-25-docs-site-design.md`. ADR-027; notes `deci
 The site is its own app in `~/Documents/ui-site` with its own git, on `@emilirgi/ui@0.5.0` from npm;
 its branch `build` is pushed to the private repo `emilirgi18/ui-site` on the owner's word (2026-12-25), up to S4
 (`6ba6836`); S5 (`a40ea5c`) pushed on the owner's word (2026-12-28: "Yes, push both"). S6 (`9634fdc`) pushed on the owner's
-word (2026-12-28: "Yes, push both"). S7 (`d184265`) committed, not pushed.
+word (2026-12-28: "Yes, push both"). S7 (`d184265`) pushed on the owner's word
+(2026-12-28: "Yes, push both").
 State branch `wave-15-docs-site` (pushed on the owner's word, 2026-12-25; carries wave 14's delivery notes).
 
 | Batch | Tasks | State |
@@ -23,7 +24,7 @@ State branch `wave-15-docs-site` (pushed on the owner's word, 2026-12-25; carrie
 | S4 App parts B | Navigation, Overlays, Feedback, Data, Accounts, Helpers: 60 pages, 79 examples, framed whole-page examples; every main-entry export documented | done (site `6ba6836`); findings 12 to 15 |
 | S5 Site parts | every `/site` part: 80 pages in 13 groups, 94 examples (48 framed), 9 server functions | done (site `a40ea5c`, pushed 2026-12-28); findings 16 to 18 |
 | S6 Parts | charts and the adapter: 28 pages, 50 examples; react-hook-form 7.94.0 installed on the owner's word (2026-12-28: "Yes, start S6"); every export of every entry on a page | done (site `9634fdc`, pushed 2026-12-28); findings 19 to 22 |
-| S7 Examples | four apps under `/examples` (dashboard, shop, the recipes as a company site, accounts and booking), each with every file of its code; the main page's apps section | done (site `d184265`, not pushed); findings 23 to 26, finding 9 seen on four more forms |
+| S7 Examples | four apps under `/examples` (dashboard, shop, the recipes as a company site, accounts and booking), each with every file of its code; the main page's apps section | done (site `d184265`, pushed 2026-12-28); findings 23 to 26, finding 9 seen on four more forms |
 | S8 Verification | checks, findings fixed in 0.5.x | |
 | S9 Delivery | GitHub repo and Vercel, on the owner's word | |
 
