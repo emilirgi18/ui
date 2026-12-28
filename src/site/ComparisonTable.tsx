@@ -21,8 +21,11 @@ export type ComparisonTableProps = {
   plans: ReactNode[]
   /** The index of the plan to set on a darker ground. */
   highlight?: number
+  /** The rows, in groups with an optional title: each a feature and what every plan has of it. */
   groups: ComparisonGroup[]
+  /** How a tick and a dash are read out, for another language. */
   labels?: { included?: string; notIncluded?: string }
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

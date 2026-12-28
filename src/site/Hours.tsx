@@ -28,17 +28,24 @@ export type HoursLabels = {
 }
 
 export type HoursProps = {
+  /** The usual hours, by day (`mon` to `sun`); a day left out is closed. */
   week: Week
   /** The venue's IANA zone, "Europe/Tallinn": the status is worked out there, not where the visitor is. */
   timeZone: string
   /** Dates whose hours replace the week's; listed under the week from 30 days before. */
   special?: SpecialDay[]
+  /** The day the list starts on. Default 'mon'. */
   firstDay?: DayKey
   /** For day names and times. */
   locale?: string
   /** The "Open now" line. Show it only when the hours are real. */
   showStatus?: boolean
+  /**
+    Its words, for another language: the caption, closed, open now and the times, today and tomorrow, special
+    days.
+  */
   labels?: HoursLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

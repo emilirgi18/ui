@@ -25,7 +25,9 @@ export type AvatarFieldProps = {
   hint?: string
   /** Adds "Remove photo" (with `src`), a submit button posting `intent=remove-avatar`. */
   removable?: boolean
+  /** Its words, for another language: the Change photo and Remove photo buttons. */
   labels?: Partial<AvatarFieldLabels>
+  /** Classes for the field's root, merged with its own. */
   className?: string
 }
 

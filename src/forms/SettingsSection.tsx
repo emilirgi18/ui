@@ -5,7 +5,9 @@ import { cn } from '../lib/cn.js'
 export type SettingsSectionProps = Omit<ComponentProps<'section'>, 'title' | 'id'> & {
   /** Names the section (its heading gets `${id}-title`) and lets a link jump to it. */
   id: string
+  /** The section's heading. */
   title: ReactNode
+  /** A line under the heading on what the settings do. */
   description?: ReactNode
   /** The title's outline level. */
   headingLevel?: 2 | 3 | 4

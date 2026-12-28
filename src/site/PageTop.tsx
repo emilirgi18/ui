@@ -16,6 +16,7 @@ export type PageTopProps = {
   trailLabel?: string
   /** What follows the trail: the page's heading, its first section. */
   children?: ReactNode
+  /** Classes for the column, merged with its own. */
   className?: string
 }
 

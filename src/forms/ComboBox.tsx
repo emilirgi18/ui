@@ -27,7 +27,9 @@ export type ComboBoxProps<T extends object> = Omit<RACComboBoxProps<T>, 'childre
   FieldParts & {
     /** The options: `items` plus a render function, or static `ComboBoxItem`s. */
     items?: Iterable<T>
+    /** `ComboBoxItem`s, or a function that draws one for each of `items`. */
     children: ReactNode | ((item: T) => ReactNode)
+    /** Shown while the input is empty; it never takes the label's place. */
     placeholder?: string
     /** What the list says when nothing matches what was typed. */
     emptyLabel?: ReactNode

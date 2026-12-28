@@ -12,6 +12,7 @@ export type PhotoProps = Omit<ComponentProps<'img'>, 'alt' | 'width' | 'height'>
   alt: string
   /** The image's own size: sets the aspect ratio so nothing shifts while it loads. */
   width: number
+  /** The image's own height, with `width`. */
   height: number
   /** Modern formats before the `src` fallback, each with its own srcSet. */
   sources?: PhotoSource[]

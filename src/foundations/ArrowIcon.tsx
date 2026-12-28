@@ -1,7 +1,12 @@
 import { cn } from '../lib/cn.js'
 
 /** The one arrow. Decorative: the words beside it carry the meaning. It slides 3px when its link is hovered. */
-export function ArrowIcon({ className }: { className?: string }) {
+export function ArrowIcon({
+  className,
+}: {
+  /** Classes for the svg, merged with its own. */
+  className?: string
+}) {
   return (
     <svg
       data-slot="arrow"

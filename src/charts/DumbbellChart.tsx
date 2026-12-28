@@ -3,6 +3,7 @@ import { Chart, type ChartProps } from './Chart.js'
 import { Dumbbell, type DumbbellProps } from './layers/Dumbbell.js'
 
 export interface DumbbellChartProps<R> extends Omit<ChartProps<R>, 'children'>, DumbbellProps<R> {
+  /** More layers for the plot: a ReferenceLine, a Band. */
   children?: ReactNode
 }
 

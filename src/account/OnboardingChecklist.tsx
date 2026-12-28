@@ -39,7 +39,9 @@ const LABELS: OnboardingChecklistLabels = {
 }
 
 export type OnboardingChecklistProps = {
+  /** The steps, in order, each done or not. */
   steps: readonly OnboardingStep[]
+  /** The heading. Default 'Get started'. */
   title?: ReactNode
   /** 2 by default. */
   headingLevel?: 2 | 3 | 4
@@ -47,11 +49,15 @@ export type OnboardingChecklistProps = {
   complete?: ReactNode
   /** Adds "Hide this", posting `intent=dismiss` (with `formFields`) here. */
   dismissAction?: FormAction
+  /** Where it posts with a URL `action`: post (the default) or get. */
   method?: 'post' | 'get'
+  /** Hidden fields posted with it: a CSRF token, where to go next. */
   formFields?: ReactNode
+  /** Its words, for another language: the count, each step's state and button, and the hide button. */
   labels?: Partial<OnboardingChecklistLabels>
   /** For the ids inside; a page with two lists gives each its own. */
   id?: string
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

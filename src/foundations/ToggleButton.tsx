@@ -15,13 +15,21 @@ const SELECTED =
 type Look = {
   /** `secondary` has an outline; `ghost` shows only when hovered or chosen (toolbars). */
   variant?: 'secondary' | 'ghost'
+  /** sm 36px (44px on a touch screen) or md 44px (the default). */
   size?: 'sm' | 'md'
 }
 
 export type ToggleButtonProps = Omit<RACToggleButtonProps, 'children' | 'aria-label'> &
   Look &
   (
-    | { children: ReactNode; icon?: ReactNode; label?: string }
+    | {
+        /** Its words, which also name it. */
+        children: ReactNode
+        /** An icon before the words. */
+        icon?: ReactNode
+        /** Not used when there are words: they name the button. */
+        label?: string
+      }
     /** Icon only: `label` names it for screen readers, as IconButton's does. */
     | { children?: never; icon: ReactNode; label: string }
   )

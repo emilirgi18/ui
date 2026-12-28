@@ -20,7 +20,12 @@ export interface StepsProps<R> {
   total?: Accessor<R>
   /** Adds a last bar with the final total under this name ("End of year"). */
   end?: string
+  /** The value's name in the readout and the table ("Cash"). */
   label?: string
+  /**
+    How the values are written in the readout and the table: `Intl.NumberFormat` options or a function. The
+    chart's `format` without it.
+  */
   format?: NumberFormat
   /** Print each change (signed) and each total beside its bar. */
   valueLabels?: boolean

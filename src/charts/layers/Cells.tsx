@@ -19,6 +19,10 @@ export interface CellsProps<R> {
   value: Accessor<R>
   /** The value's name in the readout. */
   label?: string
+  /**
+    How the values are written in the readout and the table: `Intl.NumberFormat` options or a function. The
+    chart's `format` without it.
+  */
   format?: NumberFormat
   /** Colours around this value with the diverging pair (grey at it), in place of the ramp. */
   midpoint?: number
@@ -29,11 +33,18 @@ export interface CellsProps<R> {
 export interface DaysProps<R> {
   /** The value that colours each day; the day is the chart's `x`. */
   value: Accessor<R>
+  /** The value's name in the readout ("Orders"). */
   label?: string
+  /**
+    How the values are written in the readout and the table: `Intl.NumberFormat` options or a function. The
+    chart's `format` without it.
+  */
   format?: NumberFormat
+  /** Colours around this value with the diverging pair (grey at it), in place of the ramp. */
   midpoint?: number
   /** The first and last day shown (default: the data's). */
   from?: string | number | Date
+  /** The last day shown; the data's last without it. */
   to?: string | number | Date
 }
 

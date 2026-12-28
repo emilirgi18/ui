@@ -8,9 +8,11 @@ import { Cell, type TableCellProps } from './Table.js'
 const CLAMP = { 1: 'line-clamp-1', 2: 'line-clamp-2', 3: 'line-clamp-3', 4: 'line-clamp-4' } as const
 
 export type TruncatedCellProps = Omit<TableCellProps, 'children'> & {
+  /** The cell's text, cut to `lines` until it is opened. */
   children: ReactNode
   /** How many lines show while it is closed. */
   lines?: keyof typeof CLAMP
+  /** The button's words, for another language. Default 'Show all' and 'Show less'. */
   labels?: { more?: string; less?: string }
 }
 

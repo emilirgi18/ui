@@ -39,16 +39,25 @@ const LABELS: InviteListLabels = {
 }
 
 export type InviteListProps = {
+  /** The invites still open, newest first as given. */
   invites: readonly Invite[]
   /** Where it posts: `intent=resend` or `intent=revoke`, with `invite`. */
   action: FormAction
+  /** Where it posts with a URL `action`: post (the default) or get. */
   method?: 'post' | 'get'
+  /** Hidden fields posted with it: a CSRF token, where to go next. */
   formFields?: ReactNode
+  /** Sets how dates and numbers are written. Default `en-GB`. */
   locale?: string
+  /** The zone the dates are shown in: UTC by default; pass the visitor's. */
   timeZone?: string
+  /** Your answer to the last post, under the list and announced. */
   message?: ReactNode
+  /** `danger` shows the message as an error; `success` as done. */
   tone?: 'success' | 'danger'
+  /** Its words, for another language: the sent date, the expired mark and the buttons. */
   labels?: Partial<InviteListLabels>
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

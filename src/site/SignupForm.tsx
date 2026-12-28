@@ -24,6 +24,7 @@ export type SignupFormProps = {
   label?: string
   /** Keeps the label for screen readers only, where the button already says what the field is for. */
   labelHidden?: boolean
+  /** The button's words. Default 'Sign up'. */
   buttonLabel?: ReactNode
   /** A small line under the row: how often you write, how to leave. */
   note?: ReactNode
@@ -41,6 +42,7 @@ export type SignupFormProps = {
    * it isn't empty. Off by default, so the form posts exactly its own fields.
    */
   honeypot?: string
+  /** Classes for the `<form>`, merged with its own. */
   className?: string
 }
 

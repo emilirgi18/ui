@@ -14,6 +14,10 @@ export interface ArcsProps<R> {
   y: Accessor<R>
   /** The value's name in the readout and table ("Votes"). */
   label?: string
+  /**
+    How the values are written in the readout and the table: `Intl.NumberFormat` options or a function. The
+    chart's `format` without it.
+  */
   format?: NumberFormat
   /** The hole as a share of the radius: 0 for a pie, about 0.6 for a donut. */
   inner?: number

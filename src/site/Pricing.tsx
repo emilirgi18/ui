@@ -40,12 +40,21 @@ type PricingBase = {
   note?: ReactNode
   /** The items' heading level: 3 under the section's h2, 2 straight under the page's h1. */
   titleLevel?: 2 | 3 | 4
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 
 export type PricingProps = PricingBase &
   (
-    | { billing?: undefined; id?: string }
+    | {
+        /**
+         * A monthly and yearly switch above the plans: two radio buttons, read by CSS, so it works
+         * before the page's script runs. Leave it out for one price a plan.
+         */
+        billing?: undefined
+        /** Unique on the page: it names the switch's radio group. Needed with `billing`. */
+        id?: string
+      }
     | {
         /**
          * A monthly and yearly switch above the plans: two radio buttons, read by CSS, so it works

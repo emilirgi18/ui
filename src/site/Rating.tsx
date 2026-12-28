@@ -20,7 +20,9 @@ export type RatingProps = {
   size?: 'md' | 'sm'
   /** For the numbers. */
   locale?: string
+  /** How the score is read out, for another language. */
   labels?: RatingLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

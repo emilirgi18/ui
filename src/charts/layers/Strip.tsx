@@ -16,12 +16,18 @@ import { spreadDots } from './spread.js'
 export interface StripProps<R> {
   /** Each row's value, placed along the value axis in its category (the chart's `x`). */
   y: Accessor<R>
+  /** The value's name in the readout and the table ("Price"). */
   label?: string
+  /**
+    How the values are written in the readout and the table: `Intl.NumberFormat` options or a function. The
+    chart's `format` without it.
+  */
   format?: NumberFormat
   /** Colours dots by group: up to three, the rest fold into "Other". */
   seriesBy?: Accessor<R>
   /** Each dot's name: the readout's heading and the table's first column. */
   name?: Accessor<R>
+  /** The heading of the table's name column, with `name` ("Product"). */
   nameLabel?: string
 }
 

@@ -20,6 +20,7 @@ export type ArticleHeaderProps = {
   lead?: ReactNode
   /** The post's tag above the title, a link to its other posts with `href`. */
   tag?: { label: ReactNode; href?: string }
+  /** Who wrote it: a name, and a link to their page and a photo. */
   author?: ArticleAuthor
   /** An ISO date ('2026-11-30'), shown in `locale`, worked out in UTC. */
   date?: string
@@ -27,6 +28,7 @@ export type ArticleHeaderProps = {
   dateLabel?: ReactNode
   /** "6 min read". */
   readingTime?: ReactNode
+  /** Sets how the date is written. Default 'en-GB'. */
   locale?: string
   /**
    * The cover, at the wrap's width under the words (pass `priority`). It starts on the first screen and
@@ -35,6 +37,7 @@ export type ArticleHeaderProps = {
   photo?: Omit<PhotoProps, 'frameClassName'>
   /** The h1's id (the section's aria-labelledby). */
   id?: string
+  /** Classes for the `<section>`, merged with its own. */
   className?: string
 }
 

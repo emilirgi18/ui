@@ -42,7 +42,9 @@ export type FileUploadLabels = {
 }
 
 export type FileUploadProps = {
+  /** The words above the drop zone; they name the field for screen readers. */
   label?: ReactNode
+  /** Help under the drop zone: the kinds and sizes it takes. */
   description?: ReactNode
   /** The error text, shown while `isInvalid`. */
   errorMessage?: ReactNode
@@ -59,19 +61,27 @@ export type FileUploadProps = {
   maxSize?: number
   /** The most files kept (several only). */
   maxFiles?: number
+  /** The kept files, when the app keeps the state. */
   value?: File[]
+  /** The files at first, when the field keeps its own state. */
   defaultValue?: File[]
+  /** Called with the kept files whenever one is added or removed. */
   onChange?: (files: File[]) => void
   /** The app's own upload: each file's progress or error, shown in its row. */
   status?: (file: File) => FileStatus | undefined
   /** A 40px thumbnail for each image. Needs `img-src blob:` in a strict content security policy. */
   previews?: boolean
+  /** A file must be chosen: the field is marked required, and the form is checked when it is sent. */
   isRequired?: boolean
+  /** Greys the field out: no file can be added or removed. */
   isDisabled?: boolean
+  /** Shows the field as wrong, with `errorMessage`. */
   isInvalid?: boolean
   /** `native` (default) blocks the form's submit while a required field is empty; `aria` only marks it. */
   validationBehavior?: 'native' | 'aria'
+  /** Its words, for another language: the drop zone, the buttons, the announcements and the errors. */
   labels?: FileUploadLabels
+  /** Classes for the field's root, merged with its own. */
   className?: string
 }
 

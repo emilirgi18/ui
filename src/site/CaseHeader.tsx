@@ -29,6 +29,7 @@ export type CaseHeaderProps = {
   photo?: Omit<PhotoProps, 'frameClassName'>
   /** The h1's id (the section's aria-labelledby). */
   id?: string
+  /** Classes for the `<section>`, merged with its own. */
   className?: string
 }
 

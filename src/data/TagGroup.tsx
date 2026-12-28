@@ -18,11 +18,15 @@ import { CloseIcon } from '../lib/icons.js'
 import { safeHref } from '../lib/safe-href.js'
 
 export type TagGroupProps<T extends object> = Omit<RACTagGroupProps, 'children'> & {
+  /** The words above the tags; they name the group for screen readers. */
   label?: ReactNode
+  /** Help under the tags. */
   description?: ReactNode
+  /** The error text under the tags, shown whenever it is given. */
   errorMessage?: ReactNode
   /** The tags: `items` plus a render function, or static `Tag`s. */
   items?: Iterable<T>
+  /** `Tag`s, or a function that draws one for each of `items`. */
   children: ReactNode | ((item: T) => ReactNode)
   /** What shows when there are no tags. */
   renderEmptyState?: TagListProps<T>['renderEmptyState']
@@ -68,6 +72,7 @@ export function TagGroup<T extends object>({
 }
 
 export type TagProps = Omit<RACTagProps, 'children'> & {
+  /** The tag's words. */
   children: ReactNode
   /** The remove button's name; React Aria's own ("Remove" and the tag, translated) if left out. */
   removeLabel?: string

@@ -6,9 +6,13 @@ import { safeHref } from '../lib/safe-href.js'
 export type PostPagerLink = { title: ReactNode; href: string }
 
 export type PostPagerProps = {
+  /** The post before: its title and link. Left out on the first post. */
   previous?: PostPagerLink
+  /** The post after: its title and link. Left out on the last post. */
   next?: PostPagerLink
+  /** Its words, for another language: the landmark's name and the two directions. */
   labels?: { nav?: string; previous?: string; next?: string }
+  /** Classes for the `<nav>`, merged with its own. */
   className?: string
 }
 

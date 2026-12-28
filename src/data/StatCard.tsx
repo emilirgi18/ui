@@ -9,8 +9,11 @@ export type StatCardProps = StatProps & {
   icon?: ReactNode
   /** Adds a link at the foot; the card itself is not a link. */
   href?: string
+  /** The link's words, with `href`. Default 'View details'. */
   linkLabel?: ReactNode
+  /** `outline` (the default, a line), `filled` (a tinted ground) or `raised` (a shadow). */
   variant?: CardVariant
+  /** The space inside: none, sm 16px, md 24px (the default) or lg 32px. */
   padding?: CardPadding
 }
 

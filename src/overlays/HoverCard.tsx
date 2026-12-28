@@ -24,7 +24,9 @@ export function HoverCardTrigger(props: HoverCardTriggerProps) {
 export type HoverCardProps = Pick<RACPopoverProps, 'placement' | 'offset' | 'crossOffset'> & {
   /** Its name for screen readers when it holds controls; it needs none for plain text. */
   'aria-label'?: string
+  /** Classes for the floating card, merged with its own. */
   className?: string
+  /** What the card shows. */
   children: ReactNode
 }
 

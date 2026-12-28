@@ -22,17 +22,28 @@ export type ColorFieldProps = FieldParts & {
   name?: string
   /** `#rrggbb`, or '' for none. */
   value?: string
+  /** The colour at first, when the field keeps its own state: `#rrggbb`, or '' for none. */
   defaultValue?: string
   /** Called with `#rrggbb` (or '') when a colour is typed and left, or a swatch is picked. */
   onChange?: (hex: string) => void
   /** Colours to pick from, under the field: hex strings, or `{ color, label }` to name them. */
   swatches?: ColorSwatchOption[]
+  /** Shown while the field is empty; it never takes the label's place. */
   placeholder?: string
+  /** A colour must be given: the field is marked required and checked when the form is sent. */
   isRequired?: boolean
+  /** Greys the field and its swatches out: nothing can be typed or picked. */
   isDisabled?: boolean
+  /** Shows the field as wrong, with `errorMessage`, whatever its value. */
   isInvalid?: boolean
+  /** `native` (the default) blocks the form's submit while the field is wrong; `aria` only marks it. */
   validationBehavior?: 'native' | 'aria'
+  /**
+    Its words, for another language: `invalid`, the error for a code that is not a colour, and `swatches`,
+    the presets' group name.
+  */
   labels?: { invalid?: string; swatches?: string }
+  /** Classes for the field's root, merged with its own. */
   className?: string
 }
 

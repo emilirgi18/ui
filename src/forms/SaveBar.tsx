@@ -5,16 +5,21 @@ import { cn } from '../lib/cn.js'
 export type SaveBarProps = {
   /** Whether the form has changes: the bar shows only then. */
   dirty: boolean
+  /** Called by Discard: put the form back as it was. */
   onDiscard: () => void
   /** The form Save submits (its `id`). Or give `onSave`. */
   formId?: string
+  /** Called by Save, when there is no `formId` to submit. */
   onSave?: () => void
   /** Shows Save's pending state while the changes are sent. */
   isSaving?: boolean
   /** The words on the left, also said once when the bar appears. */
   message?: ReactNode
+  /** The Save button's words. Default 'Save'. */
   saveLabel?: ReactNode
+  /** The Discard button's words. Default 'Discard'. */
   discardLabel?: ReactNode
+  /** Classes for the bar, merged with its own. */
   className?: string
 }
 

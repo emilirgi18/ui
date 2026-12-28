@@ -55,12 +55,17 @@ const LABELS: InvoiceListLabels = {
 const TONE = { paid: 'success', open: 'info', void: 'neutral', failed: 'danger' } as const
 
 export type InvoiceListProps = {
+  /** The invoices, in the order shown. */
   invoices: readonly Invoice[]
+  /** Sets how dates and numbers are written. Default `en-GB`. */
   locale?: string
+  /** The zone the dates are shown in: UTC by default; pass the visitor's. */
   timeZone?: string
+  /** Its words, for another language: the caption, the columns, the statuses and the view link. */
   labels?: Partial<InvoiceListLabels>
   /** Instead of the empty line. */
   empty?: ReactNode
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

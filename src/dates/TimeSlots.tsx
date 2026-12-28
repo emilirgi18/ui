@@ -29,10 +29,16 @@ export type TimeSlotsProps = Omit<
     slots: Slot[]
     /** The chosen time ('09:30'), or null for none. */
     value?: string | null
+    /** The time chosen at first, when the part keeps its own state. */
     defaultValue?: string | null
+    /** Called with the chosen time ('09:30'). */
     onChange?: (time: string) => void
     /** Groups the times under Morning, Afternoon (from 12:00) and Evening (from 17:00). Default true. */
     groups?: boolean
+    /**
+      The group headings (Morning, Afternoon, Evening) and the word said after a taken time, for another
+      language.
+    */
     labels?: TimeSlotsLabels
     /** Under the times: whose clock they are on ('Tallinn time'). */
     timeZoneLabel?: ReactNode
@@ -40,6 +46,7 @@ export type TimeSlotsProps = Omit<
     empty?: ReactNode
     /** Sets how times are written. Default 'en-GB' (24-hour). */
     locale?: string
+    /** 12 or 24, to set the clock whatever the locale's own. */
     hourCycle?: 12 | 24
   }
 

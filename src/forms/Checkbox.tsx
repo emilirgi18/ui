@@ -82,7 +82,10 @@ export function Checkbox({ className, children, ...props }: CheckboxProps) {
 }
 
 export type CheckboxGroupProps = Omit<RACCheckboxGroupProps, 'children'> &
-  FieldParts & { children: React.ReactNode }
+  FieldParts & {
+    /** The group's Checkboxes. */
+    children: React.ReactNode
+  }
 
 /** Checkboxes under one label; `value` is the list of chosen values. */
 export function CheckboxGroup({

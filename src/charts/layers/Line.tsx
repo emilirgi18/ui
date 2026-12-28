@@ -14,6 +14,7 @@ export interface LineProps<R> {
   y: YInput<R>
   /** Splits long rows into one line per value of this field. */
   seriesBy?: Accessor<R>
+  /** How rows with the same x in one series combine: sum (the default), mean, min, max or last. */
   aggregate?: Aggregate
   /** `linear`; `smooth` (monotone: never overshoots a value); `step` (each value holds until the next). */
   curve?: Curve

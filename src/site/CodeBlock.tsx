@@ -28,7 +28,9 @@ export type CodeBlockProps = {
   title?: ReactNode
   /** Wrap long lines instead of scrolling sideways. */
   wrap?: boolean
+  /** Its words, for another language: the copy button, its answers and the code's region name. */
   labels?: CodeBlockLabels
+  /** Classes for the `<figure>`, merged with its own. */
   className?: string
 }
 

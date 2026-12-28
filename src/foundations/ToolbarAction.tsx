@@ -21,12 +21,15 @@ export type ToolbarActionProps = {
   label: string
   /** Shows the icon alone in the row (the label still names it). */
   icon?: ReactNode
+  /** Runs when it is pressed, in the row or in the More menu. */
   onAction?: () => void
+  /** Greys it out: it can't be pressed, in the row or in the More menu. */
   isDisabled?: boolean
   /** Makes it a toggle (pressed or not); `onAction` flips it. A checkable item in the More menu. */
   isSelected?: boolean
   /** Never moves into the More menu. */
   keep?: boolean
+  /** Classes for its button, merged with its own. */
   className?: string
 }
 

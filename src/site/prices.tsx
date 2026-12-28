@@ -11,7 +11,9 @@ export type PriceProps = {
   was?: ReactNode
   /** `lead` for a product's own page; `body` in a card or a line. */
   size?: 'body' | 'lead'
+  /** How the two prices are read out, for another language: 'was' and 'now'. */
   labels?: PriceLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

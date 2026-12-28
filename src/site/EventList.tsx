@@ -34,6 +34,7 @@ export type EventItem = {
 }
 
 export type EventListProps = {
+  /** The events, in the order shown: dates, title, place and links. */
   events: EventItem[]
   /** The venue's zone (IANA, 'Europe/Tallinn'): the dates of moments are shown in it. */
   timeZone: string
@@ -43,6 +44,7 @@ export type EventListProps = {
   titleLevel?: 2 | 3 | 4
   /** Shown in place of the list when there are no events. Nothing shows without it. */
   empty?: ReactNode
+  /** Classes for the list, or for the line shown when there are no events. */
   className?: string
 }
 

@@ -6,14 +6,17 @@ import { LinkCard, type LinkCardProps } from '../data/LinkCard.js'
 import { cn } from '../lib/cn.js'
 
 export type MediaCardProps = Omit<LinkCardProps, 'children' | 'padding' | 'className'> & {
+  /** The card's heading, and the link's name. */
   title: ReactNode
   /** One line under the title. */
   line?: ReactNode
+  /** The photo above the title: its src, alt text, size and any other Photo prop. */
   photo: Omit<PhotoProps, 'frameClassName'>
   /** The title's outline level: 3 under a section's h2, 4 under a group's h3, 2 under the page's h1. */
   titleLevel?: 2 | 3 | 4 | 5
   /** From 1024px the photograph grows to fill the card's height (a row of cards that runs to the foot). */
   fill?: boolean
+  /** Classes for the card, merged with its own. */
   className?: string
 }
 

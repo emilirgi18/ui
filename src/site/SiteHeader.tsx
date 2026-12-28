@@ -46,6 +46,7 @@ export type NavItem = {
 export type SiteHeaderProps = {
   /** The name and mark on the left; links home. */
   brand: { name: ReactNode; mark?: ReactNode; href?: string }
+  /** The main links, in order; one may hold a menu of links. */
   items: readonly NavItem[]
   /** The one main action on the right. */
   action?: { label: ReactNode; href: string; external?: boolean }
@@ -69,7 +70,9 @@ export type SiteHeaderProps = {
   over?: boolean
   /** Where the skip link goes: the id of the page's `<main>`. */
   skipTo?: string
+  /** Its words, for another language: the skip link, the nav's name and the menu button. */
   labels?: { skip?: string; nav?: string; menu?: string }
+  /** Classes for the `<header>`, merged with its own. */
   className?: string
 }
 

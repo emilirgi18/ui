@@ -24,6 +24,7 @@ export type Post = {
 }
 
 export type PostListProps = {
+  /** The posts, in the order shown: each a title, a date, a link and an optional photo and tag. */
   posts: Post[]
   /** `grid`: cards three across from 1024px, two from 640px. `rows`: ruled rows, the date on the left. */
   layout?: 'grid' | 'rows'
@@ -33,6 +34,7 @@ export type PostListProps = {
   titleLevel?: 2 | 3 | 4
   /** For the dates. */
   locale?: string
+  /** Classes for the list, merged with its own. */
   className?: string
 }
 

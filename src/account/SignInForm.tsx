@@ -54,6 +54,7 @@ export type SignInFormProps = AccountFormProps<'email' | 'password'> & {
   providerAction?: FormAction
   /** What the form shows again after a failed post. The password is never filled back in. */
   defaultValues?: { email?: string; remember?: boolean }
+  /** Its words, for another language: the fields, the remember box, the forgot link and the buttons. */
   labels?: Partial<SignInFormLabels>
   /** More fields before the button. */
   children?: ReactNode

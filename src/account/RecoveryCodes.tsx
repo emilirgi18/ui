@@ -32,9 +32,11 @@ export type RecoveryCodesProps = {
   fileName?: string
   /** A line before the codes in the downloaded file: the app's name and the account. */
   fileHeading?: string
+  /** Its words, for another language: the list's name, the note, and the copy and download buttons. */
   labels?: Partial<RecoveryCodesLabels>
   /** More, after the buttons: "I've saved them". */
   children?: ReactNode
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

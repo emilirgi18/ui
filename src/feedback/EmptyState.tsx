@@ -7,6 +7,7 @@ export type EmptyStateProps = Omit<ComponentProps<'div'>, 'title'> & {
   title: ReactNode
   /** A glyph above the title (decorative). */
   icon?: ReactNode
+  /** The title's level in the page's outline, 2 by default. It looks the same at every level. */
   headingLevel?: 2 | 3 | 4 | 5 | 6
   /** The one thing to do next: a Button or ButtonLink. */
   action?: ReactNode

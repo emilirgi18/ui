@@ -33,7 +33,9 @@ export type SheetProps = Pick<SheetOverlayProps, 'isOpen' | 'defaultOpen' | 'onO
   isDismissable?: boolean
   /** The Close button in its header (on by default). */
   showClose?: boolean
+  /** The close button's name for screen readers. Default 'Close'. */
   closeLabel?: string
+  /** Classes for the sheet's panel, merged with its own. */
   className?: string
 }
 

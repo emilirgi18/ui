@@ -18,7 +18,9 @@ export type ProductCardLabels = PriceLabels & {
 export type ProductCardProps = {
   /** The product's page. The whole card is this one link, named by `name`. */
   href: string
+  /** The product's name: the card's heading, and the link's name. */
   name: ReactNode
+  /** The product's photo: its src, alt text, size and any other Photo prop. */
   photo: Omit<PhotoProps, 'frameClassName'>
   /** The app's formatted price: "€24.00", "from €9". */
   price: ReactNode
@@ -36,7 +38,9 @@ export type ProductCardProps = {
   titleLevel?: 2 | 3 | 4
   /** The photo's `sizes`; a grid sets it for its columns. */
   sizes?: string
+  /** How the colour dots are read out, for another language. */
   labels?: ProductCardLabels
+  /** Classes for the card, merged with its own. */
   className?: string
 }
 
@@ -117,11 +121,13 @@ export function ProductCard({
 export type ProductGridItem = ProductCardProps & { id: string }
 
 export type ProductGridProps = {
+  /** The products, in order: each a ProductCard's props and an id. */
   products: ProductGridItem[]
   /** Shown in place of the grid when there are no products. Nothing shows without it. */
   empty?: ReactNode
   /** The names' outline level: 2 right under the page's h1, 3 under a section's h2. */
   titleLevel?: 2 | 3 | 4
+  /** Classes for the grid, merged with its own. */
   className?: string
 }
 

@@ -28,10 +28,13 @@ export type PaymentMethodProps = {
   last4: string
   /** The expiry as the app writes it: "04/28". */
   expires?: string
+  /** Marks the card as expired, beside its expiry. */
   expired?: boolean
   /** The app's page (or the provider's) for a new card. */
   updateHref?: string
+  /** Its words, for another language: the card line, the expiry, the expired mark and the update link. */
   labels?: Partial<PaymentMethodLabels>
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

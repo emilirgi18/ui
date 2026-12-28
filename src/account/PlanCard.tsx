@@ -38,6 +38,10 @@ export type PlanCardProps = {
   name: ReactNode
   /** The app's price text: "€24.00 a month". */
   price?: ReactNode
+  /**
+    Where the plan stands: active, trial (until `statusDate`), past-due or cancels (on `statusDate`). No line
+    without it.
+  */
   status?: PlanStatus
   /** For `trial` and `cancels`: an ISO date. */
   statusDate?: string
@@ -47,11 +51,15 @@ export type PlanCardProps = {
   actions?: readonly { label: string; href: string }[]
   /** 2 by default. */
   headingLevel?: 2 | 3 | 4
+  /** Sets how dates and numbers are written. Default `en-GB`. */
   locale?: string
+  /** The zone the dates are shown in: UTC by default; pass the visitor's. */
   timeZone?: string
+  /** Its words, for another language: the status lines. */
   labels?: Partial<PlanCardLabels>
   /** More under the features: the next charge, a note. */
   children?: ReactNode
+  /** Classes for the card, merged with its own. */
   className?: string
 }
 

@@ -19,6 +19,7 @@ export type FeatureRowsProps = {
   start?: 'visual' | 'text'
   /** The items' heading level: 3 under the section's h2, 2 straight under the page's h1. */
   titleLevel?: 2 | 3 | 4
+  /** Classes for the list, merged with its own. */
   className?: string
 }
 

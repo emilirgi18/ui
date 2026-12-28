@@ -51,6 +51,7 @@ export type SignUpFormProps = AccountFormProps<'name' | 'email' | 'password' | '
   providerAction?: FormAction
   /** What the form shows again after a failed post. The password is never filled back in. */
   defaultValues?: { name?: string; email?: string }
+  /** Its words, for another language: the fields and the buttons. */
   labels?: Partial<SignUpFormLabels>
   /** More fields before the button. */
   children?: ReactNode

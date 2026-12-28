@@ -58,6 +58,7 @@ export type ListViewProps<T extends object> = Omit<
   GridListProps<T>,
   'children' | 'className' | 'style' | 'layout' | 'dragAndDropHooks' | 'renderEmptyState' | 'aria-label'
 > & {
+  /** The list's name for screen readers ('Recent files'). */
   'aria-label'?: string
   /** ListViewItems, or a function from each of `items` to one. */
   children: ReactNode | ((item: T) => ReactElement)
@@ -65,12 +66,15 @@ export type ListViewProps<T extends object> = Omit<
   height?: number
   /** Asks for the next rows; pass it while there are more. Without `height`, a Load more button. */
   onLoadMore?: () => void
+  /** The next rows are on their way: a loading row at the foot. */
   isLoadingMore?: boolean
   /** Rows can be moved: a drag handle, the keyboard, or the handle's menu. Apply with `reorderItems`. */
   onReorder?: (event: ReorderEvent) => void
   /** What an empty list shows; by default an EmptyState, "Nothing here yet". */
   renderEmptyState?: () => ReactNode
+  /** Its words, for another language: the empty state, Load more, the move handles. */
   labels?: ListViewLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 
@@ -185,6 +189,7 @@ export function ListView<T extends object>({
 }
 
 export type ListViewItemProps = {
+  /** The row's key, for selection and moving; `items`' own id when they come from `items`. */
   id?: Key
   /** The row's main words. */
   title: ReactNode
@@ -198,7 +203,9 @@ export type ListViewItemProps = {
   href?: string
   /** The row's words for typing to jump and for announcements; needed when `title` isn't text. */
   textValue?: string
+  /** The row can't be chosen or acted on. */
   isDisabled?: boolean
+  /** Classes for the row, merged with its own. */
   className?: string
 }
 

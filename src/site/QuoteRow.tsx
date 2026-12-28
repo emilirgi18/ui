@@ -9,6 +9,7 @@ export type QuoteRowItem = Pick<QuoteProps, 'text' | 'name' | 'role' | 'photo' |
 export type QuoteRowProps = {
   /** Two or three quotes from real customers, with their permission: never a wall. */
   items: readonly [QuoteRowItem, QuoteRowItem] | readonly [QuoteRowItem, QuoteRowItem, QuoteRowItem]
+  /** Classes for the list, merged with its own. */
   className?: string
 }
 

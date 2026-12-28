@@ -60,6 +60,7 @@ export function Marked({ text, query }: { text: string; query: string }) {
 export type SearchResultsProps = {
   /** What was searched for. */
   query: string
+  /** The matches on this page, in order: each a title, a link, its path and the words around the match. */
   hits: SearchHit[]
   /** All matches, when `hits` is one page of them; `hits.length` by default. */
   total?: number
@@ -69,8 +70,11 @@ export type SearchResultsProps = {
   pagination?: ReactNode
   /** The hits' titles' level: 2 right under the page's h1. */
   titleLevel?: 2 | 3
+  /** Sets how the count is written. Default 'en-GB'. */
   locale?: string
+  /** Its words, for another language: the count line and the no-results line. */
   labels?: SearchResultsLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

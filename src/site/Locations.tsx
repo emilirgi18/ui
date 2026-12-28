@@ -36,6 +36,7 @@ export type LocationsLabels = Partial<typeof HOURS_LABELS> & {
 }
 
 export type LocationsProps = {
+  /** The places, in order: each a name, its street and district, and its hours, photo and map link. */
   places: LocationPlace[]
   /** The "Open now" line. Show it only when the hours are real. */
   showStatus?: boolean
@@ -43,7 +44,9 @@ export type LocationsProps = {
   locale?: string
   /** The names' outline level. */
   titleLevel?: 2 | 3 | 4
+  /** Its words, for another language: today's hours and the directions link. */
   labels?: LocationsLabels
+  /** Classes for the list, merged with its own. */
   className?: string
 }
 

@@ -19,11 +19,13 @@ export type FooterVisit = {
 export type SiteFooterProps = {
   /** The name, mark and one line on the left of the directory. */
   brand: { name: ReactNode; mark?: ReactNode; href?: string }
+  /** One line beside the brand, set large. */
   lede?: ReactNode
   /** Link columns beside the brand: two or three. */
   columns?: readonly FooterColumn[]
   /** The legal row: "© 2026 Name" on the left, anything else on the right. */
   copyright?: ReactNode
+  /** The rest of the legal row, on the right: the privacy and terms links. */
   legal?: ReactNode
   /**
    * `columns` the brand and link columns; `dark` the same on the dark roles (a step apart on a dark
@@ -31,6 +33,7 @@ export type SiteFooterProps = {
    * `minimal` one row of the brand, a few `links`, the copyright and the legal line (stacked on phones).
    */
   variant?: 'columns' | 'dark' | 'visit' | 'minimal'
+  /** For `visit`: the address set large, the way there and the hours. */
   visit?: FooterVisit
   /** For `minimal`: three to six links in the row, instead of columns. */
   links?: readonly FooterLink[]
@@ -39,6 +42,7 @@ export type SiteFooterProps = {
    * the column titles are h3 under Closing's h2. Standing alone they are h2.
    */
   embedded?: boolean
+  /** Classes for the `<footer>`, merged with its own. */
   className?: string
 }
 

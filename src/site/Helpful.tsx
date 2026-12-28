@@ -35,7 +35,9 @@ export type HelpfulProps = {
   message?: ReactNode
   /** `danger` shows the message as an error. */
   tone?: 'success' | 'danger'
+  /** Its words, for another language: the question, the answers, the thanks and the comment field. */
   labels?: HelpfulLabels
+  /** Classes for the `<form>`, merged with its own. */
   className?: string
 }
 

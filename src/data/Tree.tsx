@@ -57,7 +57,9 @@ export type TreeProps<T extends object> = Omit<
   allowsDropInto?: boolean
   /** What an empty tree shows; by default an EmptyState, "Nothing here yet". */
   renderEmptyState?: () => ReactNode
+  /** Its words, for another language: the empty state, the loading row, the move handles. */
   labels?: TreeLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 
@@ -133,6 +135,7 @@ function placeOf(state: TreeState<unknown>, key: Key) {
 }
 
 export type TreeItemProps = {
+  /** The row's key, for opening, selection and moving; `items`' own id when they come from `items`. */
   id?: Key
   /** The row's main words. */
   title: ReactNode
@@ -146,12 +149,15 @@ export type TreeItemProps = {
   href?: string
   /** The row's words for typing to jump and for announcements; needed when `title` isn't text. */
   textValue?: string
+  /** The row can't be chosen or acted on. */
   isDisabled?: boolean
   /** The item's own TreeItems. */
   children?: ReactNode
   /** Fetches the item's children when it opens (and more as they scroll in); pass it while there are more. */
   onLoadMore?: () => void
+  /** Its next children are on their way: a loading row under them. */
   isLoadingMore?: boolean
+  /** Classes for the row, merged with its own. */
   className?: string
 }
 

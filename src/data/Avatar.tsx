@@ -8,10 +8,13 @@ const SIZE = { sm: 'size-8 text-label', md: 'size-10 text-small', lg: 'size-14 t
 export type AvatarProps = {
   /** The person's or team's name: the picture's alt text and the source of the initials. */
   name: string
+  /** The picture's URL. Without it, or while it fails to load, the initials show. */
   src?: string
+  /** sm 32px, md 40px (the default) or lg 56px. */
   size?: keyof typeof SIZE
   /** Hide from screen readers when the name is written beside it. */
   decorative?: boolean
+  /** Classes for the circle, merged with its own. */
   className?: string
 }
 
@@ -57,7 +60,12 @@ export function AvatarGroup({
   className,
   children,
   ...props
-}: ComponentProps<'div'> & { max?: number; label?: string }) {
+}: ComponentProps<'div'> & {
+  /** The most avatars shown; the rest show as a count ("+3"). */
+  max?: number
+  /** The group's name for screen readers ("Members"). */
+  label?: string
+}) {
   const items = Array.isArray(children) ? children : [children]
   const shown = max ? items.slice(0, max) : items
   const rest = items.length - shown.length

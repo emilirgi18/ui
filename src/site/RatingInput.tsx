@@ -19,9 +19,13 @@ export type RatingInputProps = Omit<
   FieldParts & {
     /** Posted under this name: `rating` by default. */
     name?: string
+    /** The stars chosen, 1 to 5, or null for none, when the app keeps the state. */
     value?: number | null
+    /** The stars chosen at first, when the input keeps its own state. */
     defaultValue?: number
+    /** Called with the number of stars chosen. */
     onChange?: (value: number) => void
+    /** How each star is named for screen readers, for another language. */
     labels?: RatingInputLabels
   }
 

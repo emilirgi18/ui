@@ -12,6 +12,7 @@ export type ActionBarProps = {
   watch?: string
   /** The region's name for screen readers. */
   label?: string
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

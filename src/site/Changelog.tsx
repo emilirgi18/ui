@@ -29,7 +29,9 @@ export type ChangelogProps = {
   titleLevel?: 2 | 3 | 4
   /** For the dates. */
   locale?: string
+  /** The change kinds' names (added, changed, fixed, removed, security), for another language. */
   labels?: ChangelogLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

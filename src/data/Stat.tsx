@@ -12,9 +12,11 @@ export type StatChange = {
 }
 
 export type StatProps = Omit<ComponentProps<'div'>, 'children'> & {
+  /** What the figure counts ("Revenue"). */
   label: ReactNode
   /** The figure, formatted by the page: "€48,210", "1,204". */
   value: ReactNode
+  /** How it moved: the change as text, its direction and whether that is good. */
   change?: StatChange
   /** What the change compares with: "vs last month". */
   period?: ReactNode

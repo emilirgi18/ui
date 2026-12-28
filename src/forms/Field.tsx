@@ -66,6 +66,7 @@ export function FieldError({ className, ...props }: FieldErrorProps) {
 
 /** What every field component takes on top of React Aria's props. */
 export type FieldParts = {
+  /** The words above the control; they name it for screen readers. */
   label?: ReactNode
   /** Help under the control. */
   description?: ReactNode

@@ -12,6 +12,7 @@ export type FigureItem = {
 export type FigureBandProps = {
   /** Three or four real figures, each one you can source. */
   items: FigureItem[]
+  /** Classes for the `<dl>`, merged with its own. */
   className?: string
 }
 

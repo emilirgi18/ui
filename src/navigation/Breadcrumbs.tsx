@@ -34,7 +34,9 @@ export function Breadcrumbs<T extends object>({
 }
 
 export type BreadcrumbProps = Omit<RACBreadcrumbProps, 'children'> & {
+  /** Where the step goes. Leave it out on the last step, the current page. */
   href?: string
+  /** The step's name. */
   children: ReactNode
 }
 

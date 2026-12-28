@@ -29,6 +29,7 @@ export type QuoteProps = {
    * largest heading size, centred, the name under it and the figure under the name.
    */
   variant?: 'default' | 'pull'
+  /** Classes for the `<figure>`, merged with its own. */
   className?: string
 }
 

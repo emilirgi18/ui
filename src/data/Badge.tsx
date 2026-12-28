@@ -65,8 +65,20 @@ export const badgeVariants = cva(
   },
 )
 
+type BadgeLook = VariantProps<typeof badgeVariants>
+
+/** The badge look, written out over cva's inferred type, so the published types keep each prop's comment. */
+interface BadgeVariantProps extends BadgeLook {
+  /** neutral (the default), action, info, success, warning or danger. */
+  tone?: BadgeLook['tone']
+  /** soft (the default, a tinted ground), solid (filled) or outline. */
+  variant?: BadgeLook['variant']
+  /** sm 20px or md 24px (the default) tall. */
+  size?: BadgeLook['size']
+}
+
 export type BadgeProps = ComponentProps<'span'> &
-  VariantProps<typeof badgeVariants> & {
+  BadgeVariantProps & {
     /** A small dot in the tone's colour before the text (a status). */
     dot?: boolean
   }

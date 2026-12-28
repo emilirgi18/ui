@@ -101,6 +101,7 @@ export type AppShellProps = {
   defaultCollapsed?: boolean
   /** Folded (controlled). Keep the choice in a cookie so server HTML matches it. */
   collapsed?: boolean
+  /** Called when the side menu folds or unfolds, with `true` for the strip. */
   onCollapsedChange?: (collapsed: boolean) => void
   /** `plain` (a column with a line beside it) or `inset` (a rounded panel, 8px from the edges). */
   navVariant?: 'plain' | 'inset'
@@ -120,15 +121,19 @@ export type AppShellProps = {
   inspectorOpen?: boolean
   /** Open at first (uncontrolled). */
   defaultInspectorOpen?: boolean
+  /** Called when the inspector opens or closes. */
   onInspectorOpenChange?: (open: boolean) => void
   /** Its width from 1280px (controlled), 280 to 560. Keep it in a cookie, as `collapsed`. */
   inspectorWidth?: number
   /** Its width at first (uncontrolled), and the width Reset returns to. */
   defaultInspectorWidth?: number
+  /** Called with the new width when the inspector is resized. */
   onInspectorWidthChange?: (width: number) => void
   /** The resize handle's words. */
   inspectorLabels?: Partial<InspectorLabels>
+  /** Classes for the shell's grid, merged with its own. */
   className?: string
+  /** Classes for the `<main>` that holds the page. */
   mainClassName?: string
 }
 

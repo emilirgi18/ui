@@ -28,6 +28,7 @@ export type DocsLayoutLabels = {
 }
 
 export type DocsLayoutProps = {
+  /** The side menu: groups of pages, each with an optional title. */
   nav: DocsNavGroup[]
   /** The href of the page being read: marked `aria-current="page"`, its parent kept open. */
   current?: string
@@ -37,7 +38,11 @@ export type DocsLayoutProps = {
   children: ReactNode
   /** A prefix for the group titles' ids, unique on the page. */
   id?: string
+  /**
+    Its words, for another language: the navigation's name, the fold on phones and the page groups' buttons.
+  */
   labels?: DocsLayoutLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

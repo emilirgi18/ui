@@ -24,7 +24,9 @@ export type PasswordChangeFormProps = AccountFormProps<'currentPassword' | 'newP
   email?: string
   /** The app's password rules for the new one; check them again on the server (`unmetRules`). */
   rules?: readonly PasswordRule[]
+  /** Its words, for another language: the fields and the button. */
   labels?: Partial<PasswordChangeFormLabels>
+  /** More fields or lines, placed before the submit button. */
   children?: ReactNode
 }
 

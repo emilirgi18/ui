@@ -46,7 +46,11 @@ export type PasswordFieldProps = Omit<RACTextFieldProps, 'children' | 'type'> &
     autoComplete?: 'current-password' | 'new-password'
     /** The app's rules, each a line that ticks as the visitor types. The app's server checks them too. */
     rules?: readonly PasswordRule[]
+    /**
+      Its words, for another language: the show button, the Caps Lock line and what is read after each rule.
+    */
     labels?: Partial<PasswordFieldLabels>
+    /** Shown while the input is empty; it never takes the label's place. */
     placeholder?: string
     /** Classes for the <input>. */
     inputClassName?: string

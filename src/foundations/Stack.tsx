@@ -29,12 +29,18 @@ const JUSTIFY = {
 } as const
 
 export type StackProps<T extends ElementType = 'div'> = {
+  /** The element to render, a div by default (`'ul'`, `'form'`). */
   as?: T
   /** `column` (default) stacks; `row` lines up. */
   direction?: 'column' | 'row'
   /** Space between children, in 4px steps. */
   gap?: keyof typeof GAP
+  /**
+    How children line up across the stack: start, center, end, stretch or baseline. The browser's (stretch)
+    without it.
+  */
   align?: keyof typeof ALIGN
+  /** How children spread along the stack: start, center, end or between. */
   justify?: keyof typeof JUSTIFY
   /** Let a row wrap onto more lines. */
   wrap?: boolean

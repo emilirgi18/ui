@@ -42,10 +42,18 @@ export function Segment({ segment }: { segment: ComponentProps<typeof DateSegmen
 }
 
 export type IsoValueProps = {
+  /**
+    The value as ISO text, or null for none: a day ('2027-03-12'), a day and time ('2027-03-12T09:30'), or in
+    TimeField a time ('10:00').
+  */
   value?: string | null
+  /** The value at first, when the field keeps its own state; written as `value` is. */
   defaultValue?: string | null
+  /** Called with the new value, written the way `value` came in; null when the field is cleared. */
   onChange?: (value: string | null) => void
+  /** The earliest value allowed, written as `value` is; an earlier one shows the field's error. */
   minValue?: string
+  /** The latest value allowed, written as `value` is; a later one shows the field's error. */
   maxValue?: string
 }
 

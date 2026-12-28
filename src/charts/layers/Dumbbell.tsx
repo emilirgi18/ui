@@ -11,7 +11,9 @@ export interface DumbbellProps<R> {
   from: Accessor<R>
   /** The second value of each row (after). */
   to: Accessor<R>
+  /** The first value's name in the legend, readout and table ("2023"). */
   fromLabel?: string
+  /** The second value's name in the legend, readout and table ("2024"). */
   toLabel?: string
 }
 

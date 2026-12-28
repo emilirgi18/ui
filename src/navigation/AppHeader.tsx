@@ -16,6 +16,7 @@ export type AppHeaderProps = {
   actions?: ReactNode
   /** The menu button's name (inside an AppShell, under 1024px). */
   menuLabel?: string
+  /** Classes for the `<header>`, merged with its own. */
   className?: string
 }
 

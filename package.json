@@ -70,6 +70,7 @@
     "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-css.mjs && node scripts/check-dist.mjs",
     "typecheck": "tsc --noEmit && tsc --noEmit -p recipes",
     "lint": "eslint .",
+    "docs:check": "node scripts/check-docs.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
@@ -80,7 +81,7 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static --quiet",
     "a11y": "node scripts/a11y-stories.mjs storybook-static",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run contrast && npm run build && npm run lint:pkg && npm run size",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run contrast && npm run build && npm run docs:check && npm run lint:pkg && npm run size",
     "check:full": "npm run check && npm run build-storybook && npm run a11y",
     "changeset": "changeset",
     "release": "npm run build && changeset publish"

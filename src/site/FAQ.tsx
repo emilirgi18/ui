@@ -10,6 +10,7 @@ export type FAQItem = {
 }
 
 export type FAQProps = {
+  /** The questions and their answers, in order. */
   items: FAQItem[]
   /**
    * `rows`: each question beside its answer from 1024px. `columns`: each question above its answer,
@@ -23,6 +24,7 @@ export type FAQProps = {
   aside?: ReactNode
   /** The items' heading level: 3 under the section's h2, 2 straight under the page's h1. */
   titleLevel?: 2 | 3 | 4
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

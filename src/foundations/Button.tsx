@@ -98,7 +98,9 @@ export function ButtonLink({
 export type IconButtonProps = Omit<RACButtonProps, 'aria-label'> & {
   /** What the button does, for screen readers and the tooltip-less: required, since there is no visible text. */
   label: string
+  /** ghost (the default) shows only when hovered; secondary has an outline; primary is filled. */
   variant?: 'ghost' | 'secondary' | 'primary'
+  /** sm 36px (44px on a touch screen) or md 44px (the default). */
   size?: 'sm' | 'md'
 }
 

@@ -28,6 +28,7 @@ export type OrderSummaryCode = {
 export type OrderSummaryProps = {
   /** The app's rows, in order: "Subtotal", "Shipping", "Discount". The package adds nothing up. */
   rows: OrderSummaryRow[]
+  /** The last row, set large: its label and the app's formatted amount. */
   total: { label: ReactNode; value: ReactNode }
   /** Under the total: "Taxes included". */
   note?: ReactNode
@@ -35,8 +36,11 @@ export type OrderSummaryProps = {
   checkout?: { label: ReactNode; href: string }
   /** A field for a discount code in its own form. Keep it outside the cart's form (forms can't nest). */
   code?: OrderSummaryCode
+  /** The summary's heading. Default 'Order summary'. */
   heading?: ReactNode
+  /** The heading's level in the page's outline, 2 by default. */
   headingLevel?: 2 | 3
+  /** Classes for the `<section>`, merged with its own. */
   className?: string
 }
 

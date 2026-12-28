@@ -11,7 +11,9 @@ const TONE: Record<Tone, string> = {
 }
 
 export type AlertProps = Omit<ComponentProps<'div'>, 'title'> & {
+  /** The colour and the icon: neutral, info (the default), success, warning or danger. */
   tone?: Tone
+  /** A short first line above the text. */
   title?: ReactNode
   /**
    * Announce it when it appears (role="alert" for danger, "status" otherwise). Leave off for a message

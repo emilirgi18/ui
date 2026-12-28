@@ -29,6 +29,9 @@ export type ScheduleSession = {
 }
 
 export type ScheduleProps = {
+  /**
+    The sessions: each a title, a start and end, a room or track, and who leads it. Sorted by day and time.
+  */
   sessions: ScheduleSession[]
   /** Columns side by side from 1024px. Left out, every day is one list. */
   tracks?: ScheduleTrack[]
@@ -38,10 +41,12 @@ export type ScheduleProps = {
   locale?: string
   /** The days' outline level; each session's title is one below it. Default 3, under a section's h2. */
   titleLevel?: 2 | 3 | 4 | 5
+  /** Its words, for another language: the note for a visitor in another zone. */
   labels?: {
     /** The note for a visitor in another zone; `{city}` becomes the venue's city. */
     zone?: string
   }
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

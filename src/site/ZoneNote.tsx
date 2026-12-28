@@ -8,6 +8,7 @@ export type ZoneNoteProps = {
   timeZone: string
   /** The words; `{city}` becomes the zone's city. Default 'Times are {city} time'. */
   label?: string
+  /** Classes for the line, merged with its own. */
   className?: string
 }
 

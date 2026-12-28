@@ -15,9 +15,11 @@ export type ContactWay = {
 }
 
 export type ContactDetailsProps = {
+  /** The ways to reach you, in order: each a label, its value and an optional link. */
   ways: ContactWay[]
   /** Under the list: today's `Hours`. */
   hours?: ReactNode
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

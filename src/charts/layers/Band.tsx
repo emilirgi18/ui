@@ -16,9 +16,11 @@ export interface BandProps<R> {
    * across the plot (a target range).
    */
   low?: Accessor<R> | number
+  /** The high end, as `low`: a field or accessor at each x, or a number across the plot. */
   high?: Accessor<R> | number
   /** A period along x, from one x value to another: a band from top to bottom of the plot. */
   from?: unknown
+  /** The period's end along x, with `from`. */
   to?: unknown
   /** Its name: in the table, and for screen readers ("Usual range", "Target", "Sale"). */
   label?: string

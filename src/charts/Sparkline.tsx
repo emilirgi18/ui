@@ -8,10 +8,13 @@ import type { Accessor, NumberFormat } from './core/types.js'
 export interface SparklineProps<R> {
   /** Numbers (null for a gap), or rows with `y` naming the value field. */
   data: readonly R[]
+  /** The field (or a function of the row) that holds the value, when `data` holds rows. */
   y?: Accessor<R>
   /** What it shows ("Orders, last 12 weeks"): the start of its accessible name. */
   label: string
+  /** How the values are written in its accessible name: `Intl.NumberFormat` options or a function. */
   format?: NumberFormat
+  /** Sets how numbers are written. Default 'en-GB'. */
   locale?: string
   /** Height in px; the width is the box's. Default 32. */
   height?: number
@@ -19,7 +22,12 @@ export interface SparklineProps<R> {
   color?: number
   /** A wash under the line. */
   area?: boolean
+  /**
+    Its accessible name, for another language. Default '{label}: from {first} to {last}; lowest {min},
+    highest {max}'.
+  */
   labels?: { summary?: string }
+  /** Classes for the svg, merged with its own. */
   className?: string
 }
 

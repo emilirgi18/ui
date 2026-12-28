@@ -23,9 +23,11 @@ export type Person = {
 }
 
 export type PeopleRowProps = {
+  /** The people, in order: each a name, and a role, photo or initials. */
   people: Person[]
   /** 2 when the row sits straight under the page's h1. */
   titleLevel?: 2 | 3 | 4
+  /** Classes for the grid, merged with its own. */
   className?: string
 }
 

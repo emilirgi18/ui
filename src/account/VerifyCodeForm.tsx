@@ -34,7 +34,9 @@ export type VerifyCodeFormProps = AccountFormProps<'code'> & {
   type?: 'numeric' | 'text'
   /** Called once the last box fills; posting from here surprises people still checking the code. */
   onComplete?: (code: string) => void
+  /** Its words, for another language: the field, the sent-to line, the button and the resend link. */
   labels?: Partial<VerifyCodeFormLabels>
+  /** More fields or lines, placed before the submit button. */
   children?: ReactNode
 }
 

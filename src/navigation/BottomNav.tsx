@@ -31,10 +31,12 @@ export type BottomNavProps = {
   more?: string
   /** The `<nav>`'s name for screen readers. */
   label?: string
+  /** Its words, for another language. */
   labels?: {
     /** How a count is read out after the page's name. */
     badge?: (count: number) => string
   }
+  /** Classes for the `<nav>`, merged with its own. */
   className?: string
 }
 

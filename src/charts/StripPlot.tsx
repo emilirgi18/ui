@@ -3,6 +3,7 @@ import { Chart, type ChartProps } from './Chart.js'
 import { Strip, type StripProps } from './layers/Strip.js'
 
 export interface StripPlotProps<R> extends Omit<ChartProps<R>, 'children' | 'orientation'>, StripProps<R> {
+  /** More layers for the plot: a ReferenceLine, a Band. */
   children?: ReactNode
 }
 

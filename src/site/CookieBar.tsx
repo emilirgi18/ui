@@ -19,10 +19,13 @@ export type CookieBarProps = {
   action: string | ((formData: FormData) => void | Promise<void>)
   /** With a URL action. */
   method?: 'post' | 'get'
+  /** The accept button's words. Default 'Accept'. */
   acceptLabel?: ReactNode
+  /** The reject button's words, as plain to find as accept. Default 'Reject'. */
   rejectLabel?: ReactNode
   /** The region's name. */
   label?: string
+  /** Classes for the `<section>`, merged with its own. */
   className?: string
 }
 

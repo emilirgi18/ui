@@ -15,6 +15,7 @@ export type ActionBandProps = {
   level?: 2 | 3
   /** `surface`: a raised panel. `brand`: the panel on the brand colour (`.ground-brand`). */
   ground?: 'surface' | 'brand'
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

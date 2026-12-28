@@ -38,22 +38,50 @@ export const at = (scale: Scale, value: XValue): number =>
   isBand(scale) ? scale.centre(value) : scale.map(value as number)
 
 export interface FrameOptions<R> {
+  /** The rows to draw, one object a record. */
   data: readonly R[]
+  /** The field (or a function of the row) placed along the x axis: dates, numbers or categories. */
   x?: Accessor<R>
+  /**
+    The x axis's kind: time, linear, log, band (categories) or point. Read from the first values without it:
+    dates make time, numbers linear, the rest band.
+  */
   xScale?: XScaleKind
+  /** linear (the default), or log for values that span powers of ten. */
   yScale?: YScaleKind
+  /** The x axis's ends, `[from, to]`; either may be undefined to keep the data's. Ignored for categories. */
   xDomain?: [unknown, unknown]
+  /** The value axis's ends, `[low, high]`; either may be undefined to keep the data's. */
   yDomain?: [number | undefined, number | undefined]
+  /**
+    How values are written on the axis, in the readout and in the table: `Intl.NumberFormat` options, or a
+    function from a client component.
+  */
   format?: NumberFormat
+  /**
+    How x values are written: `Intl.DateTimeFormat` options for dates, `Intl.NumberFormat` options for
+    numbers, or a function.
+  */
   xFormat?: XFormat
+  /**
+    The x values' name: read out with each one, and the table's first heading. The field's name without it.
+  */
   xLabel?: string
+  /** The value axis's title, written above it. */
   yLabel?: string
+  /** Sets how numbers and dates are written. Default 'en-GB'. */
   locale?: string
+  /** The zone dates are read and written in, so the server and every browser agree. Default 'UTC'. */
   timeZone?: string
+  /** The plot's height in px. By default 300, or what the rows need (horizontal bars, a heatmap). */
   height?: number
+  /** The width the server lays it out at, 640 by default; once the script runs, the box's own width. */
   width?: number
+  /** Colour slots (1 to 8) by series key, so a series keeps its colour across charts and filters. */
   colors?: Record<string, number>
+  /** A series key: that series keeps its colour and every other turns grey. */
   highlight?: string
+  /** The most series drawn, 8 by default; past it the smallest are summed into one "Other". */
   maxSeries?: number
   /** Name lines at their right ends when they sit apart (default true); off where a legend serves several charts. */
   endLabels?: boolean
@@ -62,8 +90,13 @@ export interface FrameOptions<R> {
    * runs, else SVG; `svg` or `canvas` to choose. Lines and areas are always SVG, cut per pixel column.
    */
   renderer?: 'auto' | 'svg' | 'canvas'
+  /**
+    Draws every series as a share of its own first value (or of `at`), so measures of different size compare.
+  */
   index?: boolean | IndexOptions
+  /** vertical (the default), or horizontal for bars along long category names. */
   orientation?: Orientation
+  /** Its words, for another language: every word the chart writes or reads out (`chartLabels` lists them). */
   labels?: Partial<ChartLabels>
 }
 

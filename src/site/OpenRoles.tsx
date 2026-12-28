@@ -29,9 +29,11 @@ export type OpenRolesProps = {
   titleLevel?: 2 | 3 | 4
   /** The count under each team's name; `{count}` is the number, picked by `Intl.PluralRules` in `locale`. */
   countLabel?: { one: string; other: string }
+  /** Sets which plural form the count takes. Default 'en-GB'. */
   locale?: string
   /** Shown when no team has a role. */
   empty?: ReactNode
+  /** Classes for its root, or for the line shown when there are no roles. */
   className?: string
 }
 

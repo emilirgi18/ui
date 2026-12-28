@@ -12,7 +12,12 @@ import { halfBand, spreadDots, valuesBy } from './spread.js'
 export interface BoxesProps<R> {
   /** The measure; rows are grouped by the chart's `x` into one box each. */
   y: Accessor<R>
+  /** The measure's name in the readout and the table ("Wait, minutes"). */
   label?: string
+  /**
+    How the values are written in the readout and the table: `Intl.NumberFormat` options or a function. The
+    chart's `format` without it.
+  */
   format?: NumberFormat
   /** Also draw every value as a dot over its box. */
   points?: boolean

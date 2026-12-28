@@ -16,16 +16,23 @@ export type ListCardItem = {
 }
 
 export type ListCardProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {
+  /** The card's heading. */
   title: ReactNode
+  /** A line under the title. */
   description?: ReactNode
+  /** A button or link beside the title. */
   action?: ReactNode
+  /** The rows, in order. */
   items: readonly ListCardItem[]
   /** A link at the foot to the full list. */
   seeAll?: { label: ReactNode; href: string }
   /** Shown in place of the rows when there are none. */
   empty?: ReactNode
+  /** The title's level in the page's outline, 3 by default. */
   headingLevel?: 2 | 3 | 4 | 5 | 6
+  /** `outline` (the default, a line), `filled` (a tinted ground) or `raised` (a shadow). */
   variant?: CardVariant
+  /** The space inside: none, sm 16px, md 24px (the default) or lg 32px. */
   padding?: CardPadding
 }
 

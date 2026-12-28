@@ -5,7 +5,9 @@ const SIZE = { sm: 'size-4', md: 'size-6', lg: 'size-8' } as const
 export type SpinnerProps = {
   /** What is loading, for screen readers. */
   label?: string
+  /** sm 16px, md 24px (the default) or lg 32px. */
   size?: keyof typeof SIZE
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

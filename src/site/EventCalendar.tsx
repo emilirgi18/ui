@@ -43,6 +43,7 @@ export type EventCalendarProps = {
    * Left out, the ring is worked out in the browser and the month's first event is picked.
    */
   today?: string
+  /** The day each week starts on ('mon'); the locale's own without it. */
   firstDayOfWeek?: FirstDayOfWeek
   /** The events' titles' outline level, as EventList. Default 3. */
   titleLevel?: 2 | 3 | 4
@@ -50,7 +51,11 @@ export type EventCalendarProps = {
   empty?: ReactNode
   /** The calendar's name. Default 'Events'. */
   'aria-label'?: string
+  /**
+    Its words, for another language: the count, the days, and the lines for a month or a day with no events.
+  */
   labels?: EventCalendarLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

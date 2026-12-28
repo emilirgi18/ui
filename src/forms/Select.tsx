@@ -32,6 +32,7 @@ export type SelectProps<T extends object> = Omit<RACSelectProps<T>, 'children'> 
   FieldParts & {
     /** The options: `items` plus a render function, or static `SelectItem`s. */
     items?: Iterable<T>
+    /** `SelectItem`s and `SelectSection`s, or a function that draws one for each of `items`. */
     children: ReactNode | ((item: T) => ReactNode)
   }
 
@@ -92,6 +93,7 @@ export function SelectItem({ className, children, ...props }: ListBoxItemProps) 
 }
 
 export type SelectSectionProps<T extends object> = Omit<ListBoxSectionProps<T>, 'children'> & {
+  /** The group's heading in the list. */
   title: ReactNode
   /** Options as `items` plus a render function, or static `SelectItem`s. */
   children: ReactNode | ((item: T) => ReactElement)

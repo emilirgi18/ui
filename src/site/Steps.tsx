@@ -14,6 +14,7 @@ export type StepsProps = {
    * hairline across (down the left when stacked).
    */
   variant?: 'numbers' | 'line'
+  /** Classes for the list, merged with its own. */
   className?: string
 }
 

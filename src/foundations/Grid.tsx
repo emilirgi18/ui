@@ -176,7 +176,10 @@ function resolve(table: typeof SPAN | typeof START, value?: Responsive<Cols>) {
   })
 }
 
-export type GridProps<T extends ElementType = 'div'> = { as?: T } & Omit<ComponentProps<T>, 'as'>
+export type GridProps<T extends ElementType = 'div'> = {
+  /** The element to render, a div by default (`'section'`, `'ul'`). */
+  as?: T
+} & Omit<ComponentProps<T>, 'as'>
 
 /** A 12-column grid row (`.grid-12`). Children are full width until a `Col` gives them a span. */
 export function Grid<T extends ElementType = 'div'>({ as, className, ...props }: GridProps<T>) {
@@ -185,6 +188,7 @@ export function Grid<T extends ElementType = 'div'>({ as, className, ...props }:
 }
 
 export type ColProps<T extends ElementType = 'div'> = {
+  /** The element to render, a div by default (`'li'`). */
   as?: T
   /** Columns spanned: a number for every width, or per breakpoint, `{ base: 12, lg: 5 }`. */
   span?: Responsive<Cols>

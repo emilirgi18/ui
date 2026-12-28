@@ -5,9 +5,11 @@ import { cn } from '../lib/cn.js'
 type PairPhoto = Omit<PhotoProps, 'frameClassName'>
 
 export type PhotoPairProps = {
+  /** The two photos, left then right. */
   photos: [PairPhoto, PairPhoto]
   /** Six and six columns, seven and five, or five and seven. */
   split?: 'equal' | 'wide-left' | 'wide-right'
+  /** Classes for the grid, merged with its own. */
   className?: string
 }
 

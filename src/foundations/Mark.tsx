@@ -6,6 +6,7 @@ export type MarkProps = {
   children: ReactNode
   /** Its name for screen readers; leave it out when the name is written beside it. */
   label?: string
+  /** Classes for the tile, merged with its own. */
   className?: string
 }
 

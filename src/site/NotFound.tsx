@@ -15,9 +15,11 @@ export type NotFoundProps = {
   search?: ReactNode
   /** A few pages people look for. */
   links?: { label: ReactNode; href: string }[]
+  /** The heading over `links`. Default 'Pages people look for'. */
   linksLabel?: ReactNode
   /** The h1's id (the section's aria-labelledby). */
   id?: string
+  /** Classes for the `<section>`, merged with its own. */
   className?: string
 }
 

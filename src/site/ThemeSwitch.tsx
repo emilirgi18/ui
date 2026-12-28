@@ -33,7 +33,9 @@ export type ThemeSwitchProps = {
   target?: string
   /** The icons alone, their words for screen readers only. */
   compact?: boolean
+  /** Its words, for another language: the switch's name and the three themes'. */
   labels?: ThemeSwitchLabels
+  /** Classes for the `<form>`, merged with its own. */
   className?: string
 }
 

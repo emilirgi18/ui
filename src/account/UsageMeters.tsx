@@ -24,12 +24,17 @@ export type UsageMetersLabels = {
 const LABELS: UsageMetersLabels = { value: '{used} of {limit} {unit}', resets: 'Resets {date}' }
 
 export type UsageMetersProps = {
+  /** What is used against each limit, a meter each. */
   usage: readonly Usage[]
   /** Where each turns warning and danger, as shares of the limit: 0.8 and 0.95 by default. */
   thresholds?: { warning?: number; danger?: number }
+  /** Sets how dates and numbers are written. Default `en-GB`. */
   locale?: string
+  /** The zone the dates are shown in: UTC by default; pass the visitor's. */
   timeZone?: string
+  /** Its words, for another language: the value line and the reset date. */
   labels?: Partial<UsageMetersLabels>
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

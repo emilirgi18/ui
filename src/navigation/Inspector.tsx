@@ -50,7 +50,9 @@ export type InspectorButtonProps = {
   label?: string
   /** The icon; a panel on the end side by default. */
   children?: ReactNode
+  /** ghost (the default), or secondary with an outline. */
   variant?: 'ghost' | 'secondary'
+  /** Classes for the button, merged with its own. */
   className?: string
 }
 

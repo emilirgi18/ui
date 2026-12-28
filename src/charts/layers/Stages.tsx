@@ -13,7 +13,12 @@ import { BarMark, type Bar } from './Bars.js'
 export interface StagesProps<R> {
   /** Each stage's count, in the order the stages run (the chart's `x` names them). */
   y: Accessor<R>
+  /** The count's name in the readout and the table ("Visitors"). */
   label?: string
+  /**
+    How the values are written in the readout and the table: `Intl.NumberFormat` options or a function. The
+    chart's `format` without it.
+  */
   format?: NumberFormat
 }
 

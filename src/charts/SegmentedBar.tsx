@@ -27,7 +27,9 @@ export interface SegmentedBarProps<R> {
   size?: 'thin' | 'tall'
   /** What a tall bar prints in its parts: the share (default) or the amount. */
   show?: 'share' | 'value'
+  /** How amounts are written: `Intl.NumberFormat` options or a function. */
   format?: NumberFormat
+  /** Sets how numbers and shares are written. Default 'en-GB'. */
   locale?: string
   /** Parts shown before the rest fold into "Other". Default 6. */
   maxParts?: number
@@ -35,7 +37,9 @@ export interface SegmentedBarProps<R> {
   colors?: Record<string, number>
   /** The names under the bar. Default: on a tall bar. */
   legend?: boolean
+  /** Its words, for another language: "Other", the bar's accessible name and each part's. */
   labels?: Partial<SegmentedBarLabels>
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

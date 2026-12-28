@@ -29,11 +29,15 @@ const LABELS: InviteFormLabels = {
 }
 
 export type InviteFormProps = AccountFormProps<'emails' | 'role'> & {
+  /** The roles an invite can give, in the order offered. */
   roles: readonly Role[]
   /** The role chosen to start with: the first by default. */
   defaultRole?: string
+  /** What the form shows again after a failed post: `{ emails, role }`. */
   defaultValues?: { emails?: string; role?: string }
+  /** Its words, for another language: the fields, their hint and the button. */
   labels?: Partial<InviteFormLabels>
+  /** More fields or lines, placed before the submit button. */
   children?: ReactNode
 }
 

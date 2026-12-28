@@ -59,6 +59,7 @@ export type CalendarBaseProps = {
   timeZone?: string
   /** Sets the first day of the week and the names. Default 'en-GB'. */
   locale?: string
+  /** The day each week starts on ('mon'); the locale's own without it. */
   firstDayOfWeek?: FirstDayOfWeek
   /** The month shown at the start when no day is chosen ('2027-03'). */
   defaultMonth?: string
@@ -69,12 +70,19 @@ export type CalendarBaseProps = {
     year from `minValue` to `maxValue`, or 200 years round the shown one when a bound is missing.
   */
   pickers?: boolean
+  /** Greys out the whole calendar: nothing can be focused or chosen. */
   isDisabled?: boolean
+  /** Shows the chosen days, but none can be changed. */
   isReadOnly?: boolean
+  /** Focuses the chosen day (or today) when the calendar appears. */
   autoFocus?: boolean
+  /** Its name for screen readers ('Delivery date'), read with the month shown. */
   'aria-label'?: string
+  /** The id of an element on the page that names it. */
   'aria-labelledby'?: string
+  /** The id of an element on the page that describes it, such as a hint. */
   'aria-describedby'?: string
+  /** Classes for the calendar's root, merged with its own. */
   className?: string
 }
 

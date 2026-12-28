@@ -4,6 +4,7 @@ import { cn } from '../lib/cn.js'
 export type DescriptionListItem = { term: ReactNode; details: ReactNode; id?: string }
 
 export type DescriptionListProps = Omit<ComponentProps<'dl'>, 'children'> & {
+  /** The pairs, in order: each a `term`, its `details` and an optional `id`. */
   items: readonly DescriptionListItem[]
 }
 

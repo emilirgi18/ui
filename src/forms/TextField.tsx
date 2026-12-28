@@ -20,6 +20,7 @@ import {
 
 export type TextFieldProps = Omit<RACTextFieldProps, 'children'> &
   FieldParts & {
+    /** Shown while the input is empty; it never takes the label's place. */
     placeholder?: string
     /** Classes for the <input>. */
     inputClassName?: string

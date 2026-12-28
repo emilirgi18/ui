@@ -20,6 +20,10 @@ export type AddToCalendarLabels = {
 }
 
 export type AddToCalendarProps = {
+  /**
+    The event: its title, start and end, zone, place, details and link, as the calendar file and links carry
+    them.
+  */
   event: CalendarEvent
   /**
    * The app's own `.ics` route (serving `toIcs(event)` as text/calendar): iPhones open it in
@@ -28,9 +32,11 @@ export type AddToCalendarProps = {
   icsUrl?: string
   /** The button's words. Default 'Add to calendar'. */
   label?: string
+  /** Its words, for another language: the Apple, Google, Outlook and Outlook.com links. */
   labels?: AddToCalendarLabels
   /** What screen readers hear after a link that opens a new tab. */
   newTabLabel?: string
+  /** Classes for the `<details>`, merged with its own. */
   className?: string
 }
 

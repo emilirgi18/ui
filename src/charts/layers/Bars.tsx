@@ -19,6 +19,7 @@ export interface BarsProps<R> {
   y: YInput<R>
   /** Splits long rows into one series per value of this field. */
   seriesBy?: Accessor<R>
+  /** How rows with the same x in one series combine: sum (the default), mean, min, max or last. */
   aggregate?: Aggregate
   /**
    * `grouped` side by side; `stacked` on top of each other; `percent` each bar to 100%; `diverging`

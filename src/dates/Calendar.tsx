@@ -22,10 +22,13 @@ import { useHydrated } from '../lib/hydrated.js'
 import { readDate, writeDate } from './values.js'
 
 type Single = {
+  /** One day at a time, the default; `'multiple'` lets several be chosen. */
   selectionMode?: 'single'
   /** The chosen day ('2027-03-12'), or null for none. */
   value?: string | null
+  /** The day chosen at first, when the calendar keeps its own state. */
   defaultValue?: string | null
+  /** Called with the day chosen ('2027-03-12'). */
   onChange?: (value: string) => void
 }
 type Multiple = {
@@ -145,8 +148,11 @@ export function Calendar(props: CalendarProps) {
 export type DateRange = { start: string; end: string }
 
 export type RangeCalendarProps = CalendarBaseProps & {
+  /** The chosen range (`{ start: '2027-06-10', end: '2027-06-13' }`), or null for none. */
   value?: DateRange | null
+  /** The range chosen at first, when the calendar keeps its own state. */
   defaultValue?: DateRange | null
+  /** Called with the range once both its ends are chosen. */
   onChange?: (value: DateRange) => void
   /** Whether a range may run across an unavailable day. Default false. */
   allowsNonContiguousRanges?: boolean

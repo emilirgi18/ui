@@ -16,10 +16,13 @@ export type Language = {
 }
 
 export type LanguageSwitchProps = {
+  /** The site's languages: each a name in its own language, a link and a code; one marked current. */
   languages: Language[]
   /** `menu`: a button that opens the links (a header). `list`: the links in a row (a footer, a phone menu). */
   variant?: 'menu' | 'list'
+  /** The menu's name, for another language. */
   labels?: { language?: string }
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

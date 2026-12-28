@@ -27,7 +27,9 @@ export type ResetPasswordFormProps = AccountFormProps<'password'> & {
   email?: string
   /** The app's password rules; check them again on the server (`unmetRules`). */
   rules?: readonly PasswordRule[]
+  /** Its words, for another language: the fields and the button. */
   labels?: Partial<ResetPasswordFormLabels>
+  /** More fields or lines, placed before the submit button. */
   children?: ReactNode
 }
 

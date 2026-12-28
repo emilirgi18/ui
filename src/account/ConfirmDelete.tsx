@@ -20,6 +20,7 @@ const LABELS: ConfirmDeleteLabels = {
 export type ConfirmDeleteProps = {
   /** Where the delete posts: a URL or a React action. It receives `intent=delete` and `confirm`. */
   action: FormAction
+  /** Where it posts with a URL `action`: post (the default) or get. */
   method?: 'post' | 'get'
   /** Hidden fields: the app's token, the id of what goes. */
   formFields?: ReactNode
@@ -29,11 +30,15 @@ export type ConfirmDeleteProps = {
   children?: ReactNode
   /** Open from the start, as after a failed post. */
   open?: boolean
+  /** Your answer to the last post, under the field and announced. */
   message?: ReactNode
+  /** `danger` shows the message as an error; `success` as done. */
   tone?: 'success' | 'danger'
+  /** Its words, for another language: the opening button, the prompt to type the word, the final button. */
   labels?: Partial<ConfirmDeleteLabels>
   /** The typed field's id, for a page with more than one. */
   id?: string
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

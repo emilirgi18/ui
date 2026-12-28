@@ -54,6 +54,7 @@ export interface ChartProps<R> extends FrameOptions<R> {
    * are not announced; the readout and the table give the current values.
    */
   live?: boolean
+  /** Classes for the figure, merged with its own. */
   className?: string
   /** The layers: `Bars`, `Line`, `Area`, `Points`, `ReferenceLine`, `Band` and the like. */
   children?: ReactNode

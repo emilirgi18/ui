@@ -31,7 +31,11 @@ export type ShareProps = {
   title: string
   /** Plain links that work before the page's script runs: `shareLinks()`, or a few of them. */
   links?: readonly (ShareLink | { label: string; href: string; id?: string })[]
+  /**
+    Its words, for another language: the share and copy buttons, their answers, the sheet and the networks.
+  */
   labels?: ShareLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

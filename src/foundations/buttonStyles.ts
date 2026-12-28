@@ -32,14 +32,26 @@ export const buttonVariants = cva(
         md: 'h-11 px-5 text-body',
         lg: 'h-12 px-6 text-lead',
       },
-      /** Full width under 640px, where buttons stack. */
       stretch: { true: 'w-full sm:w-auto', false: '' },
     },
     defaultVariants: { variant: 'primary', size: 'md', stretch: false },
   },
 )
 
-export type ButtonVariantProps = VariantProps<typeof buttonVariants>
+type ButtonLook = VariantProps<typeof buttonVariants>
+
+/**
+ * The button look: what Button, ButtonLink and `buttonProps` take. Written out over cva's inferred
+ * type, so the published types keep each prop's comment.
+ */
+export interface ButtonVariantProps extends ButtonLook {
+  /** primary (the default) for a screen's main action, secondary, ghost or danger. */
+  variant?: ButtonLook['variant']
+  /** sm 36px (44px on a touch screen), md 44px (the default) or lg 48px. */
+  size?: ButtonLook['size']
+  /** Full width under 640px, where buttons stack. */
+  stretch?: ButtonLook['stretch']
+}
 
 /**
  * The button look as props to spread on any element: `<Link {...buttonProps({ variant: 'secondary' })} />`.

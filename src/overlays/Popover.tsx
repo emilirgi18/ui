@@ -21,6 +21,7 @@ export type PopoverProps = Omit<RACPopoverProps, 'children'> & {
   showArrow?: boolean
   /** Classes for the content box inside. */
   dialogClassName?: string
+  /** What the popover shows. */
   children: ReactNode
 }
 

@@ -20,6 +20,7 @@ export type AuthLayoutProps = {
   aside?: ReactNode
   /** `main` (default) when it is the page; `div` inside the app's own `<main>`. */
   as?: 'main' | 'div'
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

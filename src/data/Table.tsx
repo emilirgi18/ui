@@ -69,6 +69,7 @@ function ColumnCountReporter() {
 }
 
 export type TableProps = RACTableProps & {
+  /** A ref to the table: a `<table>`, or a `<div>` when it scrolls in a Virtualizer. */
   ref?: Ref<HTMLTableElement | HTMLDivElement>
   /** Classes for the scrolling frame around the table. */
   frameClassName?: string
@@ -168,6 +169,7 @@ export function TableHeader<T extends object>({ className, ...props }: TableHead
 }
 
 export type ColumnProps = Omit<RACColumnProps, 'children'> & {
+  /** The column's header. */
   children: ReactNode
   /** Right-align (numbers). */
   align?: 'start' | 'end'
@@ -358,6 +360,7 @@ export type RowToggleProps = {
   id?: Key
   /** The button's name; it says its state with `aria-expanded`. */
   label?: string
+  /** Classes for the button, merged with its own. */
   className?: string
 }
 

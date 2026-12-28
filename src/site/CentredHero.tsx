@@ -15,6 +15,7 @@ export type CentredHeroProps = {
   visual?: ReactNode
   /** The h1's id (the section's aria-labelledby). */
   id?: string
+  /** Classes for the `<section>`, merged with its own. */
   className?: string
 }
 

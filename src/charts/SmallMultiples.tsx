@@ -23,11 +23,15 @@ export interface SmallMultiplePanel<R> {
 }
 
 export interface SmallMultiplesProps<R> {
+  /** The figure's title, above the panels. */
   title: string
+  /** A line under the title: the source, a caveat, the unit. */
   description?: string
+  /** Every row, for all the panels; `by` splits them. */
   data: readonly R[]
   /** One panel a value of this field, in order of first appearance (or `order`). */
   by: Accessor<R>
+  /** The panels' order, by their values of `by`; the order of first appearance without it. */
   order?: string[]
   /** The fields (or an accessor) whose values set the shared y range. */
   y?: Accessor<R> | readonly string[]
@@ -43,7 +47,9 @@ export interface SmallMultiplesProps<R> {
   size?: 'small' | 'medium'
   /** Each panel's height in px. */
   height?: number
+  /** Sets how the panels' numbers and dates are written. Default 'en-GB'. */
   locale?: string
+  /** Classes for the figure, merged with its own. */
   className?: string
   /** Draws one panel: spread `panel` into a chart. */
   children: (panel: SmallMultiplePanel<R>) => ReactNode

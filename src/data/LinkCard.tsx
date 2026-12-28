@@ -11,6 +11,7 @@ const HOVER = {
 } as const
 
 export type LinkCardProps = LinkProps & {
+  /** The space inside: none, sm 16px, md 24px (the default) or lg 32px. */
   padding?: CardPadding
   /** `outline` (a line), `filled` (a tinted ground) or `raised` (a shadow), as Card. */
   variant?: CardVariant

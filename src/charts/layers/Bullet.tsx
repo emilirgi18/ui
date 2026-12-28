@@ -15,6 +15,7 @@ export interface BulletProps<R> {
   ranges?: readonly (Accessor<R> | number)[]
   /** Names in the legend, readout and table. */
   valueLabel?: string
+  /** The ranges' names, low to high ("Poor", "Fair", "Good"), in the legend, readout and table. */
   rangeLabels?: readonly string[]
 }
 

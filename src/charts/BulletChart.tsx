@@ -3,6 +3,7 @@ import { Chart, type ChartProps } from './Chart.js'
 import { Bullet, type BulletProps } from './layers/Bullet.js'
 
 export interface BulletChartProps<R> extends Omit<ChartProps<R>, 'children' | 'orientation'>, BulletProps<R> {
+  /** More layers for the plot: a ReferenceLine, a Band. */
   children?: ReactNode
 }
 

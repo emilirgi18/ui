@@ -27,6 +27,7 @@ export type ContactFormProps = {
   encType?: 'application/x-www-form-urlencoded' | 'multipart/form-data'
   /** The fields' labels. */
   labels?: Partial<Record<Field, string>>
+  /** The button's words. Default 'Send message'. */
   buttonLabel?: ReactNode
   /** A small line under the button: when you answer. */
   note?: ReactNode
@@ -45,6 +46,7 @@ export type ContactFormProps = {
   honeypot?: string
   /** More fields between the message and the button: a company, a consent checkbox. */
   children?: ReactNode
+  /** Classes for the `<form>`, merged with its own. */
   className?: string
 }
 

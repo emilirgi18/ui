@@ -5,6 +5,7 @@ import { cn } from '../lib/cn.js'
 export type SectionHeadProps = {
   /** The heading's id: the section's aria-labelledby points at it. */
   id: string
+  /** The section's heading. */
   title: ReactNode
   /** A quieter second sentence of the heading, in the muted colour. */
   quiet?: ReactNode
@@ -20,6 +21,7 @@ export type SectionHeadProps = {
    * keep it on the left edge over cards and rows.
    */
   align?: 'start' | 'centre'
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

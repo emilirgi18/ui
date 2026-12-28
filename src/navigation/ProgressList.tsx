@@ -14,10 +14,13 @@ export type ProgressListProps = {
   currentStep: Key
   /** `vertical` (default), or `horizontal` from 768px (vertical under it). */
   orientation?: 'vertical' | 'horizontal'
+  /** Its name for screen readers ('Order 1042'), when nothing on the page names it. */
   'aria-label'?: string
+  /** The id of a heading on the page that names it. */
   'aria-labelledby'?: string
   /** `ProgressListItem`s, in order. */
   children: ReactNode
+  /** Classes for the list, merged with its own. */
   className?: string
 }
 
@@ -46,11 +49,15 @@ export function ProgressList({
 }
 
 export type ProgressListItemProps = {
+  /** Its key, which `currentStep` names. */
   id: Key
+  /** The step's name. */
   title: ReactNode
+  /** A line under the title. */
   description?: ReactNode
   /** When it happened or is due: "10:24", "Tomorrow". */
   time?: ReactNode
+  /** Classes for the step, merged with its own. */
   className?: string
 }
 

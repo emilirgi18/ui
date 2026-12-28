@@ -109,14 +109,23 @@ const PLACEMENT = {
 } as const
 
 export type ToastRegionProps = {
+  /**
+    The queue it shows: by default `toasts`, the one `toast()` adds to. Your own keeps a region's toasts
+    apart.
+  */
   queue?: ToastQueue
   /** The landmark's name for screen readers. */
   label?: string
   /** The dismiss button's name. */
   dismissLabel?: string
+  /**
+    The corner or edge they appear at: 'bottom end' (the default), 'bottom start', 'top end', 'top start',
+    'bottom' or 'top'.
+  */
   placement?: keyof typeof PLACEMENT
   /** At most this many on screen; the rest wait. */
   visible?: number
+  /** Classes for the fixed region, merged with its own. */
   className?: string
 }
 

@@ -15,6 +15,7 @@ export interface BinsProps<R> {
   seriesBy?: Accessor<R>
   /** About how many bins (nice widths), or each bin's exact width. */
   bins?: number
+  /** Each bin's exact width, in place of `bins`. */
   binWidth?: number
   /** Bar heights as each group's share of its rows, not counts. */
   share?: boolean

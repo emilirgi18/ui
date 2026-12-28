@@ -28,9 +28,11 @@ export type HelpHomeLabels = {
 export type HelpHomeProps = {
   /** The page's h1: "How can we help?". */
   title: ReactNode
+  /** A line under the title. */
   intro?: ReactNode
   /** A SiteSearch, under the title. */
   search?: ReactNode
+  /** The help's topics, as cards: each a title, a line, a link and its article count. */
   topics: HelpTopic[]
   /** The articles people read most: a short list of links. */
   popular?: HelpLink[]
@@ -38,8 +40,11 @@ export type HelpHomeProps = {
   contact?: ReactNode
   /** The title's level: 1 when this is the page's first screen (the default), 2 under the page's own h1. */
   titleLevel?: 1 | 2
+  /** Sets how the counts are written. Default 'en-GB'. */
   locale?: string
+  /** Its words, for another language: the topics' and popular articles' headings and the count. */
   labels?: HelpHomeLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

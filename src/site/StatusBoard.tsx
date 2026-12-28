@@ -56,6 +56,7 @@ export type StatusBoardLabels = {
 }
 
 export type StatusBoardProps = {
+  /** The systems, each with its status now; `groups` sorts them under headings. */
   systems: StatusSystem[]
   /** Headings over the systems, in this order; systems without a group come first. */
   groups?: StatusGroup[]
@@ -69,9 +70,13 @@ export type StatusBoardProps = {
   pastHref?: string
   /** The sections' outline level: 2 right under the page's h1. */
   titleLevel?: 2 | 3
+  /** Sets how dates are written. Default 'en-GB'. */
   locale?: string
+  /** The zone the dates are shown in: UTC by default; pass the visitor's. */
   timeZone?: string
+  /** Its words, for another language: the summary, the statuses, the incidents and their history. */
   labels?: StatusBoardLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

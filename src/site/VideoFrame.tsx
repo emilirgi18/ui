@@ -14,6 +14,7 @@ const RATIO = {
 } as const
 
 export type VideoFrameProps = {
+  /** The video file's address. */
   src: string
   /** The file's type, when the address doesn't say it (`video/mp4`, `video/webm`). */
   type?: string
@@ -30,7 +31,9 @@ export type VideoFrameProps = {
   loop?: boolean
   /** The frame's shape, kept before the video loads. */
   ratio?: keyof typeof RATIO
+  /** The play, pause and resume buttons' names, for another language. */
   labels?: { play?: string; pause?: string; resume?: string }
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

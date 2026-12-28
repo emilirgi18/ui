@@ -74,6 +74,7 @@ export type BookingProps = {
   errors?: Partial<Record<Field, ReactNode>>
   /** What the form holds when it shows again after a failed send, the day and time included. */
   defaultValues?: Partial<Record<Field, string>>
+  /** Its words, for another language: the fields, the time prompt, the zone note and the no-times line. */
   labels?: BookingLabels
   /** Default 'Book'. */
   buttonLabel?: ReactNode
@@ -83,12 +84,15 @@ export type BookingProps = {
   today?: string
   /** For the calendar and times. Default 'en-GB'. */
   locale?: string
+  /** The day each week starts on in the calendar ('mon'); the locale's own without it. */
   firstDayOfWeek?: FirstDayOfWeek
+  /** 12 or 24, to set the clock whatever the locale's own. */
   hourCycle?: 12 | 24
   /** Names a hidden field a person never fills and a bot often does ('website'). Off by default. */
   honeypot?: string
   /** More fields after the note: people, a phone line for questions, consent. */
   children?: ReactNode
+  /** Classes for the `<form>`, merged with its own. */
   className?: string
 }
 

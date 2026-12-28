@@ -24,7 +24,9 @@ export type BeforeAfterProps = {
   label: string
   /** Where the divider starts, in percent from the left: 50. */
   defaultValue?: number
+  /** Its words, for another language: the two photos' names and how the slider's value is read out. */
   labels?: BeforeAfterLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

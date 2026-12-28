@@ -17,10 +17,13 @@ export type AreaStack = 'none' | 'stacked' | 'percent'
 export interface AreaProps<R> {
   /** The value field, several fields (one area each), or series objects. */
   y: YInput<R>
+  /** Splits long rows into one area per value of this field. */
   seriesBy?: Accessor<R>
+  /** How rows with the same x in one series combine: sum (the default), mean, min, max or last. */
   aggregate?: Aggregate
   /** `none` (default): each area from zero, see-through; `stacked`; `percent` (each x to 100%). */
   stack?: AreaStack
+  /** linear (the default), smooth or step. */
   curve?: Curve
   /** `break` (default) leaves a gap where a value is missing; `connect` joins across it. Stacks count a gap as zero. */
   gaps?: 'break' | 'connect'

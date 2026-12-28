@@ -14,11 +14,13 @@ export type AnnouncementBarProps = {
   link?: { label: ReactNode; href: string; external?: boolean }
   /** Adds a close button. The app removes the bar and remembers the choice; the package stores nothing. */
   onDismiss?: () => void
+  /** The close button's name for screen readers. Default 'Hide this message'. */
   dismissLabel?: string
   /** The bar's landmark name, read before its text. */
   label?: string
   /** `brand`: on the brand colour (`.ground-brand`). `plain`: the surface with a hairline. */
   tone?: 'brand' | 'plain'
+  /** Classes for the `<aside>`, merged with its own. */
   className?: string
 }
 

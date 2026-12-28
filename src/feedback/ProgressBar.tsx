@@ -9,6 +9,7 @@ import { cn } from '../lib/cn.js'
 import { composeClass } from '../lib/compose.js'
 
 export type ProgressBarProps = Omit<RACProgressBarProps, 'children'> & {
+  /** The words above the bar; they name it for screen readers. */
   label?: ReactNode
   /** Show the value (e.g. "40%") beside the label. */
   showValue?: boolean

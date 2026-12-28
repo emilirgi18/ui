@@ -19,9 +19,11 @@ export type HeadingSize = keyof typeof HEADING_SIZE
 export type HeadingProps = Omit<ComponentProps<'h2'>, 'children'> & {
   /** The outline level (h1–h6). Pick it for the document; pick the look with `size`. */
   level: 1 | 2 | 3 | 4 | 5 | 6
+  /** The look, whatever the level: hero, h1, h2, h3 or card. Without it, the level's own size. */
   size?: HeadingSize
   /** A quieter second sentence in the muted colour. */
   quiet?: ReactNode
+  /** The heading's words. */
   children: ReactNode
 }
 
@@ -57,8 +59,11 @@ const TEXT_SIZE = { lead: 'text-lead', body: 'text-body', small: 'text-small' } 
 const TONE = { ink: 'text-ink', muted: 'text-muted' } as const
 
 export type TextProps<T extends ElementType = 'p'> = {
+  /** The element to render, a p by default (`'span'`, `'li'`). */
   as?: T
+  /** lead, body (the default, 16/26) or small (14/20, for meta). */
   size?: keyof typeof TEXT_SIZE
+  /** ink (the default) or muted. */
   tone?: keyof typeof TONE
   /** Keep lines under 62 characters. */
   measure?: boolean
@@ -77,10 +82,12 @@ export function Text<T extends ElementType = 'p'>({
   return <Tag className={cn(TEXT_SIZE[size], TONE[tone], measure && 'max-w-[62ch]', className)} {...props} />
 }
 
-export type LabelProps<T extends ElementType = 'p'> = { as?: T; tone?: keyof typeof TONE } & Omit<
-  ComponentProps<T>,
-  'as'
->
+export type LabelProps<T extends ElementType = 'p'> = {
+  /** The element to render, a p by default (`'span'`, `'dt'`). */
+  as?: T
+  /** muted (the default) or ink. */
+  tone?: keyof typeof TONE
+} & Omit<ComponentProps<T>, 'as'>
 
 /** A 13px label at weight 500, in sentence case. */
 export function Label<T extends ElementType = 'p'>({
@@ -98,7 +105,10 @@ export function VisuallyHidden<T extends ElementType = 'span'>({
   as,
   className,
   ...props
-}: { as?: T } & Omit<ComponentProps<T>, 'as'>) {
+}: {
+  /** The element to render, a span by default. */
+  as?: T
+} & Omit<ComponentProps<T>, 'as'>) {
   const Tag = (as ?? 'span') as ElementType
   return <Tag className={cn('sr-only', className)} {...props} />
 }

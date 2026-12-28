@@ -38,8 +38,11 @@ export type TagInputLabels = {
 export type TagInputProps = FieldParts & {
   /** Posts each tag under this name (`formData.getAll(name)`). */
   name?: string
+  /** The tags, when the app keeps the state. */
   value?: string[]
+  /** The tags at first, when the field keeps its own state. */
   defaultValue?: string[]
+  /** Called with the tags whenever one is added or removed. */
   onChange?: (tags: string[]) => void
   /** The most tags. */
   maxTags?: number
@@ -49,12 +52,19 @@ export type TagInputProps = FieldParts & {
   suggestions?: string[]
   /** Refuses a tag with these words, or keeps it with `true` (an email list). */
   validate?: (tag: string) => string | true
+  /** Shown in the input while nothing is typed; it never takes the label's place. */
   placeholder?: string
+  /** At least one tag must be given: the field is marked required and checked when the form is sent. */
   isRequired?: boolean
+  /** Greys the field out: no tag can be added or removed. */
   isDisabled?: boolean
+  /** Shows the field as wrong, with `errorMessage`, whatever its tags. */
   isInvalid?: boolean
+  /** `native` (the default) blocks the form's submit while the field is wrong; `aria` only marks it. */
   validationBehavior?: 'native' | 'aria'
+  /** Its words, for another language: the remove button, the announcements and the errors. */
   labels?: TagInputLabels
+  /** Classes for the field's root, merged with its own. */
   className?: string
 }
 

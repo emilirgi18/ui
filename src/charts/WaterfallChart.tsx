@@ -4,6 +4,7 @@ import { Steps, type StepsProps } from './layers/Steps.js'
 
 export interface WaterfallChartProps<R>
   extends Omit<ChartProps<R>, 'children' | 'orientation'>, StepsProps<R> {
+  /** More layers for the plot: a ReferenceLine, a Band. */
   children?: ReactNode
 }
 

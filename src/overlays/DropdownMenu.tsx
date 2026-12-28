@@ -23,6 +23,7 @@ import { CheckIcon, ChevronRightIcon } from '../lib/icons.js'
 import { listItemStyles, surfaceStyles } from './styles.js'
 
 export type DropdownMenuProps<T extends object> = MenuProps<T> & {
+  /** Where the menu opens against its trigger, 'bottom start' by default. */
   placement?: PopoverProps['placement']
   /** Classes for the floating box. */
   popoverClassName?: string
@@ -99,7 +100,9 @@ export function MenuItem({ tone = 'default', shortcut, icon, className, children
 }
 
 export type MenuSectionProps<T extends object> = Omit<RACMenuSectionProps<T>, 'children'> & {
+  /** A heading over the group. */
   title?: ReactNode
+  /** Its MenuItems, or a function that draws one for each of `items`. */
   children: ReactNode | ((item: T) => ReactElement)
 }
 

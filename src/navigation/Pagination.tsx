@@ -9,6 +9,7 @@ import { pageRange } from './page-range.js'
 export type PaginationProps = {
   /** The current page, from 1. Kept to a whole page that exists, so a page number from a URL is safe. */
   page: number
+  /** How many pages there are. */
   totalPages: number
   /**
    * Links (server-rendered lists): the URL of a page, as a function or as a pattern with `{page}`
@@ -26,6 +27,7 @@ export type PaginationProps = {
     next?: string
     page?: string | ((page: number) => string)
   }
+  /** Classes for the `<nav>`. */
   className?: string
 }
 

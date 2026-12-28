@@ -29,12 +29,15 @@ export type WizardProps = Omit<
   RACWizardProps,
   'selectedKey' | 'defaultSelectedKey' | 'onSelectionChange' | 'completedKeys' | 'children'
 > & {
+  /** The `WizardStepList`, the `WizardPanel`s and the `WizardButtons`, wherever the layout puts them. */
   children?: ReactNode
   /** The steps the app counts as done, for example once their fields are valid. Next adds the steps it accepts. */
   completedSteps?: Iterable<Key>
   /** The current step (controlled). */
   selectedStep?: Key | null
+  /** The step at first, when the wizard keeps its own state. */
   defaultSelectedStep?: Key
+  /** Called with the step's key when the current step changes. */
   onStepChange?: (key: Key) => void
 }
 
@@ -93,6 +96,7 @@ export type WizardStepListProps = {
   children: ReactNode
   /** The folded line under 768px. */
   labels?: { step?: (n: number, total: number, title: string) => string }
+  /** Classes for the list, merged with its own. */
   className?: string
 }
 
@@ -213,8 +217,11 @@ export type WizardButtonsProps = {
   onNext?: (step: Key) => boolean | Promise<boolean>
   /** Called on the last step's button. Without it, the button submits the wizard's form. */
   onFinish?: () => void
+  /** The last step's button. Default 'Finish'. */
   finishLabel?: string
+  /** The other two buttons' words. Default 'Previous' and 'Next'. */
   labels?: { previous?: string; next?: string }
+  /** Classes for the row of buttons, merged with its own. */
   className?: string
 }
 

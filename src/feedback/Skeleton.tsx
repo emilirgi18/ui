@@ -17,7 +17,15 @@ export function Skeleton({ className, ...props }: ComponentProps<'span'>) {
 }
 
 /** Lines of text loading: the last one shorter. */
-export function SkeletonText({ lines = 3, className }: { lines?: number; className?: string }) {
+export function SkeletonText({
+  lines = 3,
+  className,
+}: {
+  /** How many lines, 3 by default; the last is shorter. */
+  lines?: number
+  /** Classes for the block that holds the lines. */
+  className?: string
+}) {
   return (
     <span className={cn('flex flex-col gap-2.5', className)} aria-hidden="true">
       {Array.from({ length: lines }, (_, i) => (

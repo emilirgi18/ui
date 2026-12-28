@@ -16,7 +16,9 @@ export type PageHeaderTab = {
 }
 
 export type PageHeaderProps = {
+  /** The page's name, its h1 unless `headingLevel` says otherwise. */
   title: ReactNode
+  /** A line under the title on what the page is for. */
   description?: ReactNode
   /** A `Breadcrumbs` above the title. */
   breadcrumbs?: ReactNode
@@ -35,6 +37,7 @@ export type PageHeaderProps = {
   tabsLabel?: string
   /** How a count is read out after a tab's name. */
   countLabel?: (count: number) => string
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

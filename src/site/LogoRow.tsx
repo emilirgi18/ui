@@ -26,6 +26,7 @@ export type LogoRowProps = {
    * 1024px, four from 768px, three from 640px, two below.
    */
   variant?: 'row' | 'wall'
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

@@ -25,12 +25,15 @@ export type PriceListSection = {
 }
 
 export type PriceListProps = {
+  /** The menu's or price list's sections, in order: each a title and its items with prices. */
   sections: PriceListSection[]
   /** The marks the items use; listed as a key under the sections. */
   marks?: PriceListMark[]
   /** The sections' outline level: 2 right under the page's h1, 3 under a section's h2. */
   titleLevel?: 2 | 3 | 4
+  /** The key's heading, for another language. */
   labels?: { key?: string }
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

@@ -15,7 +15,9 @@ export function TimelineList({
   entries,
   className,
 }: {
+  /** The entries, in order: each a date or period, its text and an optional link. */
   entries: readonly TimelineEntry[]
+  /** Classes for the list. */
   className?: string
 }) {
   return (

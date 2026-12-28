@@ -43,6 +43,7 @@ export type CartLabels = PriceLabels & {
 }
 
 export type CartProps = {
+  /** The cart's lines, in order: each product, its options, price and quantity. */
   lines: readonly CartLine[]
   /**
    * Where the cart posts: a URL (a plain form post, which works before the page's script runs) or a
@@ -64,8 +65,14 @@ export type CartProps = {
   summary?: ReactNode
   /** What shows with no lines. By default a heading and a link back to the shop (`shopHref`). */
   empty?: ReactNode
+  /** Where the empty cart's link goes. Default '/'. */
   shopHref?: string
+  /**
+    Its words, for another language: the quantity, the remove and update buttons, the empty cart and the way
+    back.
+  */
   labels?: CartLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

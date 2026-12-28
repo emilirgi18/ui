@@ -18,9 +18,11 @@ export type IconTileProps = {
   src: string
   /** Read out by screen readers. Leave empty when the name is printed beside the tile. */
   label?: string
+  /** sm 32px, md 40px (the default) or lg 48px. */
   size?: keyof typeof TILE
   /** How the logo sits: a square mark, a landscape one, a tall one or a wide wordmark. */
   shape?: keyof typeof SHAPE
+  /** Classes for the tile, merged with its own. */
   className?: string
 }
 

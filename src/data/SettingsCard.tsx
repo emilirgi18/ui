@@ -4,14 +4,19 @@ import { cn } from '../lib/cn.js'
 import { Card, type CardPadding, type CardVariant } from './Card.js'
 
 export type SettingsCardProps = Omit<ComponentProps<'div'>, 'title'> & {
+  /** The setting's name, the card's heading. */
   title: ReactNode
+  /** A line under the title on what it does. */
   description?: ReactNode
   /** A switch, a button or a select on the right. It needs its own label. */
   control?: ReactNode
   /** `danger` draws the line and the title in the danger colour: deleting, leaving, resetting. */
   tone?: 'default' | 'danger'
+  /** The title's level in the page's outline, 3 by default. */
   headingLevel?: 2 | 3 | 4 | 5 | 6
+  /** `outline` (the default, a line), `filled` (a tinted ground) or `raised` (a shadow). */
   variant?: CardVariant
+  /** The space inside: none, sm 16px, md 24px (the default) or lg 32px. */
   padding?: CardPadding
 }
 

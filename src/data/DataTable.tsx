@@ -100,41 +100,57 @@ export type DataTableLabels = MoveLabels & {
 }
 
 export type DataTableProps<T> = {
+  /** The table's name for screen readers ('Orders'). */
   'aria-label': string
+  /** The columns, in order: what each shows, and how it sorts and searches. */
   columns: readonly DataTableColumn<T>[]
+  /** The records, one row each. */
   rows: readonly T[]
   /** Each row's key; `row.id` by default. */
   rowKey?: (row: T) => Key
+  /** The column and direction sorted by, when the app keeps the state. */
   sort?: SortDescriptor | null
+  /** The sort at first, when the table keeps its own state. */
   defaultSort?: SortDescriptor | null
+  /** Called with the new sort when a header is pressed. */
   onSortChange?: (sort: SortDescriptor | null) => void
   /** The app sorts: the change is reported and `rows` shown as given. */
   manualSort?: boolean
   /** A search field above the rows. */
   searchable?: boolean
+  /** The search words, when the app keeps the state. */
   filter?: string
+  /** The search words at first, when the table keeps its own state. */
   defaultFilter?: string
+  /** Called with the words as the search changes. */
   onFilterChange?: (filter: string) => void
   /** The app filters: the words are reported and `rows` shown as given. */
   manualFilter?: boolean
   /** How many rows there are in all (server data), for the count line. */
   total?: number
+  /** Lets rows be chosen: single, or multiple with a checkbox on each and Select all. Default none. */
   selectionMode?: 'none' | 'single' | 'multiple'
+  /** The chosen rows' keys, when the app keeps the state. */
   selectedKeys?: Iterable<Key>
+  /** The rows chosen at first, when the table keeps its own state. */
   defaultSelectedKeys?: Iterable<Key>
   /** Select all gives the rows shown, never hidden ones. */
   onSelectionChange?: (keys: Set<Key>) => void
+  /** Rows that can't be chosen or acted on. */
   disabledKeys?: Iterable<Key>
+  /** Called with a row's key when it is clicked, or Enter is pressed on it. */
   onRowAction?: (key: Key) => void
   /** Makes each row a link. */
   rowHref?: (row: T) => string | undefined
   /** Widths change by a drag, the keyboard or the handle's menu. */
   resizableColumns?: boolean
+  /** Called with every column's width once a resize ends. */
   onColumnResize?: (widths: Map<Key, ColumnSize>) => void
   /** Scroll the rows in a box this many pixels tall under a sticky header, drawing only those in view. */
   height?: number
   /** Asks for the next rows; pass it while there are more. Without `height`, a Load more button. */
   onLoadMore?: () => void
+  /** The next rows are on their way: a loading row at the foot. */
   isLoadingMore?: boolean
   /** The first rows are on their way: skeleton rows. */
   isLoading?: boolean
@@ -142,8 +158,11 @@ export type DataTableProps<T> = {
   renderEmptyState?: () => ReactNode
   /** Rows can be moved (not while sorted): a handle, the keyboard or its menu. Apply with `reorderItems`. */
   onReorder?: (event: ReorderEvent) => void
+  /** comfortable (the default) or compact, with shorter rows. */
   density?: 'comfortable' | 'compact'
+  /** Its words, for another language: the search, the count, the empty and loading states, the handles. */
   labels?: DataTableLabels
+  /** Classes for its root, around the search, the table and the count. */
   className?: string
 }
 

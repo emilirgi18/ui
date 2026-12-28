@@ -28,7 +28,9 @@ export const cardClasses = (variant: CardVariant, padding: CardPadding) =>
   cn('rounded-box border p-(--card-pad) text-ink', CARD_LOOK[variant], CARD_PADDING[padding])
 
 export type CardProps<T extends ElementType = 'div'> = {
+  /** The element to render, a div by default (`'article'`, `'li'`). */
   as?: T
+  /** The space inside: none, sm 16px, md 24px (the default) or lg 32px. */
   padding?: CardPadding
   /** `outline` (a line), `filled` (a tinted ground) or `raised` (a shadow). */
   variant?: CardVariant
@@ -54,7 +56,9 @@ export function Card<T extends ElementType = 'div'>({
 }
 
 export type CardHeaderProps = Omit<ComponentProps<'div'>, 'title'> & {
+  /** The card's heading. */
   title: ReactNode
+  /** A line under the title. */
   description?: ReactNode
   /** A button or link on the right; it wraps under the title on a narrow card. */
   action?: ReactNode

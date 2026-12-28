@@ -56,12 +56,17 @@ export type ProductHeaderProps = {
   name: string
   /** The app's string: "€38.00". A chosen variant's own price replaces it. */
   price: ReactNode
+  /** The price before a sale, struck through: "€48.00". */
   was?: ReactNode
+  /** The product's rating, as a Rating takes it: the score, the count and a link to the reviews. */
   rating?: RatingProps
+  /** The product's photos, in order; the first is the large one. */
   photos: readonly ProductPhoto[]
   /** The photos' shape. */
   ratio?: 'portrait' | 'square' | 'landscape'
+  /** The choices a buyer makes (size, colour), each with its values. */
   options?: readonly ProductOption[]
+  /** Each combination of options: its id, and its own price, sale price or stock. */
   variants?: readonly ProductVariant[]
   /** The first choice; otherwise the first variant in stock. */
   defaultOptions?: ProductChoice
@@ -85,7 +90,12 @@ export type ProductHeaderProps = {
   note?: ReactNode
   /** The description, under the note. */
   children?: ReactNode
+  /**
+    Its words, for another language: the photos and their dialog, the prices, the stock lines, the quantity
+    and the add button.
+  */
   labels?: ProductHeaderLabels
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

@@ -21,12 +21,18 @@ export interface PointsProps<R> {
   y: Accessor<R>
   /** The value's name ("Weight, kg"). */
   label?: string
+  /**
+    How the values are written in the readout and the table: `Intl.NumberFormat` options or a function. The
+    chart's `format` without it.
+  */
   format?: NumberFormat
   /** Colours points by group: up to three, the rest fold into "Other". */
   seriesBy?: Accessor<R>
   /** Bubbles: each point's area follows this value (none of zero or less is drawn). */
   size?: Accessor<R>
+  /** The size value's name in the readout and the table ("Population"). */
   sizeLabel?: string
+  /** How the size values are written: `Intl.NumberFormat` options or a function. */
   sizeFormat?: NumberFormat
   /** A least-squares line through each group's points. */
   trend?: boolean

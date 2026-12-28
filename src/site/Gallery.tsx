@@ -22,10 +22,13 @@ export type GalleryLabels = {
 }
 
 export type GalleryProps = {
+  /** The photos, in order: each a Photo's props, and the large image's address the dialog shows. */
   photos: readonly GalleryPhoto[]
   /** `grid`: three across from 1024px, two below. `mosaic`: four across, the first photo two by two. */
   layout?: 'grid' | 'mosaic'
+  /** Its words, for another language: the enlarged view's name, its buttons and the count. */
   labels?: GalleryLabels
+  /** Classes for its root. */
   className?: string
 }
 

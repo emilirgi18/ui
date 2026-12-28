@@ -53,6 +53,7 @@ type PickerParts = {
   today?: string
   /** Sets the order of the segments, the first day of the week and the clock. Default 'en-GB'. */
   locale?: string
+  /** The day each week starts on in the calendar ('mon'); the locale's own without it. */
   firstDayOfWeek?: FirstDayOfWeek
   /** 1, or 2 months side by side from 768px. */
   visibleMonths?: 1 | 2
@@ -162,10 +163,15 @@ export type DateRangePickerProps = Omit<
 > &
   FieldParts &
   PickerParts & {
+    /** The chosen range (`{ start: '2027-06-10', end: '2027-06-13' }`), or null for none. */
     value?: DateRange | null
+    /** The range at first, when the picker keeps its own state. */
     defaultValue?: DateRange | null
+    /** Called with the new range, or with null when it is cleared. */
     onChange?: (value: DateRange | null) => void
+    /** The earliest day that can be chosen ('2027-03-01'); earlier ones show the field's error. */
     minValue?: string
+    /** The latest day that can be chosen; later ones show the field's error. */
     maxValue?: string
     /** The form's field for the first day. */
     startName?: string

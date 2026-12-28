@@ -5,6 +5,7 @@ import { cn } from '../lib/cn.js'
 import { composeClass } from '../lib/compose.js'
 
 export type MeterProps = Omit<RACMeterProps, 'children'> & {
+  /** The words above the bar; they name the meter for screen readers. */
   label?: ReactNode
   /** Where the fill turns to warning and to danger, as shares of the whole (0 to 1). */
   thresholds?: { warning?: number; danger?: number }

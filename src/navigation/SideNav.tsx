@@ -52,6 +52,7 @@ export type SideNavSection = {
 export type SideNavProps = {
   /** Items in one list, or `sections` with headings. */
   items?: readonly SideNavItem[]
+  /** Items in sections, each with a quiet heading; in place of `items`. */
   sections?: readonly SideNavSection[]
   /** The current page's href: marked with `aria-current="page"`; the groups above it start open. */
   currentHref?: string
@@ -67,6 +68,7 @@ export type SideNavProps = {
   footer?: ReactNode
   /** Takes the footer's place in the icon strip; without it the footer is hidden there. */
   footerCompact?: ReactNode
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

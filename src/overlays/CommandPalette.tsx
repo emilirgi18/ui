@@ -54,9 +54,13 @@ export type CommandItem = {
 export type CommandSection = { id: Key; title?: string; items: CommandItem[] }
 
 export type CommandPaletteProps = {
+  /** The items, in titled groups, in the order shown. */
   sections: CommandSection[]
+  /** Open or closed, when the app keeps the state. */
   isOpen?: boolean
+  /** Open at first, when the palette keeps its own state. */
   defaultOpen?: boolean
+  /** Called when it opens or closes: the shortcut, the trigger, Escape, an item chosen. */
   onOpenChange?: (isOpen: boolean) => void
   /**
    * The key that opens it with ⌘ (Apple) or Ctrl (elsewhere): `'mod+k'` by default; `'mod+shift+p'`
@@ -65,14 +69,20 @@ export type CommandPaletteProps = {
   shortcut?: string | null
   /** The search text, to load results yourself (with `filter={null}`). */
   inputValue?: string
+  /** Called as the search text changes. */
   onInputChange?: (value: string) => void
   /** How an item matches the text. Default: its label or keywords contain it, ignoring case and accents. `null`: no filtering. */
   filter?: ((item: CommandItem, inputValue: string) => boolean) | null
+  /**
+    Its words, for another language: the dialog's name, the search field's, and the line shown when nothing
+    matches.
+  */
   labels?: {
     /** The dialog's name for screen readers. */
     title?: string
     /** The search input's name and placeholder. */
     search?: string
+    /** The line shown when nothing matches. Default 'No results for “{query}”'. */
     empty?: (query: string) => ReactNode
   }
   /** A `CommandPaletteTrigger` (or any React Aria Button) that opens it; focus returns there. */

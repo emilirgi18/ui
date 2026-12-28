@@ -16,7 +16,11 @@ import { choiceRowStyles } from './Checkbox.js'
 import { FieldDescription, FieldError, FieldLabel, type FieldParts } from './Field.js'
 import { splitChoiceProps } from './choice-props.js'
 
-export type RadioGroupProps = Omit<RACRadioGroupProps, 'children'> & FieldParts & { children: ReactNode }
+export type RadioGroupProps = Omit<RACRadioGroupProps, 'children'> &
+  FieldParts & {
+    /** The group's Radios. */
+    children: ReactNode
+  }
 
 /** One choice from a few, all visible. Arrow keys move the choice; Tab leaves the group. */
 export function RadioGroup({

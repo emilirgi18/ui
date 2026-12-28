@@ -4,6 +4,7 @@ import { cn } from '../lib/cn.js'
 export type PhotoBandProps = {
   /** Use `phonePosition` (and `sources`) to keep the subject in the 4:5 crop on a phone. */
   photo: Omit<PhotoProps, 'frameClassName'>
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

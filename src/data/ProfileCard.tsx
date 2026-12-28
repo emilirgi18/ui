@@ -6,18 +6,24 @@ import { Avatar } from './Avatar.js'
 import { Card, type CardPadding, type CardVariant } from './Card.js'
 
 export type ProfileCardProps = Omit<ComponentProps<'div'>, 'children'> & {
+  /** The person's name: the card's heading, and the avatar's initials and alt text. */
   name: string
   role?: ReactNode
+  /** The picture, `{ src }`; the initials without one. */
   avatar?: { src?: string }
   /** Short lines under the role: a place, an address, a team. */
   meta?: readonly ReactNode[]
+  /** Buttons or links at the foot: message, call, profile. */
   actions?: ReactNode
   /** Links the name to the person's page. */
   href?: string
   /** `stacked` (centred, for a grid of people) or `row` (avatar beside the text, for a list). */
   layout?: 'stacked' | 'row'
+  /** The name's level in the page's outline, 3 by default. */
   headingLevel?: 2 | 3 | 4 | 5 | 6
+  /** `outline` (the default, a line), `filled` (a tinted ground) or `raised` (a shadow). */
   variant?: CardVariant
+  /** The space inside: none, sm 16px, md 24px (the default) or lg 32px. */
   padding?: CardPadding
 }
 

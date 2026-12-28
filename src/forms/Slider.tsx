@@ -95,9 +95,13 @@ export type RangeSliderProps = Omit<
   'children' | 'value' | 'defaultValue' | 'onChange' | 'onChangeEnd'
 > &
   Base & {
+    /** The two ends, `[low, high]`, when the app keeps the state. */
     value?: [number, number]
+    /** The two ends at first, when the slider keeps its own state. */
     defaultValue?: [number, number]
+    /** Called with `[low, high]` as a thumb moves. */
     onChange?: (value: [number, number]) => void
+    /** Called with `[low, high]` once a thumb is let go: the moment to fetch. */
     onChangeEnd?: (value: [number, number]) => void
     /** The two thumbs' names for screen readers. */
     labels?: { minimum?: string; maximum?: string }

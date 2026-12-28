@@ -4,6 +4,7 @@ import { Points, type PointsProps } from './layers/Points.js'
 
 export interface ScatterChartProps<R>
   extends Omit<ChartProps<R>, 'children' | 'orientation'>, PointsProps<R> {
+  /** More layers for the plot: a ReferenceLine, a Band. */
   children?: ReactNode
 }
 

@@ -9,6 +9,7 @@ export type PhotoHeroProps = {
   lead?: ReactNode
   /** A ButtonRow: the main action first, two at most. */
   actions?: ReactNode
+  /** The photo behind the words: its src, alt text, size and any other Photo prop. It loads first. */
   photo: Omit<PhotoProps, 'priority' | 'frameClassName'>
   /**
    * Which part of the photograph is calm: the words sit there, in a solid box. `centre` puts the box in the
@@ -17,6 +18,7 @@ export type PhotoHeroProps = {
   calm?: 'left' | 'right' | 'centre'
   /** The h1's id (the section's aria-labelledby). */
   id?: string
+  /** Classes for the `<section>`, merged with its own. */
   className?: string
 }
 

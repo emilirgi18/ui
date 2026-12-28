@@ -18,6 +18,7 @@ export type SectionProps = Omit<ComponentProps<'section'>, 'children'> & {
   ground?: 'main' | 'surface'
   /** Classes for the inner `.wrap`. */
   wrapClassName?: string
+  /** The section's content, inside its `.wrap`. */
   children: ReactNode
 }
 

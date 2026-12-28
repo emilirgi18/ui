@@ -8,6 +8,7 @@ export type AppFrameProps = {
   device?: 'browser' | 'phone'
   /** A screenshot (a Photo with its alt text) or live HTML with its own labels. */
   children: ReactNode
+  /** Classes for the `<figure>`, merged with its own. */
   className?: string
 }
 

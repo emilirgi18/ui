@@ -33,7 +33,9 @@ export type DialogProps = OverlayProps & {
   role?: 'dialog' | 'alertdialog'
   /** The close button in the corner (on by default for `dialog`). */
   showClose?: boolean
+  /** The close button's name for screen readers. Default 'Close'. */
   closeLabel?: string
+  /** Classes for the dialog's box, merged with its own. */
   className?: string
 }
 

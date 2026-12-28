@@ -12,6 +12,7 @@ type ClosingBase = {
   id?: string
   /** The close: a heading of eight words at most. */
   title: ReactNode
+  /** One line under the heading, in the lead size. */
   line?: ReactNode
   /** The one big button. */
   action?: { label: ReactNode; href: string; external?: boolean }
@@ -22,6 +23,7 @@ type ClosingBase = {
   aside?: ReactNode
   /** The name, mark and one line on the left of the directory. */
   brand: SiteFooterProps['brand']
+  /** One line beside the brand, set large. */
   lede?: ReactNode
   /** Link columns beside the brand: two or three. */
   columns?: SiteFooterProps['columns']
@@ -29,6 +31,7 @@ type ClosingBase = {
   links?: SiteFooterProps['links']
   /** The legal row: "© 2026 Name" on the left, anything else on the right. */
   copyright?: ReactNode
+  /** The rest of the legal row, on the right: the privacy and terms links. */
   legal?: ReactNode
   /**
    * The directory's look (SiteFooter's `variant`); `dark` puts the whole last screen on the dark
@@ -37,6 +40,7 @@ type ClosingBase = {
   footerVariant?: SiteFooterProps['variant']
   /** The address, the way there and the hours, for `footerVariant="visit"`. */
   visit?: SiteFooterProps['visit']
+  /** Classes for the `<footer>`, merged with its own. */
   className?: string
 }
 

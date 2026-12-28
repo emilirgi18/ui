@@ -3,6 +3,7 @@ import { Chart, type ChartProps } from './Chart.js'
 import { Boxes, type BoxesProps } from './layers/Boxes.js'
 
 export interface BoxPlotProps<R> extends Omit<ChartProps<R>, 'children' | 'orientation'>, BoxesProps<R> {
+  /** More layers for the plot: a ReferenceLine, a Band. */
   children?: ReactNode
 }
 

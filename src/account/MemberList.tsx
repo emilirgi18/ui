@@ -50,19 +50,27 @@ const LABELS: MemberListLabels = {
 }
 
 export type MemberListProps = {
+  /** The people, in the order shown. */
   members: readonly Member[]
+  /** The roles a member can have, in the order offered. */
   roles: readonly Role[]
   /** Whether the visitor may change roles and remove people (each member's `canEdit` wins). */
   canEdit?: boolean
   /** Where changes post: `intent=role` with `member` and `role`, or `intent=remove` with `member`. */
   action: FormAction
+  /** Where it posts with a URL `action`: post (the default) or get. */
   method?: 'post' | 'get'
+  /** Hidden fields posted with it: a CSRF token, where to go next. */
   formFields?: ReactNode
+  /** Your answer to the last post, under the list and announced. */
   message?: ReactNode
+  /** `danger` shows the message as an error; `success` as done. */
   tone?: 'success' | 'danger'
+  /** Its words, for another language: the role menu, the buttons and the removal note. */
   labels?: Partial<MemberListLabels>
   /** For the ids inside. */
   id?: string
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

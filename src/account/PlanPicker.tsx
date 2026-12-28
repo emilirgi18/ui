@@ -38,9 +38,11 @@ const LABELS: PlanPickerLabels = {
 }
 
 export type PlanPickerProps = {
+  /** The plans to choose from, in the order shown. */
   plans: readonly PlanOption[]
   /** Up to four ways to pay, posted as `interval`; each plan shows its price for the chosen one. */
   intervals?: readonly { id: string; label: string }[]
+  /** The way to pay chosen to start with, by its id; the first by default. */
   defaultInterval?: string
   /** The plan in use: marked, and chosen to start with. */
   current?: string
@@ -48,13 +50,19 @@ export type PlanPickerProps = {
   defaultPlan?: string
   /** Where it posts: `plan` and, with intervals, `interval`. */
   action: FormAction
+  /** Where it posts with a URL `action`: post (the default) or get. */
   method?: 'post' | 'get'
+  /** Hidden fields posted with it: a CSRF token, where to go next. */
   formFields?: ReactNode
+  /** Your answer to the last post, under the button and announced. */
   message?: ReactNode
+  /** `danger` shows the message as an error; `success` as done. */
   tone?: 'success' | 'danger'
+  /** Its words, for another language: the groups' names, the current mark and the button. */
   labels?: Partial<PlanPickerLabels>
   /** For the ids inside. */
   id?: string
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

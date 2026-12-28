@@ -53,12 +53,14 @@ export type EventHeaderProps = {
    * is cut by its bottom edge. Without one, the header is as tall as its words.
    */
   photo?: Omit<PhotoProps, 'frameClassName'>
+  /** Its words, for another language: the note for a visitor in another zone. */
   labels?: {
     /** The note for a visitor in another zone; `{city}` becomes the venue's city. */
     zone?: string
   }
   /** The h1's id (the section's aria-labelledby). */
   id?: string
+  /** Classes for the `<section>`, merged with its own. */
   className?: string
 }
 

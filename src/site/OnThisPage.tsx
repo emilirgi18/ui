@@ -12,11 +12,13 @@ export type OnThisPageItem = {
 }
 
 export type OnThisPageProps = {
+  /** The page's headings, in order: each a label, its id, and level 3 for a sub-heading. */
   items: OnThisPageItem[]
   /** The list's visible name, and the fold's button on phones. */
   label?: string
   /** A prefix for the labels' ids. */
   id?: string
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

@@ -30,6 +30,7 @@ export type AccountFormProps<F extends string> = {
   tone?: 'success' | 'danger'
   /** Your checks' answers, each under its field; the first field in error takes focus. */
   errors?: Partial<Record<F, ReactNode>>
+  /** Classes for the form, merged with its own. */
   className?: string
 }
 

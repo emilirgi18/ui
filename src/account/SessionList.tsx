@@ -38,9 +38,11 @@ const LABELS: SessionListLabels = {
 }
 
 export type SessionListProps = {
+  /** The signed-in devices, the current one among them. */
   sessions: readonly Session[]
   /** Where the sign-outs post: `intent=revoke` with `session`, or `intent=revoke-others`. */
   action: FormAction
+  /** Where it posts with a URL `action`: post (the default) or get. */
   method?: 'post' | 'get'
   /** Hidden fields posted with each: the app's token. */
   formFields?: ReactNode
@@ -48,9 +50,13 @@ export type SessionListProps = {
   locale?: string
   /** The zone the dates are shown in: UTC by default; pass the visitor's. */
   timeZone?: string
+  /** Your answer to the last post, under the list and announced. */
   message?: ReactNode
+  /** `danger` shows the message as an error; `success` as done. */
   tone?: 'success' | 'danger'
+  /** Its words, for another language: the current mark, the last-active date and the sign-out buttons. */
   labels?: Partial<SessionListLabels>
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

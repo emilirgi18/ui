@@ -32,7 +32,9 @@ type Shared = {
   shortcut?: boolean
   /** For the counts. */
   locale?: string
+  /** Its words, for another language: the field, the dialog, the states and the results. */
   labels?: SearchLabels
+  /** Classes for the search `<form>`. */
   className?: string
 }
 

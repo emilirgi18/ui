@@ -20,6 +20,7 @@ export type CookieSettingsLabels = {
 }
 
 export type CookieSettingsProps = {
+  /** The kinds of cookie, each with its switch, in order; one may be always on. */
   categories: CookieCategory[]
   /** The ids the visitor chose before: their switches start on. */
   value?: readonly string[]
@@ -39,7 +40,9 @@ export type CookieSettingsProps = {
   tone?: 'success' | 'danger'
   /** Prefix for the ids that tie each switch to its words; unique on the page. */
   id?: string
+  /** Its words, for another language: the always-on mark and the buttons. */
   labels?: CookieSettingsLabels
+  /** Classes for the `<form>`, merged with its own. */
   className?: string
 }
 

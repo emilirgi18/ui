@@ -23,9 +23,13 @@ export type SegmentedControlProps = Omit<
 > & {
   /** 2 to 5 options. */
   items: SegmentedOption[]
+  /** The chosen option's key, when the app keeps the state. */
   selectedKey?: Key
+  /** The option chosen at first, when the control keeps its own state. */
   defaultSelectedKey?: Key
+  /** Called with the key of the option chosen. */
   onSelectionChange?: (key: Key) => void
+  /** sm (32px, 40px on a touch screen) or md (40px, the default). */
   size?: 'sm' | 'md'
   /** Fill the width of its box, the options sharing it equally (phones). */
   stretch?: boolean

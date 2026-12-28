@@ -12,7 +12,9 @@ export type ScrollRowProps = {
   children: ReactNode
   /** How wide each item is: `photo` (a third on a wide screen), `card` (a quarter), `wide` (most of it). */
   itemSize?: 'photo' | 'card' | 'wide'
+  /** The two scroll buttons' names, for another language. */
   labels?: { previous?: string; next?: string }
+  /** Classes for its root, merged with its own. */
   className?: string
 }
 

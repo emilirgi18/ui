@@ -14,8 +14,11 @@ export type ForgotPasswordFormLabels = { email: string; submit: string }
 const LABELS: ForgotPasswordFormLabels = { email: 'Email', submit: 'Send reset link' }
 
 export type ForgotPasswordFormProps = AccountFormProps<'email'> & {
+  /** What the form shows again after a failed post: `{ email }`. */
   defaultValues?: { email?: string }
+  /** Its words, for another language: the field and the button. */
   labels?: Partial<ForgotPasswordFormLabels>
+  /** More fields or lines, placed before the submit button. */
   children?: ReactNode
 }
 

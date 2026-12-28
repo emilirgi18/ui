@@ -21,6 +21,7 @@ import {
 
 export type SearchFieldProps = Omit<RACSearchFieldProps, 'children'> &
   FieldParts & {
+    /** Shown while the input is empty; it never takes the label's place. */
     placeholder?: string
     /** The clear button's name; React Aria's own ("Clear search", translated) if left out. */
     clearLabel?: string

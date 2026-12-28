@@ -13,7 +13,9 @@ export type CartLinkProps = {
   href: string
   /** How many items the app's cart holds. Shown from 1, as "99+" above 99. */
   count: number
+  /** Its words, for another language: how an empty cart and the count are read out. */
   labels?: CartLinkLabels
+  /** Classes for the link, merged with its own. */
   className?: string
 }
 

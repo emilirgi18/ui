@@ -13,6 +13,7 @@ export type FilterTag = {
 }
 
 export type TagFilterProps = {
+  /** The filters, in order: each a label and the link that filters by it. */
   tags: FilterTag[]
   /** The first link, to every item: "All work". */
   all: { label: ReactNode; href: string; count?: number }
@@ -28,6 +29,7 @@ export type TagFilterProps = {
   resultsLabel?: ReactNode
   /** The navigation's name. */
   label?: string
+  /** Classes for the `<nav>`. */
   className?: string
 }
 
