@@ -487,7 +487,7 @@
 
 On the owner's word (2026-12-28: "Now let's fix found bugs"), the package's findings are fixed in
 the ui repo on `fix-site-findings`, cut from `main` at `df9e32c` (0.5.0) and fast-forwarded to
-`fix-readme-install-example`: 24 commits, 20 patch changesets, so the fixes ship as 0.5.1. The site
+`fix-readme-install-example`: 26 commits, 21 patch changesets, so the fixes ship as 0.5.1. The site
 then moves to 0.5.1 from npm (the site never patches the package). Nothing is pushed.
 
 - **Tests first where a test can see it:** every fix but the CSS-only ones (27, 29) has a test that
@@ -513,6 +513,10 @@ then moves to 0.5.1 from npm (the site never patches the package). Nothing is pu
   - the funnel at 390 reads "0" and "4,000" (22);
   - 109 of 110 claims: the German labels claim counts 52 label rows, as `chartLabels` gains `cell`.
     The page and the claim say 51 until the site moves to 0.5.1.
+- **After the trial:** the owner found the scrolling DataTable's header see-through (31), fixed in
+  `b74454b`; at phone width its columns are too narrow (32, open, as in 0.5.0). The size lines follow
+  the measured sizes (ADR-022), the owner told: the app set to 245 kB (244.02 kB with 31) and the
+  site set to 110 kB (109.18 kB since `abacd81`, which the first full run did not cover).
 - **Held back:** finding 4's sweep of single props (996 of 2,176 have no doc comment) and finding 6
   (an escape from Prose: the owner's call).
 - **When the site moves to 0.5.1:** drop the workarounds the findings table names (the notes on the
@@ -563,6 +567,8 @@ then moves to 0.5.1 from npm (the site never patches the package). Nothing is pu
 | 28 | Links inside parts | Links that stand alone inside parts are under 44px to a finger, where the touch guide says 44px: SearchResults' titles 24px (the site's `/search`), EventList's and EventCalendar's titles 26px, Cart's line titles 24px, AddToCalendar's three links 24px, ProfileCard's name 26px, ArticleHeader's tag and author 21px, the trust recipe's status link 24px | `touch-target` on each (the rows' spacing checked), or the arrow look where the link ends a block | Fixed on `fix-site-findings` (`46dfeb2`, patch) for the package's parts and the trust recipe. AddToCalendar's 24px links were the site's own helpers example, not the part: fixed in site `160ce8e` |
 | 29 | Pricing, PageHeader | Pricing's Monthly and Yearly choice is 40px tall to a finger (`min-h-10`); PageHeader's tab "All" is 18px wide | `pointer-coarse:min-h-11` on the choice; a 44px minimum width on a tab | Same commit (`46dfeb2`) |
 | 30 | DataTable (resizable columns) | The resize handle has React Aria's default name, "Resizer", so each column header reads "Customer Resizer" | Name the handle from `labels` ("Width of Customer"), or keep it out of the header's name | Fixed on `fix-site-findings` (`3538626`, patch: `labels.resizer`, "Width"); not pushed |
+| 31 | DataTable (`height`) | Found by the owner on the orders page: the header over the scrolling rows is see-through (the rows show through as they scroll under), its tint and line are a 1px strip above the labels, and the labels sit at the top of the row. In a Virtualizer the header is divs, and the tint is translucent | Fill the header's box in a Virtualizer, centre the labels, lay the tint over the surface | Fixed on `fix-site-findings` (`b74454b`, patch); not pushed. Tried in a copy of the site: solid in both themes, labels centred, a plain Table unchanged |
+| 32 | DataTable (`height`) | At phone width the scrolling table's columns are 75px each (React Aria's default): "Customer" runs into "Town", "Kuressaare" into the date. 0.5.0 does the same | Wider default columns in a scrolling table, or cells that cut their text | Open |
 
 Not the package's: the base app had no `favicon.ico` (a 404 in the console); the frame adds an icon.
 Next.js 16.5's build writes an `AGENTS.md` (a note for coding tools); it is committed, as in a
