@@ -6,7 +6,7 @@
 import { composeStories } from '@storybook/react-vite'
 import { cleanup, render } from '@testing-library/react'
 import type { ComponentType } from 'react'
-import { afterAll, beforeAll, expect, it } from 'vitest'
+import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import * as charts from '../charts/index.js'
 import * as main from '../index.js'
 import * as rhf from '../react-hook-form/index.js'
@@ -90,9 +90,13 @@ beforeAll(() => {
       return []
     }
   } as unknown as typeof IntersectionObserver
+  // a FileUpload story shows chosen pictures; Vitest's jsdom can't read a File's bytes for a real URL
+  vi.spyOn(URL, 'createObjectURL').mockImplementation(() => 'blob:story')
+  vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
 })
 afterAll(() => {
   globalThis.IntersectionObserver = original
+  vi.restoreAllMocks()
 })
 
 it('marks every part with data-slot on its outer element', () => {
