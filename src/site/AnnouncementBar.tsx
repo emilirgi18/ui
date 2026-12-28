@@ -58,7 +58,8 @@ export function AnnouncementBar({
             <TextLink
               href={link.href}
               external={link.external}
-              className="shrink-0 font-medium whitespace-nowrap"
+              // 44px to a finger: the bar is 44px tall on a touch screen, so the area fits inside it
+              className="shrink-0 font-medium whitespace-nowrap touch-target"
             >
               {link.label}
             </TextLink>

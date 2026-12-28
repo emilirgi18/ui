@@ -93,6 +93,8 @@ describe('AnnouncementBar', () => {
     // a long line cuts only the text: the link sits outside the cut part
     const link = screen.getByRole('link', { name: 'See the dates' })
     expect(link.closest('.truncate')).toBeNull()
+    // and, whole on a phone, it is 44px to a finger
+    expect(link).toHaveClass('touch-target')
     expect(bar?.querySelector('.truncate')).toHaveTextContent('Winter classes open on 10 January.')
     expect(bar).toHaveClass('ground-brand')
     expect(bar).toHaveAttribute('data-ground', 'brand')
