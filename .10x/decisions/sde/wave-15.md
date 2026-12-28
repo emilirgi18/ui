@@ -488,7 +488,8 @@
 On the owner's word (2026-12-28: "Now let's fix found bugs"), the package's findings are fixed in
 the ui repo on `fix-site-findings`, cut from `main` at `df9e32c` (0.5.0) and fast-forwarded to
 `fix-readme-install-example`: 27 commits, 23 patch changesets, so the fixes ship as 0.5.1. The site
-then moves to 0.5.1 from npm (the site never patches the package). Nothing is pushed.
+then moves to 0.5.1 from npm (the site never patches the package). Pushed, merged and released as
+0.5.1 on the owner's word, and the site moved to it (below).
 
 - **Tests first where a test can see it:** every fix but the CSS-only ones (27, 29) has a test that
   fails without it and passes with it. 1,089 tests in 101 files (main: 1,076).
@@ -524,7 +525,37 @@ then moves to 0.5.1 from npm (the site never patches the package). Nothing is pu
 - **When the site moves to 0.5.1:** drop the workarounds the findings table names (the notes on the
   dates, Alert, Heatmap, Data and Wizard pages, the AnnouncementBar wrapper, the hand-written header
   room, the chart's own minimum, the empty inspector), count 52 rows on the labels page, and read
-  the changelog from `node_modules`.
+  the changelog from `node_modules`. Done in site `4b89881` (below).
+
+### 0.5.1 released, and the site on it (2026-12-28)
+
+- **Merged and published** on the owner's word ("merge it and publish 0.5.1"): #13 into `main` by a
+  fast-forward (`df9e32c..dd53b6d`; its CI green, `check:full` clean on `dd53b6d` with 1,093 tests);
+  the Release run opened Version PR #14 with the 23 changesets, merged by squash (`d28f51d`,
+  "chore(release): version packages (#14)"); the next Release run published `@emilirgi/ui@0.5.1`
+  through trusted publishing, with provenance (SLSA v1), and tagged `v0.5.1`. npm's `latest` is
+  0.5.1; the registry answered 404 for about 80 s after the publish.
+- **The site on 0.5.1** (the owner: "update the site to 0.5.1"), site `4b89881`: `^0.5.1` from npm;
+  the notes on the TimeField, Calendar, Alert, Heatmap, Data, Waterfall and Wizard pages gone, and
+  BottomNav's says hash routes work; the server functions call `cleanCode` and `checkFiles`, and
+  `initials` and `pageRange` run in Server Components; the AnnouncementBar wrappers replaced by
+  `label`; `below-header` in place of the hand-written header room; the waterfall's own minimum and
+  the dashboard's empty inspector gone; the labels page counts 52 rows. The release notes come from
+  the package's own CHANGELOG.md (finding 8): the site's copy is gone, and the data build stops when
+  `lib/site.ts` names another version than the one installed. The site's column test found one more
+  line over 72 characters (the add-to-calendar helpers), fixed in the same commit.
+- **Checked on the 0.5.1 build** (`next build`, then `next start` on 127.0.0.1): the site's tests,
+  15 of 15; every route in S8's five views: 1,639 of 1,645 checks clean, as in the trial (the
+  journal's 404 sample, finding 5; the split hero cut at 200% text, finding 1); no #418; 7 touch
+  targets under size (six range inputs, one wrapped path); 110 of 110 claims (labels at 52); the
+  three server actions with the script off and on: "246 810" and "123-456" accepted after
+  `cleanCode`, a PDF received with `formatFileSize`'s size, a `.bin` refused by `checkFiles` (with
+  the script on, the field refuses it and nothing is sent).
+- **Pushed** on the owner's word (2026-12-28: "push the site when it's done"): `build`
+  `7578dd7..4b89881`, with `160ce8e`, both scanned first (no private address, token or secret
+  file). Vercel deployed it in about 90 s: ui.irgi.eu's footer says 0.5.1, the labels page counts
+  52 rows, the changelog lists 0.5.1, `/nope` gives the site's 404; the orders table's header is
+  solid there, its labels in the middle (0px off), dark and light, at 390 too, no console errors.
 
 ## The install test (the 1.0 checklist's "quick to adopt")
 
@@ -536,6 +567,9 @@ then moves to 0.5.1 from npm (the site never patches the package). Nothing is pu
   registry's download route lagged); a new user would not meet that.
 
 ## Findings for the package
+
+Every row fixed on `fix-site-findings` shipped in 0.5.1 (2026-12-28), and the site moved to it in
+`4b89881`: the rows' "not pushed" and "At 0.5.1" notes are done.
 
 | # | Part | What the site met | Fix | State |
 |---|---|---|---|---|
