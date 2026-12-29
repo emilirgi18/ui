@@ -735,7 +735,12 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   on at the owner's word; merged on "merge it when CI passes": `main` fast-forwarded
   `9a03b0b..cb87633`. Version PR #23 (`e550297`: 1.0.0, the notes in the CHANGELOG, the changeset
   gone; its own CI held for approval, not clicked) squash-merged on `main`'s CI on `cb87633` (run
-  52548315395) at the owner's word ("Yes, merge it", then "merge it"): `0a5e10b`, which publishes 1.0.0. The site stays on
+  52548315395) at the owner's word ("Yes, merge it", then "merge it"): `0a5e10b`. **1.0.0 published:**
+  npm `latest` 1.0.0 with provenance (2026-12-29 15:21 UTC), tag `v1.0.0`, Release success.
+- **The site on 1.0.0** (site `bcfbb37`, pushed on the owner's word: "move the site"): 1.0.0 and the
+  dates of 0.6.2 and 1.0.0; build 330 pages, 15 tests. Against live (0.6.1): the footer reads
+  "Version 1.0.0"; the changelog adds only the 1.0.0 and 0.6.2 notes, nothing dropped; the bar 4px
+  and 64px or more above each band; the docs scan finds only Disclosure's own headings (meant). The site stays on
   0.6.1: 0.6.2 changes no code.
 - **The site on 0.6.1** (site `d639b7f`, the held 0.6.0 commit amended before any push; pushed at
   the owner's word, "move the site and push it"): build 330 pages, 15 tests. Against the live
