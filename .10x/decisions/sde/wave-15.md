@@ -733,7 +733,9 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
 - **1.0.0 prepared** on the owner's word ("Yes, prepare 1.0.0"): PR #22 (`cb87633`), one major
   changeset whose notes say what 1.0 means, what was checked and what was not. CI passed; Auto-fix
   on at the owner's word; merged on "merge it when CI passes": `main` fast-forwarded
-  `9a03b0b..cb87633`. Its Version PR publishes 1.0.0, on the owner's word. The site stays on
+  `9a03b0b..cb87633`. Version PR #23 (`e550297`: 1.0.0, the notes in the CHANGELOG, the changeset
+  gone; its own CI held for approval, not clicked) squash-merged on `main`'s CI on `cb87633` (run
+  52548315395) at the owner's word ("Yes, merge it", then "merge it"): `0a5e10b`, which publishes 1.0.0. The site stays on
   0.6.1: 0.6.2 changes no code.
 - **The site on 0.6.1** (site `d639b7f`, the held 0.6.0 commit amended before any push; pushed at
   the owner's word, "move the site and push it"): build 330 pages, 15 tests. Against the live
