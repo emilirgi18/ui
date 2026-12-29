@@ -692,7 +692,10 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   then uses a `/site` part gets plain text. Fixed in PR #20 (`1f0a709`, patch changeset, README
   only; the skill and the docs site's Install page already named it): CI passed, Auto-fix on at
   the owner's word, merged on "merge it when CI passes": `main` fast-forwarded
-  `4217d75..1f0a709`. Its Version PR (0.6.2) publishes it, on the owner's word.
+  `4217d75..1f0a709`. Version PR #21 (`0dfaf91`: the version, CHANGELOG, the changeset gone; its own
+  CI held for approval, not clicked) squash-merged on `main`'s CI on `1f0a709` (run 52355020274)
+  at the owner's word ("Main's CI passed, merge it"): `9a03b0b`, for 0.6.2. The site stays on
+  0.6.1: 0.6.2 changes no code.
 - **The site on 0.6.1** (site `d639b7f`, the held 0.6.0 commit amended before any push; pushed at
   the owner's word, "move the site and push it"): build 330 pages, 15 tests. Against the live
   site: the bar 4px (live 0), 64px or more above every band; the scan of 225 docs pages finds
