@@ -696,7 +696,37 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   CI held for approval, not clicked) squash-merged on `main`'s CI on `1f0a709` (run 52355020274)
   at the owner's word ("Main's CI passed, merge it"): `9a03b0b`. Published: npm `latest` 0.6.2 with
   provenance, tag `v0.6.2`, Release and CI success on `9a03b0b`; the packed README's Install has
-  the `site.css` line. The site stays on
+  the `site.css` line.
+
+### WebKit in place of Safari, toward 1.0 (2026-12-29)
+
+- **The owner's word changes the 1.0 rule.** "I dont have safari"; asked, the owner has no phone to
+  test on ("No phone to test on") and chose the WebKit download ("Yes, download it"). 1.0 now rests
+  on WebKit here for Safari, WebKit's iPhone emulation for touch, and Orca listened to by the
+  owner; real phones and VoiceOver are left out and named in 1.0's release notes.
+- **WebKit:** Playwright's WebKit 27.2 (build 2405, `webkit-ubuntu-24.04.zip` from
+  cdn.playwright.dev, 112 MB; its `ffmpeg-1013` helper came with it), in `~/.cache/ms-playwright`.
+  It needed `libevent-2.1-7t64` and `libavif16`, which the owner installed with apt.
+- **Every story (301 × light and dark) in WebKit,** on `main` at 0.6.2 (`9a03b0b`): a scratch copy
+  of `scripts/a11y-stories.mjs` with WebKit in place of Chromium and page or console errors
+  counted. Full axe with contrast, 320px reflow, 200% text: 0 violations. Errors: 3, none the
+  package's: the Avatars story's 404 is its own `/does-not-exist.jpg` (Chromium asks for it too;
+  WebKit shows the initials "MP", labelled, no broken image), and one "ResizeObserver loop
+  completed with undelivered notifications" in the DataTable story (light), a browser notice, seen
+  in 1 of 602 loads while other checks ran beside it and in 0 of 20 loads alone in WebKit and in
+  Chromium.
+- **Keyboard at 1440 and touch in WebKit's iPhone 15 emulation (393px): 20 of 20.** Dialog: focus
+  inside, Tab and Shift+Tab kept in, Escape and "Save name" close it with focus back on "Rename".
+  Select: Tab reaches it, arrows open and pick ("Team"), focus back, Escape changes nothing.
+  DataTable: Enter on a header sorts and reverses, arrows move rows, Space selects. DateField:
+  digits fill day, month, year (`born` = 2001-06-05), ArrowUp steps a segment. DatePicker: the
+  calendar opens, moves and picks by keyboard (13/03/2027). By touch: the dialog closes and
+  reopens, the Select picks "Business", the table sorts on a tapped header and selects a row by
+  its 44px box, the DatePicker takes a tapped day (15/03/2027). No errors. Three first-run fails
+  were the checks' own: the Dialog story opens already open, so focus had nowhere to return;
+  "Orders" also matched "All orders" (name matching is a substring); the tap aimed at the hidden
+  input under the checkbox's label.
+- **Left for 1.0:** the owner's Orca pass on the four parts' docs pages; then 1.0.0 as the same code. The site stays on
   0.6.1: 0.6.2 changes no code.
 - **The site on 0.6.1** (site `d639b7f`, the held 0.6.0 commit amended before any push; pushed at
   the owner's word, "move the site and push it"): build 330 pages, 15 tests. Against the live
