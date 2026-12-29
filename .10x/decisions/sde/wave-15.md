@@ -726,7 +726,10 @@ then moves to 0.5.1 from npm (the site never patches the package). Pushed, merge
   were the checks' own: the Dialog story opens already open, so focus had nowhere to return;
   "Orders" also matched "All orders" (name matching is a substring); the tap aimed at the hidden
   input under the checkbox's label.
-- **Left for 1.0:** the owner's Orca pass on the four parts' docs pages; then 1.0.0 as the same code. The site stays on
+- **Orca skipped** on the owner's word ("Skip Orca"). No screen reader listened to by ear: React Aria's
+  own screen-reader testing and the axe sweeps stand in, and 1.0's release notes name it with real
+  phones and VoiceOver. Nothing in the README or the docs site speaks of 0.x, so 1.0.0 changes no
+  words. Left: 1.0.0 as the same code, on the owner's word. The site stays on
   0.6.1: 0.6.2 changes no code.
 - **The site on 0.6.1** (site `d639b7f`, the held 0.6.0 commit amended before any push; pushed at
   the owner's word, "move the site and push it"): build 330 pages, 15 tests. Against the live
